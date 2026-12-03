@@ -39,7 +39,7 @@
       }
     },
     "linkedin-hook-generator": {
-      "latest": "0.1.0-preview.14",
+      "latest": "0.1.0-preview.17",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-hook-generator.zip",
@@ -62,11 +62,23 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Contrôle partagé des mises à jour toutes les 48 heures. Installation après accord avec vérification et sauvegarde."
+        },
+        "0.1.0-preview.17": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.17/linkedin-hook-generator.zip",
+          "sha256": "5eea9101121bfceb08fa896e9f4e589c8f713a3a827578b839939ae4bbecd8d7",
+          "files": {
+            "SKILL.md": "5799d6817d6352238982d7e33da9a7d3f3d1df97731734c7feb7c2b44fcecf71",
+            "references/personalization.md": "632d4fa7cac4b5db9c48352ee6dc68785e3d7eb19a18b90660a8e44a0186991d",
+            "references/profile-schema.md": "219686ff84ca6967b802ca50b1ecf22925fb8960d2448db5b29c67336a80606b",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Choix avec l'outil de question natif."
         }
       }
     },
     "linkedin-post-writer": {
-      "latest": "0.1.0-preview.14",
+      "latest": "0.1.0-preview.17",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-post-writer.zip",
@@ -89,6 +101,20 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Contrôle partagé des mises à jour toutes les 48 heures. Installation après accord avec vérification et sauvegarde."
+        },
+        "0.1.0-preview.17": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.17/linkedin-post-writer.zip",
+          "sha256": "393869799a8919b3addac859f23f20a820e030dd369d1e65b190ee7542baac2e",
+          "files": {
+            "SKILL.md": "635275ee1c96f9b2c3db770b67ed9bb06fa242f72256c62198854648f5b09506",
+            "references/forms.md": "4cc50c3d4723d3ec2e1606f43a03b02f2b3c60d89a78411f43211fde52a4aae5",
+            "references/personalization.md": "632d4fa7cac4b5db9c48352ee6dc68785e3d7eb19a18b90660a8e44a0186991d",
+            "references/profile-schema.md": "219686ff84ca6967b802ca50b1ecf22925fb8960d2448db5b29c67336a80606b",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "references/voices.md": "2ae6dfd70b9f7c24887ffe8567a4cac5bc8bc3207622895c6d11b6bf9aefa039",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Choix de l'histoire et de la forme, voix et postures, matière sourcée quand la scène n'est pas confirmée. Signale l'absence de phrase à emporter."
         }
       }
     },

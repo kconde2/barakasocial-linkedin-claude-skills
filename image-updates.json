@@ -22,9 +22,21 @@
             "scripts/skill_updates.py": "acb21858542b3d6cc642a027549d5442b0752de51b199385c12b6aa8507167b2"
           },
           "notes": "Recherche web de mèmes, aperçus et textes proposés. Montage du candidat choisi avec les outils disponibles. Cinq propositions par défaut."
+        },
+        "0.1.0-preview.17": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.17/linkedin-image-finder.zip",
+          "sha256": "1d688f2c9635841fa8cd494606f3074b7669e2e71ac5e7d72a1cd66042b584dc",
+          "files": {
+            "SKILL.md": "89679284a08d20f044ee171a32bf782a62614f74648f1cd928c3087673d913e1",
+            "references/playbook.md": "b4cdb0a1df99eb9f63113770697b1a0e21ece0c161218ef4a83daa10967c1b71",
+            "references/styles.md": "caec0bc0ba4029f04c51c8c7a8994f9f021d712c5140d0206e6da88207e21c2f",
+            "references/updates.md": "df555becdba45ad2e71da48e24bab495d11a8f9c5cdeed35ae64ce3fc00dd15d",
+            "scripts/skill_updates.py": "d994f9b92a752db860b2bc9f510592bfa43aeb8c004d3b50dd2f66c571590c7a"
+          },
+          "notes": "Choix du type d'image (mème, infographie, image générée) puis routage vers le spécialiste. Meme Finder s'appelle désormais Image Meme : installez son ZIP depuis la release preview.17."
         }
       },
-      "latest": "0.1.0-preview.16"
+      "latest": "0.1.0-preview.17"
     },
     "linkedin-meme-finder": {
       "releases": {
