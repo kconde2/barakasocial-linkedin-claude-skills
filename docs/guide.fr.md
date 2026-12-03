@@ -24,11 +24,11 @@ Le chemin source est `skills/linkedin-hook-generator/SKILL.md`. Après installat
 
 ## Installer dans Claude
 
-Chaque ZIP contient `SKILL.md` avec trois références communes et le script de mise à jour. Les cinq skills sont en preview.14. Télécharge le skill souhaité :
+Chaque ZIP contient `SKILL.md` avec trois références communes et le script de mise à jour. Hook Generator et Post Writer sont en preview.17, les trois autres en preview.14. Télécharge le skill souhaité :
 
 - [linkedin-topic-finder](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.14/linkedin-topic-finder.zip)
-- [linkedin-hook-generator](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.14/linkedin-hook-generator.zip)
-- [linkedin-post-writer](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.14/linkedin-post-writer.zip)
+- [linkedin-hook-generator](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.17/linkedin-hook-generator.zip)
+- [linkedin-post-writer](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.17/linkedin-post-writer.zip)
 - [linkedin-post-analyzer](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.14/linkedin-post-analyzer.zip)
 - [linkedin-profile-optimizer](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.14/linkedin-profile-optimizer.zip)
 
@@ -79,7 +79,7 @@ Pour une campagne, demande des sujets complémentaires autour de ton offre et de
 
 ## Rédiger un post complet
 
-Télécharge le [ZIP linkedin-post-writer preview.14](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.14/linkedin-post-writer.zip) pour l'essayer.
+Télécharge le [ZIP linkedin-post-writer preview.17](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.17/linkedin-post-writer.zip) pour l'essayer.
 
 ```text
 Utilise linkedin-post-writer. Rédige un seul post pour les designers freelances.
