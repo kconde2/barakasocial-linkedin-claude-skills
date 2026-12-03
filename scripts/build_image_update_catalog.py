@@ -22,8 +22,7 @@ def main():
     public = ROOT / 'image-updates.json'
     previous = json.loads(public.read_text()) if public.exists() else {'schema_version': 1, 'skills': {}}
     result = builder.build(previous, ROOT / 'dist', args.verify_published)
-    for item in result['skills'].values():
-        item['releases'][item['latest']]['notes'] = 'Recherche web de mèmes, aperçus et textes proposés. Montage du candidat choisi avec les outils disponibles. Cinq propositions par défaut.'
+    # Preview.16 records kept their historical note; newer notes come from builder.RELEASE_NOTES.
     output = public if args.verify_published else ROOT / 'dist/image-updates.json'
     output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
     print(output)

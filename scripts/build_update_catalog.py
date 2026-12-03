@@ -9,6 +9,15 @@ from skill_updates import SKILLS, REPOSITORY, digest, read_identity, validate_ca
 from package_skill import ROOT
 
 
+DEFAULT_NOTES = "Contrôle partagé des mises à jour toutes les 48 heures. Installation après accord avec vérification et sauvegarde."
+# Notes for new releases only; existing release records are never rewritten.
+RELEASE_NOTES = {
+    ("linkedin-post-writer", "0.1.0-preview.17"): "Choix de l'histoire et de la forme, voix et postures, matière sourcée quand la scène n'est pas confirmée. Signale l'absence de phrase à emporter.",
+    ("linkedin-hook-generator", "0.1.0-preview.17"): "Choix avec l'outil de question natif.",
+    ("linkedin-image-finder", "0.1.0-preview.17"): "Choix du type d'image (mème, infographie, image générée) puis routage vers le spécialiste. Meme Finder s'appelle désormais linkedin-image-meme : installez-le depuis la release preview.17.",
+}
+
+
 def build(previous, archives, verify_published=False):
     result = json.loads(json.dumps(previous))
     for name in SKILLS:
@@ -20,7 +29,7 @@ def build(previous, archives, verify_published=False):
                      for path in archive.namelist()}
         release = {"url": f"{REPOSITORY}/releases/download/v{version}/{name}.zip",
                    "sha256": digest(data), "files": files,
-                   "notes": "Contrôle partagé des mises à jour toutes les 48 heures. Installation après accord avec vérification et sauvegarde."}
+                   "notes": RELEASE_NOTES.get((name, version), DEFAULT_NOTES)}
         item = result["skills"].setdefault(name, {"releases": {}})
         existing = item["releases"].get(version)
         if existing and (existing["sha256"] != release["sha256"] or existing["files"] != files):
