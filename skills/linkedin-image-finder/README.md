@@ -2,28 +2,33 @@
 
 [Catalogue](../../README.md) · [Français](README.fr.md) · [English](README.md)
 
-Choose a visual direction and route to the meme specialist.
+Check that the post is ready, decide whether it needs an image and which type (meme, infographic, generated image), then route to the right specialist or propose generated directions and hand over the prompt.
 
 <a id="install"></a>
 ## Installation
 
 ```text
-Install linkedin-image-finder and linkedin-meme-finder
+Install linkedin-image-finder, linkedin-image-meme and linkedin-image-infographic
 Repository: https://github.com/kconde2/barakasocial-linkedin-claude-skills
-Folders: skills/linkedin-image-finder and skills/linkedin-meme-finder
+Folders: skills/linkedin-image-finder, skills/linkedin-image-meme and skills/linkedin-image-infographic
 Copy each complete folder, including references/ and scripts/.
+If linkedin-meme-finder is installed, delete that old folder after installing linkedin-image-meme.
 Compare existing installations before replacing them. Preserve personal preferences.
 ```
 
-[ZIP preview.16](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.16/linkedin-image-finder.zip)
+[ZIP preview.17](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.17/linkedin-image-finder.zip)
 
-[Install Meme Finder too](../linkedin-meme-finder/README.md).
+Image Finder routes each image type to its specialist: [Image Meme](../linkedin-image-meme/README.md) for memes (formerly Meme Finder: delete the old `linkedin-meme-finder` folder after installing it) and [Image Infographic](../linkedin-image-infographic/README.md) for infographics. [Performance Review](../linkedin-performance-review/README.md) builds the private playbook this skill reads.
 
 ## Usage
 
 ```text
-Use linkedin-image-finder. Suggest five memes with their images and captions for this post:
+Use linkedin-image-finder for this post:
 [paste the post]
 ```
 
-Requires web search. Editing depends on the tools available in your agent. No Imgflip API key or BarakaSocial account is needed for pasted text. Reading a saved BarakaSocial post requires its connector. Five candidates by default or your requested count. Nothing is published.
+The skill first checks the post: a weak post is fixed before any image, and some posts need none. It then recommends an image type with its reason and lets you choose: meme (Image Meme), infographic (Image Infographic), generated image (fake photo, panels, scene, fake screen, handled here), mixed or none. Each type gives three proposals by default. For a generated image it writes the final prompt and generates it if your agent can, otherwise it gives you the prompt to use in another tool.
+
+Choices appear as native questions where the agent supports them (Claude Code, Codex) and as numbered lists elsewhere. Image previews are shown before each choice.
+
+No BarakaSocial account is needed for pasted text. Reading a saved post requires its connector. Your private playbook stays at `~/.config/barakasocial/visual-playbook.md` and is never packaged. Nothing is published.

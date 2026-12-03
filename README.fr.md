@@ -2,7 +2,7 @@
 
 [English](README.md) | **Français**
 
-Trouver des sujets et des accroches, rédiger ou relire un post ou améliorer son profil. Sept skills gratuits qui travaillent avec ta matière et répondent dans ta langue.
+Trouver des sujets et des accroches, rédiger ou relire un post ou améliorer son profil. Dix skills gratuits qui travaillent avec ta matière et répondent dans ta langue.
 
 [Skills](#skills) · [Installation](#installation) · [Personnalisation](#personnalisation) · [Documentation](#documentation)
 
@@ -15,12 +15,17 @@ Ouvre la fiche d'un skill pour retrouver sa description, son installation et un 
 | Trouver des sujets ou préparer une campagne | [Topic Finder](skills/linkedin-topic-finder/README.fr.md) | [Installer](skills/linkedin-topic-finder/README.fr.md#install) | Pas nécessaire |
 | Trouver une meilleure ouverture | [Hook Generator](skills/linkedin-hook-generator/README.fr.md) | [Installer](skills/linkedin-hook-generator/README.fr.md#install) | Pas nécessaire |
 | Transformer mes notes en post complet | [Post Writer](skills/linkedin-post-writer/README.fr.md) | [Installer](skills/linkedin-post-writer/README.fr.md#install) | Pas nécessaire |
+| Ajouter à un post terminé une phrase que le lecteur retient | [Takeaway Line](skills/linkedin-takeaway-line/README.fr.md) | [Installer](skills/linkedin-takeaway-line/README.fr.md#install) | Pas nécessaire |
 | Comprendre quoi améliorer dans un brouillon | [Post Analyzer](skills/linkedin-post-analyzer/README.fr.md) | [Installer](skills/linkedin-post-analyzer/README.fr.md#install) | Nécessaire, avec le connecteur MCP |
 | Améliorer mon profil LinkedIn | [Profile Optimizer](skills/linkedin-profile-optimizer/README.fr.md) | [Installer](skills/linkedin-profile-optimizer/README.fr.md#install) | Facultatif |
 | Trouver un visuel pour mon post | [Image Finder](skills/linkedin-image-finder/README.fr.md) | [Installer](skills/linkedin-image-finder/README.fr.md#install) | Pas nécessaire |
-| Trouver et monter un mème | [Meme Finder](skills/linkedin-meme-finder/README.fr.md) | [Installer](skills/linkedin-meme-finder/README.fr.md#install) | Pas nécessaire |
+| Trouver et monter un mème | [Image Meme](skills/linkedin-image-meme/README.fr.md) | [Installer](skills/linkedin-image-meme/README.fr.md#install) | Pas nécessaire |
+| Transformer les faits de mon post en infographie | [Image Infographic](skills/linkedin-image-infographic/README.fr.md) | [Installer](skills/linkedin-image-infographic/README.fr.md#install) | Pas nécessaire |
+| Voir ce qui a marché dans mes derniers posts | [Performance Review](skills/linkedin-performance-review/README.fr.md) | [Installer](skills/linkedin-performance-review/README.fr.md#install) | Nécessaire, avec le connecteur MCP |
 
 L'analyse utilise les critères actuels et le calcul du score de BarakaSocial. Une note ne prédit pas la portée. Aucun de ces skills ne publie de post.
+
+Les skills d'image partagent le préfixe `linkedin-image-*` : Image Finder décide si un post a besoin d'une image et de quel type puis confie les mèmes à Image Meme et les infographies à Image Infographic. **Meme Finder s'appelle désormais Image Meme** (`linkedin-image-meme`) : installe-le puis supprime l'ancien dossier `linkedin-meme-finder`.
 
 ## Installation
 

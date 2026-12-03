@@ -1,8 +1,8 @@
 ---
 name: linkedin-post-writer
-description: Write or rework a complete LinkedIn post from notes, an idea, or a draft, with one version or coherent alternatives. Develop a chosen hook into a readable story or argument while preserving the author's facts and voice. Use for full-post writing, not hook-only requests or publishing.
+description: Write or rework a complete LinkedIn post from notes, an idea, or a draft. Find the story, choose a form that carries it (favoring forms the author's own results support), then develop the opening into a readable post while preserving the author's facts and voice. Use for full-post writing, not hook-only requests or publishing.
 metadata:
-  version: "0.1.0-preview.14"
+  version: "0.1.0-preview.17"
   author: BarakaSocial
 ---
 
@@ -26,6 +26,28 @@ When a topic brief is supplied, reuse its intent, reader, desired response, bene
 
 Reuse relevant shared reader knowledge and author perspectives, including available memory under the personalization rules. Preserve their reported/inferred basis: a reader hypothesis can guide relevance but cannot supply a personal event, emotion, or conviction. Identify the author's point and the supporting facts. Whether the topic came from the user or the finder, do not mistake a proposed angle or topic selection for the author's belief. If their intended contribution is missing, ask one focused question about their view, observation, experience, or uncertainty, then follow the answer only as needed. Reuse prior answers; sufficient material goes straight to writing. Do not demand a firm opinion, emotion, lived scene, or sales goal for a neutral explanation or other already clear request. Distinguish supplied events, opinion, inference, and explicitly fictional scenes. Do not impose a personal brand, audience, or belief from another author.
 
+## Find the story
+
+Before writing a new post or rewriting a weak one, state the story in one sentence: who, in which situation, and what turns. Propose 2 or 3 stories the material actually supports and mark the recommended one. An opinion can be a story too when someone or something stands opposite it: a line someone says, a belief, a number everyone trusts. Skip this step for a narrow edit or when the user already chose the story.
+
+## Choose the form
+
+The form is how the story is told; it serves the story, never the reverse. Show 3 to 5 forms from [the form catalogue](references/forms.md) that fit the recommended story, then say in one line which one you would use and why. Make what carries the story visible: time becomes timestamps, an exchange becomes lines of dialogue, a number becomes a calculation.
+
+Read the author's private writing playbook if available (`~/.config/barakasocial/writing-playbook.md` by default, or the path the user chose; never package or publish it). Prefer forms and topics it marks as confirmed by the author's results, and mention its warnings when the post runs into one (for example a topic that consistently underperforms for this author). Treat hypotheses as hints, not rules. Now and then, about one post in five, suggest a form marked "to test" so new forms can prove themselves. A missing playbook is normal: use the catalogue alone.
+
+## Choose the voice and compare versions
+
+There are many ways to tell the same story. Before writing, state who speaks (the author's posture, based on true facts), to whom, the goal and lever, and why now (a current fact, date or trigger, sourced or supplied, never invented), each on its own line so the user can check them at a glance. If the subject rests on a scene the author has not confirmed, or feels thin, search for real, sourced material first (public incidents, studies, the author's own published posts) and show it in a short table (fact, source and date, possible angle) for the user to pick before writing. Then write 3 versions by default (or the requested count), each in a different voice from [the voice catalogue](references/voices.md), and show them side by side as separate copyable blocks, each labelled with its voice and one line on what it changes. Prefer voices the author's playbook supports. If the user brings a reference author, borrow their mechanics, not their persona.
+
+## Takeaway line
+
+Once a version is chosen, flag in one line when it holds no line the reader can take away and quote out of context, in the middle or at the end (an opening line does not count). Suggest linkedin-takeaway-line for that step and do not add such a line yourself.
+
+After the versions, always offer the exits: choose one, combine (for example this opening with that ending), modify a version, more versions in other voices, back to the story or form, or stop. Not choosing means none fits. Never re-propose a rejected version. When the client can render a richer view (cards, an HTML preview), use it; otherwise use numbered blocks.
+
+By default, let the user pick: first the story, then the form, using the native question tool actually available and permitted (`AskUserQuestion` in Claude Code; `request_user_input_async` or `request_user_input` in Codex when permitted; another client's exposed choice tool; otherwise one short numbered question in chat). Put the recommended option first, wait for the answer, and do not ask again for something already chosen. An asynchronous tool returning, a preselected option or silence is not a choice. If the user asks you to just write or to decide, use the recommended story and form, say so in one line and write. The user can redirect the story, form, opening or text afterwards; rewrite from the point they change.
+
 ## Choose the opening
 
 Keep an opening the user has already selected. If its promise requires a missing fact, flag the conflict instead of silently changing the choice or inventing the fact.
@@ -44,6 +66,10 @@ If the hook skill is absent or cannot be loaded, create the opening directly and
 Let the requested reader response shape the content, not just its closing line: saving needs reusable substance, sharing needs a recognizable recipient or use, debate needs a real trade-off, and an inquiry needs a relevant next step. Do not force a question, checklist, opposing camp, or commercial pivot. Preserve uncertainty that affects the meaning; keep editorial commentary outside the copyable post. For campaign posts, retain distinct roles without repeating the same argument under different hooks or inventing urgency, proof, prices, or destinations.
 
 Write in the language of the request unless the user explicitly chooses another. Prefer natural, active narration; in French, favor narrative present or passé composé when appropriate. Preserve intentional literary effects and exact quotations. Use digits for quantities (2 calls, 6 months), preserving articles such as un client and explicit author preferences. In French, use straight apostrophes, no em dashes, and no comma before et or ou.
+
+## Missing numbers or stakes
+
+When the post lacks a concrete stake and the author has no number of their own, and web access is available, search for real figures from reliable sources (official reports, the original account of a story) and propose them with their source and date, clearly marked as external. Show them in a short table (figure, source, how it could be used) and let the user pick. Never present an external figure as the author's own experience, and never invent one.
 
 ## When material is limited
 

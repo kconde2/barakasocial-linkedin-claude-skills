@@ -1,0 +1,29 @@
+# Infographie
+
+Skill : Image Infographic (`linkedin-image-infographic`), appelé par Image Finder ou directement. Lit le playbook visuel.
+
+```mermaid
+flowchart TD
+    A(["Post + mécanisme + nombre<br/>(transmis par Image Finder ou demandés)"]) --> V{"Variante ?<br/>conseillée avec sa raison"}
+    V -- "liste, checklist, tutoriel, sans chute" --> WARN["Alerte : explique au lieu de frapper<br/>+ preuve du playbook"]
+    WARN --> V
+    V -- "comparatif · avant / après · iceberg" --> P["3 pistes dans un petit tableau<br/>variante · pourquoi · titres, lignes, chute"]
+    P --> EX{Sorties}
+    EX -- Choisir --> PR["Prompt final<br/>fond blanc, texte noir, accents rouges<br/>4:5 · 1080×1350"]
+    EX -- "D'autres" --> P
+    EX -- "Changer de variante" --> V
+    EX -- "Autre type d'image" --> BACK(["Trouver une image"])
+    EX -- Arrêter --> STOP([Fin])
+    PR --> G{"L'agent sait générer ?"}
+    G -- oui --> GEN["Génère"]
+    G -- non --> HAND["Donne le prompt"]
+    GEN --> CK["Contrôle<br/>texte exact, accents, ordre, chute lisible"]
+    HAND --> CK
+    CK -- défaut --> PR
+    CK -- OK --> J["Journal (avec accord)"]
+    click BACK href "#03-trouver-une-image"
+```
+
+- Variantes : `skills/linkedin-image-infographic/references/variants.md`. Ajouter une variante = ajouter une ligne.
+- Seulement les chiffres et faits du post ou fournis avec une source. Toujours générée, jamais copiée.
+- Chaque infographie finit par une chute en gros en bas.

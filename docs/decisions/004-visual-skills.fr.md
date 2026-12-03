@@ -13,3 +13,5 @@ Parcours essayé dans Codex : recherche de cinq candidats, choix du cinquième e
 ## Distribution
 
 Preview.15 contient les deux nouveaux ZIP. Les cinq anciens restent en preview.14. Leurs helpers refusent les noms inconnus : conserver updates.json inchangé. La famille visuelle utilise image-updates.json avec son propre cache et son helper, sans modifier le catalogue historique. Vérifier les octets téléchargés avant activation du nouveau catalogue.
+
+Note du 3 décembre 2026 : linkedin-meme-finder s'appelle désormais linkedin-image-meme (voir la décision 005).

@@ -1,38 +1,127 @@
 ---
 name: linkedin-image-finder
-description: Find visual directions for a LinkedIn post and route to an available specialist. Use to choose an image that supports the message; linkedin-meme-finder is the first supported specialist.
+description: Decide whether a LinkedIn post is ready and needs an image, propose visual directions in different styles informed by the author's own results, then let the user pick the image type and route it: memes to linkedin-image-meme, infographics to linkedin-image-infographic, generated images (fake photo, panels, scene, fake screen) handled here with a final prompt generated when the agent can or handed over.
 metadata:
-  version: "0.1.0-preview.16"
+  version: "0.1.0-preview.17"
   author: BarakaSocial
 ---
 
 # Find a visual for a post
 
+This skill is the router of the `linkedin-image-*` family. It decides whether the post is ready and needs an image, then which type of image. Each type has its specialist: linkedin-image-meme for memes, linkedin-image-infographic for infographics. Generated images (fake photo, panels, scene, fake screen) stay in this skill.
+
 Use the active post and request without imposing a questionnaire. If the text is missing, ask for it or read it through an available connector when the user authorized that reading. For the latest published post, filter published posts and sort by publication date descending, not last edit date.
 
-Briefly identify the message, reader and intended visual effect: contrast, recognition, humor, emotion or explanation. Distinguish inferred audience information from supplied facts. Preserve the author's text and creative freedom. Respond in the user's language unless they request another language.
+Respond in the user's language unless they request another language. Preserve the author's text and creative freedom. Distinguish inferred audience information from supplied facts.
 
-## Choose the type and count
+## Let the user choose
 
-If the type is missing, ask what visual the user wants with the single currently available option, Meme. Do not invent other options to fill an interface. Use a native question tool when available and suitable for a single option, otherwise ask in chat. Wait for the answer before searching.
+This workflow is a sequence of choices. At each decision point (continue despite a weak post, image type, image direction, meme candidate), show the options first, then ask the user to pick. When the options are images (meme templates, generated variants), the user must see each one in the conversation before choosing, displayed with the host's image mechanism and labelled with the same name as in the question. Inspecting them yourself is not enough, and a link alone is not a preview. Show them as a small table, one row per option: the image itself as a small thumbnail (each image separately, no montage), its name, why it fits and the proposed text. Use the host's way to display images inside a table when it has one; otherwise show each small image followed by its row. The table belongs in the chat itself: if the host can render images or an inline HTML widget inside the conversation, use that, never a separate browser window. Only if the client cannot show images in the conversation at all (for example a terminal), write the same table as a small local HTML page (thumbnails embedded or linked to downloaded files, name, source link, why, proposed text), open it with the system's default browser when permitted, and give its path. Never ask the user to choose among images they cannot see. Then ask using the native question tool actually available and permitted in this session:
+- In Claude Code, use `AskUserQuestion` when exposed. In Codex, use `request_user_input_async` when available and permitted, otherwise `request_user_input` if the current mode allows it. In another client, use its exposed native choice tool if available; do not assume a tool exists based on the product name.
+- Put the recommended option first and allow a free-text answer when the tool supports it.
+- If no native tool is available, ask one short question in chat with numbered options.
 
-Then ask how many proposals they want, with five as the default. Accept a custom positive integer, including ten. Use a native question tool if available, otherwise chat. Do not ask again for a type or count already supplied. Pass the count to the specialist so it does not repeat the question.
+### Where we are
 
-## Route
+Start each step with one short line naming it and its place in the flow, for example "Step 3/7 · Proposals". The user always knows where they are and can go back.
 
-For memes, load the installed linkedin-meme-finder skill and follow its instructions, passing the post, useful contrast, tone, count and constraints. The sibling path ../linkedin-meme-finder/SKILL.md works when both folders are installed together. Otherwise use the host's skill catalogue. If the specialist is missing, say so rather than claiming to have run it.
+### After each set of proposals
 
-For a general visual request, suggest memes when they serve the post. This is the only specialist supplied in this version. If a documentary photo or another approach is needed, explain the limitation rather than forcing a meme. Do not pretend a photo or generation specialist is installed.
+Proposals never trap the user. After showing a set, always offer these exits in the same question:
+1. **Choose** one of the proposals (the recommended one first).
+2. **More**: another set of the same type, with a new count if they want.
+3. **My own idea**: the user describes it; turn it into a direction, then continue from step 4.
+4. **Change type or style**: go back to the image type choice in step 3.
+5. **Back** to the previous step, or **stop** here.
 
-Routing means loading instructions; it does not require a subagent or a skill invocation API.
+Not choosing means none fits: offer the exits again rather than pushing a proposal. Loop as long as the user wants. Never re-propose an option already rejected in this conversation.
 
-## Present and prepare
+Wait for the answer before the step that depends on it. An asynchronous tool returning is not the user's answer, and a preselected option or silence is not a choice. Do not ask again for something already chosen. If the user asks you to decide, pick the recommended option and say so in one line.
 
-Present the requested number of distinct candidates, five by default, with inspected previews, sources, reasons and proposed captions. Recommend the best fit. If fewer relevant candidates can be verified, show those and explain the limitation without inventing results.
+Follow the steps in order. Skip a step only when the user already supplied its result or explicitly asks to skip it.
 
-Display previews directly in the conversation, not just links. Let the user select a candidate and its text or request alternatives. Selecting a candidate in this workflow authorizes preparing that meme with the proposed text unless the user only wants comparison or explicitly postpones editing. Follow the specialist's editing step. Do not prepare all candidates before selection.
+## 0. Is the post ready?
 
-Do not rewrite the post or attach or publish media on LinkedIn or BarakaSocial.
+A good image does not save a weak post. Before any visual work, check the text briefly: a situation the reader recognizes early, and a clear punchline or turn. Also flag an external link in the body or a promotional tone, which can sink a post whatever its image.
+
+- If the user wants a full diagnosis and linkedin-post-analyzer is installed, suggest it. This quick check does not save anything or require a BarakaSocial account.
+- Always show the check as a short table so the user sees what to strengthen: one row per criterion (someone opposite the reader, punchline, one idea, list or promotion, concrete stake or number, who is speaking), the author's best and weakest rates from their writing playbook when available, and the status for this post. Then give the single most useful fix.
+- If the post is weak, say so and stop, unless the user asks to continue anyway.
+- If the post is ready, continue.
+
+## 1. Does it need an image?
+
+Some posts work better without one. Decide and explain in one line:
+
+- **Useful** when the punchline can be seen: contrast, before/after, absurd scene, a number that falls.
+- **Optional** when the punchline is a line of dialogue that only works when read.
+- **Harmful** when the image repeats the text or splits attention, for example a meme glued to a screenshot.
+
+If no image is needed, say so and stop unless the user still wants one.
+
+## 2. Mechanism and author playbook
+
+State the post's mechanism in one line: the recognizable situation and its punchline (expectation then disappointment, reversal, realistic absurdity, before/after, escalation…). These are examples, not a closed list.
+
+Read the author's private visual playbook if available, following [the playbook guide](references/playbook.md). It records what has worked for this author. Treat its entries as hypotheses with evidence, not rules. A missing playbook is normal: work from the post alone.
+
+## 3. Image type, count and proposals
+
+Ask which **type** of image the user wants, unless already given. If the user already named it ("I want an infographic", "find me a meme"), take it and do not ask again.
+
+| Type | What it is | Who handles it |
+| --- | --- | --- |
+| **Meme** | A known meme: blank template captioned for this post, or ready-made meme adapted | linkedin-image-meme |
+| **Infographic** | Comparison, before and after, iceberg: facts from the post with a punchline at the bottom | linkedin-image-infographic |
+| **Generated image** | Fake photo, stacked panels, single scene, fake screen, house visual | This skill (below) |
+| **Mixed** | One proposal per type, to compare | Each specialist, one proposal each |
+| **No image** | The post goes out without one | Stop here |
+
+Recommend one type first, with its reason in one line: the post's mechanism (two numbers or a visible-versus-hidden gap suggests an infographic, a recognizable reaction suggests a meme, an absurd scene suggests a generated image) and the author's playbook lines when available (quote the Confirmed or Dropped line that applies). If the playbook says `Mode: proven only`, recommend only types matching its Confirmed lines and say when a type matches a Dropped line. The user still chooses freely: show every type in the question.
+
+Then ask how many proposals: 3 by default, or any number the user wants (10, 20…). Ask type and count in one question when the tool allows it, and never again once answered.
+
+### Route to the specialist
+
+For **Meme** or **Infographic**, load the specialist skill and follow it, passing the post, mechanism, tone, count, playbook findings and constraints so it does not ask again. The specialist shows its proposals, offers its exits (including back to this type choice) and produces the image or its prompt. Never jump to one proposal yourself. Look for the sibling path first (../linkedin-image-meme/SKILL.md or ../linkedin-image-infographic/SKILL.md), which works when the folders are installed together; otherwise use the host's skill catalogue. If the specialist is missing, say so and offer to install it or to pick another type, rather than claiming to have run it. Routing means loading instructions; it does not require a subagent. When the specialist returns a chosen image or prompt, continue here with steps 6 and 7 unless it already ran them.
+
+For **Mixed**, run one proposal per chosen type (each through its specialist or below) and show them in the same small table.
+
+### Generated image
+
+A direction is a layout (two columns, stacked panels, single scene, fake screen…) from [the layout and style catalogue](references/styles.md), chosen from the post's mechanism, plus a render style (house visual, comic, realistic photo…). The render style is a separate choice:
+- If the user names a style, use it.
+- If they do not know, recommend the style that best fits the post and their playbook, with 2 alternatives, in the same small table.
+- The same prompt can be re-rendered in another style by changing only its style line: offer this as an exit after the prompt ("same prompt, another style").
+
+Propose the requested number of directions, varying layouts and styles when possible, unless the user asked for one. Prefer styles the playbook supports. If the playbook says `Mode: proven only`, propose only directions matching its Confirmed lines, never one matching a Dropped line, and add a direction outside the playbook only when the user asks to test something new. Otherwise keep at least one direction outside the author's habits so they can discover new styles. When a requested direction matches a Dropped line, say so with its evidence before going ahead. For each direction give:
+
+- the style;
+- what the image shows and the punchline visible on it;
+- why it fits this post.
+
+Recommend one without promising reach. Then offer the exits (see "After each set of proposals"). The user may also combine proposals. "It makes me laugh" is a valid reason to choose.
+
+## 4. Write the final prompt
+
+For a generated image, write one complete prompt for the chosen direction: the layout skeleton, then the render style line, both from the catalogue. Include the exact on-image text in the user's language, the format (vertical 4:5 by default) and what must not appear. Show it in a copyable block.
+
+## 5. Generate or hand over
+
+- If an image generation tool is actually available in this session, generate the image from that prompt and show it.
+- Otherwise stop here, say plainly that this agent cannot generate images, and give the prompt so the user can run it in another tool. Never pretend an image was generated.
+
+Do not assume a tool exists from the product name. Do not send the post or prompt to a service the user did not choose.
+
+## 6. Check the result
+
+When an image is generated or the user shares one, inspect it: exact text and accents, panel order, punchline readable on mobile, nothing cropped or overflowing, no unwanted logo. A generator's interface buttons may hide part of a preview; check the downloaded file when possible. Propose one targeted fix per defect rather than starting over.
+
+## 7. Record the choice
+
+With the user's agreement, add an entry to their private journal as described in [the playbook guide](references/playbook.md): post, readiness, need for an image, image type, chosen style or variant, reason, final prompt. linkedin-performance-review later compares these choices with real results.
+
+Do not rewrite the post, attach media or publish on LinkedIn or BarakaSocial.
 
 ## Updates
 

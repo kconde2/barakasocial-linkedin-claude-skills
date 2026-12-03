@@ -17,7 +17,9 @@ import zipfile
 
 REPOSITORY = "https://github.com/kconde2/barakasocial-linkedin-claude-skills"
 CATALOG_URL = "https://raw.githubusercontent.com/kconde2/barakasocial-linkedin-claude-skills/main/image-updates.json"
-SKILLS = ("linkedin-image-finder", "linkedin-meme-finder")
+# Published preview.15/16 helpers accept only the first two names: image-updates.json must not list
+# any other name until those clients are gone. linkedin-meme-finder stays for its release history.
+SKILLS = ("linkedin-image-finder", "linkedin-meme-finder", "linkedin-image-meme", "linkedin-image-infographic")
 INTERVAL = 48 * 60 * 60
 MAX_BYTES = 4 * 1024 * 1024
 

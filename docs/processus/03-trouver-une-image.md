@@ -1,0 +1,57 @@
+# Trouver une image
+
+Skill : Image Finder, l'aiguilleur des skills `linkedin-image-*`. Lit le playbook visuel, écrit dans le journal. Les mèmes partent vers Image Meme, les infographies vers Image Infographic. L'image générée reste dans Image Finder.
+
+```mermaid
+flowchart TD
+    A([Post]) --> S0["0/7 · Post prêt ?"]
+    S0 -- faible --> CW{Choix}
+    CW -- corriger --> W(["Écrire un post"])
+    CW -- "continuer quand même" --> S1
+    S0 -- prêt --> S1["1/7 · Image utile ?"]
+    S1 -- non --> Z([Pas d'image])
+    S1 -- oui --> S2["2/7 · Mécanisme + playbook visuel"]
+    S2 --> TYP{"3/7 · Type d'image ?<br/>conseillé avec sa raison<br/>(proven only : types confirmés)"}
+    TYP --> N{"Combien ?<br/>3 par défaut · 10 · 20"}
+    TYP -- "Pas d'image" --> Z
+    N -- Mème --> M(["Image Meme"])
+    N -- Infographie --> I(["Image Infographic"])
+    N -- "Image générée" --> G["Pistes : mise en page<br/>fausse photo, cases, scène, faux écran"]
+    N -- Mélange --> MIX["1 piste par type"]
+    G --> ST{"Style de rendu ?"}
+    ST -- "je le connais" --> G2["Style nommé"]
+    ST -- "je ne sais pas" --> G3["Style recommandé<br/>+ 2 alternatives"]
+    G2 --> T
+    G3 --> T
+    MIX --> T["Petit tableau dans le chat<br/>miniature · pourquoi · texte"]
+    T --> EX{Sorties}
+    EX -- Choisir --> S4["4/7 · Prompt"]
+    EX -- "D'autres" --> N
+    EX -- "Mon idée" --> S4
+    EX -- "Changer de type" --> TYP
+    EX -- Retour --> S2
+    EX -- Arrêter --> STOP([Fin])
+    M -. "image choisie" .-> S6
+    I -. "infographie choisie" .-> S6
+    M -. "autre type" .-> TYP
+    I -. "autre type" .-> TYP
+    S4 --> S5{"5/7 · L'agent sait générer ?"}
+    S4 --> RS{"Même prompt,<br/>autre style ?"}
+    RS -- oui --> ST
+    S5 -- oui --> GEN["Génère"]
+    S5 -- non --> HAND["Donne le prompt"]
+    GEN --> S6["6/7 · Contrôle"]
+    HAND --> S6
+    S6 -- défaut --> FIX["Retouche ciblée"] --> S6
+    S6 -- OK --> S7["7/7 · Journal (avec accord)"]
+    S7 -.-> B(["Bilan"])
+    click W href "#02-ecrire-un-post"
+    click M href "#04-meme"
+    click I href "#06-infographie"
+    click B href "#05-bilan"
+```
+
+- Flux : verdict → type → spécialiste (Image Meme, Image Infographic ou génération dans Image Finder) → 3 pistes → choix → prompt ou montage → contrôle → journal.
+- Si l'utilisateur nomme déjà le type (« je veux une infographie »), la question n'est pas reposée.
+- Mises en page et styles de rendu de l'image générée : `skills/linkedin-image-finder/references/styles.md`. Le même prompt peut changer de style.
+- Les aperçus : chaque image séparée, en petit, dans un tableau affiché dans le chat.

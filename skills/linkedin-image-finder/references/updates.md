@@ -10,7 +10,7 @@ If this skill is managed by a plugin, marketplace or another installer, use that
 
     python3 <installed-skill>/scripts/skill_updates.py check
 
-Use quoted absolute paths according to the shell. The helper defaults to the containing skill folder. It shares a cache at ~/.cache/barakasocial/image-skill-updates across both visual skills. It attempts at most one catalog fetch per 48 hours, only when invoked. A failed attempt is also rate-limited. It never sends posts, profiles, account IDs or other private content.
+Use quoted absolute paths according to the shell. The helper defaults to the containing skill folder. It shares a cache at ~/.cache/barakasocial/image-skill-updates across the visual skills that ship this helper. It attempts at most one catalog fetch per 48 hours, only when invoked. A failed attempt is also rate-limited. It never sends posts, profiles, account IDs or other private content.
 
 - current: continue silently.
 - available with notify=false: continue silently. The update is still available if the user explicitly asks later.

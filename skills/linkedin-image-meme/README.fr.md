@@ -1,0 +1,32 @@
+# LinkedIn Image Meme
+
+[Catalogue](../../README.fr.md) · [Français](README.fr.md) · [English](README.md)
+
+Chercher des mèmes sur le Web (modèles vides Imgflip ou mèmes déjà montés ProgrammerHumor), afficher les images et leurs textes puis monter le candidat choisi.
+
+> **Nouveau nom.** Meme Finder (`linkedin-meme-finder`) s'appelle désormais Image Meme (`linkedin-image-meme`), comme tous les skills d'image (`linkedin-image-*`). Installe le nouveau dossier puis supprime l'ancien dossier `linkedin-meme-finder` pour que ton agent ne charge pas deux skills de mèmes.
+
+<a id="install"></a>
+## Installation
+
+```text
+Installe linkedin-image-meme
+Repository: https://github.com/kconde2/barakasocial-linkedin-claude-skills
+Folders: skills/linkedin-image-meme
+Copy the complete folder.
+If linkedin-meme-finder is installed, delete that old folder after installing this one.
+Compare existing installations before replacing them. Preserve personal preferences.
+```
+
+[ZIP preview.17](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.17/linkedin-image-meme.zip). Cette preview n'a pas de vérification automatique des mises à jour : mets-la à jour à la main. Anciens ZIP sous l'ancien nom : [Meme Finder preview.16](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.16/linkedin-meme-finder.zip).
+
+[Image Finder](../linkedin-image-finder/README.fr.md) décide si ton post a besoin d'une image et de quel type puis confie les mèmes à ce skill.
+
+## Utilisation
+
+```text
+Utilise linkedin-image-meme. Propose trois mèmes avec leurs images et leurs textes pour ce post :
+[coller le post]
+```
+
+Recherche web nécessaire. Montage selon les outils disponibles dans ton agent. Pas de clé API Imgflip ni de compte BarakaSocial requis pour un texte fourni. Le connecteur est nécessaire pour lire un post enregistré dans BarakaSocial. Trois propositions par défaut ou le nombre demandé. Rien ne sera publié.
