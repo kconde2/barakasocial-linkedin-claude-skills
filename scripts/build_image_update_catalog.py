@@ -7,7 +7,10 @@ import image_skill_updates as updater
 from package_skill import ROOT
 
 # Reuse packaging verification with the visual family's own strict allowlist.
-builder.SKILLS = updater.SKILLS
+# Only skills that ship the helper and whose names published clients accept get catalogue entries.
+PUBLISHED_ALLOWLIST = ('linkedin-image-finder', 'linkedin-meme-finder')
+builder.SKILLS = tuple(name for name in PUBLISHED_ALLOWLIST
+                       if (ROOT / 'skills' / name / 'scripts/skill_updates.py').exists())
 builder.read_identity = updater.read_identity
 builder.validate_catalog = updater.validate_catalog
 builder.unpack = updater.unpack

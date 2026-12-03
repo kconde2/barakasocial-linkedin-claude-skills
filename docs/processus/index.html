@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Processus · Système LinkedIn BarakaSocial</title>
+<style>
+:root { color-scheme: light dark; --b: #8884; --a: #2e9e5b; }
+body { margin:0; font-family: system-ui, sans-serif; display:flex; min-height:100vh; }
+nav { width:230px; flex:none; border-right:1px solid var(--b); padding:1rem .8rem; position:sticky; top:0; height:100vh; box-sizing:border-box; }
+nav b { display:block; margin-bottom:.8rem; }
+nav a { display:block; padding:.45rem .6rem; border-radius:8px; text-decoration:none; color:inherit; margin-bottom:.2rem; }
+nav a.on { background:color-mix(in srgb, var(--a) 18%, transparent); font-weight:600; }
+main { flex:1; padding:1.2rem 2rem; max-width:1100px; }
+section { display:none; } section.on { display:block; }
+h1 { font-size:1.4rem; margin-top:0; }
+.mermaid { margin:1rem 0; }
+.src { opacity:.6; font-size:.85rem; }
+code { font-size:.85em; }
+</style></head>
+<body>
+<nav><b>Processus</b><a href="#01-systeme" data-slug="01-systeme">Le système</a><a href="#02-ecrire-un-post" data-slug="02-ecrire-un-post">Écrire un post</a><a href="#03-trouver-une-image" data-slug="03-trouver-une-image">Trouver une image</a><a href="#04-meme" data-slug="04-meme">Mème</a><a href="#05-bilan" data-slug="05-bilan">Bilan</a><a href="#06-infographie" data-slug="06-infographie">Infographie</a></nav>
+<main><section id="01-systeme"><h1>Le système</h1><p>La vue d'ensemble. Cliquer sur une étape ouvre son processus.</p>
+<p>Les données font foi : posts publiés, stats et images. Les skills portent la méthode, les playbooks privés portent les preuves de chaque auteur.</p>
+<div class="mermaid">flowchart TD
+    SUJ["Sujet&lt;br/&gt;Topic Finder"] --&gt; ECR["Écrire un post&lt;br/&gt;Post Writer + Hook Generator&lt;br/&gt;+ Takeaway Line (facultatif)"]
+    ECR --&gt; VER{"Verdict&lt;br/&gt;Post Analyzer"}
+    VER -- faible --&gt; ECR
+    VER -- prêt --&gt; IMG["Trouver une image&lt;br/&gt;Image Finder"]
+    IMG --&gt; MEM["Mème&lt;br/&gt;Image Meme"]
+    IMG --&gt; INF["Infographie&lt;br/&gt;Image Infographic"]
+    IMG --&gt; PUB(["Publication&lt;br/&gt;par l'auteur"])
+    MEM --&gt; PUB
+    INF --&gt; PUB
+    PUB --&gt; BIL["Bilan&lt;br/&gt;Performance Review"]
+    BIL -.-&gt;|"playbook d'écriture"| ECR
+    BIL -.-&gt;|"playbook visuel"| IMG
+    click ECR href "#02-ecrire-un-post" "Ouvrir le processus"
+    click VER href "#02-ecrire-un-post"
+    click IMG href "#03-trouver-une-image"
+    click MEM href "#04-meme"
+    click INF href "#06-infographie"
+    click BIL href "#05-bilan"</div>
+<ul>
+<li>Skills : <code>skills/</code> du dépôt. Playbooks et journal : <code>~/.config/barakasocial/</code> (privés).</li>
+<li>Règle : un skill par étape, un fichier par variante (formes, styles, variantes d'infographie).</li>
+<li>Skills d'image : préfixe <code>linkedin-image-*</code>. Image Finder aiguille, Image Meme et Image Infographic sont les spécialistes.</li>
+</ul><p class="src">Source : <code>docs/processus/01-systeme.md</code></p></section><section id="02-ecrire-un-post"><h1>Écrire un post</h1><p>Skills : Post Writer (histoire, forme, écriture), Hook Generator (accroche), Takeaway Line (phrase à emporter, facultatif), Post Analyzer (verdict). Lit le playbook d'écriture.</p>
+<div class="mermaid">flowchart TD
+    A([Matière ou post faible]) --&gt; H["Histoire&lt;br/&gt;2 ou 3 en une phrase"]
+    H --&gt; CH{Choix}
+    CH -- "une histoire" --&gt; F["Forme&lt;br/&gt;3 à 5 du catalogue&lt;br/&gt;priorité aux formes confirmées"]
+    CH -- "d'autres / mon idée" --&gt; H
+    F --&gt; CF{Choix}
+    CF -- "une forme" --&gt; Q["Qui parle · à qui · pourquoi maintenant&lt;br/&gt;(faits vrais, chiffres sourcés)"]
+    CF -- "d'autres / retour" --&gt; F
+    Q --&gt; VX["3 versions · 3 voix&lt;br/&gt;ironique, aveu, chiffres…&lt;br/&gt;côte à côte"]
+    VX --&gt; CV{Choix}
+    CV -- "une version / combiner / modifier" --&gt; TL{"Phrase à emporter ?&lt;br/&gt;(au milieu ou à la fin)"}
+    TL -- "présente ou inutile" --&gt; V{"Verdict&lt;br/&gt;Post Analyzer"}
+    TL -- "absente" --&gt; TK["Phrase à emporter (Takeaway Line)&lt;br/&gt;facultatif · 3 propositions tirées du post"]
+    TK --&gt; CT{Choix}
+    CT -- "une phrase / modifier" --&gt; V
+    CT -- "d'autres" --&gt; TK
+    CT -- "aucune" --&gt; V
+    CV -- "d'autres voix" --&gt; VX
+    CV -- "retour" --&gt; F
+    V -- "à renforcer" --&gt; FIX["Correction ciblée&lt;br/&gt;(ex. la chute), avec choix"] --&gt; V
+    V -- prêt --&gt; IMG(["Trouver une image"])
+    click IMG href "#03-trouver-une-image"</div>
+<ul>
+<li>Catalogue des formes : <code>skills/linkedin-post-writer/references/forms.md</code>. Catalogue des voix : <code>references/voices.md</code>.</li>
+<li>Phrase à emporter : Post Writer signale seulement son absence. Takeaway Line ajoute ou remplace une ligne sans réécrire le post et peut conclure qu'elle n'est pas utile ou que le sujet est trop faible.</li>
+<li>Alertes du playbook : sujet LinkedIn ou ses outils, promo, lien dans le texte.</li>
+</ul><p class="src">Source : <code>docs/processus/02-ecrire-un-post.md</code></p></section><section id="03-trouver-une-image"><h1>Trouver une image</h1><p>Skill : Image Finder, l'aiguilleur des skills <code>linkedin-image-*</code>. Lit le playbook visuel, écrit dans le journal. Les mèmes partent vers Image Meme, les infographies vers Image Infographic. L'image générée reste dans Image Finder.</p>
+<div class="mermaid">flowchart TD
+    A([Post]) --&gt; S0["0/7 · Post prêt ?"]
+    S0 -- faible --&gt; CW{Choix}
+    CW -- corriger --&gt; W(["Écrire un post"])
+    CW -- "continuer quand même" --&gt; S1
+    S0 -- prêt --&gt; S1["1/7 · Image utile ?"]
+    S1 -- non --&gt; Z([Pas d'image])
+    S1 -- oui --&gt; S2["2/7 · Mécanisme + playbook visuel"]
+    S2 --&gt; TYP{"3/7 · Type d'image ?&lt;br/&gt;conseillé avec sa raison&lt;br/&gt;(proven only : types confirmés)"}
+    TYP --&gt; N{"Combien ?&lt;br/&gt;3 par défaut · 10 · 20"}
+    TYP -- "Pas d'image" --&gt; Z
+    N -- Mème --&gt; M(["Image Meme"])
+    N -- Infographie --&gt; I(["Image Infographic"])
+    N -- "Image générée" --&gt; G["Pistes : mise en page&lt;br/&gt;fausse photo, cases, scène, faux écran"]
+    N -- Mélange --&gt; MIX["1 piste par type"]
+    G --&gt; ST{"Style de rendu ?"}
+    ST -- "je le connais" --&gt; G2["Style nommé"]
+    ST -- "je ne sais pas" --&gt; G3["Style recommandé&lt;br/&gt;+ 2 alternatives"]
+    G2 --&gt; T
+    G3 --&gt; T
+    MIX --&gt; T["Petit tableau dans le chat&lt;br/&gt;miniature · pourquoi · texte"]
+    T --&gt; EX{Sorties}
+    EX -- Choisir --&gt; S4["4/7 · Prompt"]
+    EX -- "D'autres" --&gt; N
+    EX -- "Mon idée" --&gt; S4
+    EX -- "Changer de type" --&gt; TYP
+    EX -- Retour --&gt; S2
+    EX -- Arrêter --&gt; STOP([Fin])
+    M -. "image choisie" .-&gt; S6
+    I -. "infographie choisie" .-&gt; S6
+    M -. "autre type" .-&gt; TYP
+    I -. "autre type" .-&gt; TYP
+    S4 --&gt; S5{"5/7 · L'agent sait générer ?"}
+    S4 --&gt; RS{"Même prompt,&lt;br/&gt;autre style ?"}
+    RS -- oui --&gt; ST
+    S5 -- oui --&gt; GEN["Génère"]
+    S5 -- non --&gt; HAND["Donne le prompt"]
+    GEN --&gt; S6["6/7 · Contrôle"]
+    HAND --&gt; S6
+    S6 -- défaut --&gt; FIX["Retouche ciblée"] --&gt; S6
+    S6 -- OK --&gt; S7["7/7 · Journal (avec accord)"]
+    S7 -.-&gt; B(["Bilan"])
+    click W href "#02-ecrire-un-post"
+    click M href "#04-meme"
+    click I href "#06-infographie"
+    click B href "#05-bilan"</div>
+<ul>
+<li>Flux : verdict → type → spécialiste (Image Meme, Image Infographic ou génération dans Image Finder) → 3 pistes → choix → prompt ou montage → contrôle → journal.</li>
+<li>Si l'utilisateur nomme déjà le type (« je veux une infographie »), la question n'est pas reposée.</li>
+<li>Mises en page et styles de rendu de l'image générée : <code>skills/linkedin-image-finder/references/styles.md</code>. Le même prompt peut changer de style.</li>
+<li>Les aperçus : chaque image séparée, en petit, dans un tableau affiché dans le chat.</li>
+</ul><p class="src">Source : <code>docs/processus/03-trouver-une-image.md</code></p></section><section id="04-meme"><h1>Mème</h1><p>Skill : Image Meme (<code>linkedin-image-meme</code>, ex-Meme Finder), appelé par Image Finder ou directement.</p>
+<div class="mermaid">flowchart TD
+    A([Post + mécanisme + nombre]) --&gt; SRC{Source}
+    SRC -- "Mème vide" --&gt; IF["Imgflip&lt;br/&gt;modèles à légender"]
+    SRC -- "Mème monté" --&gt; PH["ProgrammerHumor&lt;br/&gt;search?q=mots-clés en anglais"]
+    IF --&gt; INS["Ouvrir et regarder chaque image"]
+    PH --&gt; INS
+    INS --&gt; T["Petit tableau&lt;br/&gt;miniature · lien · pourquoi · texte proposé"]
+    T --&gt; EX{Sorties}
+    EX -- Choisir --&gt; ED["Monter ou adapter&lt;br/&gt;texte en français, réplique changée"]
+    EX -- "D'autres" --&gt; SRC
+    EX -- "Mon idée" --&gt; ED
+    EX -- "Autre type d'image" --&gt; BACK(["Trouver une image"])
+    ED --&gt; CK["Contrôle&lt;br/&gt;texte exact, lisible mobile"]
+    CK -- défaut --&gt; ED
+    CK -- OK --&gt; OUT(["Image prête"])
+    click BACK href "#03-trouver-une-image"</div>
+<ul>
+<li>Jamais un seul mème choisi d'office : toujours plusieurs en aperçu.</li>
+</ul><p class="src">Source : <code>docs/processus/04-meme.md</code></p></section><section id="05-bilan"><h1>Bilan</h1><p>Skill : Performance Review. Lecture seule sur BarakaSocial. Met à jour les playbooks après accord.</p>
+<div class="mermaid">flowchart TD
+    A(["Hebdo, mensuel ou premier playbook"]) --&gt; P["Période&lt;br/&gt;stats à J+7 et plus"]
+    P --&gt; G["Groupes&lt;br/&gt;15 % meilleurs · 15 % moins bons&lt;br/&gt;impressions / médiane du trimestre"]
+    G --&gt; L["Étiquetage à l'aveugle&lt;br/&gt;sujet · forme · accroche · habitudes · image"]
+    L --&gt; C["Comparaison&lt;br/&gt;% meilleurs contre % moins bons"]
+    C --&gt; R["Règles existantes testées&lt;br/&gt;non soutenues = abandonnées"]
+    R --&gt; PR["Propositions&lt;br/&gt;5 changements max par playbook"]
+    PR --&gt; OK{Accord}
+    OK -- oui --&gt; WP["Playbook d'écriture"]
+    OK -- oui --&gt; VP["Playbook visuel"]
+    OK -- non --&gt; FIN([Rien n'est écrit])
+    WP -.-&gt; E(["Écrire un post"])
+    VP -.-&gt; I(["Trouver une image"])
+    click E href "#02-ecrire-un-post"
+    click I href "#03-trouver-une-image"</div>
+<ul>
+<li>Statuts : hypothèse, confirmée (même sens sur 2 bilans ou 2 périodes), abandonnée.</li>
+</ul><p class="src">Source : <code>docs/processus/05-bilan.md</code></p></section><section id="06-infographie"><h1>Infographie</h1><p>Skill : Image Infographic (<code>linkedin-image-infographic</code>), appelé par Image Finder ou directement. Lit le playbook visuel.</p>
+<div class="mermaid">flowchart TD
+    A(["Post + mécanisme + nombre&lt;br/&gt;(transmis par Image Finder ou demandés)"]) --&gt; V{"Variante ?&lt;br/&gt;conseillée avec sa raison"}
+    V -- "liste, checklist, tutoriel, sans chute" --&gt; WARN["Alerte : explique au lieu de frapper&lt;br/&gt;+ preuve du playbook"]
+    WARN --&gt; V
+    V -- "comparatif · avant / après · iceberg" --&gt; P["3 pistes dans un petit tableau&lt;br/&gt;variante · pourquoi · titres, lignes, chute"]
+    P --&gt; EX{Sorties}
+    EX -- Choisir --&gt; PR["Prompt final&lt;br/&gt;fond blanc, texte noir, accents rouges&lt;br/&gt;4:5 · 1080×1350"]
+    EX -- "D'autres" --&gt; P
+    EX -- "Changer de variante" --&gt; V
+    EX -- "Autre type d'image" --&gt; BACK(["Trouver une image"])
+    EX -- Arrêter --&gt; STOP([Fin])
+    PR --&gt; G{"L'agent sait générer ?"}
+    G -- oui --&gt; GEN["Génère"]
+    G -- non --&gt; HAND["Donne le prompt"]
+    GEN --&gt; CK["Contrôle&lt;br/&gt;texte exact, accents, ordre, chute lisible"]
+    HAND --&gt; CK
+    CK -- défaut --&gt; PR
+    CK -- OK --&gt; J["Journal (avec accord)"]
+    click BACK href "#03-trouver-une-image"</div>
+<ul>
+<li>Variantes : <code>skills/linkedin-image-infographic/references/variants.md</code>. Ajouter une variante = ajouter une ligne.</li>
+<li>Seulement les chiffres et faits du post ou fournis avec une source. Toujours générée, jamais copiée.</li>
+<li>Chaque infographie finit par une chute en gros en bas.</li>
+</ul><p class="src">Source : <code>docs/processus/06-infographie.md</code></p></section></main>
+<script type="module">
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+mermaid.initialize({ startOnLoad:false, securityLevel:"loose", theme: dark ? "dark" : "default" });
+const done = new Set();
+async function show() {
+  const slug = location.hash.slice(1) || document.querySelector("section").id;
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === slug));
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.dataset.slug === slug));
+  if (!done.has(slug)) { done.add(slug); await mermaid.run({ nodes: document.getElementById(slug).querySelectorAll(".mermaid") }); }
+  scrollTo(0, 0);
+}
+addEventListener("hashchange", show); show();
+</script>
+</body></html>

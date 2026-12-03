@@ -1,0 +1,61 @@
+# LinkedIn Image Infographic
+
+[← All skills](../../README.md) · [Français](README.fr.md)
+
+Turn the facts of your post into an infographic that ends on a punchline: comparison, before and after, or iceberg.
+
+**Requires:** a finished post. No BarakaSocial account needed.
+
+[Install](#install) · [Use](#use) · [Copyable examples](#examples)
+
+<a id="install"></a>
+## Install this skill
+
+**In Claude Code or Codex**, copy this request into a conversation:
+
+```text
+Install linkedin-image-infographic in my personal skills for this client.
+Repository: https://github.com/kconde2/barakasocial-linkedin-claude-skills
+Folder: skills/linkedin-image-infographic
+Use the repository version and copy SKILL.md with the entire references/ folder.
+Read the instructions before installing. If this skill already exists,
+compare its origin and contents before replacing it.
+Preserve my personal preferences and MCP configuration.
+```
+
+**In Claude with ZIP import:** download the [preview.17 ZIP](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.17/linkedin-image-infographic.zip) and upload the complete archive through skill management. This preview has no automatic update check: update it manually.
+
+Works alone or through [Image Finder](../linkedin-image-finder/README.md), which decides whether your post needs an image and which type. Install both to get the full flow.
+
+<a id="use"></a>
+## Use the skill
+
+```text
+Use linkedin-image-infographic.
+Make me an infographic for this post:
+[paste your post]
+```
+
+**What you get:** the recommended variant with its reason (or the one you name), then 3 drafts in a small table (variant, why, exact text: headers, rows, punchline). You pick, edit, ask for others, change variant or go back to the image type. The skill then writes the final prompt (white background, large black text, red accents, vertical 4:5), generates the image if your agent can, otherwise gives you the prompt, and checks the result.
+
+Only facts and numbers from your post, or ones you give with a source, are used: no invented figure. Every infographic ends with a large punchline at the bottom. The skill warns you before a list, checklist or tutorial, which tends to explain instead of hitting. If you have one, your private visual playbook (`~/.config/barakasocial/visual-playbook.md`) is read for evidence. Nothing is published.
+
+<a id="examples"></a>
+## Ready-to-copy requests
+
+### Pick the variant yourself
+
+```text
+Use linkedin-image-infographic.
+Make an iceberg infographic for this post, 5 drafts:
+[post]
+```
+
+### Through Image Finder
+
+```text
+Use linkedin-image-finder for this post. I want an infographic:
+[post]
+```
+
+[Read the skill instructions](SKILL.md) · [Back to the catalogue](../../README.md)

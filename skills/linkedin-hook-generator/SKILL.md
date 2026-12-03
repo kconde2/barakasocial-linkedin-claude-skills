@@ -2,7 +2,7 @@
 name: linkedin-hook-generator
 description: Generate or improve LinkedIn opening lines from a post, notes, or a topic. Compare hooks that fit the available material, assess an existing opening, and identify missing information when needed. Use for hook requests, not full-post writing.
 metadata:
-  version: "0.1.0-preview.14"
+  version: "0.1.0-preview.17"
   author: BarakaSocial
 ---
 
@@ -37,6 +37,12 @@ Use the supplied post or notes and the conversation context. Infer the audience 
 | Discovery | An observation that changes how the reader understands the subject. |
 | Dilemma | A real choice with competing benefits or costs. Do not manufacture a false choice. |
 | Practical value | A specific answer, distinction, or method the body can actually deliver. |
+| Someone opposite | A line someone said to the author or reader (client, recruiter, manager, tool), quoted or reported. |
+| Refusal | The author said no where most people say yes. |
+| Confession | Something the author did that the reader may also do without admitting it. |
+| Found object | A real object, sign, message or screen that says the point better than the author. |
+
+Prefer openings that say what happened (a fact, a decision, a line heard, a number) over suspense, and that put someone or something opposite the reader early, when the material contains them. If the author's private writing playbook (see linkedin-post-writer) confirms other openings for them, follow their results.
 
 Use this table to select openings, not as a checklist to display. A scene, dialogue, opinion, or question can express an angle; none is mandatory.
 

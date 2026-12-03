@@ -1,0 +1,28 @@
+# LinkedIn Performance Review
+
+[Catalogue](../../README.md) · [Français](README.fr.md) · [English](README.md)
+
+Comparer tes meilleurs et tes moins bons posts récents, images comprises, trouver ce qui a fait la différence et mettre à jour ton playbook visuel privé.
+
+<a id="install"></a>
+## Installation
+
+```text
+Installe linkedin-performance-review
+Repository: https://github.com/kconde2/barakasocial-linkedin-claude-skills
+Folders: skills/linkedin-performance-review
+Copy the complete folder.
+Compare existing installations before replacing them. Preserve personal preferences.
+```
+
+[ZIP preview.17](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.17/linkedin-performance-review.zip)
+
+Fonctionne avec [Image Finder](../linkedin-image-finder/README.fr.md) qui lit le playbook.
+
+## Utilisation
+
+```text
+Utilise linkedin-performance-review. Qu'est-ce qui a marché dans mes posts des 30 derniers jours ?
+```
+
+Compte BarakaSocial nécessaire, avec le connecteur MCP. Lecture seule sur ton compte. Seuls les posts avec au moins 7 jours de statistiques sont comparés. Les changements proposés au playbook sont écrits seulement après ton accord, dans `~/.config/barakasocial/visual-playbook.md`. Cette preview n'a pas de vérification automatique des mises à jour : mets-la à jour à la main.

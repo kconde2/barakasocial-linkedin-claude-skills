@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import re
 from pathlib import Path
 import sys
 import tempfile
@@ -30,7 +31,8 @@ class CatalogTests(unittest.TestCase):
         candidate = builder.build(self.previous, self.archives)
         validate_catalog(candidate)
         for name in SKILLS:
-            self.assertEqual(candidate["skills"][name]["latest"], "0.1.0-preview.14")
+            source_version = re.search(r'^  version: "([^"]+)"$', (ROOT / "skills" / name / "SKILL.md").read_text(), re.M)[1]
+            self.assertEqual(candidate["skills"][name]["latest"], source_version)
             for version, release in self.previous["skills"][name]["releases"].items():
                 self.assertEqual(candidate["skills"][name]["releases"][version], release)
         self.assertNotEqual(self.previous, candidate)
