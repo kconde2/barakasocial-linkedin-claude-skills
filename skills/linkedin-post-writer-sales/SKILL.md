@@ -51,6 +51,24 @@ Each row says which target situation the reader will recognize. Put in "To confi
 
 Let the user choose with the native question tool actually available and permitted (`AskUserQuestion` in Claude Code; `request_user_input_async` or `request_user_input` in Codex when permitted; `clarify` in Hermes; another client's exposed choice tool; otherwise one short numbered question in chat). Recommended option first, with its reason in one line. Always offer: choose one, more stories, my own story, stop. Silence, a preselected option or an asynchronous tool returning is not a choice.
 
+## 2b. Collect the material (interview)
+
+Once the human story is chosen, and before choosing a form, collect what the post needs in one call to the native question tool: one question block per beat that is not already covered by the profile, the conversation or the material, 5 questions at most. Pre-fill each block with what is already known (marked inferred, with its source) as the first choices, and always accept a free answer.
+
+| Beat | What to ask |
+| --- | --- |
+| 1. Tension | The exact moment: when, where, what the author saw or did, a line someone said (real words) |
+| 2. Why | What it cost: hours, money, missed clients, family time; why tell it now |
+| 3. Turn | The trigger (what made them change) and what they did differently, concretely |
+| 4. Proof | The results with their figure, date and source; what may be said publicly |
+| 5. Offer | Price, link, link placement (body or first comment) |
+
+Let the author pick several answers per block when the tool supports it (multi-select in `clarify` and `AskUserQuestion`), plus free text: the inferred answer can be right and still need the author's addition. Write the choices so they can be combined (complementary facts, not alternatives); keep mutually exclusive options in a separate single-choice block. Native tools cannot disable options on the fly, so check the answers yourself: when two picked answers contradict each other (two different figures, two incompatible timelines), do not choose silently; ask one short follow-up question that names the conflict and offers the reconciled versions.
+
+The 5 beats above are the fixed core (the guardrail: every sales post needs them). The wording, the pre-filled choices and which blocks to skip are generated from the material. Add at most one follow-up question when an answer is vague, contradictory or missing a figure the proof needs.
+
+Ask only what is missing; skip a block the material already answers. Use the answers as facts only when the author gave or confirmed them. Then show a short recap of the collected facts (one line per beat) before going on to the form.
+
 ## 3. Form
 
 From there, there are several forms to tell the same 5 beats. Propose 2 or 3 that fit the chosen story, recommended first, each with one line on how it lays out the beats:
