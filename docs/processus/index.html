@@ -17,12 +17,15 @@ h1 { font-size:1.4rem; margin-top:0; }
 code { font-size:.85em; }
 </style></head>
 <body>
-<nav><b>Processus</b><a href="#01-systeme" data-slug="01-systeme">Le système</a><a href="#02-ecrire-un-post" data-slug="02-ecrire-un-post">Écrire un post</a><a href="#03-trouver-une-image" data-slug="03-trouver-une-image">Trouver une image</a><a href="#04-meme" data-slug="04-meme">Mème</a><a href="#05-bilan" data-slug="05-bilan">Bilan</a><a href="#06-infographie" data-slug="06-infographie">Infographie</a><a href="#07-onboarding" data-slug="07-onboarding">Onboarding</a></nav>
+<nav><b>Processus</b><a href="#01-systeme" data-slug="01-systeme">Le système</a><a href="#02-ecrire-un-post" data-slug="02-ecrire-un-post">Écrire un post</a><a href="#03-trouver-une-image" data-slug="03-trouver-une-image">Trouver une image</a><a href="#04-meme" data-slug="04-meme">Mème</a><a href="#05-bilan" data-slug="05-bilan">Bilan</a><a href="#06-infographie" data-slug="06-infographie">Infographie</a><a href="#07-onboarding" data-slug="07-onboarding">Onboarding</a><a href="#08-post-de-vente" data-slug="08-post-de-vente">Post de vente</a></nav>
 <main><section id="01-systeme"><h1>Le système</h1><p>La vue d'ensemble. Cliquer sur une étape ouvre son processus.</p>
 <p>Les données font foi : posts publiés, stats et images. Les skills portent la méthode, les playbooks privés portent les preuves de chaque auteur.</p>
 <div class="mermaid">flowchart TD
     ONB["0. Onboarding&lt;br/&gt;profil par sections&lt;br/&gt;reprise possible"] -.-&gt; SUJ
-    SUJ["Sujet&lt;br/&gt;Topic Finder"] --&gt; ECR["Écrire un post&lt;br/&gt;Post Writer + Hook Generator&lt;br/&gt;+ Takeaway Line (facultatif)"]
+    SUJ["Sujet&lt;br/&gt;Topic Finder"] --&gt; ECR["Écrire un post&lt;br/&gt;Post Writer (aiguilleur) + Hook Generator&lt;br/&gt;+ Takeaway Line (facultatif)"]
+    SUJ -- "sujet opportunités" --&gt; VEN
+    ECR -- "post de vente" --&gt; VEN["Post de vente&lt;br/&gt;Post Writer Sales&lt;br/&gt;5 temps"]
+    VEN --&gt; VER
     FINI(["Post déjà écrit"]) --&gt; VER
     ECR --&gt; VER{"Verdict&lt;br/&gt;Post Analyzer&lt;br/&gt;ou verdict rapide de Post Writer"}
     VER -- faible --&gt; ECR
@@ -38,6 +41,7 @@ code { font-size:.85em; }
     BIL -.-&gt;|"playbook visuel"| IMG
     click ONB href "#07-onboarding" "Ouvrir le processus"
     click ECR href "#02-ecrire-un-post" "Ouvrir le processus"
+    click VEN href "#08-post-de-vente" "Ouvrir le processus"
     click VER href "#02-ecrire-un-post"
     click FINI href "#02-ecrire-un-post"
     click IMG href "#03-trouver-une-image"
@@ -45,17 +49,21 @@ code { font-size:.85em; }
     click INF href "#06-infographie"
     click BIL href "#05-bilan"</div>
 <ul>
-<li>Fin de chaque skill : une seule question avec les 2 à 4 étapes suivantes possibles, la recommandée en premier, plus « arrêter ici ». Rien ne s'enchaîne sans le choix de l'utilisateur. Carte partagée : <code>references/process.md</code>, identique dans les 11 skills.</li>
+<li>Fin de chaque skill : une seule question avec les 2 à 4 étapes suivantes possibles, la recommandée en premier, plus « arrêter ici ». Rien ne s'enchaîne sans le choix de l'utilisateur. Carte partagée : <code>references/process.md</code>, identique dans les 12 skills.</li>
 <li>Enregistrer : seulement avec un connecteur BarakaSocial et l'accord explicite de l'auteur. Brouillon sans date, image associée puis confirmée. Jamais de programmation ni de publication par les skills. Sans connecteur : le texte et le fichier.</li>
 <li>Onboarding (étape 0) : jamais un préalable. Un skill qui a besoin d'une section manquante la fait remplir sur place puis reprend sa tâche (voir l'onboarding).</li>
 <li>Profile Optimizer vit à côté du flux : profil (titre, à propos, bannière) appliqué à la main.</li>
 <li>Skills : <code>skills/</code> du dépôt. Playbooks et journal : <code>~/.config/barakasocial/</code> (privés).</li>
 <li>Règle : un skill par étape, un fichier par variante (formes, styles, variantes d'infographie).</li>
 <li>Skills d'image : préfixe <code>linkedin-image-*</code>. Image Finder aiguille, Image Meme et Image Infographic sont les spécialistes.</li>
-</ul><p class="src">Source : <code>docs/processus/01-systeme.md</code></p></section><section id="02-ecrire-un-post"><h1>Écrire un post</h1><p>Skills : Post Writer (histoire, forme, écriture), Hook Generator (accroche), Takeaway Line (phrase à emporter, facultatif), Post Analyzer (verdict). Lit le playbook d'écriture.</p>
+<li>Écriture : Post Writer aiguille selon le type de post. Les posts de vente et d'opportunité vont à Post Writer Sales (5 temps), les autres restent dans Post Writer. D'autres spécialistes (histoire, opinion, calcul) pourront s'ajouter à la table de routage.</li>
+</ul><p class="src">Source : <code>docs/processus/01-systeme.md</code></p></section><section id="02-ecrire-un-post"><h1>Écrire un post</h1><p>Skills : Post Writer (aiguilleur, histoire, forme, écriture), Post Writer Sales (posts de vente), Hook Generator (accroche), Takeaway Line (phrase à emporter, facultatif), Post Analyzer (verdict). Lit le playbook d'écriture.</p>
 <div class="mermaid">flowchart TD
-    A([Matière ou post faible]) --&gt; H["Histoire&lt;br/&gt;2 ou 3 en une phrase"]
+    A([Matière ou post faible]) --&gt; TY{"Type de post ?&lt;br/&gt;objectif, offre, demande"}
+    TY -- "vente ou opportunité" --&gt; SAL(["Post de vente&lt;br/&gt;Post Writer Sales, avec tout le contexte"])
+    TY -- "autre post" --&gt; H["Histoire&lt;br/&gt;2 ou 3 en une phrase"]
     PF([Post déjà écrit]) --&gt; VR["Verdict en tableau&lt;br/&gt;faits · scène inventée · qui parle&lt;br/&gt;quelqu'un en face · chute · phrase à emporter&lt;br/&gt;lien ou promo · taux du playbook"]
+    VR -. "post de vente : proposer&lt;br/&gt;les critères de Post Writer Sales" .-&gt; SAL
     VR --&gt; CVR{Choix}
     CVR -- "faible : parcours complet" --&gt; H
     CVR -- "faible : correction ciblée" --&gt; FIX
@@ -84,8 +92,10 @@ code { font-size:.85em; }
     NEXT -- "analyse officielle" --&gt; V
     NEXT -- enregistrer --&gt; SAVE(["Brouillon BarakaSocial&lt;br/&gt;avec accord"])
     NEXT -- "arrêter ici" --&gt; STOP([Fin])
-    click IMG href "#03-trouver-une-image"</div>
+    click IMG href "#03-trouver-une-image"
+    click SAL href "#08-post-de-vente"</div>
 <ul>
+<li>Aiguillage : avant l'histoire d'un nouveau post, Post Writer détermine le type de post. Vente ou opportunité (objectif opportunités, offre dans le brief, demande explicite) : Post Writer Sales avec la matière, le brief et les choix déjà faits. Si Post Writer Sales n'est pas installé, Post Writer le dit et propose de l'installer. La table de routage accueillera d'autres spécialistes (histoire, opinion, calcul).</li>
 <li>Catalogue des formes : <code>skills/linkedin-post-writer/references/forms.md</code>. Catalogue des voix : <code>references/voices.md</code>.</li>
 <li>Phrase à emporter : Post Writer signale seulement son absence. Takeaway Line ajoute ou remplace une ligne sans réécrire le post et peut conclure qu'elle n'est pas utile ou que le sujet est trop faible.</li>
 <li>Post déjà écrit : Post Writer ne réécrit rien sans accord. Il commence par le verdict en tableau puis propose le parcours complet ou une correction ciblée si le post est faible, les étapes suivantes s'il est prêt.</li>
@@ -243,7 +253,43 @@ code { font-size:.85em; }
 <li>Au fil de l'eau : un skill qui a besoin d'une section manquante propose de la remplir sur place (cette section seulement) puis reprend sa tâche. « Continuer sans » reste possible : le skill dit ce qui sera plus faible.</li>
 <li>Aucun fait inventé : une preuve sans source n'est pas enregistrée, une hypothèse reste marquée « inferred » tant que l'auteur ne l'a pas confirmée.</li>
 <li>Fichier privé : <code>~/.config/barakasocial/editorial-profile.json</code>, champ <code>onboarding</code> pour l'avancement. Schéma : <code>references/profile-schema.md</code>.</li>
-</ul><p class="src">Source : <code>docs/processus/07-onboarding.md</code></p></section></main>
+</ul><p class="src">Source : <code>docs/processus/07-onboarding.md</code></p></section><section id="08-post-de-vente"><h1>Post de vente</h1><p>Skill : Post Writer Sales. Écrit un post de vente ou d'opportunité en 5 temps. Arrive depuis Post Writer (aiguillage), depuis un sujet « opportunités » de Topic Finder ou sur demande directe. Lit le profil (cible, preuves, offre) et le playbook d'écriture.</p>
+<div class="mermaid">flowchart TD
+    A(["Post Writer : post de vente&lt;br/&gt;ou sujet opportunités&lt;br/&gt;ou demande directe"]) --&gt; P{"Profil : cible, preuves, offre ?"}
+    P -- "section manquante" --&gt; J["Onboarding au fil de l'eau&lt;br/&gt;cette section, 3 questions max"]
+    J --&gt; HS
+    P -- "continuer sans" --&gt; HS
+    P -- complet --&gt; HS["Histoires humaines&lt;br/&gt;2 ou 3 en tableau&lt;br/&gt;personne · tension · transformation&lt;br/&gt;preuve · à confirmer"]
+    HS --&gt; CH{Choix}
+    CH -- "d'autres / mon histoire" --&gt; HS
+    CH -- "une histoire" --&gt; F["Formes&lt;br/&gt;chronologie · avant / après en blocs&lt;br/&gt;chiffre qui tombe · dialogue"]
+    F --&gt; CF{Choix}
+    CF -- "d'autres / retour" --&gt; F
+    CF -- "une forme" --&gt; B["Brief&lt;br/&gt;qui parle · à qui · offre, prix, lien&lt;br/&gt;place du lien · pourquoi maintenant"]
+    B --&gt; V["3 versions · 3 voix&lt;br/&gt;les 5 temps dans l'ordre&lt;br/&gt;+ faits à confirmer"]
+    V --&gt; CV{Choix}
+    CV -- "autres voix / modifier" --&gt; V
+    CV -- "retour" --&gt; HS
+    CV -- "une version" --&gt; NEXT{"Étape suivante ?&lt;br/&gt;une question, la recommandée en premier"}
+    NEXT -- image --&gt; IMG(["Trouver une image"])
+    NEXT -- "analyse" --&gt; ANA(["Post Analyzer"])
+    NEXT -- enregistrer --&gt; SAVE(["Brouillon BarakaSocial&lt;br/&gt;avec accord, sans date"])
+    NEXT -- "post de vente suivant" --&gt; HS
+    NEXT -- "arrêter ici" --&gt; STOP([Fin])
+    click A href "#02-ecrire-un-post"
+    click J href "#07-onboarding"
+    click IMG href "#03-trouver-une-image"</div>
+<p>Les 5 temps, dans l'ordre :</p>
+<p>1. Histoire humaine en tension : une personne que le lecteur reconnaît, dans un moment négatif. L'auteur ou une personne réelle (client, pair) avec son accord, jamais une personne inventée présentée comme réelle. La situation est celle de la cible.</p>
+<p>2. Le pourquoi : ce que ça coûtait vraiment (argent, temps, famille, risque) et le lien avec l'enjeu de la cible.</p>
+<p>3. Le déclic et la transformation : un avant / après que le lecteur peut visualiser et dans lequel il se projette.</p>
+<p>4. La preuve : des résultats vrais avec leur source. Un chiffre douteux est vérifié avec l'auteur.</p>
+<p>5. L'offre : ce que l'auteur a construit pour ce problème, son prix et son lien, jamais inventés. Le lien va dans le post par défaut ou en premier commentaire. Le skill signale une fois qu'un lien externe peut réduire la portée et qu'un post de vente se juge en inscriptions plutôt qu'en impressions.</p>
+<ul>
+<li>Le post reste utile à un lecteur qui n'achète pas. Jamais d'ouverture sur le produit ou le prix.</li>
+<li>Série de posts de vente : un post à la fois, une histoire et une preuve différentes à chaque post.</li>
+<li>Post de vente déjà écrit : Post Writer garde le verdict et propose de le vérifier avec les 5 temps de Post Writer Sales.</li>
+</ul><p class="src">Source : <code>docs/processus/08-post-de-vente.md</code></p></section></main>
 <script type="module">
 import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
 const dark = matchMedia("(prefers-color-scheme: dark)").matches;

@@ -92,6 +92,15 @@ Il demande si tu veux 1 post ou plusieurs variantes uniquement quand ce choix ma
 
 Si la matière conduit à un texte générique, il explique ce qui manque et propose des options adaptées : ajouter des détails réels, choisir une forme courte ou mettre le sujet de côté. L'auteur choisit le ton. Une version encore limitée reste un brouillon à enrichir. Il ne sauvegarde rien, ne déclenche pas d'analyse payante et ne programme ni ne publie rien.
 
+### Rédiger un post de vente
+
+Post Writer détermine d'abord le type de post. Un post de vente ou d'opportunité (objectif opportunités, offre dans le brief ou demande explicite) est confié à [linkedin-post-writer-sales](../skills/linkedin-post-writer-sales/README.fr.md) avec la matière et tous les choix déjà faits. Ce skill construit le post en 5 temps : une histoire humaine vraie en tension dans laquelle le lecteur se reconnaît (l'auteur ou un client ou un pair réel qui a donné son accord, jamais une personne inventée), le pourquoi et ce que ça coûtait, le déclic montré en avant / après, des preuves vraies puis l'offre avec son prix et son lien. Il propose 2 ou 3 histoires, puis 2 ou 3 formes, puis 3 versions dans des voix différentes et liste les faits à confirmer. Il n'invente jamais de résultat, de prix ni de lien.
+
+```text
+Utilise linkedin-post-writer. Rédige un post de vente pour mon offre [nom, prix, lien].
+Mon histoire : [le moment difficile, ce qu'il coûtait, ce qui a changé, les résultats avec leur source].
+```
+
 ## Analyser un post
 
 `linkedin-post-analyzer` nécessite le MCP BarakaSocial. Sans les outils ou les accès requis, il explique ce qui manque puis s'arrête au lieu d'inventer un score officiel. Télécharge le [ZIP linkedin-post-analyzer preview.19](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.19/linkedin-post-analyzer.zip) pour l'essayer.

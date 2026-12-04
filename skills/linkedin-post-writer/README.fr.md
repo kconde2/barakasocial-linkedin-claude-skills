@@ -81,7 +81,7 @@ Utilise linkedin-post-writer. Rédige un seul post à partir du sujet que j'ai c
 Garde le public, l'intention, la réaction souhaitée et les faits du brief. Ne recommence pas la recherche de sujets.
 ```
 
-Le writer reste utilisable sans Topic Finder. Un objectif de discussion, d'enregistrement ou de vente oriente le contenu sans imposer une question finale ou une promotion.
+Le writer reste utilisable sans Topic Finder. Un objectif de discussion ou d'enregistrement oriente le contenu sans imposer une question finale ou une promotion. Un post de vente ou d'opportunité (objectif opportunités, offre dans le brief ou demande explicite) est confié à [Post Writer Sales](../linkedin-post-writer-sales/README.fr.md) avec tout ce qui est déjà choisi. Si ce skill n'est pas installé, Post Writer le dit et propose de l'installer.
 
 <a id="personalize"></a>
 ## Personnaliser

@@ -1,0 +1,71 @@
+# LinkedIn Post Writer Sales
+
+[← Tous les skills](../../README.fr.md) · [English](README.md)
+
+Écris un post qui vend ton offre sans ressembler à une publicité : une histoire vraie dans laquelle ton lecteur se reconnaît, le changement qu'elle a produit, des preuves vraies puis ton offre avec son prix et son lien.
+
+**Prérequis :** ton offre (nom, prix, lien) et au moins une histoire ou un résultat vrai. Aucun compte BarakaSocial nécessaire. Fonctionne au mieux avec [Post Writer](../linkedin-post-writer/README.fr.md) qui lui confie les posts de vente et avec un profil rempli par [Onboarding](../linkedin-onboarding/README.fr.md) (cible, preuves, offre).
+
+[Installer](#install) · [Utiliser](#use) · [Exemples à copier](#examples)
+
+<a id="install"></a>
+## Installer ce skill
+
+**Dans Claude Code ou Codex**, copie cette demande dans une conversation :
+
+```text
+Installe linkedin-post-writer-sales dans mes skills personnels pour ce client.
+Dépôt : https://github.com/kconde2/barakasocial-linkedin-claude-skills
+Dossier : skills/linkedin-post-writer-sales
+Utilise la version du dépôt et copie SKILL.md avec tout le dossier references/.
+Lis les instructions avant l'installation. Si ce skill existe déjà,
+compare son origine et son contenu avant de le remplacer.
+Conserve mes préférences personnelles et ma configuration MCP.
+```
+
+**Dans Claude avec import ZIP :** télécharge le [ZIP preview.20](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.20/linkedin-post-writer-sales.zip) une fois cette version publiée puis importe l'archive complète dans la gestion des skills. Elle contient `SKILL.md` avec quatre références (processus, profil, personnalisation, voix). Cette preview n'a pas de vérification automatique des mises à jour : mets-la à jour à la main.
+
+<a id="use"></a>
+## Utiliser le skill
+
+```text
+Utilise linkedin-post-writer-sales.
+Écris un post de vente pour mon offre d'accompagnement. Prends ma cible, mes preuves et mon offre dans mon profil.
+```
+
+**Les 5 temps de tout post de vente :**
+
+| Temps | Ce qu'il fait |
+| --- | --- |
+| 1. Histoire humaine en tension | Une personne réelle (toi, un client ou un pair qui a donné son accord) dans un moment difficile que ton lecteur vit aussi : « c'est moi » |
+| 2. Le pourquoi | Pourquoi tu le racontes et ce que ça coûtait vraiment : argent, temps, famille, risque |
+| 3. Le déclic et la transformation | Ce qui a changé, en avant / après que le lecteur peut visualiser |
+| 4. La preuve | Uniquement des résultats vrais avec leur source, les chiffres douteux sont vérifiés avec toi |
+| 5. L'offre | Ce que tu as construit pour ce problème, son prix et son lien |
+
+**Ce que tu obtiens :** 2 ou 3 histoires humaines que ta matière appuie, dans un tableau (personne, tension, transformation, preuve, à confirmer). Tu en choisis une. Puis 2 ou 3 formes pour la raconter (chronologie, avant / après en blocs, chiffre qui tombe, dialogue...). Tu en choisis une. Puis 3 versions dans des voix différentes côte à côte, prêtes à copier, avec la liste des faits encore à confirmer.
+
+Aucune personne, aucun résultat, aucun prix ni aucun lien inventé : quand le prix ou le lien de ton offre manque, le skill le demande. Le lien va dans le post par défaut ou dans le premier commentaire si tu préfères. Le skill te dit une fois qu'un lien externe peut réduire la portée et qu'un post de vente se juge en inscriptions plutôt qu'en impressions. Si tu en as un, ton playbook d'écriture privé (`~/.config/barakasocial/writing-playbook.md`) est lu pour savoir ce qui vend chez toi. Pour une série, il écrit un post à la fois et varie les histoires et les preuves.
+
+**Étape suivante :** à la fin, le skill propose en une question une image (Image Finder), l'analyse officielle (Post Analyzer), l'enregistrement en brouillon dans BarakaSocial (seulement avec ton accord explicite, sans date) ou le post de vente suivant, la recommandée en premier. Rien n'est jamais programmé ni publié.
+
+<a id="examples"></a>
+## Demandes prêtes à copier
+
+### À partir de ton histoire
+
+```text
+Utilise linkedin-post-writer-sales.
+Mon offre : [nom], [prix], [lien]. Mon histoire : [le moment difficile, ce qu'il coûtait, ce qui a changé, les résultats avec leur source].
+Propose d'abord les histoires humaines. N'invente aucun chiffre.
+```
+
+### Vérifier un post de vente déjà écrit
+
+```text
+Utilise linkedin-post-writer-sales.
+Vérifie ce post de vente avec les 5 temps. Ne le réécris pas encore :
+[post]
+```
+
+[Lire les instructions du skill](SKILL.md) · [Retour au catalogue](../../README.fr.md)

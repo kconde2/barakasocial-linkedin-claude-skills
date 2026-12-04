@@ -1,11 +1,14 @@
 # Écrire un post
 
-Skills : Post Writer (histoire, forme, écriture), Hook Generator (accroche), Takeaway Line (phrase à emporter, facultatif), Post Analyzer (verdict). Lit le playbook d'écriture.
+Skills : Post Writer (aiguilleur, histoire, forme, écriture), Post Writer Sales (posts de vente), Hook Generator (accroche), Takeaway Line (phrase à emporter, facultatif), Post Analyzer (verdict). Lit le playbook d'écriture.
 
 ```mermaid
 flowchart TD
-    A([Matière ou post faible]) --> H["Histoire<br/>2 ou 3 en une phrase"]
+    A([Matière ou post faible]) --> TY{"Type de post ?<br/>objectif, offre, demande"}
+    TY -- "vente ou opportunité" --> SAL(["Post de vente<br/>Post Writer Sales, avec tout le contexte"])
+    TY -- "autre post" --> H["Histoire<br/>2 ou 3 en une phrase"]
     PF([Post déjà écrit]) --> VR["Verdict en tableau<br/>faits · scène inventée · qui parle<br/>quelqu'un en face · chute · phrase à emporter<br/>lien ou promo · taux du playbook"]
+    VR -. "post de vente : proposer<br/>les critères de Post Writer Sales" .-> SAL
     VR --> CVR{Choix}
     CVR -- "faible : parcours complet" --> H
     CVR -- "faible : correction ciblée" --> FIX
@@ -35,8 +38,10 @@ flowchart TD
     NEXT -- enregistrer --> SAVE(["Brouillon BarakaSocial<br/>avec accord"])
     NEXT -- "arrêter ici" --> STOP([Fin])
     click IMG href "#03-trouver-une-image"
+    click SAL href "#08-post-de-vente"
 ```
 
+- Aiguillage : avant l'histoire d'un nouveau post, Post Writer détermine le type de post. Vente ou opportunité (objectif opportunités, offre dans le brief, demande explicite) : Post Writer Sales avec la matière, le brief et les choix déjà faits. Si Post Writer Sales n'est pas installé, Post Writer le dit et propose de l'installer. La table de routage accueillera d'autres spécialistes (histoire, opinion, calcul).
 - Catalogue des formes : `skills/linkedin-post-writer/references/forms.md`. Catalogue des voix : `references/voices.md`.
 - Phrase à emporter : Post Writer signale seulement son absence. Takeaway Line ajoute ou remplace une ligne sans réécrire le post et peut conclure qu'elle n'est pas utile ou que le sujet est trop faible.
 - Post déjà écrit : Post Writer ne réécrit rien sans accord. Il commence par le verdict en tableau puis propose le parcours complet ou une correction ciblée si le post est faible, les étapes suivantes s'il est prêt.

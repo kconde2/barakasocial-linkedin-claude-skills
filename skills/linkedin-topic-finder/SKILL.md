@@ -136,7 +136,7 @@ For example, "negotiate your rates" is a theme. "A client asks you to cut your d
 
 ## Opportunity topics
 
-For a topic meant to generate opportunities, start from a situation the target reader lives (the profile's `audience` and `reader_world`: their money, time, risks, questions), not from the author's product. The topic brief names that situation, the before and after the reader can project into, the author's proof that answers it (`editorial.proof`) and the offer that comes last with its price and link (`editorial.offers`). A topic that only presents the product is not an opportunity topic: reframe it around the reader's situation or drop it.
+For a topic meant to generate opportunities, start from a situation the target reader lives (the profile's `audience` and `reader_world`: their money, time, risks, questions), not from the author's product. The topic brief names that situation, the before and after the reader can project into, the author's proof that answers it (`editorial.proof`) and the offer that comes last with its price and link (`editorial.offers`). A topic that only presents the product is not an opportunity topic: reframe it around the reader's situation or drop it. Such a topic is written with linkedin-post-writer-sales (5 beats: a real human story in tension the target recognizes, why it is told, the transformation, true proof, the offer with its price and link); its brief names a candidate human story (the author or a real person with agreement, never an invented one) and the facts still to confirm.
 
 ## Offer a useful choice
 
@@ -162,4 +162,4 @@ Do not save ideas/posts or campaign settings to an account, run paid analyses, s
 
 ## Next step
 
-Follow [the shared process](references/process.md). After the proposals or the chosen topic's brief, propose the next steps in one question, recommended first, plus "stop here": write the chosen topic (linkedin-post-writer, passing the brief above), more topics, change the objective. Selecting a topic is still not permission to draft: drafting starts only when the user picks the writing step.
+Follow [the shared process](references/process.md). After the proposals or the chosen topic's brief, propose the next steps in one question, recommended first, plus "stop here": write the chosen topic (linkedin-post-writer, passing the brief above; an opportunities topic goes to linkedin-post-writer-sales, directly or through linkedin-post-writer's routing), more topics, change the objective. Selecting a topic is still not permission to draft: drafting starts only when the user picks the writing step.

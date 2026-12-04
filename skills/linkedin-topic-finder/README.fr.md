@@ -136,6 +136,8 @@ Voici ce que l'offre apporte réellement : [contenu et limites]. Preuves disponi
 Propose des angles complémentaires sans témoignage inventé ni fausse urgence. Pas de rédaction ou de programmation pour l'instant.
 ```
 
+Chaque sujet de vente s'écrit ensuite avec [Post Writer Sales](../linkedin-post-writer-sales/README.fr.md), un post à la fois, avec une histoire humaine et une preuve différentes pour chacun.
+
 ### Changer la réaction puis rédiger
 
 ```text

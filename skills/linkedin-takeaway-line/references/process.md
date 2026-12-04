@@ -14,6 +14,10 @@ Topic ──> Write ──> Verdict ──> Image ──> Save to BarakaSocial �
            ^                                                                                      │
            └───────────── playbooks updated by the review (writing and visual) ───────────────────┘
 
+Write = linkedin-post-writer, which routes by post type:
+   sales or opportunity ──> linkedin-post-writer-sales (5 beats: human story, why, transformation, proof, offer)
+   any other post ──> linkedin-post-writer
+
 Profile (separate track, any time)
 ```
 
@@ -21,7 +25,7 @@ Profile (separate track, any time)
 | --- | --- | --- |
 | Onboarding (step 0) | linkedin-onboarding | Profile sections filled and validated by the author (who I am, target, proof, offer, references), resumable |
 | Topic | linkedin-topic-finder | A chosen topic and angle with its brief |
-| Write | linkedin-post-writer, linkedin-hook-generator, linkedin-takeaway-line (optional) | A finished post |
+| Write | linkedin-post-writer (entry point and router), then linkedin-post-writer-sales for sales and opportunity posts; linkedin-hook-generator, linkedin-takeaway-line (optional) | A finished post |
 | Verdict | linkedin-post-analyzer (official score), or the quick verdict of linkedin-post-writer or step 0 of linkedin-image-finder | Ready, or one targeted fix |
 | Image | linkedin-image-finder, then linkedin-image-meme, linkedin-image-infographic or a generated image | A checked image, or a reasoned "no image" |
 | Save to BarakaSocial | Any skill, through the BarakaSocial connector (see below) | A draft with its image, no date |
@@ -36,8 +40,9 @@ A post already written enters at Verdict (linkedin-post-writer's "finished post 
 | Skill | Usually comes from | Possible next steps (recommended first, adapt to the result) |
 | --- | --- | --- |
 | linkedin-onboarding | First use, or a skill that found a needed profile section missing (just in time) | Just in time: no question, resume the calling skill's task where it stopped. Full mode: another missing section (the one the author's objective needs first); find a topic (linkedin-topic-finder); write a post (linkedin-post-writer); stop |
-| linkedin-topic-finder | Nothing, a theme, notes, a review | Write the chosen topic (linkedin-post-writer); more topics; stop |
-| linkedin-post-writer | A topic, notes, a weak post, a verdict | Post ready: image (linkedin-image-finder), takeaway line (linkedin-takeaway-line) when flagged, official analysis (linkedin-post-analyzer), save as draft. Post weak: targeted fix or full rework, then verdict |
+| linkedin-topic-finder | Nothing, a theme, notes, a review | Write the chosen topic (linkedin-post-writer; an opportunities topic goes to linkedin-post-writer-sales); more topics; stop |
+| linkedin-post-writer | A topic, notes, a weak post, a verdict | Sales or opportunity post: route to linkedin-post-writer-sales, which asks the next step. Post ready: image (linkedin-image-finder), takeaway line (linkedin-takeaway-line) when flagged, official analysis (linkedin-post-analyzer), save as draft. Post weak: targeted fix or full rework, then verdict |
+| linkedin-post-writer-sales | linkedin-post-writer (routed), an opportunities topic, a direct request | Image (linkedin-image-finder); official analysis (linkedin-post-analyzer); save as draft; next sales post of the series (one at a time, another human story and proof); stop |
 | linkedin-hook-generator | A post, notes or a topic | Develop the chosen hook into a post (linkedin-post-writer); verdict on the post (linkedin-post-analyzer); stop |
 | linkedin-takeaway-line | A finished post | Image, possibly carrying the line (linkedin-image-finder); official analysis (linkedin-post-analyzer); save as draft |
 | linkedin-post-analyzer | A finished post or draft | Ready: image (linkedin-image-finder), save as draft. To strengthen: targeted fix or rework (linkedin-post-writer), takeaway line (linkedin-takeaway-line) |

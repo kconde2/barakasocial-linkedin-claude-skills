@@ -1,6 +1,6 @@
 ---
 name: linkedin-post-writer
-description: Write or rework a complete LinkedIn post from notes, an idea, or a draft, or give a verdict on a finished post before any rewrite. Find the story, choose a form that carries it (favoring forms the author's own results support), then develop the opening into a readable post while preserving the author's facts and voice. Use for full-post writing, not hook-only requests or publishing.
+description: Write or rework a complete LinkedIn post from notes, an idea, or a draft, or give a verdict on a finished post before any rewrite. Find the story, choose a form that carries it (favoring forms the author's own results support), then develop the opening into a readable post while preserving the author's facts and voice. Routes sales and opportunity posts to linkedin-post-writer-sales. Use for full-post writing, not hook-only requests or publishing.
 metadata:
   version: "0.1.0-preview.20"
   author: BarakaSocial
@@ -26,6 +26,19 @@ When a topic brief is supplied, reuse its intent, reader, desired response, bene
 
 Reuse relevant shared reader knowledge and author perspectives, including available memory under the personalization rules. Preserve their reported/inferred basis: a reader hypothesis can guide relevance but cannot supply a personal event, emotion, or conviction. Identify the author's point and the supporting facts. Whether the topic came from the user or the finder, do not mistake a proposed angle or topic selection for the author's belief. If their intended contribution is missing, ask one focused question about their view, observation, experience, or uncertainty, then follow the answer only as needed. Reuse prior answers; sufficient material goes straight to writing. Do not demand a firm opinion, emotion, lived scene, or sales goal for a neutral explanation or other already clear request. Distinguish supplied events, opinion, inference, and explicitly fictional scenes. Do not impose a personal brand, audience, or belief from another author.
 
+## Post type and routing
+
+Post Writer is the entry point for every post and routes some post types to a specialist, as linkedin-image-finder does for images. Before finding the story of a new post, decide its type from the request, the brief and the profile:
+
+| Post type | Signals | Who writes it |
+| --- | --- | --- |
+| **Sales or opportunity** | Objective `opportunities` (in the brief or the profile's `editorial.objectives` for this post), an offer in the brief or the request, or an explicit request for a sales, launch or offer post | linkedin-post-writer-sales |
+| **Any other post** | Discovery, trust, expertise, opinion, story, calculation | This skill (below) |
+
+Other specialists (story, opinion, calculation) may join this table later; until then those posts stay here. When the type is unclear, ask it as one question block with the native question tool, recommended type first.
+
+For a sales or opportunity post, load linkedin-post-writer-sales and follow it, passing the material, the brief, the offer, the objective and every choice already made (story, form, voice, opening, link placement) so it does not ask again. Look for the sibling path first (`../linkedin-post-writer-sales/SKILL.md`), otherwise the host's skill catalogue. Routing means loading instructions; it does not require a subagent. If the specialist is missing, say so and offer to install it, or to write the post here with its 5 beats in mind (a real human story in tension, why, transformation, true proof, offer with price and link), rather than claiming to have run it. The specialist asks the next-step question at the end.
+
 ## Finished post supplied
 
 When the user pastes a post that is already written and does not ask for a rewrite ("is it ready?", "what do you think?", or the post alone), do not rewrite it. Start with a verdict as a short table, one row per criterion, with the status for this post and the quoted line concerned:
@@ -44,6 +57,8 @@ Fill the last column from the author's private writing playbook when it exists (
 
 - **To strengthen**: offer to enter the normal path below (story, form, voice, versions) or a targeted fix of the weak point only (for example the ending). Rewrite nothing until the user picks.
 - **Ready**: propose the next steps of the shared process (see "Next step"): image, takeaway line when that row is missing, official analysis, save as draft.
+
+When the supplied post is a sales or opportunity post (it ends on an offer, a price or a sign-up link), keep this verdict and offer, in the same question, to check it against the 5 beats of linkedin-post-writer-sales (human story in tension, why, transformation, proof, offer) instead.
 
 ## Find the story
 
@@ -85,16 +100,6 @@ If the hook skill is absent or cannot be loaded, create the opening directly and
 Let the requested reader response shape the content, not just its closing line: saving needs reusable substance, sharing needs a recognizable recipient or use, debate needs a real trade-off, and an inquiry needs a relevant next step. Do not force a question, checklist, opposing camp, or commercial pivot. Preserve uncertainty that affects the meaning; keep editorial commentary outside the copyable post. For campaign posts, retain distinct roles without repeating the same argument under different hooks or inventing urgency, proof, prices, or destinations.
 
 Write in the language of the request unless the user explicitly chooses another. Prefer natural, active narration; in French, favor narrative present or passé composé when appropriate. Preserve intentional literary effects and exact quotations. Use digits for quantities (2 calls, 6 months), preserving articles such as un client and explicit author preferences. In French, use straight apostrophes, no em dashes, and no comma before et or ou.
-
-## Opportunity and sales posts
-
-When the post's goal is to generate opportunities (the author's offer is in the brief or the profile's `editorial.offers`), build it from the reader's side:
-
-1. Open on a situation the target reader lives, in their own words and gestures, so they recognize themselves in the first lines. Address them directly ("you") or show someone like them. A generic reader scene stays recognizable as generic: never present it as the author's memory or as a real client.
-2. Show the transformation as a before and after the reader can picture and project into, with the author's story as proof: what they measured, tried or changed, with true figures from the profile's `editorial.proof` or the supplied material.
-3. The offer comes last, plainly: what the author built for this problem, its price and its link, taken from the profile's `editorial.offers` or supplied by the author (never invented; ask when missing). Put the link in the post body unless the author prefers the first comment. Tell the author once that an external link can reduce reach, and that a sales post is judged on sign-ups rather than impressions. The post must stay useful to a reader who never buys.
-
-Do not open an opportunity post on the author's own story or product. When the profile has no target section, apply the just-in-time rule of [the shared process](references/process.md) before writing.
 
 ## Missing numbers or stakes
 

@@ -2,7 +2,7 @@
 
 **English** | [Français](README.fr.md)
 
-Find topics and openings, write or review a post, or improve your profile. Eleven free skills that work from your material and respond in your language.
+Find topics and openings, write or review a post, or improve your profile. Twelve free skills that work from your material and respond in your language.
 
 [Skills](#skills) · [Installation](#installation) · [Personalization](#personalization) · [Documentation](#documentation)
 
@@ -16,6 +16,7 @@ Open a skill's page for its description, installation instructions and usage exa
 | Find topics or prepare a campaign | [Topic Finder](skills/linkedin-topic-finder/README.md) | [Install](skills/linkedin-topic-finder/README.md#install) | Not required |
 | Find a better opening | [Hook Generator](skills/linkedin-hook-generator/README.md) | [Install](skills/linkedin-hook-generator/README.md#install) | Not required |
 | Turn notes into a complete post | [Post Writer](skills/linkedin-post-writer/README.md) | [Install](skills/linkedin-post-writer/README.md#install) | Not required |
+| Sell my offer in a post: a real story, the change, proof, then price and link | [Post Writer Sales](skills/linkedin-post-writer-sales/README.md) | [Install](skills/linkedin-post-writer-sales/README.md#install) | Not required |
 | Add a line readers remember to a finished post | [Takeaway Line](skills/linkedin-takeaway-line/README.md) | [Install](skills/linkedin-takeaway-line/README.md#install) | Not required |
 | Understand what to improve in a draft | [Post Analyzer](skills/linkedin-post-analyzer/README.md) | [Install](skills/linkedin-post-analyzer/README.md#install) | Required, with the MCP connector |
 | Improve my LinkedIn profile | [Profile Optimizer](skills/linkedin-profile-optimizer/README.md) | [Install](skills/linkedin-profile-optimizer/README.md#install) | Optional |
@@ -25,6 +26,8 @@ Open a skill's page for its description, installation instructions and usage exa
 | See what worked in my recent posts | [Performance Review](skills/linkedin-performance-review/README.md) | [Install](skills/linkedin-performance-review/README.md#install) | Required, with the MCP connector |
 
 The analyzer uses BarakaSocial's current criteria and score calculation. A score does not predict reach. None of these skills publishes posts.
+
+Post Writer is the entry point for writing: it sends sales and opportunity posts to Post Writer Sales (5 beats: a real human story in tension, why, transformation, true proof, the offer with its price and link) and writes the others itself.
 
 Image skills share the `linkedin-image-*` prefix: Image Finder decides whether a post needs an image and which type, then routes memes to Image Meme and infographics to Image Infographic. **Meme Finder is now called Image Meme** (`linkedin-image-meme`): install it, then delete the old `linkedin-meme-finder` folder.
 

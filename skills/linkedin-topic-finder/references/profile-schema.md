@@ -92,9 +92,9 @@ The profile is filled by sections, at any time and in any order, with linkedin-o
 | Section (`onboarding` key) | Fields | Used by |
 | --- | --- | --- |
 | Who I am (`who_i_am`) | `author` (name), `identity.role` (job and what the author does for whom), `identity.posture` (how the author speaks: for example confidant, in the scene, ironic witness), `voice`, `language`, `avoid` (what the author refuses), `editorial.author_perspectives` (convictions) | Every writing skill: who speaks, voice, what never to write |
-| My target (`target`) | `audience` (precise role and company size), `editorial.reader_world` (stakes, situations, questions), `editorial.reader_responses` | linkedin-topic-finder, linkedin-post-writer, linkedin-hook-generator, linkedin-profile-optimizer: who the post speaks to and what is at stake for them |
-| My proof (`proof`) | `editorial.proof`, `editorial.expertise` | linkedin-post-writer (true facts), linkedin-topic-finder (expertise topics), linkedin-takeaway-line (number device), linkedin-profile-optimizer (About) |
-| My offer (`offer`) | `editorial.offers` (with `buyer`, `problem`), `cta` | linkedin-topic-finder (opportunity topics), linkedin-post-writer (targeted sales posts, CTA), linkedin-profile-optimizer |
+| My target (`target`) | `audience` (precise role and company size), `editorial.reader_world` (stakes, situations, questions), `editorial.reader_responses` | linkedin-topic-finder, linkedin-post-writer, linkedin-post-writer-sales, linkedin-hook-generator, linkedin-profile-optimizer: who the post speaks to and what is at stake for them |
+| My proof (`proof`) | `editorial.proof`, `editorial.expertise` | linkedin-post-writer (true facts), linkedin-post-writer-sales (proof beat), linkedin-topic-finder (expertise topics), linkedin-takeaway-line (number device), linkedin-profile-optimizer (About) |
+| My offer (`offer`) | `editorial.offers` (with `buyer`, `problem`), `cta` | linkedin-topic-finder (opportunity topics), linkedin-post-writer-sales (sales posts: offer, price, link), linkedin-post-writer (CTA), linkedin-profile-optimizer |
 | My references (`references`) | `editorial.references` | linkedin-post-writer (voices), linkedin-hook-generator: mechanics to borrow, never a persona |
 
 New optional fields:

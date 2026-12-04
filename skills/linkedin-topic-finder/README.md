@@ -135,6 +135,8 @@ Here is what it actually provides: [contents and limits]. Available evidence: [m
 Propose complementary angles without invented testimonials or urgency. No writing or scheduling yet.
 ```
 
+Each sales topic is then written with [Post Writer Sales](../linkedin-post-writer-sales/README.md), one post at a time, with a different human story and proof for each.
+
 ### Change the response, then write
 
 ```text

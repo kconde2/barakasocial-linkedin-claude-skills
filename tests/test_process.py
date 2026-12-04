@@ -6,6 +6,7 @@ SKILLS = (
     "linkedin-topic-finder", "linkedin-hook-generator", "linkedin-post-writer", "linkedin-takeaway-line",
     "linkedin-post-analyzer", "linkedin-profile-optimizer", "linkedin-performance-review",
     "linkedin-image-finder", "linkedin-image-meme", "linkedin-image-infographic", "linkedin-onboarding",
+    "linkedin-post-writer-sales",
 )
 SOURCE = ROOT / "skills/linkedin-post-writer/references/process.md"
 

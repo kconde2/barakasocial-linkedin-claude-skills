@@ -99,6 +99,15 @@ It asks whether you want one post or variants only when that choice is missing. 
 
 When the material would produce a generic text, it explains what is missing and offers relevant options: add real details, use a shorter form, or set the topic aside. The author chooses the tone. A version that remains limited is presented as a draft to enrich. It never saves, analyzes through a paid service, schedules, or publishes.
 
+### Write a sales post
+
+Post Writer decides the post type first. A sales or opportunity post (opportunities objective, an offer in the brief, or an explicit request) goes to [linkedin-post-writer-sales](../skills/linkedin-post-writer-sales/README.md) with the material and every choice already made. That skill builds the post in 5 beats: a real human story in tension the reader recognizes (the author, or a real client or peer who agreed, never an invented person), why it is told and what it cost, the turn shown as a before and after, true proof, then the offer with its price and link. It proposes 2 or 3 stories, then 2 or 3 forms, then 3 versions in different voices, and lists the facts to confirm. It never invents a result, a price or a link.
+
+```text
+Use linkedin-post-writer. Write a sales post for my offer [name, price, link].
+My story: [the hard moment, what it cost, what changed, results with their source].
+```
+
 ## Analyze a post
 
 `linkedin-post-analyzer` requires the BarakaSocial MCP. Without the required tools or access, it explains what is missing and stops instead of inventing an official score. Download the [linkedin-post-analyzer preview.19 ZIP](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.19/linkedin-post-analyzer.zip) to try it.
