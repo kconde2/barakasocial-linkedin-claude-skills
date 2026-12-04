@@ -85,9 +85,9 @@ Ask which **type** of image the user wants, unless already given. If the user al
 
 Recommend one type first, with its reason in one line: the post's mechanism (two numbers or a visible-versus-hidden gap suggests an infographic, a recognizable reaction suggests a meme, an absurd scene suggests a generated image) and the author's playbook lines when available (quote the Confirmed or Dropped line that applies). If the playbook says `Mode: proven only`, recommend only types matching its Confirmed lines and say when a type matches a Dropped line. The user still chooses freely: show every type in the question.
 
-When the type is Meme, also ask the meme source in the same question: **blank template** (Imgflip, captioned from scratch), **ready-made meme** (ProgrammerHumor, already captioned for developers, adapted), or **both**. The simplest way is to offer the meme type as separate choices ("Meme · blank template", "Meme · ready-made (ProgrammerHumor)", "Meme · both"). Never pick the source silently; pass the answer to linkedin-image-meme so it does not ask again.
+When the type is Meme, also ask the meme source in the same question: **blank template** (Imgflip, captioned from scratch), **ready-made meme** (ProgrammerHumor, already captioned for developers, adapted), or **both**. Ask it as its own question block (marked "if Meme"), not merged into the type options. Never pick the source silently; pass the answer to linkedin-image-meme so it does not ask again.
 
-Then ask how many proposals: 3 by default, or any number the user wants (10, 20…). Ask type, meme source and count in one question when the tool allows it, and never again once answered.
+Then ask how many proposals: 3 by default, or any number the user wants (10, 20…). Ask type, meme source and count in the same call to the native tool, as three separate question blocks (see "Several decisions at once" in [the shared process](references/process.md)), never as combined options, and never again once answered.
 
 ### Route to the specialist
 

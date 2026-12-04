@@ -53,6 +53,7 @@ At the end of each run, including after a targeted fix:
 3. When the user picks a step, load the matching skill (sibling path `../<skill>/SKILL.md` first, otherwise the host's skill catalogue) and follow it, passing the post, the choices already made (story, form, voice, hook, image type, layout) and the image, so it does not ask again. Loading instructions does not require a subagent.
 4. If that skill is not installed, say so plainly and offer to install it or pick another step. Never claim to have run a skill you did not load.
 5. When a skill was routed here by another one (for example linkedin-image-meme from linkedin-image-finder), hand the result back to the caller instead of asking: the caller asks the next-step question.
+6. **Several decisions at once.** When a step needs several independent decisions (for example image type, meme source and number of proposals), ask them in one call to the native tool with **one question block per decision**, each with its own options (`AskUserQuestion` accepts several questions; `request_user_input` too when permitted). Never merge independent decisions into combined options such as "Meme · both sources, 3 proposals": the user must be able to choose each one freely. A decision that depends on another (the meme source only matters if the type is Meme) still gets its own block, marked as applying only to that case. Without a native tool, ask the blocks as numbered sub-questions in one chat message.
 
 ## Save to BarakaSocial
 
