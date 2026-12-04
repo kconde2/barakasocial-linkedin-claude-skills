@@ -2,7 +2,7 @@
 name: linkedin-image-meme
 description: Find memes for a LinkedIn post, either blank templates on Imgflip or ready-made captioned memes on ProgrammerHumor to adapt, show small previews with proposed text, then edit the selected one with available tools. Three proposals by default or the requested count. Use directly or through linkedin-image-finder, which routes the Meme image type here. Formerly linkedin-meme-finder.
 metadata:
-  version: "0.1.0-preview.18"
+  version: "0.1.0-preview.19"
   author: BarakaSocial
 ---
 
@@ -12,7 +12,7 @@ This skill was named linkedin-meme-finder up to preview.16. It is the Meme speci
 
 Use the post and constraints supplied by the user or orchestrator. If no usable post is available, ask for the text. Reading posts through a connector requires a corresponding request or authorization. Do not ask again for supplied information. Respond and propose captions in the user's language unless they request another language.
 
-When invoked directly, ask for the source (blank template, ready-made meme or both) and the number of proposals before searching: three by default or any positive integer (10, 20…). Reuse a count already supplied by the user or orchestrator. Use a native question tool when available, otherwise chat.
+Always know the source before searching: blank template (Imgflip), ready-made meme (ProgrammerHumor) or both. Reuse the source passed by linkedin-image-finder or named by the user; if none was given, including when routed here, ask for it. Never pick the source silently. When invoked directly, ask for the source and the number of proposals in one question before searching: three by default or any positive integer (10, 20…). Reuse a count already supplied by the user or orchestrator. Use a native question tool when available, otherwise chat.
 
 ## Search for the situation
 

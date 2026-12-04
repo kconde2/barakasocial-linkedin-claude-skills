@@ -10,7 +10,7 @@ import image_skill_updates as updates
 from package_skill import package_skill
 import skill_updates as legacy
 
-VERSIONS={'linkedin-image-finder':'0.1.0-preview.18','linkedin-image-meme':'0.1.0-preview.18','linkedin-image-infographic':'0.1.0-preview.18'}
+VERSIONS={'linkedin-image-finder':'0.1.0-preview.19','linkedin-image-meme':'0.1.0-preview.19','linkedin-image-infographic':'0.1.0-preview.18'}
 FILES={
     'linkedin-image-finder':{'SKILL.md','references/updates.md','references/styles.md','references/playbook.md','references/panels.md','scripts/skill_updates.py'},
     'linkedin-image-meme':{'SKILL.md','references/panels.md'},
