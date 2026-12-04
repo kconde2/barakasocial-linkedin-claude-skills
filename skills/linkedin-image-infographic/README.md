@@ -23,7 +23,7 @@ compare its origin and contents before replacing it.
 Preserve my personal preferences and MCP configuration.
 ```
 
-**In Claude with ZIP import:** download the [preview.18 ZIP](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.18/linkedin-image-infographic.zip) and upload the complete archive through skill management. This preview has no automatic update check: update it manually.
+**In Claude with ZIP import:** download the [preview.19 ZIP](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.19/linkedin-image-infographic.zip) and upload the complete archive through skill management. This preview has no automatic update check: update it manually.
 
 Works alone or through [Image Finder](../linkedin-image-finder/README.md), which decides whether your post needs an image and which type. Install both to get the full flow.
 

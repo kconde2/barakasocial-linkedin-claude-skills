@@ -23,8 +23,9 @@ class CatalogTests(unittest.TestCase):
             package_skill(name, self.archives / (name + ".zip"))
         self.previous = json.loads((ROOT / "updates.json").read_text())
         # Exercise an upgrade even after the candidate has become the published version.
-        for item in self.previous["skills"].values():
-            item["releases"].pop("0.1.0-preview.14", None)
+        for name, item in self.previous["skills"].items():
+            current = re.search(r'^  version: "([^"]+)"$', (ROOT / "skills" / name / "SKILL.md").read_text(), re.M)[1]
+            item["releases"].pop(current, None)
             item["latest"] = max(item["releases"], key=lambda v: int(v.rsplit(".", 1)[1]))
 
     def test_candidate_keeps_published_history_and_matches_all_packages(self):

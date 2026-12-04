@@ -16,7 +16,7 @@ If linkedin-meme-finder is installed, delete that old folder after installing li
 Compare existing installations before replacing them. Preserve personal preferences.
 ```
 
-[ZIP preview.18](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.18/linkedin-image-finder.zip)
+[ZIP preview.19](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.19/linkedin-image-finder.zip)
 
 Image Finder routes each image type to its specialist: [Image Meme](../linkedin-image-meme/README.md) for memes (formerly Meme Finder: delete the old `linkedin-meme-finder` folder after installing it) and [Image Infographic](../linkedin-image-infographic/README.md) for infographics. [Performance Review](../linkedin-performance-review/README.md) builds the private playbook this skill reads.
 

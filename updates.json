@@ -2,7 +2,7 @@
   "schema_version": 1,
   "skills": {
     "linkedin-topic-finder": {
-      "latest": "0.1.0-preview.14",
+      "latest": "0.1.0-preview.19",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-topic-finder.zip",
@@ -35,11 +35,24 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Contrôle partagé des mises à jour toutes les 48 heures. Installation après accord avec vérification et sauvegarde."
+        },
+        "0.1.0-preview.19": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.19/linkedin-topic-finder.zip",
+          "sha256": "55bd43f103732bebe7b95cef20a373105bb278dd5d73f317ed621f12ffc35e88",
+          "files": {
+            "SKILL.md": "d3914587e8aa4d5c83a5f768398e72d6dec275d1d51165673912e4c31b88568d",
+            "references/personalization.md": "cf0a33095b017a0eef18ee0939ed7be83ce3a64cac0fc1c336ad0efbea3277e6",
+            "references/process.md": "3326a9b70a80b79401af30c96668427d99388e791749cf30d1dd1437e034afc8",
+            "references/profile-schema.md": "219686ff84ca6967b802ca50b1ecf22925fb8960d2448db5b29c67336a80606b",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Connaît tout le processus BarakaSocial et propose l'étape suivante à la fin, avec l'outil de question natif du client (un bloc par décision)."
         }
       }
     },
     "linkedin-hook-generator": {
-      "latest": "0.1.0-preview.17",
+      "latest": "0.1.0-preview.19",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-hook-generator.zip",
@@ -74,11 +87,24 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Choix avec l'outil de question natif."
+        },
+        "0.1.0-preview.19": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.19/linkedin-hook-generator.zip",
+          "sha256": "d121fc75794246f52a4e81a2c90aacc74c01e951620e72bdb4713c191edfcde0",
+          "files": {
+            "SKILL.md": "7a8027636b4acbeee67cf7521ddbb4fef37b812e019b747153bb6c91fb5b6850",
+            "references/personalization.md": "cf0a33095b017a0eef18ee0939ed7be83ce3a64cac0fc1c336ad0efbea3277e6",
+            "references/process.md": "3326a9b70a80b79401af30c96668427d99388e791749cf30d1dd1437e034afc8",
+            "references/profile-schema.md": "219686ff84ca6967b802ca50b1ecf22925fb8960d2448db5b29c67336a80606b",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Connaît tout le processus BarakaSocial et propose l'étape suivante à la fin, avec l'outil de question natif du client (un bloc par décision)."
         }
       }
     },
     "linkedin-post-writer": {
-      "latest": "0.1.0-preview.17",
+      "latest": "0.1.0-preview.19",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-post-writer.zip",
@@ -115,11 +141,26 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Choix de l'histoire et de la forme, voix et postures, matière sourcée quand la scène n'est pas confirmée. Signale l'absence de phrase à emporter."
+        },
+        "0.1.0-preview.19": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.19/linkedin-post-writer.zip",
+          "sha256": "2700c0dcfd09ea29ebb7f4ae33f57c123dceaa9b5b1f05fbdb63bac3a7d2af0c",
+          "files": {
+            "SKILL.md": "6110e8f8c434af067e405f5ca49410c58bbe0194349524e5c6b3824482da3e18",
+            "references/forms.md": "4cc50c3d4723d3ec2e1606f43a03b02f2b3c60d89a78411f43211fde52a4aae5",
+            "references/personalization.md": "cf0a33095b017a0eef18ee0939ed7be83ce3a64cac0fc1c336ad0efbea3277e6",
+            "references/process.md": "3326a9b70a80b79401af30c96668427d99388e791749cf30d1dd1437e034afc8",
+            "references/profile-schema.md": "219686ff84ca6967b802ca50b1ecf22925fb8960d2448db5b29c67336a80606b",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "references/voices.md": "2ae6dfd70b9f7c24887ffe8567a4cac5bc8bc3207622895c6d11b6bf9aefa039",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Nouvelle entrée « post déjà écrit » : verdict en tableau (faits vrais, qui parle, chute, phrase à emporter) puis étapes suivantes. Connaît tout le processus BarakaSocial et propose l'étape suivante à la fin, avec l'outil de question natif du client (un bloc par décision)."
         }
       }
     },
     "linkedin-post-analyzer": {
-      "latest": "0.1.0-preview.14",
+      "latest": "0.1.0-preview.19",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-post-analyzer.zip",
@@ -152,11 +193,24 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Contrôle partagé des mises à jour toutes les 48 heures. Installation après accord avec vérification et sauvegarde."
+        },
+        "0.1.0-preview.19": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.19/linkedin-post-analyzer.zip",
+          "sha256": "f01c8d369dd511344b8026a1aae671dc77fb34f60dbb88f9eb1caac4f7a0d8ba",
+          "files": {
+            "SKILL.md": "cfb25720064132686f48ec6edd420e0fe67361504c430014a0e650c217fd59ef",
+            "references/personalization.md": "cf0a33095b017a0eef18ee0939ed7be83ce3a64cac0fc1c336ad0efbea3277e6",
+            "references/process.md": "3326a9b70a80b79401af30c96668427d99388e791749cf30d1dd1437e034afc8",
+            "references/profile-schema.md": "219686ff84ca6967b802ca50b1ecf22925fb8960d2448db5b29c67336a80606b",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Peut proposer d'enregistrer le post en brouillon après accord. Connaît tout le processus BarakaSocial et propose l'étape suivante à la fin, avec l'outil de question natif du client (un bloc par décision)."
         }
       }
     },
     "linkedin-profile-optimizer": {
-      "latest": "0.1.0-preview.14",
+      "latest": "0.1.0-preview.19",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-profile-optimizer.zip",
@@ -179,6 +233,19 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Contrôle partagé des mises à jour toutes les 48 heures. Installation après accord avec vérification et sauvegarde."
+        },
+        "0.1.0-preview.19": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.19/linkedin-profile-optimizer.zip",
+          "sha256": "69940c4d0eb6bafc527d52b3eaa900ef9640a5f6dc735e4a6900a5f422e61af8",
+          "files": {
+            "SKILL.md": "62c105850f347c38f26b01ad07bbd4f6e68bedaaa3a5b295efccd036719c1a0e",
+            "references/personalization.md": "cf0a33095b017a0eef18ee0939ed7be83ce3a64cac0fc1c336ad0efbea3277e6",
+            "references/process.md": "3326a9b70a80b79401af30c96668427d99388e791749cf30d1dd1437e034afc8",
+            "references/profile-schema.md": "219686ff84ca6967b802ca50b1ecf22925fb8960d2448db5b29c67336a80606b",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Connaît tout le processus BarakaSocial et propose l'étape suivante à la fin, avec l'outil de question natif du client (un bloc par décision)."
         }
       }
     }

@@ -47,9 +47,23 @@
             "scripts/skill_updates.py": "d994f9b92a752db860b2bc9f510592bfa43aeb8c004d3b50dd2f66c571590c7a"
           },
           "notes": "Découpage automatique en cases selon les temps du post, chute dans la dernière case, propositions toujours en tableau avec miniature ou maquette."
+        },
+        "0.1.0-preview.19": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.19/linkedin-image-finder.zip",
+          "sha256": "bf7709253bc06cbb6682f4bcf84dc60fa7f29a028840c9c42d9b1fb72436f727",
+          "files": {
+            "SKILL.md": "8be13d2f5d4d4231bfd450ca798de2a8278635783b5d2e0b9456fa81d4d178ec",
+            "references/panels.md": "27747a73340844dfcb71e7cc751ef27e0b4e1004d0c1ec915415749612eefcab",
+            "references/playbook.md": "7f1015259f7319cef02a5b597d05c8285a7e4cedb741e8b83225ba4d19f3e967",
+            "references/process.md": "3326a9b70a80b79401af30c96668427d99388e791749cf30d1dd1437e034afc8",
+            "references/styles.md": "3872dd75eaa308861720c56573f940ad5abd449504582850f11ab05f9c6e51b8",
+            "references/updates.md": "df555becdba45ad2e71da48e24bab495d11a8f9c5cdeed35ae64ce3fc00dd15d",
+            "scripts/skill_updates.py": "d994f9b92a752db860b2bc9f510592bfa43aeb8c004d3b50dd2f66c571590c7a"
+          },
+          "notes": "Demande la source du mème (Imgflip, ProgrammerHumor ou les deux), propose d'enregistrer le post et l'image en brouillon BarakaSocial à la fin. Connaît tout le processus BarakaSocial et propose l'étape suivante à la fin, avec l'outil de question natif du client (un bloc par décision)."
         }
       },
-      "latest": "0.1.0-preview.18"
+      "latest": "0.1.0-preview.19"
     },
     "linkedin-meme-finder": {
       "releases": {
