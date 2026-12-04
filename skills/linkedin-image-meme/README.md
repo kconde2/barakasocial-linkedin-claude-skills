@@ -18,7 +18,7 @@ If linkedin-meme-finder is installed, delete that old folder after installing th
 Compare existing installations before replacing them. Preserve personal preferences.
 ```
 
-[ZIP preview.17](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.17/linkedin-image-meme.zip). This preview has no automatic update check: update it manually. Older ZIPs under the former name: [Meme Finder preview.16](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.16/linkedin-meme-finder.zip).
+[ZIP preview.18](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.18/linkedin-image-meme.zip). This preview has no automatic update check: update it manually. Older ZIPs under the former name: [Meme Finder preview.16](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.16/linkedin-meme-finder.zip).
 
 [Image Finder](../linkedin-image-finder/README.md) decides whether your post needs an image and which type, then hands memes over to this skill.
 

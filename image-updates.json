@@ -34,9 +34,22 @@
             "scripts/skill_updates.py": "d994f9b92a752db860b2bc9f510592bfa43aeb8c004d3b50dd2f66c571590c7a"
           },
           "notes": "Choix du type d'image (mème, infographie, image générée) puis routage vers le spécialiste. Meme Finder s'appelle désormais Image Meme : installez son ZIP depuis la release preview.17."
+        },
+        "0.1.0-preview.18": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.18/linkedin-image-finder.zip",
+          "sha256": "628991ac7d7867721bca69e26236f4d3a36affd577502fec8e400b86e481d2f2",
+          "files": {
+            "SKILL.md": "4ac2acc44817b2464cf5c497ce0b2995fd0d73541126dfa101147a36afc0e3d7",
+            "references/panels.md": "27747a73340844dfcb71e7cc751ef27e0b4e1004d0c1ec915415749612eefcab",
+            "references/playbook.md": "7f1015259f7319cef02a5b597d05c8285a7e4cedb741e8b83225ba4d19f3e967",
+            "references/styles.md": "3872dd75eaa308861720c56573f940ad5abd449504582850f11ab05f9c6e51b8",
+            "references/updates.md": "df555becdba45ad2e71da48e24bab495d11a8f9c5cdeed35ae64ce3fc00dd15d",
+            "scripts/skill_updates.py": "d994f9b92a752db860b2bc9f510592bfa43aeb8c004d3b50dd2f66c571590c7a"
+          },
+          "notes": "Découpage automatique en cases selon les temps du post, chute dans la dernière case, propositions toujours en tableau avec miniature ou maquette."
         }
       },
-      "latest": "0.1.0-preview.17"
+      "latest": "0.1.0-preview.18"
     },
     "linkedin-meme-finder": {
       "releases": {
