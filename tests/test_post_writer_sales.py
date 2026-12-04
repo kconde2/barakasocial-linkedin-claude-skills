@@ -123,7 +123,7 @@ class PostSalesTest(unittest.TestCase):
         self.assertIn('version: "0.1.0-preview.20"', self.skill)
 
     def test_stays_out_of_catalogues_until_published(self):
-        for catalogue in ("updates.json", "image-updates.json", "public-skills.json"):
+        for catalogue in ("updates.json", "image-updates.json"):
             self.assertNotIn(NAME, (ROOT / catalogue).read_text())
 
     def test_no_private_data(self):

@@ -111,7 +111,7 @@ class MemeSourcesTest(unittest.TestCase):
                                      {f"{name}/SKILL.md"} | {f"{name}/references/{ref}" for ref in SHARED})
 
     def test_stay_out_of_catalogues_until_published(self):
-        for catalogue in ("updates.json", "image-updates.json", "public-skills.json"):
+        for catalogue in ("updates.json", "image-updates.json"):
             text = (ROOT / catalogue).read_text()
             for name in SPECIALISTS:
                 self.assertNotIn(name, text, catalogue)

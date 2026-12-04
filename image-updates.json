@@ -61,9 +61,23 @@
             "scripts/skill_updates.py": "d994f9b92a752db860b2bc9f510592bfa43aeb8c004d3b50dd2f66c571590c7a"
           },
           "notes": "Demande la source du mème (Imgflip, ProgrammerHumor ou les deux), propose d'enregistrer le post et l'image en brouillon BarakaSocial à la fin. Connaît tout le processus BarakaSocial et propose l'étape suivante à la fin, avec l'outil de question natif du client (un bloc par décision)."
+        },
+        "0.1.0-preview.20": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.20/linkedin-image-finder.zip",
+          "sha256": "d52aad45b5f32a05f0415d5d3efae62028819f93e3af80a7b52cf2595e82aba4",
+          "files": {
+            "SKILL.md": "18148bcd1262d9dd09b7db5d6c90f73f67ba08976751882098d9ed6c8f327e2e",
+            "references/panels.md": "27747a73340844dfcb71e7cc751ef27e0b4e1004d0c1ec915415749612eefcab",
+            "references/playbook.md": "7f1015259f7319cef02a5b597d05c8285a7e4cedb741e8b83225ba4d19f3e967",
+            "references/process.md": "3ab79a8f219d308b239b7ccf2791eb03e84968e24c997d67c5366e00b5d80450",
+            "references/styles.md": "3872dd75eaa308861720c56573f940ad5abd449504582850f11ab05f9c6e51b8",
+            "references/updates.md": "df555becdba45ad2e71da48e24bab495d11a8f9c5cdeed35ae64ce3fc00dd15d",
+            "scripts/skill_updates.py": "d994f9b92a752db860b2bc9f510592bfa43aeb8c004d3b50dd2f66c571590c7a"
+          },
+          "notes": "Carte du processus à jour : l'onboarding du profil (qui je suis, ma cible, mes preuves, mon offre) devient l'étape 0, jamais obligatoire. Sources du mème en choix multiple (ProgrammerHumor en premier, Imgflip), nombre de propositions par source. Tableau des propositions affiché dans le chat : regarde, dis go, puis choisis."
         }
       },
-      "latest": "0.1.0-preview.19"
+      "latest": "0.1.0-preview.20"
     },
     "linkedin-meme-finder": {
       "releases": {

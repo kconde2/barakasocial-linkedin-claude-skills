@@ -2,7 +2,7 @@
   "schema_version": 1,
   "skills": {
     "linkedin-topic-finder": {
-      "latest": "0.1.0-preview.19",
+      "latest": "0.1.0-preview.20",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-topic-finder.zip",
@@ -48,11 +48,24 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Connaît tout le processus BarakaSocial et propose l'étape suivante à la fin, avec l'outil de question natif du client (un bloc par décision)."
+        },
+        "0.1.0-preview.20": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.20/linkedin-topic-finder.zip",
+          "sha256": "2f4f9d4d7686890cb9af7bff96dafffcecebfcf81a14b5a455507f8f252f80b3",
+          "files": {
+            "SKILL.md": "6d04a478f3c1cfb99ed704b5ee948a6d1d4415375726e67c075bb4bacd541186",
+            "references/personalization.md": "a7c988a27d8c900030f285594c817d665e0e7f1eacfa042c50cdb46983b30859",
+            "references/process.md": "3ab79a8f219d308b239b7ccf2791eb03e84968e24c997d67c5366e00b5d80450",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Un sujet « opportunités » part de la situation du lecteur et s'écrit avec le nouveau skill Post Writer Sales (post de vente en 5 temps). Connaît l'onboarding au fil de l'eau : quand une section du profil manque (qui je suis, ma cible, mes preuves, mon offre), propose de la remplir dans la conversation en 3 questions puis reprend la tâche là où elle s'était arrêtée. Sinon il continue sans et dit ce qui sera plus faible."
         }
       }
     },
     "linkedin-hook-generator": {
-      "latest": "0.1.0-preview.19",
+      "latest": "0.1.0-preview.20",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-hook-generator.zip",
@@ -100,11 +113,24 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Connaît tout le processus BarakaSocial et propose l'étape suivante à la fin, avec l'outil de question natif du client (un bloc par décision)."
+        },
+        "0.1.0-preview.20": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.20/linkedin-hook-generator.zip",
+          "sha256": "68b98af264bbf0fea7b09d4ab38ea8024b69de6c50f8c0946ea318de16e246d2",
+          "files": {
+            "SKILL.md": "3358279cfeabd86ccdac527c4b06c6e29cac1094bb80c41b9c8f3e8a7aaaf473",
+            "references/personalization.md": "a7c988a27d8c900030f285594c817d665e0e7f1eacfa042c50cdb46983b30859",
+            "references/process.md": "3ab79a8f219d308b239b7ccf2791eb03e84968e24c997d67c5366e00b5d80450",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Connaît l'onboarding au fil de l'eau : quand une section du profil manque (qui je suis, ma cible, mes preuves, mon offre), propose de la remplir dans la conversation en 3 questions puis reprend la tâche là où elle s'était arrêtée. Sinon il continue sans et dit ce qui sera plus faible."
         }
       }
     },
     "linkedin-post-writer": {
-      "latest": "0.1.0-preview.19",
+      "latest": "0.1.0-preview.20",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-post-writer.zip",
@@ -156,11 +182,26 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Nouvelle entrée « post déjà écrit » : verdict en tableau (faits vrais, qui parle, chute, phrase à emporter) puis étapes suivantes. Connaît tout le processus BarakaSocial et propose l'étape suivante à la fin, avec l'outil de question natif du client (un bloc par décision)."
+        },
+        "0.1.0-preview.20": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.20/linkedin-post-writer.zip",
+          "sha256": "9a4eb310cf2d8c3615300cf0be7b2eea6a28c6f4bf4c226e1c05d90d8df2da55",
+          "files": {
+            "SKILL.md": "babdbc8cd36b4fedffcadf772db2f8d88ee78af3e2a948fa5657df9ec852f415",
+            "references/forms.md": "4cc50c3d4723d3ec2e1606f43a03b02f2b3c60d89a78411f43211fde52a4aae5",
+            "references/personalization.md": "a7c988a27d8c900030f285594c817d665e0e7f1eacfa042c50cdb46983b30859",
+            "references/process.md": "3ab79a8f219d308b239b7ccf2791eb03e84968e24c997d67c5366e00b5d80450",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "references/voices.md": "2ae6dfd70b9f7c24887ffe8567a4cac5bc8bc3207622895c6d11b6bf9aefa039",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Devient aiguilleur : un post de vente ou d'opportunité est confié au nouveau skill Post Writer Sales (histoire humaine vraie en tension, pourquoi, transformation, preuve, offre avec prix et lien), à installer à part. Post Writer Sales part d'une fiche d'offre, choisit un angle et un type de post de vente puis propose d'enregistrer les versions et de chercher une image. Connaît l'onboarding au fil de l'eau : quand une section du profil manque (qui je suis, ma cible, mes preuves, mon offre), propose de la remplir dans la conversation en 3 questions puis reprend la tâche là où elle s'était arrêtée. Sinon il continue sans et dit ce qui sera plus faible."
         }
       }
     },
     "linkedin-post-analyzer": {
-      "latest": "0.1.0-preview.19",
+      "latest": "0.1.0-preview.20",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-post-analyzer.zip",
@@ -206,11 +247,24 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Peut proposer d'enregistrer le post en brouillon après accord. Connaît tout le processus BarakaSocial et propose l'étape suivante à la fin, avec l'outil de question natif du client (un bloc par décision)."
+        },
+        "0.1.0-preview.20": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.20/linkedin-post-analyzer.zip",
+          "sha256": "b047d38e71135359d4435ef7b2ad0abe2d91de40f38ae4d9dc855a1b27accac3",
+          "files": {
+            "SKILL.md": "856d94164d2bbba8d4caa1c66111a78c2a108df7a20e1a4c10cc3fc6cf3676b3",
+            "references/personalization.md": "a7c988a27d8c900030f285594c817d665e0e7f1eacfa042c50cdb46983b30859",
+            "references/process.md": "3ab79a8f219d308b239b7ccf2791eb03e84968e24c997d67c5366e00b5d80450",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Connaît l'onboarding au fil de l'eau : quand une section du profil manque (qui je suis, ma cible, mes preuves, mon offre), propose de la remplir dans la conversation en 3 questions puis reprend la tâche là où elle s'était arrêtée. Sinon il continue sans et dit ce qui sera plus faible."
         }
       }
     },
     "linkedin-profile-optimizer": {
-      "latest": "0.1.0-preview.19",
+      "latest": "0.1.0-preview.20",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-profile-optimizer.zip",
@@ -246,6 +300,19 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Connaît tout le processus BarakaSocial et propose l'étape suivante à la fin, avec l'outil de question natif du client (un bloc par décision)."
+        },
+        "0.1.0-preview.20": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.20/linkedin-profile-optimizer.zip",
+          "sha256": "cd16a0de9aaf87e275b1f99075240c21de39bc9e602bb683785c96f2d97b82cc",
+          "files": {
+            "SKILL.md": "a007ceed4e9f883b4e764571ee4f8f1090fdb6ba773aa9128e28ec3cdda9ec15",
+            "references/personalization.md": "a7c988a27d8c900030f285594c817d665e0e7f1eacfa042c50cdb46983b30859",
+            "references/process.md": "3ab79a8f219d308b239b7ccf2791eb03e84968e24c997d67c5366e00b5d80450",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Connaît l'onboarding au fil de l'eau : quand une section du profil manque (qui je suis, ma cible, mes preuves, mon offre), propose de la remplir dans la conversation en 3 questions puis reprend la tâche là où elle s'était arrêtée. Sinon il continue sans et dit ce qui sera plus faible."
         }
       }
     }
