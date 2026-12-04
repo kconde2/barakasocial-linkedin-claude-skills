@@ -15,6 +15,7 @@
 - Several independent decisions (for example image type, meme source, number of proposals) go in one call with one question block per decision, each with its own options. Never merge decisions into combined options. A dependent decision gets its own block marked with its condition ("if Meme").
 - Visual options (memes, generated images, infographics) are shown as a table in the chat before asking, one row per option with its own thumbnail or mock-up, the exact text of each panel and the panel that carries the punchline. A separate browser page is only a fallback for clients that cannot show images.
 - The recommended option comes first with its reason in one line. Silence, a preselected option or an asynchronous tool returning is never the user's choice.
+- A skill that needs a missing section of the shared profile (`references/profile-schema.md`) offers to fill that section only, in the same chat, with linkedin-onboarding in its just-in-time mode (3 questions at most, pre-filled answers marked inferred, written after explicit agreement), then resumes its task where it stopped; or it continues without and says what will be weaker. The full onboarding is never a prerequisite. Edit `profile-schema.md` once and copy it to every skill that ships it.
 - When adding or changing a skill, update `references/process.md` (its row in the next-steps table), the process diagrams in `docs/processus/` (then rebuild the atlas with `scripts/build_process_atlas.py`) and both READMEs.
 
 ## Distribution

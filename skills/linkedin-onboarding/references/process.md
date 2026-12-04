@@ -1,0 +1,93 @@
+# The BarakaSocial process
+
+Shared by every `linkedin-*` skill (identical copy in each). It tells each skill where it sits in the author's publishing process and what can come next. The user stays in charge: the process proposes, the user picks.
+
+## Map
+
+```text
+Onboarding (step 0: profile by sections, resumable, any time)
+   │
+   v
+Topic ──> Write ──> Verdict ──> Image ──> Save to BarakaSocial ──> Published by the author ──> Review
+           ^          │ weak                                                                      │
+           └──────────┘                                                                           │
+           ^                                                                                      │
+           └───────────── playbooks updated by the review (writing and visual) ───────────────────┘
+
+Profile (separate track, any time)
+```
+
+| Stage | Skills | Result |
+| --- | --- | --- |
+| Onboarding (step 0) | linkedin-onboarding | Profile sections filled and validated by the author (who I am, target, proof, offer, references), resumable |
+| Topic | linkedin-topic-finder | A chosen topic and angle with its brief |
+| Write | linkedin-post-writer, linkedin-hook-generator, linkedin-takeaway-line (optional) | A finished post |
+| Verdict | linkedin-post-analyzer (official score), or the quick verdict of linkedin-post-writer or step 0 of linkedin-image-finder | Ready, or one targeted fix |
+| Image | linkedin-image-finder, then linkedin-image-meme, linkedin-image-infographic or a generated image | A checked image, or a reasoned "no image" |
+| Save to BarakaSocial | Any skill, through the BarakaSocial connector (see below) | A draft with its image, no date |
+| Publication | The author, outside these skills | A published post |
+| Review | linkedin-performance-review | Approved playbook updates that feed Write and Image |
+| Profile | linkedin-profile-optimizer | Headline, About, banner to apply by hand |
+
+A post already written enters at Verdict (linkedin-post-writer's "finished post supplied" entry, or linkedin-post-analyzer).
+
+## Next steps per skill
+
+| Skill | Usually comes from | Possible next steps (recommended first, adapt to the result) |
+| --- | --- | --- |
+| linkedin-onboarding | First use, or a skill that found a needed profile section missing (just in time) | Just in time: no question, resume the calling skill's task where it stopped. Full mode: another missing section (the one the author's objective needs first); find a topic (linkedin-topic-finder); write a post (linkedin-post-writer); stop |
+| linkedin-topic-finder | Nothing, a theme, notes, a review | Write the chosen topic (linkedin-post-writer); more topics; stop |
+| linkedin-post-writer | A topic, notes, a weak post, a verdict | Post ready: image (linkedin-image-finder), takeaway line (linkedin-takeaway-line) when flagged, official analysis (linkedin-post-analyzer), save as draft. Post weak: targeted fix or full rework, then verdict |
+| linkedin-hook-generator | A post, notes or a topic | Develop the chosen hook into a post (linkedin-post-writer); verdict on the post (linkedin-post-analyzer); stop |
+| linkedin-takeaway-line | A finished post | Image, possibly carrying the line (linkedin-image-finder); official analysis (linkedin-post-analyzer); save as draft |
+| linkedin-post-analyzer | A finished post or draft | Ready: image (linkedin-image-finder), save as draft. To strengthen: targeted fix or rework (linkedin-post-writer), takeaway line (linkedin-takeaway-line) |
+| linkedin-image-finder | A ready post | Image checked: save post and image as draft (recommended); other image; stop. No image: save the post as draft; stop. Weak post: back to linkedin-post-writer |
+| linkedin-image-meme | linkedin-image-finder or a direct request | Routed: return the image to linkedin-image-finder. Direct: save post and image as draft (recommended); another image type (linkedin-image-finder); stop |
+| linkedin-image-infographic | linkedin-image-finder or a direct request | Same as linkedin-image-meme |
+| linkedin-performance-review | Published posts with stats of 7 days or more | Find the next topic with the updated playbooks (linkedin-topic-finder); write a post (linkedin-post-writer); rework a weak post as a new draft; stop |
+| linkedin-profile-optimizer | A profile, a goal | Write a post that supports the new positioning (linkedin-topic-finder or linkedin-post-writer); stop |
+
+Offer only the steps that make sense for this result: do not offer an image for a post judged weak, nor a takeaway line the verdict found useless.
+
+## Missing profile section (just in time)
+
+The shared profile (`references/profile-schema.md` where the skill ships it) is filled by sections: who I am, target, proof, offer, references. Each objective needs some of them (discovery: who I am; trust: + target; expertise: + proof; opportunities: + offer). The full onboarding is possible at any time but is never a prerequisite: sections get filled as the work needs them.
+
+When the current work needs a section that is missing or partial:
+
+1. Say so in one line and explain what it would change in this result. Offer two choices in one question: fill that section now, here (recommended), or continue without it.
+2. Fill now: stay in this chat and in this task. Load linkedin-onboarding (sibling path `../linkedin-onboarding/SKILL.md` first) in its just-in-time mode for that section only: 3 questions at most, pre-filled when possible and marked inferred with their source, the author validates, then the section is written to the profile with the author's explicit agreement. Without file access, keep the answers in the conversation.
+3. Then resume the interrupted task exactly where it stopped, with the new information, without asking again what was already decided (topic, post, choices). Do not end the run on the onboarding.
+4. Continue without: go on with the task and say in one line what will be weaker (for example "no verified proof: the post will avoid figures").
+5. Never block the work, never run the whole onboarding unasked, never fill the gap with invented facts. Offer it once per conversation and section; a refusal stands. If linkedin-onboarding is not installed, ask the same 3 questions directly, following the schema.
+
+## End of every run
+
+At the end of each run, including after a targeted fix:
+
+1. Propose the 2 to 4 relevant next steps from the table above in ONE question, with the native question tool actually available and permitted (`AskUserQuestion` in Claude Code; `request_user_input_async` or `request_user_input` in Codex when permitted; `clarify` in Hermes; another client's exposed choice tool), otherwise one short numbered question in chat. Put the recommended step first, add "stop here", and allow a free-text answer when the tool supports it.
+2. Never start a next step without the user's choice. Silence, a preselected option or an asynchronous tool returning is not a choice.
+3. When the user picks a step, load the matching skill (sibling path `../<skill>/SKILL.md` first, otherwise the host's skill catalogue) and follow it, passing the post, the choices already made (story, form, voice, hook, image type, layout) and the image, so it does not ask again. Loading instructions does not require a subagent.
+4. If that skill is not installed, say so plainly and offer to install it or pick another step. Never claim to have run a skill you did not load.
+5. When a skill was routed here by another one (for example linkedin-image-meme from linkedin-image-finder), hand the result back to the caller instead of asking: the caller asks the next-step question.
+6. **Several decisions at once.** When a step needs several independent decisions (for example image type, meme source and number of proposals), ask them in one call to the native tool with **one question block per decision**, each with its own options (`AskUserQuestion` accepts several questions; `request_user_input` too when permitted). Never merge independent decisions into combined options such as "Meme · both sources, 3 proposals": the user must be able to choose each one freely. A decision that depends on another (the meme source only matters if the type is Meme) still gets its own block, marked as applying only to that case. Without a native tool, ask the blocks as numbered sub-questions in one chat message.
+
+## Save to BarakaSocial
+
+- Offer "save the post (and its image) as a draft in BarakaSocial" only when a BarakaSocial connector (MCP) is available and authorized in this session. Discover its tools and read their current schemas; do not assume names.
+- Act only on the user's explicit agreement to save this exact text and image. A choice made earlier for another step is not agreement to save.
+- Save as a draft without a date (for example `save_post`). Never schedule, never publish, never change a published post: these skills have no publishing step.
+- To attach a local image, use the upload the connector provides (for example `request_post_image_upload`, upload the file, `get_post_image_upload` to show the preview), ask the user to confirm the preview, then confirm with the tool (for example `confirm_post_image`, mode add when the post has no media; replacing an existing image is the user's explicit choice).
+- Report what was actually saved: draft id or link when returned, image attached or not. If a call fails, say so and do not retry blindly.
+- Without a connector, give the final text in a copyable block and the image file (path or download), and say nothing was saved.
+
+## Native question tools
+
+| Client | Native question tool | Several decisions at once |
+|---|---|---|
+| Claude Code | `AskUserQuestion` | Up to 4 question blocks per call, 2 to 4 options each, plus a free-text "Other" |
+| Codex | `request_user_input_async` when available and permitted, otherwise `request_user_input` (only in modes that allow it, mainly Plan mode) | Several questions in one call |
+| Hermes | `clarify` | Up to 5 question blocks per call, recommended option first, free-text "Other" row added automatically |
+| Other clients | Their exposed native choice tool, if any | Follow its schema |
+
+Use the tool actually exposed in the current session; never assume one from the product name. Without any native tool, ask one short chat message with numbered options (numbered sub-questions for several decisions).

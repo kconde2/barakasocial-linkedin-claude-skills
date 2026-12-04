@@ -5,6 +5,9 @@ Shared by every `linkedin-*` skill (identical copy in each). It tells each skill
 ## Map
 
 ```text
+Onboarding (step 0: profile by sections, resumable, any time)
+   │
+   v
 Topic ──> Write ──> Verdict ──> Image ──> Save to BarakaSocial ──> Published by the author ──> Review
            ^          │ weak                                                                      │
            └──────────┘                                                                           │
@@ -16,6 +19,7 @@ Profile (separate track, any time)
 
 | Stage | Skills | Result |
 | --- | --- | --- |
+| Onboarding (step 0) | linkedin-onboarding | Profile sections filled and validated by the author (who I am, target, proof, offer, references), resumable |
 | Topic | linkedin-topic-finder | A chosen topic and angle with its brief |
 | Write | linkedin-post-writer, linkedin-hook-generator, linkedin-takeaway-line (optional) | A finished post |
 | Verdict | linkedin-post-analyzer (official score), or the quick verdict of linkedin-post-writer or step 0 of linkedin-image-finder | Ready, or one targeted fix |
@@ -31,6 +35,7 @@ A post already written enters at Verdict (linkedin-post-writer's "finished post 
 
 | Skill | Usually comes from | Possible next steps (recommended first, adapt to the result) |
 | --- | --- | --- |
+| linkedin-onboarding | First use, or a skill that found a needed profile section missing (just in time) | Just in time: no question, resume the calling skill's task where it stopped. Full mode: another missing section (the one the author's objective needs first); find a topic (linkedin-topic-finder); write a post (linkedin-post-writer); stop |
 | linkedin-topic-finder | Nothing, a theme, notes, a review | Write the chosen topic (linkedin-post-writer); more topics; stop |
 | linkedin-post-writer | A topic, notes, a weak post, a verdict | Post ready: image (linkedin-image-finder), takeaway line (linkedin-takeaway-line) when flagged, official analysis (linkedin-post-analyzer), save as draft. Post weak: targeted fix or full rework, then verdict |
 | linkedin-hook-generator | A post, notes or a topic | Develop the chosen hook into a post (linkedin-post-writer); verdict on the post (linkedin-post-analyzer); stop |
@@ -43,6 +48,18 @@ A post already written enters at Verdict (linkedin-post-writer's "finished post 
 | linkedin-profile-optimizer | A profile, a goal | Write a post that supports the new positioning (linkedin-topic-finder or linkedin-post-writer); stop |
 
 Offer only the steps that make sense for this result: do not offer an image for a post judged weak, nor a takeaway line the verdict found useless.
+
+## Missing profile section (just in time)
+
+The shared profile (`references/profile-schema.md` where the skill ships it) is filled by sections: who I am, target, proof, offer, references. Each objective needs some of them (discovery: who I am; trust: + target; expertise: + proof; opportunities: + offer). The full onboarding is possible at any time but is never a prerequisite: sections get filled as the work needs them.
+
+When the current work needs a section that is missing or partial:
+
+1. Say so in one line and explain what it would change in this result. Offer two choices in one question: fill that section now, here (recommended), or continue without it.
+2. Fill now: stay in this chat and in this task. Load linkedin-onboarding (sibling path `../linkedin-onboarding/SKILL.md` first) in its just-in-time mode for that section only: 3 questions at most, pre-filled when possible and marked inferred with their source, the author validates, then the section is written to the profile with the author's explicit agreement. Without file access, keep the answers in the conversation.
+3. Then resume the interrupted task exactly where it stopped, with the new information, without asking again what was already decided (topic, post, choices). Do not end the run on the onboarding.
+4. Continue without: go on with the task and say in one line what will be weaker (for example "no verified proof: the post will avoid figures").
+5. Never block the work, never run the whole onboarding unasked, never fill the gap with invented facts. Offer it once per conversation and section; a refusal stands. If linkedin-onboarding is not installed, ask the same 3 questions directly, following the schema.
 
 ## End of every run
 

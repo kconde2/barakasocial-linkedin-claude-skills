@@ -22,7 +22,7 @@ class TakeawayLineTest(unittest.TestCase):
             with zipfile.ZipFile(first) as bundle:
                 self.assertEqual(bundle.namelist(), [f"{NAME}/SKILL.md", f"{NAME}/references/personalization.md", f"{NAME}/references/process.md", f"{NAME}/references/profile-schema.md"])
                 text = bundle.read(f"{NAME}/SKILL.md").decode()
-        self.assertIn('version: "0.1.0-preview.19"', text)
+        self.assertIn('version: "0.1.0-preview.20"', text)
         self.assertIn("~/.config/barakasocial/writing-playbook.md", text)
         self.assertIn("Never rewrite the whole post", text)
         self.assertIn("AskUserQuestion", text)

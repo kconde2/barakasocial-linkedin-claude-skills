@@ -17,10 +17,11 @@ h1 { font-size:1.4rem; margin-top:0; }
 code { font-size:.85em; }
 </style></head>
 <body>
-<nav><b>Processus</b><a href="#01-systeme" data-slug="01-systeme">Le système</a><a href="#02-ecrire-un-post" data-slug="02-ecrire-un-post">Écrire un post</a><a href="#03-trouver-une-image" data-slug="03-trouver-une-image">Trouver une image</a><a href="#04-meme" data-slug="04-meme">Mème</a><a href="#05-bilan" data-slug="05-bilan">Bilan</a><a href="#06-infographie" data-slug="06-infographie">Infographie</a></nav>
+<nav><b>Processus</b><a href="#01-systeme" data-slug="01-systeme">Le système</a><a href="#02-ecrire-un-post" data-slug="02-ecrire-un-post">Écrire un post</a><a href="#03-trouver-une-image" data-slug="03-trouver-une-image">Trouver une image</a><a href="#04-meme" data-slug="04-meme">Mème</a><a href="#05-bilan" data-slug="05-bilan">Bilan</a><a href="#06-infographie" data-slug="06-infographie">Infographie</a><a href="#07-onboarding" data-slug="07-onboarding">Onboarding</a></nav>
 <main><section id="01-systeme"><h1>Le système</h1><p>La vue d'ensemble. Cliquer sur une étape ouvre son processus.</p>
 <p>Les données font foi : posts publiés, stats et images. Les skills portent la méthode, les playbooks privés portent les preuves de chaque auteur.</p>
 <div class="mermaid">flowchart TD
+    ONB["0. Onboarding&lt;br/&gt;profil par sections&lt;br/&gt;reprise possible"] -.-&gt; SUJ
     SUJ["Sujet&lt;br/&gt;Topic Finder"] --&gt; ECR["Écrire un post&lt;br/&gt;Post Writer + Hook Generator&lt;br/&gt;+ Takeaway Line (facultatif)"]
     FINI(["Post déjà écrit"]) --&gt; VER
     ECR --&gt; VER{"Verdict&lt;br/&gt;Post Analyzer&lt;br/&gt;ou verdict rapide de Post Writer"}
@@ -35,6 +36,7 @@ code { font-size:.85em; }
     PUB --&gt; BIL["Bilan&lt;br/&gt;Performance Review"]
     BIL -.-&gt;|"playbook d'écriture"| ECR
     BIL -.-&gt;|"playbook visuel"| IMG
+    click ONB href "#07-onboarding" "Ouvrir le processus"
     click ECR href "#02-ecrire-un-post" "Ouvrir le processus"
     click VER href "#02-ecrire-un-post"
     click FINI href "#02-ecrire-un-post"
@@ -43,8 +45,9 @@ code { font-size:.85em; }
     click INF href "#06-infographie"
     click BIL href "#05-bilan"</div>
 <ul>
-<li>Fin de chaque skill : une seule question avec les 2 à 4 étapes suivantes possibles, la recommandée en premier, plus « arrêter ici ». Rien ne s'enchaîne sans le choix de l'utilisateur. Carte partagée : <code>references/process.md</code>, identique dans les 10 skills.</li>
+<li>Fin de chaque skill : une seule question avec les 2 à 4 étapes suivantes possibles, la recommandée en premier, plus « arrêter ici ». Rien ne s'enchaîne sans le choix de l'utilisateur. Carte partagée : <code>references/process.md</code>, identique dans les 11 skills.</li>
 <li>Enregistrer : seulement avec un connecteur BarakaSocial et l'accord explicite de l'auteur. Brouillon sans date, image associée puis confirmée. Jamais de programmation ni de publication par les skills. Sans connecteur : le texte et le fichier.</li>
+<li>Onboarding (étape 0) : jamais un préalable. Un skill qui a besoin d'une section manquante la fait remplir sur place puis reprend sa tâche (voir l'onboarding).</li>
 <li>Profile Optimizer vit à côté du flux : profil (titre, à propos, bannière) appliqué à la main.</li>
 <li>Skills : <code>skills/</code> du dépôt. Playbooks et journal : <code>~/.config/barakasocial/</code> (privés).</li>
 <li>Règle : un skill par étape, un fichier par variante (formes, styles, variantes d'infographie).</li>
@@ -215,7 +218,32 @@ code { font-size:.85em; }
 <li>Seulement les chiffres et faits du post ou fournis avec une source. Toujours générée, jamais copiée.</li>
 <li>Chaque infographie finit par une chute en gros en bas, dans la dernière case.</li>
 <li>Le découpage suit les temps du post et la section <code>Winning layouts</code> du playbook privé, sans question en plus.</li>
-</ul><p class="src">Source : <code>docs/processus/06-infographie.md</code></p></section></main>
+</ul><p class="src">Source : <code>docs/processus/06-infographie.md</code></p></section><section id="07-onboarding"><h1>Onboarding</h1><p>Skill : Onboarding. Remplit le profil éditorial partagé section par section. On peut s'arrêter à la moitié et reprendre plus tard. Jamais un préalable.</p>
+<div class="mermaid">flowchart TD
+    A(["Demande de configurer le profil"]) --&gt; L["Lire le profil&lt;br/&gt;sections faites, partielles, passées"]
+    L --&gt; O["Objectif de l'auteur&lt;br/&gt;découvert · confiance · expertise · opportunités"]
+    O --&gt; S{"Section proposée&lt;br/&gt;la plus utile à l'objectif d'abord"}
+    J(["Un skill a besoin&lt;br/&gt;d'une section manquante"]) --&gt; Q
+    S --&gt; Q["Pourquoi elle sert&lt;br/&gt;puis 3 questions max&lt;br/&gt;réponses pré-remplies = hypothèses avec source"]
+    Q --&gt; V{"Validation&lt;br/&gt;de l'auteur"}
+    V -- oui --&gt; W["Écriture fusionnée&lt;br/&gt;+ avancement onboarding"]
+    V -- passer --&gt; K["Section notée passée"]
+    V -- non --&gt; N(["Rien n'est écrit"])
+    W --&gt; R{"Appelé par un skill ?"}
+    K --&gt; R
+    R -- oui --&gt; T(["Reprise de la tâche&lt;br/&gt;là où elle s'était arrêtée"])
+    R -- non --&gt; E["Étape suivante&lt;br/&gt;autre section · sujet · post · arrêter"]
+    E -.-&gt; SUJ(["Trouver un sujet"])
+    E -.-&gt; ECR(["Écrire un post"])
+    click SUJ href "#01-systeme"
+    click ECR href "#02-ecrire-un-post"</div>
+<ul>
+<li>Sections : qui je suis (tous les objectifs), ma cible (confiance, expertise, opportunités), mes preuves (expertise, opportunités), mon offre (opportunités), mes références (facultative).</li>
+<li>Objectifs et sections exigées : être découvert, qui je suis ; créer la confiance, plus ma cible ; démontrer l'expertise, plus mes preuves ; générer des opportunités, plus mon offre.</li>
+<li>Au fil de l'eau : un skill qui a besoin d'une section manquante propose de la remplir sur place (cette section seulement) puis reprend sa tâche. « Continuer sans » reste possible : le skill dit ce qui sera plus faible.</li>
+<li>Aucun fait inventé : une preuve sans source n'est pas enregistrée, une hypothèse reste marquée « inferred » tant que l'auteur ne l'a pas confirmée.</li>
+<li>Fichier privé : <code>~/.config/barakasocial/editorial-profile.json</code>, champ <code>onboarding</code> pour l'avancement. Schéma : <code>references/profile-schema.md</code>.</li>
+</ul><p class="src">Source : <code>docs/processus/07-onboarding.md</code></p></section></main>
 <script type="module">
 import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
 const dark = matchMedia("(prefers-color-scheme: dark)").matches;

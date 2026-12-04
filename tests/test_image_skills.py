@@ -10,7 +10,7 @@ import image_skill_updates as updates
 from package_skill import package_skill
 import skill_updates as legacy
 
-VERSIONS={'linkedin-image-finder':'0.1.0-preview.19','linkedin-image-meme':'0.1.0-preview.19','linkedin-image-infographic':'0.1.0-preview.19'}
+VERSIONS={'linkedin-image-finder':'0.1.0-preview.20','linkedin-image-meme':'0.1.0-preview.20','linkedin-image-infographic':'0.1.0-preview.20'}
 FILES={
     'linkedin-image-finder':{'SKILL.md','references/updates.md','references/styles.md','references/playbook.md','references/panels.md','references/process.md','scripts/skill_updates.py'},
     'linkedin-image-meme':{'SKILL.md','references/panels.md','references/process.md'},
@@ -149,7 +149,7 @@ class PerformanceReviewTest(unittest.TestCase):
             with zipfile.ZipFile(a) as z:
                 self.assertEqual(set(z.namelist()),{f'{name}/SKILL.md',f'{name}/references/process.md'})
                 text=z.read(f'{name}/SKILL.md').decode()
-        self.assertIn('version: "0.1.0-preview.19"',text)
+        self.assertIn('version: "0.1.0-preview.20"',text)
         self.assertIn('Read-only',text)
 
     def test_image_finder_playbook_stays_private(self):

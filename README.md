@@ -2,7 +2,7 @@
 
 **English** | [Français](README.fr.md)
 
-Find topics and openings, write or review a post, or improve your profile. Ten free skills that work from your material and respond in your language.
+Find topics and openings, write or review a post, or improve your profile. Eleven free skills that work from your material and respond in your language.
 
 [Skills](#skills) · [Installation](#installation) · [Personalization](#personalization) · [Documentation](#documentation)
 
@@ -12,6 +12,7 @@ Open a skill's page for its description, installation instructions and usage exa
 
 | I want to… | Skill | Install | BarakaSocial account |
 | --- | --- | --- | --- |
+| Tell the skills who I am, my target, my proof and my offer, one section at a time | [Onboarding](skills/linkedin-onboarding/README.md) | [Install](skills/linkedin-onboarding/README.md#install) | Not required |
 | Find topics or prepare a campaign | [Topic Finder](skills/linkedin-topic-finder/README.md) | [Install](skills/linkedin-topic-finder/README.md#install) | Not required |
 | Find a better opening | [Hook Generator](skills/linkedin-hook-generator/README.md) | [Install](skills/linkedin-hook-generator/README.md#install) | Not required |
 | Turn notes into a complete post | [Post Writer](skills/linkedin-post-writer/README.md) | [Install](skills/linkedin-post-writer/README.md#install) | Not required |
@@ -37,7 +38,7 @@ Image skills share the `linkedin-image-*` prefix: Image Finder decides whether a
 
 ## Personalization
 
-Tell the assistant your audience, tone and preferences. It asks only for what is missing. Configuration is optional and shared across the 5 skills.
+Tell the assistant your audience, tone and preferences. It asks only for what is missing. Configuration is optional and shared by the writing skills. [Onboarding](skills/linkedin-onboarding/README.md) fills it section by section (who I am, my target, my proof, my offer, my references), and you can stop and resume. It is never a prerequisite: when a skill needs a missing section, it offers to fill it right there in the chat, then picks the task up where it stopped.
 
 > Personalize these LinkedIn skills for small-agency leaders. Direct tone, light humor and no automatic final question. Use these preferences in this conversation.
 

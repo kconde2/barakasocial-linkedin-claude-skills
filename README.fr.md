@@ -2,7 +2,7 @@
 
 [English](README.md) | **Français**
 
-Trouver des sujets et des accroches, rédiger ou relire un post ou améliorer son profil. Dix skills gratuits qui travaillent avec ta matière et répondent dans ta langue.
+Trouver des sujets et des accroches, rédiger ou relire un post ou améliorer son profil. Onze skills gratuits qui travaillent avec ta matière et répondent dans ta langue.
 
 [Skills](#skills) · [Installation](#installation) · [Personnalisation](#personnalisation) · [Documentation](#documentation)
 
@@ -12,6 +12,7 @@ Ouvre la fiche d'un skill pour retrouver sa description, son installation et un 
 
 | Je veux… | Skill | Installer | Compte BarakaSocial |
 | --- | --- | --- | --- |
+| Dire aux skills qui je suis, ma cible, mes preuves et mon offre, une section à la fois | [Onboarding](skills/linkedin-onboarding/README.fr.md) | [Installer](skills/linkedin-onboarding/README.fr.md#install) | Pas nécessaire |
 | Trouver des sujets ou préparer une campagne | [Topic Finder](skills/linkedin-topic-finder/README.fr.md) | [Installer](skills/linkedin-topic-finder/README.fr.md#install) | Pas nécessaire |
 | Trouver une meilleure ouverture | [Hook Generator](skills/linkedin-hook-generator/README.fr.md) | [Installer](skills/linkedin-hook-generator/README.fr.md#install) | Pas nécessaire |
 | Transformer mes notes en post complet | [Post Writer](skills/linkedin-post-writer/README.fr.md) | [Installer](skills/linkedin-post-writer/README.fr.md#install) | Pas nécessaire |
@@ -37,7 +38,7 @@ Les skills d'image partagent le préfixe `linkedin-image-*` : Image Finder déci
 
 ## Personnalisation
 
-Indique ton public, ton ton et tes préférences. L'assistant demande seulement ce qui manque. La configuration reste facultative et commune aux 5 skills.
+Indique ton public, ton ton et tes préférences. L'assistant demande seulement ce qui manque. La configuration reste facultative et commune aux skills d'écriture. [Onboarding](skills/linkedin-onboarding/README.fr.md) la remplit section par section (qui je suis, ma cible, mes preuves, mon offre, mes références) et tu peux t'arrêter puis reprendre. Ce n'est jamais un préalable : quand un skill a besoin d'une section manquante, il propose de la remplir sur place dans la conversation puis reprend la tâche là où elle s'était arrêtée.
 
 > Personnalise ces skills LinkedIn pour les dirigeants de petites agences. Ton direct, humour léger et aucune question finale automatique. Utilise ces préférences dans cette conversation.
 

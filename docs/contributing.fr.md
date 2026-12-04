@@ -11,10 +11,10 @@ Les [cas de recette de l'analyse](../tests/analyzer-manual-cases.md) couvrent l'
 Les fichiers restent simples :
 
 ```text
-skills/<skill>/SKILL.md                   Instructions installables (10 skills)
+skills/<skill>/SKILL.md                   Instructions installables (11 skills)
 skills/*/references/process.md           Carte du processus et règles d'interaction, identique dans chaque skill
 skills/*/references/personalization.md   Personnalisation commune
-skills/*/references/profile-schema.md    Schéma du profil privé partagé
+skills/*/references/profile-schema.md    Schéma du profil privé partagé : sections, objectifs et sections exigées, avancement de l'onboarding (identique dans les 7 skills qui lisent le profil)
 skills/linkedin-image-*/references/panels.md   Découpages en cases communs aux skills d'image
 docs/processus/                          Schémas du processus et atlas (scripts/build_process_atlas.py)
 tests/test_*.py                          Vérifications automatiques (packaging, copies partagées, processus)
@@ -38,6 +38,7 @@ python3 scripts/package_skill.py linkedin-performance-review
 python3 scripts/package_skill.py linkedin-image-finder
 python3 scripts/package_skill.py linkedin-image-meme
 python3 scripts/package_skill.py linkedin-image-infographic
+python3 scripts/package_skill.py linkedin-onboarding
 ```
 
 Le dossier `dist/` est généré et ignoré par Git. Chaque ZIP est construit à partir des fichiers du skill, sans configuration locale ni données utilisateur.
@@ -53,6 +54,7 @@ Tous les skills suivent les mêmes règles d'interaction, écrites dans [AGENTS.
 - **Outil de question natif du client** : `AskUserQuestion` dans Claude Code, `request_user_input_async` ou `request_user_input` dans Codex (quand le mode le permet), `clarify` dans Hermes, sinon l'outil de choix du client ou des options numérotées dans le chat.
 - **Un bloc de question par décision** : plusieurs décisions indépendantes vont dans un seul appel, jamais fusionnées en options combinées.
 - **Options visuelles en tableau dans le chat** avant de demander : miniature ou maquette, texte exact de chaque case, case de la chute.
+- **Section de profil manquante, au fil de l'eau** : un skill qui a besoin d'une section manquante du profil partagé propose de la remplir sur place dans la conversation avec linkedin-onboarding (cette section seulement, 3 questions au plus, écrite après accord) puis reprend sa tâche là où elle s'était arrêtée. Sinon il continue sans et dit ce qui sera plus faible. L'onboarding complet n'est jamais un préalable.
 - **Étape suivante à la fin de chaque exécution** : 2 à 4 étapes du processus partagé, la recommandée en premier, plus « arrêter ici ».
 - **Modifier ou ajouter un skill** : mettre à jour `references/process.md` dans un dossier de skill, le copier dans tous les autres (les tests vérifient que les copies sont identiques), mettre à jour les schémas de `docs/processus/`, régénérer l'atlas avec `python3 scripts/build_process_atlas.py` et mettre à jour les deux README.
 

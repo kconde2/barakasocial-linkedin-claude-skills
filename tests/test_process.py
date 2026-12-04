@@ -5,7 +5,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILLS = (
     "linkedin-topic-finder", "linkedin-hook-generator", "linkedin-post-writer", "linkedin-takeaway-line",
     "linkedin-post-analyzer", "linkedin-profile-optimizer", "linkedin-performance-review",
-    "linkedin-image-finder", "linkedin-image-meme", "linkedin-image-infographic",
+    "linkedin-image-finder", "linkedin-image-meme", "linkedin-image-infographic", "linkedin-onboarding",
 )
 SOURCE = ROOT / "skills/linkedin-post-writer/references/process.md"
 
@@ -31,7 +31,7 @@ class SharedProcessTest(unittest.TestCase):
                 text = (ROOT / "skills" / name / "SKILL.md").read_text()
                 self.assertIn("references/process.md", text)
                 self.assertIn("next step", text.lower())
-                self.assertIn('version: "0.1.0-preview.19"', text)
+                self.assertIn('version: "0.1.0-preview.20"', text)
 
     def test_post_writer_has_a_finished_post_entry(self):
         text = (ROOT / "skills/linkedin-post-writer/SKILL.md").read_text()

@@ -2,7 +2,7 @@
 name: linkedin-image-meme
 description: Find memes for a LinkedIn post, either blank templates on Imgflip or ready-made captioned memes on ProgrammerHumor to adapt, show small previews with proposed text, then edit the selected one with available tools. Three proposals by default or the requested count. Use directly or through linkedin-image-finder, which routes the Meme image type here. Formerly linkedin-meme-finder.
 metadata:
-  version: "0.1.0-preview.19"
+  version: "0.1.0-preview.20"
   author: BarakaSocial
 ---
 

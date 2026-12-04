@@ -6,7 +6,7 @@ Reuse relevant information already supplied in the conversation, the selected pr
 
 In a local file-capable client, read the user-selected profile path if available. Otherwise you may check the single conventional path `~/.config/barakasocial/editorial-profile.json`, subject to the client's file permissions. Do not search unrelated personal files. If the profile names a different author, ask before using it. A missing file is normal. An unreadable or malformed profile should be reported without overwriting it; continue from the conversation when possible.
 
-On first use without preferences, briefly offer optional personalization alongside the requested work. Do not force onboarding, repeat an offer declined in this conversation, or delay a usable answer. Ask a necessary task question independently when the request truly cannot proceed.
+On first use without preferences, briefly offer optional personalization alongside the requested work (linkedin-onboarding fills the profile section by section when installed). Do not force onboarding, repeat an offer declined in this conversation, or delay a usable answer. Ask a necessary task question independently when the request truly cannot proceed.
 
 Keep explicit author choices and reported observations distinct from contextual inferences. Infer cautiously from identifiable premises when it helps propose a direction or topic; label the interpretation as a hypothesis rather than the author's settled belief. Do not demand reconfirmation of every remembered fact. Ask only when uncertainty changes the next decision, and never turn a remembered reader concern into the author's lived event.
 
@@ -35,4 +35,4 @@ Campaign goals, timing, a chosen topic, a brief, and one-post response choices s
 
 Verify the written file and report its path plus the preferences changed. If writing fails, report that nothing was durably saved. Without persistent file access, keep the answers in this chat or provide a profile the user can copy or download; do not promise cross-session memory. Never edit the distributed SKILL.md, install hooks, modify MCP configuration, or write account settings as part of personalization.
 
-The topic finder, hook generator, writer, post analyzer and profile optimizer read the same selected profile. Installation alone does not execute a setup wizard; the user can request configuration on first use or at any later time.
+The topic finder, hook generator, writer, takeaway line, post analyzer and profile optimizer read the same selected profile. linkedin-onboarding fills it by sections (who I am, target, proof, offer, references) and can stop and resume; when a needed section is missing, follow the "Missing section" rule in [the schema](profile-schema.md). Installation alone does not execute a setup wizard; the user can request configuration on first use or at any later time.

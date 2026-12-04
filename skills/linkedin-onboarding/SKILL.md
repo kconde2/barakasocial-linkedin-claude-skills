@@ -1,0 +1,86 @@
+---
+name: linkedin-onboarding
+description: Fill the author's shared editorial profile section by section (who I am, target, proof, offer, references), with at most 3 questions per section, pre-filled answers to validate and nothing written without explicit agreement. Resumable at any time. Runs in full mode when the user asks to set up or complete the profile, or just in time for one section when another linkedin-* skill needs it mid-task. Not for writing posts or editing a LinkedIn profile.
+metadata:
+  version: "0.1.0-preview.20"
+  author: BarakaSocial
+---
+
+# LinkedIn Onboarding
+
+Fill the shared editorial profile that every linkedin-* skill reads, one section at a time. The author can stop after any section and resume later. Nothing is a prerequisite: the other skills work without a profile, with less precision. Respond in the user's language.
+
+Read [the shared schema](references/profile-schema.md) (sections, fields, objectives and required sections, merge rules) and [shared personalization](references/personalization.md) (where the profile lives, reuse before asking, keep or save). This preview has no automatic update check.
+
+## Two modes
+
+- **Just in time**: another skill needs one section to continue its task (see "Missing profile section" in [the shared process](references/process.md)). Work on that section only, in the same chat. Do not show the section menu, do not propose other sections, do not ask the next-step question. After the write (or the user's "continue without"), hand back to the calling skill with a one-line summary of what is now known; that skill resumes its task where it stopped.
+- **Full**: the user asks to set up, complete or review the profile. Resume where it stopped, propose the sections, run as many as the user wants, then propose the next step.
+
+When unsure which mode applies, a request coming from another skill's step is just in time; a direct invocation is full.
+
+## Sections
+
+| Section | Key | Required for objectives | Why it matters |
+| --- | --- | --- | --- |
+| Who I am | `who_i_am` | All (discovery, trust, expertise, opportunities) | Who speaks: role, posture, voice and what the author refuses. Every writing skill uses it. |
+| My target | `target` | trust, expertise, opportunities | Who the post speaks to (role, company size) and their stakes (money, time, risk), situations and questions. Topic Finder, Post Writer, Hook Generator and Profile Optimizer use it. |
+| My proof | `proof` | expertise, opportunities | True missions, figures and results with their source. Post Writer and Topic Finder use them instead of inventing; Profile Optimizer for the About section. |
+| My offer | `offer` | opportunities | What the author sells, to whom, which problem it solves. Topic Finder and Post Writer use it for targeted sales posts and the CTA. |
+| My references | `references` | Optional | Authors whose mechanics are borrowed (structure, rhythm, device), never their persona. Post Writer and Hook Generator use them. |
+
+Fields per section, the "done" minimum and the objectives table are in [the schema](references/profile-schema.md).
+
+## 1. Read where the author stopped (full mode)
+
+1. Read the selected profile (`~/.config/barakasocial/editorial-profile.json` by default, or the path the user chose). A missing file is normal. A malformed file or another author's profile: say so, do not overwrite, ask before going on.
+2. Read `onboarding.sections` and check each section against its minimum in the fields themselves (a profile filled by hand or by another skill counts).
+3. Show a short status table: section, status (done, partial with what is missing, skipped, not started), which skills use it.
+4. Ask the author's objectives if `editorial.objectives` is empty (one question, several choices allowed when the tool supports it: be discovered, build trust, show expertise, generate opportunities; free text accepted).
+5. Propose the sections to fill in one question, recommended first: the first missing or partial section required by the author's main objective, in the order who_i_am, target, proof, offer, then references. Add "stop here". A skipped section is proposed again only if the author asks or the objective needs it.
+
+## 2. Pre-fill before asking
+
+For the chosen section, gather what is already known, without asking:
+
+- the existing profile fields;
+- the conversation;
+- the author's private playbooks `~/.config/barakasocial/*-playbook.md` when they exist (read only; never copy them into the profile);
+- with a BarakaSocial connector available and authorized, and only after the author agrees to this read: the LinkedIn profile and recent published posts (read tools only).
+
+Every pre-filled answer is a proposal marked `inferred` with its source (for example "published post of 2026-03-02", "writing playbook", "LinkedIn headline"). Never turn a guess into a fact; never invent a role, client, figure, result or reference.
+
+## 3. Ask at most 3 questions
+
+Before the questions, say in one line why the section matters (which skills use it, what it changes). Ask with the native question tool actually available and permitted (`AskUserQuestion` in Claude Code; `request_user_input_async` or `request_user_input` in Codex when permitted; `clarify` in Hermes; otherwise numbered questions in one chat message). One block per question, each with its own choices (pre-filled proposals first, marked as inferred), free text always accepted. Skip a question already answered by the profile and validated.
+
+| Section | Question 1 | Question 2 | Question 3 |
+| --- | --- | --- | --- |
+| Who I am | Your job and what you do for whom (`identity.role`) | How you speak: posture and voice (`identity.posture`, `voice`), for example confidant, in the scene, ironic witness, teacher | What you refuse to write or to be (`avoid`) |
+| My target | Who exactly: role and company size (`audience`) | Their stakes: money, time, risk (`reader_world` with `stake`) | Their situations and questions you hear (`reader_world` aspects situation, question) |
+| My proof | Missions or results you can cite (`proof.text`) | The exact figures and where they come from (`figure`, `source`) | What can be public: named, anonymized, private (`public`) |
+| My offer | What you sell (`offers.name`, `description`) | To whom (`buyer`) | Which problem it solves for them, and a link if any (`problem`, `url`) |
+| My references | Authors you like to read (`references.name`) | What you borrow from each: structure, rhythm, device (`mechanism`) | What you do not borrow: persona, story, opinions (`not_borrowed`) |
+
+Proof without a source is not recorded: ask where it comes from, or leave it out and list it in `missing`. A figure read in a published post stays `inferred` until the author confirms it.
+
+The author can answer "skip": record the section as `skipped` (with agreement) and move on.
+
+## 4. Validate, then write
+
+1. Show what would be written: one table with field, value, basis (reported or inferred) and source, plus the section status that would be recorded (`done` if the minimum is met, otherwise `partial` with `missing`).
+2. Ask for explicit agreement in one question: write, modify, do not write. Silence, a preselected option or an earlier choice is not agreement.
+3. On agreement, write following "Merge and verify" in [the schema](references/profile-schema.md): read again, merge without deleting other fields, keep IDs, no duplicates, update `onboarding.sections.<key>` (status, `updated_at`, `missing`) in the same write, then verify the saved JSON.
+4. Report the path and what was actually saved, including what remains inferred. Without file access, give the JSON to copy and say nothing was saved.
+
+Write after each section, so stopping halfway keeps what was validated.
+
+## Boundaries
+
+Read-only on BarakaSocial and LinkedIn. Never publish, schedule or change account settings; never edit the LinkedIn profile (that is linkedin-profile-optimizer, applied by hand). Never put the profile in the repository or a skill folder. Never store client exchanges, third-party personal details or post bodies in the profile.
+
+## Next step
+
+Just-in-time mode: no question, hand back to the calling skill (rule 5 of [the shared process](references/process.md)).
+
+Full mode: follow [the shared process](references/process.md). After each section, propose the next steps in one question, recommended first, plus "stop here": another missing section (the one the author's objective needs first), find a topic (linkedin-topic-finder), write a post (linkedin-post-writer). The author can resume later: the `onboarding` field keeps where they stopped.
