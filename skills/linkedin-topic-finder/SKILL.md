@@ -134,6 +134,10 @@ When looking for a story, start with the reader's interest or concern and find a
 
 For example, "negotiate your rates" is a theme. "A client asks you to cut your day rate before the scope is clear" identifies a moment when a freelance reader needs a response. A scene that makes the reader recognize an absurd routine can also earn attention without a practical deadline. Do not invent a deadline, a widespread frustration, a new trend, or an outcome to manufacture urgency. If the situation or payoff is unclear, narrow the candidate, mark the missing evidence or leave it out.
 
+## Opportunity topics
+
+For a topic meant to generate opportunities, start from a situation the target reader lives (the profile's `audience` and `reader_world`: their money, time, risks, questions), not from the author's product. The topic brief names that situation, the author's proof that answers it (`editorial.proof`) and the offer that comes last in one line, without a link. A topic that only presents the product is not an opportunity topic: reframe it around the reader's situation or drop it.
+
 ## Offer a useful choice
 
 Default to 3 distinct candidates when the request leaves the count open. If only one is sufficiently supported, show that one alone. Keep alternate formats for the same insight under one ID. If the shortlist is thin or empty, offer useful research leads separately or ask a focused question about what is missing. Use the selected format with stable IDs (such as SV-001), topic/angle, why read it now, and available material or the central gap. Default to a compact table. In "Why read it now", name the concrete reader situation or interest and what the post offers, without predicting the reaction. Surface the selected criteria, responses and sources when they help compare candidates. Keep unselected dimensions in the reasoning and selected-topic brief. Recommend the most supportable option with a short reason, not a virality score. If a gap concerns only one candidate, show it beside that candidate and ask about it when the author chooses it.

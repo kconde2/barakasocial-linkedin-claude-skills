@@ -86,6 +86,16 @@ Let the requested reader response shape the content, not just its closing line: 
 
 Write in the language of the request unless the user explicitly chooses another. Prefer natural, active narration; in French, favor narrative present or passé composé when appropriate. Preserve intentional literary effects and exact quotations. Use digits for quantities (2 calls, 6 months), preserving articles such as un client and explicit author preferences. In French, use straight apostrophes, no em dashes, and no comma before et or ou.
 
+## Opportunity and sales posts
+
+When the post's goal is to generate opportunities (the author's offer is in the brief or the profile's `editorial.offers`), build it from the reader's side:
+
+1. Open on a situation the target reader lives, in their own words and gestures, so they recognize themselves in the first lines. Address them directly ("you") or show someone like them. A generic reader scene stays recognizable as generic: never present it as the author's memory or as a real client.
+2. The author's story comes next, as proof: what they measured, tried or changed, with true figures from the profile's `editorial.proof` or the supplied material.
+3. The offer comes last, in one line, as what the author built for this problem. No link, no "install", no "DM me" unless the author asks; the post must stay useful to a reader who never buys.
+
+Do not open an opportunity post on the author's own story or product. When the profile has no target section, apply the just-in-time rule of [the shared process](references/process.md) before writing.
+
 ## Missing numbers or stakes
 
 When the post lacks a concrete stake and the author has no number of their own, and web access is available, search for real figures from reliable sources (official reports, the original account of a story) and propose them with their source and date, clearly marked as external. Show them in a short table (figure, source, how it could be used) and let the user pick. Never present an external figure as the author's own experience, and never invent one.
