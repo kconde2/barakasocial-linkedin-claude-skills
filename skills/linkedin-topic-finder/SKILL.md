@@ -136,7 +136,7 @@ For example, "negotiate your rates" is a theme. "A client asks you to cut your d
 
 ## Opportunity topics
 
-For a topic meant to generate opportunities, start from a situation the target reader lives (the profile's `audience` and `reader_world`: their money, time, risks, questions), not from the author's product. The topic brief names that situation, the author's proof that answers it (`editorial.proof`) and the offer that comes last in one line, without a link. A topic that only presents the product is not an opportunity topic: reframe it around the reader's situation or drop it.
+For a topic meant to generate opportunities, start from a situation the target reader lives (the profile's `audience` and `reader_world`: their money, time, risks, questions), not from the author's product. The topic brief names that situation, the before and after the reader can project into, the author's proof that answers it (`editorial.proof`) and the offer that comes last with its price and link (`editorial.offers`). A topic that only presents the product is not an opportunity topic: reframe it around the reader's situation or drop it.
 
 ## Offer a useful choice
 

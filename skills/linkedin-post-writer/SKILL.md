@@ -91,8 +91,8 @@ Write in the language of the request unless the user explicitly chooses another.
 When the post's goal is to generate opportunities (the author's offer is in the brief or the profile's `editorial.offers`), build it from the reader's side:
 
 1. Open on a situation the target reader lives, in their own words and gestures, so they recognize themselves in the first lines. Address them directly ("you") or show someone like them. A generic reader scene stays recognizable as generic: never present it as the author's memory or as a real client.
-2. The author's story comes next, as proof: what they measured, tried or changed, with true figures from the profile's `editorial.proof` or the supplied material.
-3. The offer comes last, in one line, as what the author built for this problem. No link, no "install", no "DM me" unless the author asks; the post must stay useful to a reader who never buys.
+2. Show the transformation as a before and after the reader can picture and project into, with the author's story as proof: what they measured, tried or changed, with true figures from the profile's `editorial.proof` or the supplied material.
+3. The offer comes last, plainly: what the author built for this problem, its price and its link, taken from the profile's `editorial.offers` or supplied by the author (never invented; ask when missing). Put the link in the post body unless the author prefers the first comment. Tell the author once that an external link can reduce reach, and that a sales post is judged on sign-ups rather than impressions. The post must stay useful to a reader who never buys.
 
 Do not open an opportunity post on the author's own story or product. When the profile has no target section, apply the just-in-time rule of [the shared process](references/process.md) before writing.
 
