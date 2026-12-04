@@ -1,6 +1,6 @@
 # Trouver une image
 
-Skill : Image Finder, l'aiguilleur des skills `linkedin-image-*`. Lit le playbook visuel, écrit dans le journal. Les mèmes partent vers Image Meme, les infographies vers Image Infographic. L'image générée reste dans Image Finder.
+Skill : Image Finder, l'aiguilleur des skills `linkedin-image-*`. Lit le playbook visuel. Écrit dans le journal seulement si l'utilisateur le demande. Les mèmes partent vers Image Meme, les infographies vers Image Infographic. L'image générée reste dans Image Finder.
 
 ```mermaid
 flowchart TD
@@ -43,15 +43,21 @@ flowchart TD
     GEN --> S6["6/7 · Contrôle"]
     HAND --> S6
     S6 -- défaut --> FIX["Retouche ciblée"] --> S6
-    S6 -- OK --> S7["7/7 · Journal (avec accord)"]
-    S7 -.-> B(["Bilan"])
+    S6 -- OK --> S7{"7/7 · Étape suivante ?"}
+    Z --> S7
+    S7 -- "recommandé" --> SAVE["Enregistrer dans BarakaSocial<br/>brouillon sans date + image<br/>accord explicite puis confirmation de l'image"]
+    S7 -- "autre image" --> TYP
+    S7 -- "arrêter ici" --> STOP
+    SAVE --> PUB(["Publication par l'auteur"])
+    PUB -.-> B(["Bilan"])
     click W href "#02-ecrire-un-post"
     click M href "#04-meme"
     click I href "#06-infographie"
     click B href "#05-bilan"
 ```
 
-- Flux : verdict → type → spécialiste (Image Meme, Image Infographic ou génération dans Image Finder) → 3 pistes → choix → prompt ou montage → contrôle → journal.
+- Flux : verdict → type → spécialiste (Image Meme, Image Infographic ou génération dans Image Finder) → 3 pistes → choix → prompt ou montage → contrôle → enregistrer dans BarakaSocial.
+- Enregistrer : proposé en premier si un connecteur BarakaSocial est disponible. Brouillon sans date, image envoyée puis confirmée par l'utilisateur. Sans connecteur : le texte et le fichier. Le journal visuel n'est plus proposé d'office.
 - Si l'utilisateur nomme déjà le type (« je veux une infographie »), la question n'est pas reposée.
 - Mises en page et styles de rendu de l'image générée : `skills/linkedin-image-finder/references/styles.md`. Le même prompt peut changer de style.
 - Les aperçus : chaque image séparée, en petit, dans un tableau affiché dans le chat. Une image pas encore créée a une miniature maquette (cases dessinées avec leur texte, chute en rouge).

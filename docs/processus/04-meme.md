@@ -18,7 +18,9 @@ flowchart TD
     EX -- "Autre type d'image" --> BACK(["Trouver une image"])
     ED --> CK["Contrôle<br/>texte exact, lisible mobile"]
     CK -- défaut --> ED
-    CK -- OK --> OUT(["Image prête"])
+    CK -- OK --> OUT{"Image prête"}
+    OUT -- "lancé par Image Finder" --> RET(["Retour à Image Finder"])
+    OUT -- "lancé seul" --> SAVE["Enregistrer dans BarakaSocial<br/>brouillon + image, avec accord"]
     click BACK href "#03-trouver-une-image"
 ```
 

@@ -2,7 +2,7 @@
 name: linkedin-profile-optimizer
 description: Improve a LinkedIn headline, About section or banner, individually or together, using supplied material or an authorized BarakaSocial profile read. Create or edit a requested banner when an image tool is available. Validate selected elements with the user and deliver copyable text and image files for manual application, not account updates or post analysis.
 metadata:
-  version: "0.1.0-preview.14"
+  version: "0.1.0-preview.19"
   author: BarakaSocial
 ---
 
@@ -81,3 +81,7 @@ At handoff, show a compact table with only selected elements: Element | Status |
 End with a short reminder in the user's language: "Nothing has been changed in BarakaSocial or on LinkedIn. Copy the approved text and upload the banner yourself on LinkedIn." Adapt this to the selected deliverables; do not tell the user to upload a nonexistent image. If useful, mention that the user can subsequently refresh their stored profile from the BarakaSocial application; never claim it refreshed automatically.
 
 Use qualitative, evidence-based findings without an arbitrary score or performance promise. Keep source/freshness information and necessary limitations outside copyable text. This skill never calls profile update/configuration tools, post-analysis tools or account-writing tools, even when MCP is connected. If asked to apply the changes, provide the approved deliverables for manual application and explain this version's boundary. Never write to LinkedIn.
+
+## Next step
+
+Follow [the shared process](references/process.md). After the handoff, propose the next steps in one question, recommended first, plus "stop here": find a topic that supports the new positioning (linkedin-topic-finder), write a post about it (linkedin-post-writer), work on another profile element.

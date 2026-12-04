@@ -2,7 +2,7 @@
 name: linkedin-topic-finder
 description: Find concrete LinkedIn topics and angles from an intention, a broad theme, notes, or past posts. Help define an editorial direction when needed or propose complementary topics for a campaign. Use before writing when the user wants subjects or angles, not for a local text edit.
 metadata:
-  version: "0.1.0-preview.14"
+  version: "0.1.0-preview.19"
   author: BarakaSocial
 ---
 
@@ -155,3 +155,7 @@ After topic proposals, wait for selection unless the user has asked you to choos
 Use a short human-readable brief, not a mandatory questionnaire or JSON output. Do not rerun discovery or install missing skills. If the writer is absent, draft using the same context without claiming to have used it: preserve facts and voice, deliver the opening's promise, and disclose a limitation rather than inventing the missing substance.
 
 Do not save ideas/posts or campaign settings to an account, run paid analyses, schedule, publish, or send audience questions. A proposed research question is not permission to post it. Only requested preference persistence follows the shared personalization contract. No guaranteed reach, emotion, leads, or sales.
+
+## Next step
+
+Follow [the shared process](references/process.md). After the proposals or the chosen topic's brief, propose the next steps in one question, recommended first, plus "stop here": write the chosen topic (linkedin-post-writer, passing the brief above), more topics, change the objective. Selecting a topic is still not permission to draft: drafting starts only when the user picks the writing step.

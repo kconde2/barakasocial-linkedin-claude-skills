@@ -20,7 +20,9 @@ flowchart TD
     GEN --> CK["Contrôle<br/>texte exact, accents, ordre, chute lisible"]
     HAND --> CK
     CK -- défaut --> PR
-    CK -- OK --> J["Journal (avec accord)"]
+    CK -- OK --> J{"Étape suivante"}
+    J -- "lancé par Image Finder" --> RET(["Retour à Image Finder"])
+    J -- "lancé seul" --> SAVE["Enregistrer dans BarakaSocial<br/>brouillon + image, avec accord"]
     click BACK href "#03-trouver-une-image"
 ```
 

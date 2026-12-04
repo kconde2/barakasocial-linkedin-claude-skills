@@ -40,6 +40,8 @@ Fais-moi une infographie pour ce post :
 
 Seuls les faits et chiffres de ton post ou ceux que tu fournis avec une source sont utilisés : aucun chiffre inventé. Chaque infographie finit par une chute en gros en bas. Le skill te prévient avant une liste, une checklist ou un tutoriel qui expliquent au lieu de frapper. Si tu en as un, ton playbook visuel privé (`~/.config/barakasocial/visual-playbook.md`) est lu pour les preuves. Rien ne sera publié.
 
+**Étape suivante :** À la fin de chaque exécution, le skill propose en une question les étapes suivantes possibles du processus BarakaSocial (lancé seul : enregistrer le post et l'infographie en brouillon dans BarakaSocial, un autre type d'image), la recommandée en premier, puis attend ton choix. L'enregistrement d'un brouillon dans BarakaSocial se fait seulement avec ton accord explicite. Rien n'est jamais programmé ni publié.
+
 <a id="examples"></a>
 ## Demandes prêtes à copier
 

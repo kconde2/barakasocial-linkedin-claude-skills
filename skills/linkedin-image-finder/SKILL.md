@@ -50,7 +50,7 @@ A good image does not save a weak post. Before any visual work, check the text b
 
 - If the user wants a full diagnosis and linkedin-post-analyzer is installed, suggest it. This quick check does not save anything or require a BarakaSocial account.
 - Always show the check as a short table so the user sees what to strengthen: one row per criterion (someone opposite the reader, punchline, one idea, list or promotion, concrete stake or number, who is speaking), the author's best and weakest rates from their writing playbook when available, and the status for this post. Then give the single most useful fix.
-- If the post is weak, say so and stop, unless the user asks to continue anyway.
+- If the post is weak, say so and offer, in one question, to strengthen it with linkedin-post-writer (recommended), to continue anyway or to stop. Do not continue without the user's choice.
 - If the post is ready, continue.
 
 ## 1. Does it need an image?
@@ -61,7 +61,7 @@ Some posts work better without one. Decide and explain in one line:
 - **Optional** when the punchline is a line of dialogue that only works when read.
 - **Harmful** when the image repeats the text or splits attention, for example a meme glued to a screenshot.
 
-If no image is needed, say so and stop unless the user still wants one.
+If no image is needed, say so and offer the next steps of step 7 (save the post as a draft, an image anyway, stop) rather than ending silently.
 
 ## 2. Mechanism and author playbook
 
@@ -91,7 +91,7 @@ Then ask how many proposals: 3 by default, or any number the user wants (10, 20â
 
 ### Route to the specialist
 
-For **Meme** or **Infographic**, load the specialist skill and follow it, passing the post, mechanism, beats, recommended layout, tone, count, playbook findings (Winning layouts included) and constraints so it does not ask again. The specialist shows its proposals, offers its exits (including back to this type choice) and produces the image or its prompt. Never jump to one proposal yourself. Look for the sibling path first (../linkedin-image-meme/SKILL.md or ../linkedin-image-infographic/SKILL.md), which works when the folders are installed together; otherwise use the host's skill catalogue. If the specialist is missing, say so and offer to install it or to pick another type, rather than claiming to have run it. Routing means loading instructions; it does not require a subagent. When the specialist returns a chosen image or prompt, continue here with steps 6 and 7 unless it already ran them.
+For **Meme** or **Infographic**, load the specialist skill and follow it, passing the post, mechanism, beats, recommended layout, tone, count, playbook findings (Winning layouts included) and constraints so it does not ask again. The specialist shows its proposals, offers its exits (including back to this type choice) and produces the image or its prompt. Never jump to one proposal yourself. Look for the sibling path first (../linkedin-image-meme/SKILL.md or ../linkedin-image-infographic/SKILL.md), which works when the folders are installed together; otherwise use the host's skill catalogue. If the specialist is missing, say so and offer to install it or to pick another type, rather than claiming to have run it. Routing means loading instructions; it does not require a subagent. When the specialist returns a chosen image or prompt, continue here with steps 6 and 7 (check, then the save step) unless it already ran them.
 
 For **Mixed**, run one proposal per chosen type (each through its specialist or below) and show them in the same table, with the same columns.
 
@@ -127,11 +127,13 @@ Do not assume a tool exists from the product name. Do not send the post or promp
 
 When an image is generated or the user shares one, inspect it: exact text and accents, clear panel separations and order, punchline in the last panel and readable on mobile, same character across panels, nothing cropped or overflowing, no unwanted logo. A generator's interface buttons may hide part of a preview; check the downloaded file when possible. Propose one targeted fix per defect rather than starting over.
 
-## 7. Record the choice
+## 7. Next step: save the post and its image
 
-With the user's agreement, add an entry to their private journal as described in [the playbook guide](references/playbook.md): post, readiness, need for an image, image type, chosen style or variant, layout, reason, final prompt. linkedin-performance-review later compares these choices with real results.
+Once the image passes the check (or the user chose no image), follow [the shared process](references/process.md) and ask one question with the next steps. When a BarakaSocial connector is available and authorized, the recommended step is **save the post and its image as a draft in BarakaSocial**: draft without a date, image attached through the connector's upload then confirmed by the user, as described in the process. Other options: another image (back to step 3), no image after all, stop here. Without a connector, hand over the final text and the image file and say nothing was saved.
 
-Do not rewrite the post, attach media or publish on LinkedIn or BarakaSocial.
+The private visual journal is not offered by default. Write a journal entry only when the user asks for it, as described in [the playbook guide](references/playbook.md): post, readiness, need for an image, image type, chosen style or variant, layout, reason, final prompt.
+
+Do not rewrite the post. Do not save the post or attach media without the user's explicit agreement; never schedule or publish on LinkedIn or BarakaSocial.
 
 ## Updates
 

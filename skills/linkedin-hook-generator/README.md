@@ -41,6 +41,8 @@ My audience is freelancers. A client adds a request after approving the estimate
 
 The skill responds in the requested language. It does not save or publish posts.
 
+**Next step:** At the end of each run, the skill offers the possible next steps of the BarakaSocial process in one question (develop the hook into a post, get a verdict on it), recommended first, and waits for your choice. This skill itself saves nothing.
+
 <a id="examples"></a>
 ## Ready-to-copy requests
 

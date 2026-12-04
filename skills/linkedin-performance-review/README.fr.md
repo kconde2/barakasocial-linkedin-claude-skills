@@ -26,3 +26,5 @@ Utilise linkedin-performance-review. Qu'est-ce qui a marché dans mes posts des 
 ```
 
 Compte BarakaSocial nécessaire, avec le connecteur MCP. Lecture seule sur ton compte. Seuls les posts avec au moins 7 jours de statistiques sont comparés. Les changements proposés au playbook sont écrits seulement après ton accord, dans `~/.config/barakasocial/visual-playbook.md`. Cette preview n'a pas de vérification automatique des mises à jour : mets-la à jour à la main.
+
+**Étape suivante :** À la fin de chaque exécution, le skill propose en une question les étapes suivantes possibles du processus BarakaSocial (prochain sujet ou nouveau post avec les playbooks mis à jour), la recommandée en premier, puis attend ton choix. Ce skill n'enregistre rien lui-même.

@@ -39,7 +39,9 @@ Rédige un seul post : un client valide ma maquette puis demande 2 écrans suppl
 
 **Ce que tu obtiens :** Un post ou des variantes cohérentes selon ta demande. Une accroche choisie est conservée. La matière essentielle manquante est signalée plutôt qu'inventée.
 
-Le skill répond dans la langue demandée. Il n'enregistre ni ne publie de post.
+Le skill répond dans la langue demandée. Il ne publie jamais de post.
+
+**Étape suivante :** Colle un post déjà écrit sans demander de réécriture : tu obtiens d'abord un verdict en tableau (faits, qui parle, quelqu'un en face, chute, phrase à emporter, lien ou promo). Rien n'est réécrit sans ton accord. À la fin de chaque exécution, le skill propose en une question les étapes suivantes possibles du processus BarakaSocial (image, phrase à emporter, analyse officielle, enregistrement en brouillon), la recommandée en premier, puis attend ton choix. L'enregistrement d'un brouillon dans BarakaSocial se fait seulement avec ton accord explicite. Rien n'est jamais programmé ni publié.
 
 <a id="examples"></a>
 ## Demandes prêtes à copier

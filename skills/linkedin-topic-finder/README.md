@@ -84,6 +84,8 @@ Ask a question if an essential detail is missing.
 
 To revisit a recurring idea, ask for a new example, objection or demonstration. The skill checks for a different contribution in accessible content without promising complete novelty or performance.
 
+**Next step:** At the end of each run, the skill offers the possible next steps of the BarakaSocial process in one question (write the chosen topic with Post Writer, more topics), recommended first, and waits for your choice. This skill itself saves nothing.
+
 <a id="examples"></a>
 ## Ready-to-copy requests
 

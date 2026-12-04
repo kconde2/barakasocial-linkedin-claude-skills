@@ -5,6 +5,11 @@ Skills : Post Writer (histoire, forme, écriture), Hook Generator (accroche), Ta
 ```mermaid
 flowchart TD
     A([Matière ou post faible]) --> H["Histoire<br/>2 ou 3 en une phrase"]
+    PF([Post déjà écrit]) --> VR["Verdict en tableau<br/>faits · scène inventée · qui parle<br/>quelqu'un en face · chute · phrase à emporter<br/>lien ou promo · taux du playbook"]
+    VR --> CVR{Choix}
+    CVR -- "faible : parcours complet" --> H
+    CVR -- "faible : correction ciblée" --> FIX
+    CVR -- prêt --> NEXT
     H --> CH{Choix}
     CH -- "une histoire" --> F["Forme<br/>3 à 5 du catalogue<br/>priorité aux formes confirmées"]
     CH -- "d'autres / mon idée" --> H
@@ -23,10 +28,16 @@ flowchart TD
     CV -- "d'autres voix" --> VX
     CV -- "retour" --> F
     V -- "à renforcer" --> FIX["Correction ciblée<br/>(ex. la chute), avec choix"] --> V
-    V -- prêt --> IMG(["Trouver une image"])
+    V -- prêt --> NEXT{"Étape suivante ?<br/>une question, la recommandée en premier"}
+    NEXT -- image --> IMG(["Trouver une image"])
+    NEXT -- "phrase à emporter" --> TK
+    NEXT -- "analyse officielle" --> V
+    NEXT -- enregistrer --> SAVE(["Brouillon BarakaSocial<br/>avec accord"])
+    NEXT -- "arrêter ici" --> STOP([Fin])
     click IMG href "#03-trouver-une-image"
 ```
 
 - Catalogue des formes : `skills/linkedin-post-writer/references/forms.md`. Catalogue des voix : `references/voices.md`.
 - Phrase à emporter : Post Writer signale seulement son absence. Takeaway Line ajoute ou remplace une ligne sans réécrire le post et peut conclure qu'elle n'est pas utile ou que le sujet est trop faible.
+- Post déjà écrit : Post Writer ne réécrit rien sans accord. Il commence par le verdict en tableau puis propose le parcours complet ou une correction ciblée si le post est faible, les étapes suivantes s'il est prêt.
 - Alertes du playbook : sujet LinkedIn ou ses outils, promo, lien dans le texte.

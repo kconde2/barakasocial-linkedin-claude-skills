@@ -39,7 +39,9 @@ Write one post: a client approves my mockup, then requests 2 extra screens. I pr
 
 **What you get:** One post or coherent variants, according to your request. A chosen opening is preserved. Missing essential material is flagged rather than invented.
 
-The skill responds in the requested language. It does not save or publish posts.
+The skill responds in the requested language. It never publishes posts.
+
+**Next step:** Paste a finished post without asking for a rewrite and you first get a verdict table (facts, who speaks, someone opposite, punchline, takeaway line, link or promotion); nothing is rewritten without your agreement. At the end of each run, the skill offers the possible next steps of the BarakaSocial process in one question (image, takeaway line, official analysis, save as a draft), recommended first, and waits for your choice. Saving a draft in BarakaSocial happens only with your explicit agreement; nothing is ever scheduled or published.
 
 <a id="examples"></a>
 ## Ready-to-copy requests

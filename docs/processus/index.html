@@ -22,30 +22,41 @@ code { font-size:.85em; }
 <p>Les données font foi : posts publiés, stats et images. Les skills portent la méthode, les playbooks privés portent les preuves de chaque auteur.</p>
 <div class="mermaid">flowchart TD
     SUJ["Sujet&lt;br/&gt;Topic Finder"] --&gt; ECR["Écrire un post&lt;br/&gt;Post Writer + Hook Generator&lt;br/&gt;+ Takeaway Line (facultatif)"]
-    ECR --&gt; VER{"Verdict&lt;br/&gt;Post Analyzer"}
+    FINI(["Post déjà écrit"]) --&gt; VER
+    ECR --&gt; VER{"Verdict&lt;br/&gt;Post Analyzer&lt;br/&gt;ou verdict rapide de Post Writer"}
     VER -- faible --&gt; ECR
     VER -- prêt --&gt; IMG["Trouver une image&lt;br/&gt;Image Finder"]
     IMG --&gt; MEM["Mème&lt;br/&gt;Image Meme"]
     IMG --&gt; INF["Infographie&lt;br/&gt;Image Infographic"]
-    IMG --&gt; PUB(["Publication&lt;br/&gt;par l'auteur"])
-    MEM --&gt; PUB
-    INF --&gt; PUB
+    IMG --&gt; ENR["Enregistrer dans BarakaSocial&lt;br/&gt;brouillon sans date + image&lt;br/&gt;avec accord"]
+    MEM --&gt; ENR
+    INF --&gt; ENR
+    ENR --&gt; PUB(["Publication&lt;br/&gt;par l'auteur"])
     PUB --&gt; BIL["Bilan&lt;br/&gt;Performance Review"]
     BIL -.-&gt;|"playbook d'écriture"| ECR
     BIL -.-&gt;|"playbook visuel"| IMG
     click ECR href "#02-ecrire-un-post" "Ouvrir le processus"
     click VER href "#02-ecrire-un-post"
+    click FINI href "#02-ecrire-un-post"
     click IMG href "#03-trouver-une-image"
     click MEM href "#04-meme"
     click INF href "#06-infographie"
     click BIL href "#05-bilan"</div>
 <ul>
+<li>Fin de chaque skill : une seule question avec les 2 à 4 étapes suivantes possibles, la recommandée en premier, plus « arrêter ici ». Rien ne s'enchaîne sans le choix de l'utilisateur. Carte partagée : <code>references/process.md</code>, identique dans les 10 skills.</li>
+<li>Enregistrer : seulement avec un connecteur BarakaSocial et l'accord explicite de l'auteur. Brouillon sans date, image associée puis confirmée. Jamais de programmation ni de publication par les skills. Sans connecteur : le texte et le fichier.</li>
+<li>Profile Optimizer vit à côté du flux : profil (titre, à propos, bannière) appliqué à la main.</li>
 <li>Skills : <code>skills/</code> du dépôt. Playbooks et journal : <code>~/.config/barakasocial/</code> (privés).</li>
 <li>Règle : un skill par étape, un fichier par variante (formes, styles, variantes d'infographie).</li>
 <li>Skills d'image : préfixe <code>linkedin-image-*</code>. Image Finder aiguille, Image Meme et Image Infographic sont les spécialistes.</li>
 </ul><p class="src">Source : <code>docs/processus/01-systeme.md</code></p></section><section id="02-ecrire-un-post"><h1>Écrire un post</h1><p>Skills : Post Writer (histoire, forme, écriture), Hook Generator (accroche), Takeaway Line (phrase à emporter, facultatif), Post Analyzer (verdict). Lit le playbook d'écriture.</p>
 <div class="mermaid">flowchart TD
     A([Matière ou post faible]) --&gt; H["Histoire&lt;br/&gt;2 ou 3 en une phrase"]
+    PF([Post déjà écrit]) --&gt; VR["Verdict en tableau&lt;br/&gt;faits · scène inventée · qui parle&lt;br/&gt;quelqu'un en face · chute · phrase à emporter&lt;br/&gt;lien ou promo · taux du playbook"]
+    VR --&gt; CVR{Choix}
+    CVR -- "faible : parcours complet" --&gt; H
+    CVR -- "faible : correction ciblée" --&gt; FIX
+    CVR -- prêt --&gt; NEXT
     H --&gt; CH{Choix}
     CH -- "une histoire" --&gt; F["Forme&lt;br/&gt;3 à 5 du catalogue&lt;br/&gt;priorité aux formes confirmées"]
     CH -- "d'autres / mon idée" --&gt; H
@@ -64,13 +75,19 @@ code { font-size:.85em; }
     CV -- "d'autres voix" --&gt; VX
     CV -- "retour" --&gt; F
     V -- "à renforcer" --&gt; FIX["Correction ciblée&lt;br/&gt;(ex. la chute), avec choix"] --&gt; V
-    V -- prêt --&gt; IMG(["Trouver une image"])
+    V -- prêt --&gt; NEXT{"Étape suivante ?&lt;br/&gt;une question, la recommandée en premier"}
+    NEXT -- image --&gt; IMG(["Trouver une image"])
+    NEXT -- "phrase à emporter" --&gt; TK
+    NEXT -- "analyse officielle" --&gt; V
+    NEXT -- enregistrer --&gt; SAVE(["Brouillon BarakaSocial&lt;br/&gt;avec accord"])
+    NEXT -- "arrêter ici" --&gt; STOP([Fin])
     click IMG href "#03-trouver-une-image"</div>
 <ul>
 <li>Catalogue des formes : <code>skills/linkedin-post-writer/references/forms.md</code>. Catalogue des voix : <code>references/voices.md</code>.</li>
 <li>Phrase à emporter : Post Writer signale seulement son absence. Takeaway Line ajoute ou remplace une ligne sans réécrire le post et peut conclure qu'elle n'est pas utile ou que le sujet est trop faible.</li>
+<li>Post déjà écrit : Post Writer ne réécrit rien sans accord. Il commence par le verdict en tableau puis propose le parcours complet ou une correction ciblée si le post est faible, les étapes suivantes s'il est prêt.</li>
 <li>Alertes du playbook : sujet LinkedIn ou ses outils, promo, lien dans le texte.</li>
-</ul><p class="src">Source : <code>docs/processus/02-ecrire-un-post.md</code></p></section><section id="03-trouver-une-image"><h1>Trouver une image</h1><p>Skill : Image Finder, l'aiguilleur des skills <code>linkedin-image-*</code>. Lit le playbook visuel, écrit dans le journal. Les mèmes partent vers Image Meme, les infographies vers Image Infographic. L'image générée reste dans Image Finder.</p>
+</ul><p class="src">Source : <code>docs/processus/02-ecrire-un-post.md</code></p></section><section id="03-trouver-une-image"><h1>Trouver une image</h1><p>Skill : Image Finder, l'aiguilleur des skills <code>linkedin-image-*</code>. Lit le playbook visuel. Écrit dans le journal seulement si l'utilisateur le demande. Les mèmes partent vers Image Meme, les infographies vers Image Infographic. L'image générée reste dans Image Finder.</p>
 <div class="mermaid">flowchart TD
     A([Post]) --&gt; S0["0/7 · Post prêt ?"]
     S0 -- faible --&gt; CW{Choix}
@@ -111,14 +128,20 @@ code { font-size:.85em; }
     GEN --&gt; S6["6/7 · Contrôle"]
     HAND --&gt; S6
     S6 -- défaut --&gt; FIX["Retouche ciblée"] --&gt; S6
-    S6 -- OK --&gt; S7["7/7 · Journal (avec accord)"]
-    S7 -.-&gt; B(["Bilan"])
+    S6 -- OK --&gt; S7{"7/7 · Étape suivante ?"}
+    Z --&gt; S7
+    S7 -- "recommandé" --&gt; SAVE["Enregistrer dans BarakaSocial&lt;br/&gt;brouillon sans date + image&lt;br/&gt;accord explicite puis confirmation de l'image"]
+    S7 -- "autre image" --&gt; TYP
+    S7 -- "arrêter ici" --&gt; STOP
+    SAVE --&gt; PUB(["Publication par l'auteur"])
+    PUB -.-&gt; B(["Bilan"])
     click W href "#02-ecrire-un-post"
     click M href "#04-meme"
     click I href "#06-infographie"
     click B href "#05-bilan"</div>
 <ul>
-<li>Flux : verdict → type → spécialiste (Image Meme, Image Infographic ou génération dans Image Finder) → 3 pistes → choix → prompt ou montage → contrôle → journal.</li>
+<li>Flux : verdict → type → spécialiste (Image Meme, Image Infographic ou génération dans Image Finder) → 3 pistes → choix → prompt ou montage → contrôle → enregistrer dans BarakaSocial.</li>
+<li>Enregistrer : proposé en premier si un connecteur BarakaSocial est disponible. Brouillon sans date, image envoyée puis confirmée par l'utilisateur. Sans connecteur : le texte et le fichier. Le journal visuel n'est plus proposé d'office.</li>
 <li>Si l'utilisateur nomme déjà le type (« je veux une infographie »), la question n'est pas reposée.</li>
 <li>Mises en page et styles de rendu de l'image générée : <code>skills/linkedin-image-finder/references/styles.md</code>. Le même prompt peut changer de style.</li>
 <li>Les aperçus : chaque image séparée, en petit, dans un tableau affiché dans le chat. Une image pas encore créée a une miniature maquette (cases dessinées avec leur texte, chute en rouge).</li>
@@ -140,7 +163,9 @@ code { font-size:.85em; }
     EX -- "Autre type d'image" --&gt; BACK(["Trouver une image"])
     ED --&gt; CK["Contrôle&lt;br/&gt;texte exact, lisible mobile"]
     CK -- défaut --&gt; ED
-    CK -- OK --&gt; OUT(["Image prête"])
+    CK -- OK --&gt; OUT{"Image prête"}
+    OUT -- "lancé par Image Finder" --&gt; RET(["Retour à Image Finder"])
+    OUT -- "lancé seul" --&gt; SAVE["Enregistrer dans BarakaSocial&lt;br/&gt;brouillon + image, avec accord"]
     click BACK href "#03-trouver-une-image"</div>
 <ul>
 <li>Jamais un seul mème choisi d'office : toujours plusieurs en aperçu.</li>
@@ -181,7 +206,9 @@ code { font-size:.85em; }
     GEN --&gt; CK["Contrôle&lt;br/&gt;texte exact, accents, ordre, chute lisible"]
     HAND --&gt; CK
     CK -- défaut --&gt; PR
-    CK -- OK --&gt; J["Journal (avec accord)"]
+    CK -- OK --&gt; J{"Étape suivante"}
+    J -- "lancé par Image Finder" --&gt; RET(["Retour à Image Finder"])
+    J -- "lancé seul" --&gt; SAVE["Enregistrer dans BarakaSocial&lt;br/&gt;brouillon + image, avec accord"]
     click BACK href "#03-trouver-une-image"</div>
 <ul>
 <li>Variantes : <code>skills/linkedin-image-infographic/references/variants.md</code>. Ajouter une variante = ajouter une ligne.</li>

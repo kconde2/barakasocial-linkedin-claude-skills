@@ -2,7 +2,7 @@
 name: linkedin-takeaway-line
 description: Check whether a finished LinkedIn post holds a takeaway line (a line the reader can remember and quote out of context), give an honest verdict, and when useful propose a few candidates built only from the post's material, each with where to insert it, for the user to pick. Adds or replaces one line, never rewrites the post. Use after writing a post, not for openings or full rewrites.
 metadata:
-  version: "0.1.0-preview.17"
+  version: "0.1.0-preview.19"
   author: BarakaSocial
 ---
 
@@ -74,4 +74,8 @@ After the choice, offer once to check whether the line could also be the text on
 
 ## Boundaries
 
-Work without an account. Use BarakaSocial read tools only when the user asks and they are available and authorized. Do not save, update, schedule or publish posts: return the modified text for the user to copy. Do not change the opening (that is linkedin-hook-generator) or rework the story (that is linkedin-post-writer).
+Work without an account. Use BarakaSocial read tools only when the user asks and they are available and authorized. Do not update, schedule or publish posts. Save the post as a draft only through the save step of the shared process, with the user's explicit agreement; otherwise return the modified text for the user to copy. Do not change the opening (that is linkedin-hook-generator) or rework the story (that is linkedin-post-writer).
+
+## Next step
+
+Follow [the shared process](references/process.md). After the choice (a line added, replaced, or none), propose the next steps in one question, recommended first, plus "stop here": find an image, possibly carrying the line (linkedin-image-finder), official analysis (linkedin-post-analyzer), save the post as a draft in BarakaSocial when a connector is available. When the verdict was "subject too weak", recommend linkedin-post-writer instead.

@@ -6,7 +6,7 @@
 - Preserve the validated workflow when translating. Do not add product behavior during a language-only change.
 - Keep French and English user documentation aligned. Use straight apostrophes in French, no em dashes and no comma before et, ou, ni, mais, donc, or or car.
 - The catalogue Install link points to each skill's installation section, not directly to a ZIP. Keep ZIP downloads on the skill's page. Explain required companion skills.
-- Never publish or attach media to LinkedIn through these skills. Respect each skill's boundaries and the user's scope.
+- Never publish, schedule or attach media to LinkedIn through these skills. A skill may offer to save the post and its image as a BarakaSocial draft (no date) only with the user's explicit agreement, as described in each skill's `references/process.md`. Respect each skill's boundaries and the user's scope.
 
 ## Distribution
 

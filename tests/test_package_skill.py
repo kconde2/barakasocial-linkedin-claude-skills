@@ -13,6 +13,8 @@ spec.loader.exec_module(packaging)
 REFERENCES = ("personalization.md", "profile-schema.md", "updates.md")
 # Skill-specific references packaged in addition to the shared contract.
 EXTRA_REFERENCES = {"linkedin-post-writer": ("forms.md", "voices.md")}
+# Shared process map, identical in every skill (checked in test_process.py).
+PROCESS = ("process.md",)
 
 SKILLS = ("linkedin-hook-generator", "linkedin-post-writer", "linkedin-post-analyzer", "linkedin-profile-optimizer", "linkedin-topic-finder")
 
@@ -23,7 +25,7 @@ class SkillDistributionTest(unittest.TestCase):
             with self.subTest(skill=name), tempfile.TemporaryDirectory() as directory:
                 archive = packaging.package_skill(name, Path(directory) / "skill.zip")
                 with zipfile.ZipFile(archive) as bundle:
-                    refs = sorted(REFERENCES + EXTRA_REFERENCES.get(name, ()))
+                    refs = sorted(REFERENCES + PROCESS + EXTRA_REFERENCES.get(name, ()))
                     self.assertEqual(bundle.namelist(), [f"{name}/SKILL.md", *[f"{name}/references/{ref}" for ref in refs], f"{name}/scripts/skill_updates.py"])
                     bundle.extractall(Path(directory) / "skills")
                 installed = Path(directory) / "skills" / name / "SKILL.md"

@@ -1,8 +1,8 @@
 ---
 name: linkedin-post-writer
-description: Write or rework a complete LinkedIn post from notes, an idea, or a draft. Find the story, choose a form that carries it (favoring forms the author's own results support), then develop the opening into a readable post while preserving the author's facts and voice. Use for full-post writing, not hook-only requests or publishing.
+description: Write or rework a complete LinkedIn post from notes, an idea, or a draft, or give a verdict on a finished post before any rewrite. Find the story, choose a form that carries it (favoring forms the author's own results support), then develop the opening into a readable post while preserving the author's facts and voice. Use for full-post writing, not hook-only requests or publishing.
 metadata:
-  version: "0.1.0-preview.17"
+  version: "0.1.0-preview.19"
   author: BarakaSocial
 ---
 
@@ -25,6 +25,25 @@ Reuse the supplied material, audience, voice, constraints, and previous choices.
 When a topic brief is supplied, reuse its intent, reader, desired response, benefit, angle, reader stake, question addressed, supported contribution, promise, material/provenance, voice, optional CTA, and campaign role. "Write the selected topic" means one post unless variants are requested. Do not reopen topic selection, force a strategy workshop, or require the topic-finder skill. Selection without a writing request is not permission to draft. A current instruction overrides the brief only for this task; preserve unrelated choices. Resolve a consequential conflict or missing central fact with one focused question.
 
 Reuse relevant shared reader knowledge and author perspectives, including available memory under the personalization rules. Preserve their reported/inferred basis: a reader hypothesis can guide relevance but cannot supply a personal event, emotion, or conviction. Identify the author's point and the supporting facts. Whether the topic came from the user or the finder, do not mistake a proposed angle or topic selection for the author's belief. If their intended contribution is missing, ask one focused question about their view, observation, experience, or uncertainty, then follow the answer only as needed. Reuse prior answers; sufficient material goes straight to writing. Do not demand a firm opinion, emotion, lived scene, or sales goal for a neutral explanation or other already clear request. Distinguish supplied events, opinion, inference, and explicitly fictional scenes. Do not impose a personal brand, audience, or belief from another author.
+
+## Finished post supplied
+
+When the user pastes a post that is already written and does not ask for a rewrite ("is it ready?", "what do you think?", or the post alone), do not rewrite it. Start with a verdict as a short table, one row per criterion, with the status for this post and the quoted line concerned:
+
+| Criterion | This post | Author's rate (best / weakest) |
+| --- | --- | --- |
+| Facts true or sourced | | |
+| No invented scene or memory presented as lived | | |
+| Who speaks (posture, based on true facts) | | |
+| Someone or something opposite the reader | | |
+| Punchline or turn at the end | | |
+| Takeaway line (middle or end) | | |
+| No external link, no promotion | | |
+
+Fill the last column from the author's private writing playbook when it exists (see "Choose the form"); otherwise drop it. Then give one verdict, **ready** or **to strengthen**, with the single most useful fix.
+
+- **To strengthen**: offer to enter the normal path below (story, form, voice, versions) or a targeted fix of the weak point only (for example the ending). Rewrite nothing until the user picks.
+- **Ready**: propose the next steps of the shared process (see "Next step"): image, takeaway line when that row is missing, official analysis, save as draft.
 
 ## Find the story
 
@@ -83,4 +102,13 @@ Return one complete post or the requested variants, each clearly separated and e
 
 Work without an account. Use available, authorized BarakaSocial read tools only when the user requests that context. Disclose missing access and continue with supplied material when possible. Reference posts guide style, not invented experiences or quotations.
 
-Never present invented numbers, testimonials, results, emotions, or personal events as facts. Preserve explicit fiction as fiction; a generic "you" alone does not establish that an invented event is real or representative. No promise of reach, virality, or reading time. This skill does not save drafts, run paid analyses, schedule, or publish; those are separate tasks.
+Never present invented numbers, testimonials, results, emotions, or personal events as facts. Preserve explicit fiction as fiction; a generic "you" alone does not establish that an invented event is real or representative. No promise of reach, virality, or reading time. This skill does not run paid analyses, schedule, or publish. It does not save a draft or attach media without the user's explicit agreement; saving is the save step of the shared process below.
+
+## Next step
+
+Follow [the shared process](references/process.md). At the end of each run, including after a targeted fix or a verdict on a finished post, propose 2 to 4 next steps in one question, recommended first, plus "stop here", and wait for the choice:
+
+- Post ready: find an image (linkedin-image-finder), add a takeaway line (linkedin-takeaway-line) when one was flagged as missing, official analysis (linkedin-post-analyzer), save the post as a draft in BarakaSocial when a connector is available.
+- Post to strengthen: targeted fix, or back to the story, form or voice.
+
+When the user picks a step, load that skill and pass the post and the choices already made.

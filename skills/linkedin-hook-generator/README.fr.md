@@ -41,6 +41,8 @@ Je parle aux freelances. Un client ajoute une demande après la validation du de
 
 Le skill répond dans la langue demandée. Il n'enregistre ni ne publie de post.
 
+**Étape suivante :** À la fin de chaque exécution, le skill propose en une question les étapes suivantes possibles du processus BarakaSocial (développer l'accroche en post, obtenir un verdict), la recommandée en premier, puis attend ton choix. Ce skill n'enregistre rien lui-même.
+
 <a id="examples"></a>
 ## Demandes prêtes à copier
 

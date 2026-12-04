@@ -39,7 +39,9 @@ Analyze this draft without saving anything. Keep the text unchanged and identify
 
 **What you get:** Strengths, the main weakness, suggested changes and the score returned by BarakaSocial. The assistant evaluates the text; BarakaSocial calculates the score. It does not predict reach.
 
-By default, no diagnostic is saved and the text remains unchanged. Explicitly request correction or saving the diagnostic if needed. Without MCP, the skill explains what is missing and stops. It does not create or publish posts.
+By default, no diagnostic is saved and the text remains unchanged. Explicitly request correction or saving the diagnostic if needed. Without MCP, the skill explains what is missing and stops. It never publishes posts.
+
+**Next step:** At the end of each run, the skill offers the possible next steps of the BarakaSocial process in one question (image, targeted fix, save as a draft), recommended first, and waits for your choice. Saving a draft in BarakaSocial happens only with your explicit agreement; nothing is ever scheduled or published.
 
 <a id="examples"></a>
 ## Ready-to-copy requests

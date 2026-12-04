@@ -2,7 +2,7 @@
 name: linkedin-performance-review
 description: Compare an author's best and weakest LinkedIn posts through the BarakaSocial MCP (topics, forms, openings, habits and images) to find what actually makes the difference, then propose updates to the author's private writing and visual playbooks. Read-only on the account. Use for weekly or monthly reviews, "what worked?" questions, or to build a first playbook.
 metadata:
-  version: "0.1.0-preview.17"
+  version: "0.1.0-preview.19"
   author: BarakaSocial
 ---
 
@@ -76,3 +76,7 @@ Source: {period, number of posts compared, review date}
 ## Dropped or unsupported
 | Rule or pattern | Why | Date |
 ```
+
+## Next step
+
+Follow [the shared process](references/process.md). After the report (and the approved playbook updates, if any), propose the next steps in one question, recommended first, plus "stop here": find the next topic with the updated playbooks (linkedin-topic-finder), write a post (linkedin-post-writer), rework a weak post as a new draft (linkedin-post-writer; a published post is never modified). This skill stays read-only: it never saves itself.

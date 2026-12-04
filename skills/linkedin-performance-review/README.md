@@ -26,3 +26,5 @@ Use linkedin-performance-review. What worked in my posts of the last 30 days?
 ```
 
 Requires a BarakaSocial account with the MCP connector. Read-only on your account. Only posts with at least 7 days of statistics are compared. Proposed playbook changes are written only after your approval, to `~/.config/barakasocial/visual-playbook.md`. This preview has no automatic update check: update it manually.
+
+**Next step:** At the end of each run, the skill offers the possible next steps of the BarakaSocial process in one question (next topic or new post with the updated playbooks), recommended first, and waits for your choice. This skill itself saves nothing.

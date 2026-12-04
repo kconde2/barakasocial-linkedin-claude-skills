@@ -85,6 +85,8 @@ pour [public] afin de [objectif de ce post]. Voici ce que je peux apporter :
 
 Pour revenir sur une grande idée, demande un nouvel exemple, une objection ou une démonstration. Le skill vérifie l'apport différent dans les contenus accessibles. Il ne promet pas une nouveauté absolue ni une performance.
 
+**Étape suivante :** À la fin de chaque exécution, le skill propose en une question les étapes suivantes possibles du processus BarakaSocial (rédiger le sujet choisi avec Post Writer, d'autres sujets), la recommandée en premier, puis attend ton choix. Ce skill n'enregistre rien lui-même.
+
 <a id="examples"></a>
 ## Demandes prêtes à copier
 

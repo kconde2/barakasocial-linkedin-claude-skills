@@ -34,3 +34,5 @@ The skill also picks how the image is cut into panels (3 stacked panels, 2×2 gr
 Choices appear as native questions where the agent supports them (Claude Code, Codex) and as numbered lists elsewhere. Image previews are shown before each choice.
 
 No BarakaSocial account is needed for pasted text. Reading a saved post requires its connector. Your private playbook stays at `~/.config/barakasocial/visual-playbook.md` and is never packaged. Nothing is published.
+
+**Next step:** The private visual journal is written only when you ask. At the end of each run, the skill offers the possible next steps of the BarakaSocial process in one question (save the post and its image as a BarakaSocial draft, recommended when the connector is available; another image), recommended first, and waits for your choice. Saving a draft in BarakaSocial happens only with your explicit agreement; nothing is ever scheduled or published.

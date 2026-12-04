@@ -40,6 +40,8 @@ Does this post have a line readers can take away? If not, suggest some without c
 
 The skill only adds or replaces one line. It never invents a number, quotation or memory. A takeaway line does not save a weak subject: in that case it sends you back to Post Writer or Post Analyzer. If you write one, your private writing playbook (`~/.config/barakasocial/writing-playbook.md`) is read to see whether takeaway lines work for you.
 
+**Next step:** At the end of each run, the skill offers the possible next steps of the BarakaSocial process in one question (image, official analysis, save as a draft), recommended first, and waits for your choice. Saving a draft in BarakaSocial happens only with your explicit agreement; nothing is ever scheduled or published.
+
 <a id="examples"></a>
 ## Ready-to-copy requests
 

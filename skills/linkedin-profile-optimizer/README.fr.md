@@ -50,6 +50,8 @@ Le skill réutilise ce que tu as déjà précisé. Si ton objectif manque, il de
 
 Pour les clients, il peut distinguer régie, forfait, conseil et accompagnement. Ce sont des façons de travailler plutôt que des objectifs distincts. Tu peux combiner plusieurs objectifs ou répondre librement. Aucun questionnaire fixe à remplir.
 
+**Étape suivante :** À la fin de chaque exécution, le skill propose en une question les étapes suivantes possibles du processus BarakaSocial (trouver un sujet qui soutient le nouveau positionnement, rédiger un post), la recommandée en premier, puis attend ton choix. Ce skill n'enregistre rien lui-même.
+
 <a id="examples"></a>
 ## Demandes prêtes à copier
 

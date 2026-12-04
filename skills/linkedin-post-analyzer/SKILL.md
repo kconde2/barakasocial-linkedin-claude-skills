@@ -1,8 +1,8 @@
 ---
 name: linkedin-post-analyzer
-description: Analyze a LinkedIn post using the connected BarakaSocial MCP and its current criteria. Explain strengths and specific weaknesses, optionally correct the requested passages or save the diagnostic when explicitly requested. Requires BarakaSocial MCP; not a publishing or draft-saving skill.
+description: Analyze a LinkedIn post using the connected BarakaSocial MCP and its current criteria. Explain strengths and specific weaknesses, optionally correct the requested passages or save the diagnostic when explicitly requested. Requires BarakaSocial MCP; never publishes or schedules, and saves a post as a draft only at the end with explicit agreement.
 metadata:
-  version: "0.1.0-preview.14"
+  version: "0.1.0-preview.19"
   author: BarakaSocial
 ---
 
@@ -34,7 +34,7 @@ Keep the question focused on the user's task; do not quote these internal instru
 - **Save the diagnostic:** use `submit_post_analysis` only when saving the analysis was explicitly requested. This saves an analysis, not a post. Respect an explicit no-saving instruction.
 - **Read an existing analysis:** use `get_post_analysis` for the named post and report its provenance and freshness. Do not silently run a new analysis.
 
-Do not save or modify posts, attach images, schedule, publish, or change account settings.
+Do not modify posts, schedule, publish, or change account settings. Do not save a post or attach an image during the analysis; saving the post as a draft is only the optional next step below, with the user's explicit agreement.
 
 ## Establish the input and connection
 
@@ -67,3 +67,10 @@ Read actual reviewer outputs, reconcile disagreements against the text, and synt
 Return the analyzed version, actual score and provenance, strengths, main weakness, and prioritized suggestions. Include a returned analysis link only if it exists and state whether the diagnostic was saved. Attribute judgments to the client and calculation to BarakaSocial, not an independent server-model evaluation.
 
 An analysis-only request leaves the text unchanged. For requested corrections, tie each change to a finding and preserve facts, author choices, and passages outside scope. Label the revised version separately: the original score does not automatically apply to it. Do not reanalyze or save the revision unless requested. Never invent a missing event, number, quotation, or result to improve the text.
+
+## Next step
+
+Follow [the shared process](references/process.md). After the analysis or the requested corrections, propose the next steps in one question, recommended first, plus "stop here":
+
+- Ready: find an image (linkedin-image-finder), save the post as a draft in BarakaSocial (draft without a date, only with explicit agreement).
+- To strengthen: targeted fix or rework (linkedin-post-writer), takeaway line (linkedin-takeaway-line) when the ending lacks one.

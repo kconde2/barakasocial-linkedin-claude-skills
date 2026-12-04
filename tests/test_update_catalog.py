@@ -39,7 +39,8 @@ class CatalogTests(unittest.TestCase):
 
     def test_existing_release_cannot_be_overwritten(self):
         candidate = builder.build(self.previous, self.archives)
-        candidate["skills"][SKILLS[0]]["releases"]["0.1.0-preview.14"]["sha256"] = "0" * 64
+        latest = candidate["skills"][SKILLS[0]]["latest"]
+        candidate["skills"][SKILLS[0]]["releases"][latest]["sha256"] = "0" * 64
         with self.assertRaises(ValueError):
             builder.build(candidate, self.archives)
 

@@ -40,6 +40,8 @@ Ce post a-t-il une phrase à emporter ? Sinon propose-m'en sans toucher au reste
 
 Le skill ajoute ou remplace une seule ligne. Il n'invente jamais de chiffre, de citation ni de souvenir. Une phrase à emporter ne sauve pas un sujet faible : dans ce cas il te renvoie vers Post Writer ou Post Analyzer. Si tu en as un, ton playbook d'écriture privé (`~/.config/barakasocial/writing-playbook.md`) est lu pour savoir si les formules marchent chez toi.
 
+**Étape suivante :** À la fin de chaque exécution, le skill propose en une question les étapes suivantes possibles du processus BarakaSocial (image, analyse officielle, enregistrement en brouillon), la recommandée en premier, puis attend ton choix. L'enregistrement d'un brouillon dans BarakaSocial se fait seulement avec ton accord explicite. Rien n'est jamais programmé ni publié.
+
 <a id="examples"></a>
 ## Demandes prêtes à copier
 

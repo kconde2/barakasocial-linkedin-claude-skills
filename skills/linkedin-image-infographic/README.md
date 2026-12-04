@@ -40,6 +40,8 @@ Make me an infographic for this post:
 
 Only facts and numbers from your post, or ones you give with a source, are used: no invented figure. Every infographic ends with a large punchline at the bottom. The skill warns you before a list, checklist or tutorial, which tends to explain instead of hitting. If you have one, your private visual playbook (`~/.config/barakasocial/visual-playbook.md`) is read for evidence. Nothing is published.
 
+**Next step:** At the end of each run, the skill offers the possible next steps of the BarakaSocial process in one question (when run alone: save the post and the infographic as a BarakaSocial draft, another image type), recommended first, and waits for your choice. Saving a draft in BarakaSocial happens only with your explicit agreement; nothing is ever scheduled or published.
+
 <a id="examples"></a>
 ## Ready-to-copy requests
 

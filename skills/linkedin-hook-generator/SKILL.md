@@ -2,7 +2,7 @@
 name: linkedin-hook-generator
 description: Generate or improve LinkedIn opening lines from a post, notes, or a topic. Compare hooks that fit the available material, assess an existing opening, and identify missing information when needed. Use for hook requests, not full-post writing.
 metadata:
-  version: "0.1.0-preview.17"
+  version: "0.1.0-preview.19"
   author: BarakaSocial
 ---
 
@@ -69,3 +69,7 @@ If a useful, honest opening is possible, provide it and name only the most usefu
 - No promises of virality, click rates, or reading time. Recommendations are editorial judgments.
 - Work without an account. When the user requests BarakaSocial context, use only available, authorized read tools. Disclose unavailable data and continue from supplied material when possible.
 - Produce opening lines in the conversation. Do not rewrite the body, save, schedule, publish, or claim to invoke an unavailable writing skill. If another task is requested, make the change of scope explicit.
+
+## Next step
+
+Follow [the shared process](references/process.md). After the hooks (or a targeted revision), propose the next steps in one question, recommended first, plus "stop here": develop the chosen hook into a full post (linkedin-post-writer), a verdict on the post with this opening (linkedin-post-analyzer), other hooks. When linkedin-post-writer called this skill, return the chosen opening to it instead of asking.

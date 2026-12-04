@@ -34,3 +34,5 @@ Le skill choisit aussi le découpage de l'image en cases (3 cases empilées, gri
 Les choix s'affichent comme de vraies questions quand l'agent le permet (Claude Code, Codex) et comme des listes numérotées ailleurs. Les aperçus des images sont montrés avant chaque choix.
 
 Pas de compte BarakaSocial requis pour un texte fourni. Le connecteur est nécessaire pour lire un post enregistré. Ton playbook privé reste dans `~/.config/barakasocial/visual-playbook.md` et n'est jamais inclus dans un ZIP. Rien ne sera publié.
+
+**Étape suivante :** Le journal visuel privé est tenu seulement si tu le demandes. À la fin de chaque exécution, le skill propose en une question les étapes suivantes possibles du processus BarakaSocial (enregistrer le post et son image en brouillon dans BarakaSocial, recommandé si le connecteur est disponible ; une autre image), la recommandée en premier, puis attend ton choix. L'enregistrement d'un brouillon dans BarakaSocial se fait seulement avec ton accord explicite. Rien n'est jamais programmé ni publié.

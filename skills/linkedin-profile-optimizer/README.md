@@ -50,6 +50,8 @@ The skill reuses what you already said. If your goal is missing, it asks what th
 
 For client work, it can distinguish embedded assignments (régie), scoped projects (forfait), advice and ongoing support. These are engagement models, not separate top-level goals. Mixed goals and free-text answers are welcome. You do not need to complete a fixed questionnaire.
 
+**Next step:** At the end of each run, the skill offers the possible next steps of the BarakaSocial process in one question (find a topic that supports the new positioning, write a post), recommended first, and waits for your choice. This skill itself saves nothing.
+
 <a id="examples"></a>
 ## Ready-to-copy requests
 

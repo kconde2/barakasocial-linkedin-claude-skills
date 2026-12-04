@@ -2,7 +2,7 @@
 name: linkedin-image-infographic
 description: Build an infographic for a LinkedIn post (comparison, before and after, panels, iceberg) from facts already in the post, always ending on a large punchline. Recommends a variant, proposes three content drafts for the user to pick, writes the final prompt, generates the image when the agent can or hands over the prompt, then checks it. Use directly or through linkedin-image-finder.
 metadata:
-  version: "0.1.0-preview.18"
+  version: "0.1.0-preview.19"
   author: BarakaSocial
 ---
 
@@ -79,10 +79,10 @@ The infographic is always generated from this prompt, never copied or traced fro
 
 Do not send the post or prompt to a service the user did not choose.
 
-## 5. Check and record
+## 5. Check and next step
 
 When an image is generated or the user shares one, inspect it: exact text and accents, red accents where planned, clear panel separations, row, column and panel order, the punchline readable on mobile at the bottom, nothing cropped or overflowing, no logo. Check the downloaded file when the preview may hide part of it. Propose one targeted fix per defect rather than starting over.
 
-Then offer once to record the choice in the author's private visual journal, only with their agreement, as described in [the playbook guide](references/playbook.md): image type infographic, variant, layout, reason, final prompt. When linkedin-image-finder routed here, hand the result back to it instead: it runs the journal step.
+When linkedin-image-finder routed here, hand the result back to it: it asks the next-step question. When invoked directly, follow [the shared process](references/process.md) and ask one question with the next steps: **save the post and this infographic as a draft in BarakaSocial** (recommended when a connector is available and authorized; draft without a date, image uploaded then confirmed by the user), another image type (linkedin-image-finder), stop here. Without a connector, hand over the image or prompt and say nothing was saved. Record the choice in the author's private visual journal only when the user asks, as described in [the playbook guide](references/playbook.md): image type infographic, variant, layout, reason, final prompt.
 
-Do not rewrite the post, attach media or publish on LinkedIn or BarakaSocial. This preview ships without an automatic update check: the user updates it manually.
+Do not rewrite the post. Do not save the post or attach media without the user's explicit agreement; never schedule or publish on LinkedIn or BarakaSocial. This preview ships without an automatic update check: the user updates it manually.

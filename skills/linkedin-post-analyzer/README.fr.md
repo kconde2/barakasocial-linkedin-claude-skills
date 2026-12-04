@@ -39,7 +39,9 @@ Analyse ce brouillon sans rien enregistrer. Garde le texte inchangé et identifi
 
 **Ce que tu obtiens :** Les points forts, le défaut principal, les retouches proposées et le score renvoyé par BarakaSocial. L'assistant évalue le texte puis BarakaSocial calcule le score. Cette note ne prédit pas la portée.
 
-Par défaut, aucun diagnostic n'est enregistré et le texte reste inchangé. Demande explicitement une correction ou la sauvegarde du diagnostic si tu le souhaites. Sans MCP, le skill explique ce qui manque puis s'arrête. Il ne crée ni ne publie de post.
+Par défaut, aucun diagnostic n'est enregistré et le texte reste inchangé. Demande explicitement une correction ou la sauvegarde du diagnostic si tu le souhaites. Sans MCP, le skill explique ce qui manque puis s'arrête. Il ne publie jamais de post.
+
+**Étape suivante :** À la fin de chaque exécution, le skill propose en une question les étapes suivantes possibles du processus BarakaSocial (image, correction ciblée, enregistrement en brouillon), la recommandée en premier, puis attend ton choix. L'enregistrement d'un brouillon dans BarakaSocial se fait seulement avec ton accord explicite. Rien n'est jamais programmé ni publié.
 
 <a id="examples"></a>
 ## Demandes prêtes à copier
