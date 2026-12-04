@@ -29,6 +29,8 @@ Use linkedin-image-finder for this post:
 
 The skill first checks the post: a weak post is fixed before any image, and some posts need none. It then recommends an image type with its reason and lets you choose: meme (Image Meme), infographic (Image Infographic), generated image (fake photo, panels, scene, fake screen, handled here), mixed or none. Each type gives three proposals by default. For a generated image it writes the final prompt and generates it if your agent can, otherwise it gives you the prompt to use in another tool.
 
+The skill also picks how the image is cut into panels (3 stacked panels, 2×2 grid, text on top + reaction below…) by counting the post's beats, with the punchline in the last panel. If your private playbook has a `Winning layouts (apply by default)` section, it applies those lines without asking and flags in one line any proposal that departs from them; ask for something else whenever you want. Proposals always come as a table: thumbnail (or a quick mock-up when the image does not exist yet), layout, exact text of each panel, which panel holds the punchline, and why.
+
 Choices appear as native questions where the agent supports them (Claude Code, Codex) and as numbered lists elsewhere. Image previews are shown before each choice.
 
 No BarakaSocial account is needed for pasted text. Reading a saved post requires its connector. Your private playbook stays at `~/.config/barakasocial/visual-playbook.md` and is never packaged. Nothing is published.

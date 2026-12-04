@@ -2,7 +2,7 @@
 
 [← All skills](../../README.md) · [Français](README.fr.md)
 
-Turn the facts of your post into an infographic that ends on a punchline: comparison, before and after, or iceberg.
+Turn the facts of your post into an infographic that ends on a punchline: comparison, before and after, panels (2 stacked panels, 2×2 grid) or iceberg.
 
 **Requires:** a finished post. No BarakaSocial account needed.
 
@@ -36,7 +36,7 @@ Make me an infographic for this post:
 [paste your post]
 ```
 
-**What you get:** the recommended variant with its reason (or the one you name), then 3 drafts in a small table (variant, why, exact text: headers, rows, punchline). You pick, edit, ask for others, change variant or go back to the image type. The skill then writes the final prompt (white background, large black text, red accents, vertical 4:5), generates the image if your agent can, otherwise gives you the prompt, and checks the result.
+**What you get:** the recommended variant with its reason (or the one you name), then 3 drafts in a table (mock-up thumbnail, layout, exact text of each panel, punchline panel, why). The cut follows the post's beats and the `Winning layouts` section of your private playbook when it exists, without an extra question. You pick, edit, ask for others, change variant or go back to the image type. The skill then writes the final prompt (white background, large black text, red accents, vertical 4:5), generates the image if your agent can, otherwise gives you the prompt, and checks the result.
 
 Only facts and numbers from your post, or ones you give with a source, are used: no invented figure. Every infographic ends with a large punchline at the bottom. The skill warns you before a list, checklist or tutorial, which tends to explain instead of hitting. If you have one, your private visual playbook (`~/.config/barakasocial/visual-playbook.md`) is read for evidence. Nothing is published.
 

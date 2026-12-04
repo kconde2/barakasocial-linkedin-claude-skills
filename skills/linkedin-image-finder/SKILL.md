@@ -2,7 +2,7 @@
 name: linkedin-image-finder
 description: Decide whether a LinkedIn post is ready and needs an image, propose visual directions in different styles informed by the author's own results, then let the user pick the image type and route it: memes to linkedin-image-meme, infographics to linkedin-image-infographic, generated images (fake photo, panels, scene, fake screen) handled here with a final prompt generated when the agent can or handed over.
 metadata:
-  version: "0.1.0-preview.17"
+  version: "0.1.0-preview.18"
   author: BarakaSocial
 ---
 
@@ -16,7 +16,11 @@ Respond in the user's language unless they request another language. Preserve th
 
 ## Let the user choose
 
-This workflow is a sequence of choices. At each decision point (continue despite a weak post, image type, image direction, meme candidate), show the options first, then ask the user to pick. When the options are images (meme templates, generated variants), the user must see each one in the conversation before choosing, displayed with the host's image mechanism and labelled with the same name as in the question. Inspecting them yourself is not enough, and a link alone is not a preview. Show them as a small table, one row per option: the image itself as a small thumbnail (each image separately, no montage), its name, why it fits and the proposed text. Use the host's way to display images inside a table when it has one; otherwise show each small image followed by its row. The table belongs in the chat itself: if the host can render images or an inline HTML widget inside the conversation, use that, never a separate browser window. Only if the client cannot show images in the conversation at all (for example a terminal), write the same table as a small local HTML page (thumbnails embedded or linked to downloaded files, name, source link, why, proposed text), open it with the system's default browser when permitted, and give its path. Never ask the user to choose among images they cannot see. Then ask using the native question tool actually available and permitted in this session:
+This workflow is a sequence of choices. At each decision point (continue despite a weak post, image type, image direction, meme candidate), show the options first, then ask the user to pick. When the options are images (meme templates, generated variants), the user must see each one in the conversation before choosing, displayed with the host's image mechanism and labelled with the same name as in the question. Inspecting them yourself is not enough, and a link alone is not a preview. Show them as a small table, one row per option: the image itself as a small thumbnail (each image separately, no montage) and the columns described below. Use the host's way to display images inside a table when it has one; otherwise show each small image followed by its row. The table belongs in the chat itself: if the host can render images or an inline HTML widget inside the conversation, use that, never a separate browser window. Only if the client cannot show images in the conversation at all (for example a terminal), write the same table as a small local HTML page (thumbnails embedded or linked to downloaded files, name, source link, why, proposed text), open it with the system's default browser when permitted, and give its path. Never ask the user to choose among images they cannot see.
+
+Proposals are always shown as a table in the chat, one row per proposal, never as a bare list, with these columns: **Thumbnail | Layout | Panel 1 | Panel 2 | Panel 3** (more panel columns when a layout has more) **| Punchline | Why**. Panel cells hold the exact text of each beat taken from the post; the Punchline column names the panel that carries it; Why is one line quoting the post's sentence that carries the punchline. When the image does not exist yet (generated image, infographic), the thumbnail is a quick mock-up drawn with the tools available (Pillow, HTML/CSS, SVG): the panels as boxes with their exact text, the punchline in red; without any image tool, a text sketch of the panels. Details in [the panel layouts](references/panels.md). The recommendation says in one line which sentence of the post is the real punchline and why it goes in the last panel.
+
+Then ask using the native question tool actually available and permitted in this session:
 - In Claude Code, use `AskUserQuestion` when exposed. In Codex, use `request_user_input_async` when available and permitted, otherwise `request_user_input` if the current mode allows it. In another client, use its exposed native choice tool if available; do not assume a tool exists based on the product name.
 - Put the recommended option first and allow a free-text answer when the tool supports it.
 - If no native tool is available, ask one short question in chat with numbered options.
@@ -65,6 +69,8 @@ State the post's mechanism in one line: the recognizable situation and its punch
 
 Read the author's private visual playbook if available, following [the playbook guide](references/playbook.md). It records what has worked for this author. Treat its entries as hypotheses with evidence, not rules. A missing playbook is normal: work from the post alone.
 
+Then pick the **layout** (how the image is cut into panels) yourself, without asking: count the post's beats (setup, build-up, punchline) and take the matching row of [the panel layouts](references/panels.md). If the playbook has a `## Winning layouts (apply by default)` section, apply its lines by default: they outrank the other entries for ranking, template choice and prompt cutting. State the chosen layout in one line with the beats it uses. Do not ask a layout question unless the user raises it; they can always ask for something else or name another layout.
+
 ## 3. Image type, count and proposals
 
 Ask which **type** of image the user wants, unless already given. If the user already named it ("I want an infographic", "find me a meme"), take it and do not ask again.
@@ -83,28 +89,30 @@ Then ask how many proposals: 3 by default, or any number the user wants (10, 20�
 
 ### Route to the specialist
 
-For **Meme** or **Infographic**, load the specialist skill and follow it, passing the post, mechanism, tone, count, playbook findings and constraints so it does not ask again. The specialist shows its proposals, offers its exits (including back to this type choice) and produces the image or its prompt. Never jump to one proposal yourself. Look for the sibling path first (../linkedin-image-meme/SKILL.md or ../linkedin-image-infographic/SKILL.md), which works when the folders are installed together; otherwise use the host's skill catalogue. If the specialist is missing, say so and offer to install it or to pick another type, rather than claiming to have run it. Routing means loading instructions; it does not require a subagent. When the specialist returns a chosen image or prompt, continue here with steps 6 and 7 unless it already ran them.
+For **Meme** or **Infographic**, load the specialist skill and follow it, passing the post, mechanism, beats, recommended layout, tone, count, playbook findings (Winning layouts included) and constraints so it does not ask again. The specialist shows its proposals, offers its exits (including back to this type choice) and produces the image or its prompt. Never jump to one proposal yourself. Look for the sibling path first (../linkedin-image-meme/SKILL.md or ../linkedin-image-infographic/SKILL.md), which works when the folders are installed together; otherwise use the host's skill catalogue. If the specialist is missing, say so and offer to install it or to pick another type, rather than claiming to have run it. Routing means loading instructions; it does not require a subagent. When the specialist returns a chosen image or prompt, continue here with steps 6 and 7 unless it already ran them.
 
-For **Mixed**, run one proposal per chosen type (each through its specialist or below) and show them in the same small table.
+For **Mixed**, run one proposal per chosen type (each through its specialist or below) and show them in the same table, with the same columns.
 
 ### Generated image
 
-A direction is a layout (two columns, stacked panels, single scene, fake screen…) from [the layout and style catalogue](references/styles.md), chosen from the post's mechanism, plus a render style (house visual, comic, realistic photo…). The render style is a separate choice:
+A direction is the panel layout picked in step 2, filled with a content layout (two columns, stacked panels, single scene, fake screen…) from [the layout and style catalogue](references/styles.md) chosen from the post's mechanism, plus a render style (house visual, comic, realistic photo…). The render style is a separate choice:
 - If the user names a style, use it.
 - If they do not know, recommend the style that best fits the post and their playbook, with 2 alternatives, in the same small table.
 - The same prompt can be re-rendered in another style by changing only its style line: offer this as an exit after the prompt ("same prompt, another style").
 
-Propose the requested number of directions, varying layouts and styles when possible, unless the user asked for one. Prefer styles the playbook supports. If the playbook says `Mode: proven only`, propose only directions matching its Confirmed lines, never one matching a Dropped line, and add a direction outside the playbook only when the user asks to test something new. Otherwise keep at least one direction outside the author's habits so they can discover new styles. When a requested direction matches a Dropped line, say so with its evidence before going ahead. For each direction give:
+Propose the requested number of directions, varying layouts and styles when possible, unless the user asked for one. Prefer styles the playbook supports. If the playbook says `Mode: proven only`, propose only directions matching its Confirmed lines, never one matching a Dropped line, and add a direction outside the playbook only when the user asks to test something new. Otherwise keep at least one direction outside the author's habits so they can discover new styles. When a requested direction matches a Dropped line, say so with its evidence before going ahead. For each direction give, in the proposal table:
 
-- the style;
-- what the image shows and the punchline visible on it;
+- the layout and the style;
+- the exact text of each panel, the punchline in the last one;
 - why it fits this post.
+
+Rank first the directions that follow the Winning layouts when the playbook has them. When a direction departs from them (a single block, the punchline not in the last panel, long text per panel), flag it in one line with the playbook line it departs from. Warn when a draft is too busy (more panels than its layout allows, more than one short sentence per panel), as described in the panel layouts.
 
 Recommend one without promising reach. Then offer the exits (see "After each set of proposals"). The user may also combine proposals. "It makes me laugh" is a valid reason to choose.
 
 ## 4. Write the final prompt
 
-For a generated image, write one complete prompt for the chosen direction: the layout skeleton, then the render style line, both from the catalogue. Include the exact on-image text in the user's language, the format (vertical 4:5 by default) and what must not appear. Show it in a copyable block.
+For a generated image, write one complete prompt for the chosen direction, already cut into panels: the panel layout skeleton from [the panel layouts](references/panels.md) with the exact text of each panel (keyword in red, punchline in the last panel, larger), then the render style line from the catalogue. Include the exact on-image text in the user's language, the format (vertical 4:5 by default) and what must not appear. Show it in a copyable block.
 
 ## 5. Generate or hand over
 
@@ -115,11 +123,11 @@ Do not assume a tool exists from the product name. Do not send the post or promp
 
 ## 6. Check the result
 
-When an image is generated or the user shares one, inspect it: exact text and accents, panel order, punchline readable on mobile, nothing cropped or overflowing, no unwanted logo. A generator's interface buttons may hide part of a preview; check the downloaded file when possible. Propose one targeted fix per defect rather than starting over.
+When an image is generated or the user shares one, inspect it: exact text and accents, clear panel separations and order, punchline in the last panel and readable on mobile, same character across panels, nothing cropped or overflowing, no unwanted logo. A generator's interface buttons may hide part of a preview; check the downloaded file when possible. Propose one targeted fix per defect rather than starting over.
 
 ## 7. Record the choice
 
-With the user's agreement, add an entry to their private journal as described in [the playbook guide](references/playbook.md): post, readiness, need for an image, image type, chosen style or variant, reason, final prompt. linkedin-performance-review later compares these choices with real results.
+With the user's agreement, add an entry to their private journal as described in [the playbook guide](references/playbook.md): post, readiness, need for an image, image type, chosen style or variant, layout, reason, final prompt. linkedin-performance-review later compares these choices with real results.
 
 Do not rewrite the post, attach media or publish on LinkedIn or BarakaSocial.
 

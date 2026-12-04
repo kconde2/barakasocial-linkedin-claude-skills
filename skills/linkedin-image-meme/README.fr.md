@@ -29,4 +29,6 @@ Utilise linkedin-image-meme. Propose trois mèmes avec leurs images et leurs tex
 [coller le post]
 ```
 
+Les candidats sont classés selon leur découpage : d'abord les mèmes en cases nettes avec la chute dans la dernière case, ensuite les images en un seul bloc qui sont signalées. Le classement suit la section `Winning layouts` de ton playbook privé quand elle existe. Le tableau montre la miniature, le découpage, le texte proposé pour chaque case, la case de la chute et la raison. Le montage garde les cases avec une phrase courte par case.
+
 Recherche web nécessaire. Montage selon les outils disponibles dans ton agent. Pas de clé API Imgflip ni de compte BarakaSocial requis pour un texte fourni. Le connecteur est nécessaire pour lire un post enregistré dans BarakaSocial. Trois propositions par défaut ou le nombre demandé. Rien ne sera publié.

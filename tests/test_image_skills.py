@@ -10,11 +10,11 @@ import image_skill_updates as updates
 from package_skill import package_skill
 import skill_updates as legacy
 
-VERSIONS={'linkedin-image-finder':'0.1.0-preview.17','linkedin-image-meme':'0.1.0-preview.17','linkedin-image-infographic':'0.1.0-preview.17'}
+VERSIONS={'linkedin-image-finder':'0.1.0-preview.18','linkedin-image-meme':'0.1.0-preview.18','linkedin-image-infographic':'0.1.0-preview.18'}
 FILES={
-    'linkedin-image-finder':{'SKILL.md','references/updates.md','references/styles.md','references/playbook.md','scripts/skill_updates.py'},
-    'linkedin-image-meme':{'SKILL.md'},
-    'linkedin-image-infographic':{'SKILL.md','references/variants.md','references/playbook.md'},
+    'linkedin-image-finder':{'SKILL.md','references/updates.md','references/styles.md','references/playbook.md','references/panels.md','scripts/skill_updates.py'},
+    'linkedin-image-meme':{'SKILL.md','references/panels.md'},
+    'linkedin-image-infographic':{'SKILL.md','references/variants.md','references/playbook.md','references/panels.md'},
 }
 # Skills shipping the visual update helper. The others are not yet published: no helper, no catalogue entry.
 WITH_HELPER=('linkedin-image-finder',)
@@ -103,6 +103,41 @@ class ImageInfographicTest(unittest.TestCase):
             self.assertIn(f'skills/linkedin-image-meme/{readme}',(ROOT/readme).read_text())
         for path in ('skills/linkedin-image-infographic/README.fr.md','skills/linkedin-image-meme/README.fr.md','README.fr.md'):
             self.assertNotIn('\u2014',(ROOT/path).read_text(),path)
+
+class WinningLayoutsTest(unittest.TestCase):
+    SKILLS=('linkedin-image-finder','linkedin-image-meme','linkedin-image-infographic')
+    def test_playbook_guide_documents_winning_layouts(self):
+        text=(ROOT/'skills/linkedin-image-finder/references/playbook.md').read_text()
+        self.assertIn('## Winning layouts (apply by default)',text)
+        self.assertIn('without asking again',text)
+    def test_panel_catalogue_is_shared_and_lists_layouts(self):
+        source=ROOT/'skills/linkedin-image-finder/references/panels.md'
+        for name in self.SKILLS[1:]:
+            self.assertEqual((ROOT/'skills'/name/'references/panels.md').read_bytes(),source.read_bytes(),name)
+        text=source.read_text()
+        for layout in ('**3 stacked panels**','**Object + reaction staircase**','**2 stacked panels**','**2×2 grid**','**Text on top + reaction below**','**2 parallel columns + full-width punchline**','**Single image**','## Too busy'):
+            self.assertIn(layout,text)
+    def test_skills_apply_winning_layouts_without_asking(self):
+        for name in self.SKILLS:
+            text=(ROOT/'skills'/name/'SKILL.md').read_text()
+            self.assertIn('Winning layouts',text,name)
+            self.assertIn('references/panels.md',text,name)
+    def test_proposal_table_columns(self):
+        for name in self.SKILLS:
+            text=(ROOT/'skills'/name/'SKILL.md').read_text()
+            for column in ('Thumbnail','Layout','Panel 1','Panel 2','Panel 3','Punchline','Why'):
+                self.assertIn(column,text,(name,column))
+            self.assertIn('never as a bare list',text,name)
+            self.assertIn('real punchline',text,name)
+    def test_meme_ranks_by_layout_on_both_sources(self):
+        text=(ROOT/'skills/linkedin-image-meme/SKILL.md').read_text()
+        self.assertIn('## Rank by layout',text)
+        self.assertIn('on Imgflip and ProgrammerHumor alike',text)
+        self.assertIn('single-block images',text)
+    def test_infographic_has_panel_variants(self):
+        variants=(ROOT/'skills/linkedin-image-infographic/references/variants.md').read_text()
+        for variant in ('**2 stacked panels**','**2×2 grid**'):
+            self.assertIn(variant,variants)
 
 class PerformanceReviewTest(unittest.TestCase):
     def test_package_has_no_update_helper_and_no_private_data(self):

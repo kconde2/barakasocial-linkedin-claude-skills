@@ -29,4 +29,6 @@ Use linkedin-image-meme. Suggest three memes with their images and captions for 
 [paste the post]
 ```
 
+Candidates are ranked by their cut: memes in clear panels with the punchline in the last panel first, single-block images after and flagged, following the `Winning layouts` section of your private playbook when it exists. The table shows the thumbnail, the layout, the proposed text of each panel, the punchline panel and why. The montage keeps the panels with one short sentence each.
+
 Requires web search. Editing depends on the tools available in your agent. No Imgflip API key or BarakaSocial account is needed for pasted text. Reading a saved BarakaSocial post requires its connector. Three candidates by default or your requested count. Nothing is published.

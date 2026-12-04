@@ -2,7 +2,7 @@
 
 [← Tous les skills](../../README.fr.md) · [English](README.md)
 
-Transforme les faits de ton post en infographie qui finit sur une chute : comparatif, avant / après ou iceberg.
+Transforme les faits de ton post en infographie qui finit sur une chute : comparatif, avant / après, cases (2 cases empilées, grille 2×2) ou iceberg.
 
 **Prérequis :** un post terminé. Aucun compte BarakaSocial nécessaire.
 
@@ -36,7 +36,7 @@ Fais-moi une infographie pour ce post :
 [colle ton post]
 ```
 
-**Ce que tu obtiens :** la variante conseillée avec sa raison (ou celle que tu nommes) puis 3 pistes dans un petit tableau (variante, pourquoi, texte exact : titres, lignes, chute). Tu choisis, tu modifies, tu demandes d'autres pistes, tu changes de variante ou tu reviens au type d'image. Le skill écrit ensuite le prompt final (fond blanc, texte noir en gros, accents rouges, vertical 4:5), génère l'image si ton agent sait le faire, sinon te donne le prompt, puis contrôle le résultat.
+**Ce que tu obtiens :** la variante conseillée avec sa raison (ou celle que tu nommes) puis 3 pistes dans un tableau (miniature maquette, découpage, texte exact de chaque case, case de la chute, raison). Le découpage suit les temps du post et la section `Winning layouts` de ton playbook privé quand elle existe, sans question en plus. Tu choisis, tu modifies, tu demandes d'autres pistes, tu changes de variante ou tu reviens au type d'image. Le skill écrit ensuite le prompt final (fond blanc, texte noir en gros, accents rouges, vertical 4:5), génère l'image si ton agent sait le faire, sinon te donne le prompt, puis contrôle le résultat.
 
 Seuls les faits et chiffres de ton post ou ceux que tu fournis avec une source sont utilisés : aucun chiffre inventé. Chaque infographie finit par une chute en gros en bas. Le skill te prévient avant une liste, une checklist ou un tutoriel qui expliquent au lieu de frapper. Si tu en as un, ton playbook visuel privé (`~/.config/barakasocial/visual-playbook.md`) est lu pour les preuves. Rien ne sera publié.
 

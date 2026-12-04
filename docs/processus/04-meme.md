@@ -7,9 +7,10 @@ flowchart TD
     A([Post + mécanisme + nombre]) --> SRC{Source}
     SRC -- "Mème vide" --> IF["Imgflip<br/>modèles à légender"]
     SRC -- "Mème monté" --> PH["ProgrammerHumor<br/>search?q=mots-clés en anglais"]
-    IF --> INS["Ouvrir et regarder chaque image"]
+    IF --> INS["Ouvrir et regarder chaque image<br/>compter les cases, repérer la chute"]
     PH --> INS
-    INS --> T["Petit tableau<br/>miniature · lien · pourquoi · texte proposé"]
+    INS --> RK["Classer selon Winning layouts<br/>cases nettes + chute en dernier d'abord<br/>un seul bloc ensuite, signalé"]
+    RK --> T["Tableau<br/>miniature · découpage · case 1, 2, 3 · chute · pourquoi"]
     T --> EX{Sorties}
     EX -- Choisir --> ED["Monter ou adapter<br/>texte en français, réplique changée"]
     EX -- "D'autres" --> SRC
@@ -22,3 +23,4 @@ flowchart TD
 ```
 
 - Jamais un seul mème choisi d'office : toujours plusieurs en aperçu.
+- Classement par découpage sur Imgflip comme sur ProgrammerHumor. Au montage les cases restent : une phrase courte par case, la chute dans la dernière.

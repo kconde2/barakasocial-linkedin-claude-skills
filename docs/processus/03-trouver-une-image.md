@@ -10,7 +10,7 @@ flowchart TD
     CW -- "continuer quand même" --> S1
     S0 -- prêt --> S1["1/7 · Image utile ?"]
     S1 -- non --> Z([Pas d'image])
-    S1 -- oui --> S2["2/7 · Mécanisme + playbook visuel"]
+    S1 -- oui --> S2["2/7 · Mécanisme + playbook visuel<br/>découpage choisi d'office : temps du post<br/>+ Winning layouts"]
     S2 --> TYP{"3/7 · Type d'image ?<br/>conseillé avec sa raison<br/>(proven only : types confirmés)"}
     TYP --> N{"Combien ?<br/>3 par défaut · 10 · 20"}
     TYP -- "Pas d'image" --> Z
@@ -23,7 +23,7 @@ flowchart TD
     ST -- "je ne sais pas" --> G3["Style recommandé<br/>+ 2 alternatives"]
     G2 --> T
     G3 --> T
-    MIX --> T["Petit tableau dans le chat<br/>miniature · pourquoi · texte"]
+    MIX --> T["Tableau dans le chat<br/>miniature ou maquette · découpage · case 1, 2, 3 · chute · pourquoi"]
     T --> EX{Sorties}
     EX -- Choisir --> S4["4/7 · Prompt"]
     EX -- "D'autres" --> N
@@ -54,4 +54,6 @@ flowchart TD
 - Flux : verdict → type → spécialiste (Image Meme, Image Infographic ou génération dans Image Finder) → 3 pistes → choix → prompt ou montage → contrôle → journal.
 - Si l'utilisateur nomme déjà le type (« je veux une infographie »), la question n'est pas reposée.
 - Mises en page et styles de rendu de l'image générée : `skills/linkedin-image-finder/references/styles.md`. Le même prompt peut changer de style.
-- Les aperçus : chaque image séparée, en petit, dans un tableau affiché dans le chat.
+- Les aperçus : chaque image séparée, en petit, dans un tableau affiché dans le chat. Une image pas encore créée a une miniature maquette (cases dessinées avec leur texte, chute en rouge).
+- Découpage : Image Finder compte les temps du post (situation, montée, chute) et choisit les cases sans poser de question. La section `Winning layouts (apply by default)` du playbook privé passe en premier. Une proposition qui s'en écarte est signalée en une ligne. Catalogue partagé : `skills/linkedin-image-finder/references/panels.md`.
+- Le découpage recommandé est transmis à Image Meme et Image Infographic. Les prompts sortent déjà découpés avec le texte exact de chaque case.

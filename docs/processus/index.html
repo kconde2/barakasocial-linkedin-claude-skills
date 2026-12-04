@@ -78,7 +78,7 @@ code { font-size:.85em; }
     CW -- "continuer quand même" --&gt; S1
     S0 -- prêt --&gt; S1["1/7 · Image utile ?"]
     S1 -- non --&gt; Z([Pas d'image])
-    S1 -- oui --&gt; S2["2/7 · Mécanisme + playbook visuel"]
+    S1 -- oui --&gt; S2["2/7 · Mécanisme + playbook visuel&lt;br/&gt;découpage choisi d'office : temps du post&lt;br/&gt;+ Winning layouts"]
     S2 --&gt; TYP{"3/7 · Type d'image ?&lt;br/&gt;conseillé avec sa raison&lt;br/&gt;(proven only : types confirmés)"}
     TYP --&gt; N{"Combien ?&lt;br/&gt;3 par défaut · 10 · 20"}
     TYP -- "Pas d'image" --&gt; Z
@@ -91,7 +91,7 @@ code { font-size:.85em; }
     ST -- "je ne sais pas" --&gt; G3["Style recommandé&lt;br/&gt;+ 2 alternatives"]
     G2 --&gt; T
     G3 --&gt; T
-    MIX --&gt; T["Petit tableau dans le chat&lt;br/&gt;miniature · pourquoi · texte"]
+    MIX --&gt; T["Tableau dans le chat&lt;br/&gt;miniature ou maquette · découpage · case 1, 2, 3 · chute · pourquoi"]
     T --&gt; EX{Sorties}
     EX -- Choisir --&gt; S4["4/7 · Prompt"]
     EX -- "D'autres" --&gt; N
@@ -121,15 +121,18 @@ code { font-size:.85em; }
 <li>Flux : verdict → type → spécialiste (Image Meme, Image Infographic ou génération dans Image Finder) → 3 pistes → choix → prompt ou montage → contrôle → journal.</li>
 <li>Si l'utilisateur nomme déjà le type (« je veux une infographie »), la question n'est pas reposée.</li>
 <li>Mises en page et styles de rendu de l'image générée : <code>skills/linkedin-image-finder/references/styles.md</code>. Le même prompt peut changer de style.</li>
-<li>Les aperçus : chaque image séparée, en petit, dans un tableau affiché dans le chat.</li>
+<li>Les aperçus : chaque image séparée, en petit, dans un tableau affiché dans le chat. Une image pas encore créée a une miniature maquette (cases dessinées avec leur texte, chute en rouge).</li>
+<li>Découpage : Image Finder compte les temps du post (situation, montée, chute) et choisit les cases sans poser de question. La section <code>Winning layouts (apply by default)</code> du playbook privé passe en premier. Une proposition qui s'en écarte est signalée en une ligne. Catalogue partagé : <code>skills/linkedin-image-finder/references/panels.md</code>.</li>
+<li>Le découpage recommandé est transmis à Image Meme et Image Infographic. Les prompts sortent déjà découpés avec le texte exact de chaque case.</li>
 </ul><p class="src">Source : <code>docs/processus/03-trouver-une-image.md</code></p></section><section id="04-meme"><h1>Mème</h1><p>Skill : Image Meme (<code>linkedin-image-meme</code>, ex-Meme Finder), appelé par Image Finder ou directement.</p>
 <div class="mermaid">flowchart TD
     A([Post + mécanisme + nombre]) --&gt; SRC{Source}
     SRC -- "Mème vide" --&gt; IF["Imgflip&lt;br/&gt;modèles à légender"]
     SRC -- "Mème monté" --&gt; PH["ProgrammerHumor&lt;br/&gt;search?q=mots-clés en anglais"]
-    IF --&gt; INS["Ouvrir et regarder chaque image"]
+    IF --&gt; INS["Ouvrir et regarder chaque image&lt;br/&gt;compter les cases, repérer la chute"]
     PH --&gt; INS
-    INS --&gt; T["Petit tableau&lt;br/&gt;miniature · lien · pourquoi · texte proposé"]
+    INS --&gt; RK["Classer selon Winning layouts&lt;br/&gt;cases nettes + chute en dernier d'abord&lt;br/&gt;un seul bloc ensuite, signalé"]
+    RK --&gt; T["Tableau&lt;br/&gt;miniature · découpage · case 1, 2, 3 · chute · pourquoi"]
     T --&gt; EX{Sorties}
     EX -- Choisir --&gt; ED["Monter ou adapter&lt;br/&gt;texte en français, réplique changée"]
     EX -- "D'autres" --&gt; SRC
@@ -141,6 +144,7 @@ code { font-size:.85em; }
     click BACK href "#03-trouver-une-image"</div>
 <ul>
 <li>Jamais un seul mème choisi d'office : toujours plusieurs en aperçu.</li>
+<li>Classement par découpage sur Imgflip comme sur ProgrammerHumor. Au montage les cases restent : une phrase courte par case, la chute dans la dernière.</li>
 </ul><p class="src">Source : <code>docs/processus/04-meme.md</code></p></section><section id="05-bilan"><h1>Bilan</h1><p>Skill : Performance Review. Lecture seule sur BarakaSocial. Met à jour les playbooks après accord.</p>
 <div class="mermaid">flowchart TD
     A(["Hebdo, mensuel ou premier playbook"]) --&gt; P["Période&lt;br/&gt;stats à J+7 et plus"]
@@ -164,7 +168,7 @@ code { font-size:.85em; }
     A(["Post + mécanisme + nombre&lt;br/&gt;(transmis par Image Finder ou demandés)"]) --&gt; V{"Variante ?&lt;br/&gt;conseillée avec sa raison"}
     V -- "liste, checklist, tutoriel, sans chute" --&gt; WARN["Alerte : explique au lieu de frapper&lt;br/&gt;+ preuve du playbook"]
     WARN --&gt; V
-    V -- "comparatif · avant / après · iceberg" --&gt; P["3 pistes dans un petit tableau&lt;br/&gt;variante · pourquoi · titres, lignes, chute"]
+    V -- "comparatif · avant / après · 2 cases · grille 2×2 · iceberg" --&gt; P["3 pistes dans un tableau&lt;br/&gt;maquette · découpage · case 1, 2, 3 · chute · pourquoi"]
     P --&gt; EX{Sorties}
     EX -- Choisir --&gt; PR["Prompt final&lt;br/&gt;fond blanc, texte noir, accents rouges&lt;br/&gt;4:5 · 1080×1350"]
     EX -- "D'autres" --&gt; P
@@ -182,7 +186,8 @@ code { font-size:.85em; }
 <ul>
 <li>Variantes : <code>skills/linkedin-image-infographic/references/variants.md</code>. Ajouter une variante = ajouter une ligne.</li>
 <li>Seulement les chiffres et faits du post ou fournis avec une source. Toujours générée, jamais copiée.</li>
-<li>Chaque infographie finit par une chute en gros en bas.</li>
+<li>Chaque infographie finit par une chute en gros en bas, dans la dernière case.</li>
+<li>Le découpage suit les temps du post et la section <code>Winning layouts</code> du playbook privé, sans question en plus.</li>
 </ul><p class="src">Source : <code>docs/processus/06-infographie.md</code></p></section></main>
 <script type="module">
 import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";

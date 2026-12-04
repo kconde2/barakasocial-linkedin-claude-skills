@@ -7,7 +7,7 @@ flowchart TD
     A(["Post + mécanisme + nombre<br/>(transmis par Image Finder ou demandés)"]) --> V{"Variante ?<br/>conseillée avec sa raison"}
     V -- "liste, checklist, tutoriel, sans chute" --> WARN["Alerte : explique au lieu de frapper<br/>+ preuve du playbook"]
     WARN --> V
-    V -- "comparatif · avant / après · iceberg" --> P["3 pistes dans un petit tableau<br/>variante · pourquoi · titres, lignes, chute"]
+    V -- "comparatif · avant / après · 2 cases · grille 2×2 · iceberg" --> P["3 pistes dans un tableau<br/>maquette · découpage · case 1, 2, 3 · chute · pourquoi"]
     P --> EX{Sorties}
     EX -- Choisir --> PR["Prompt final<br/>fond blanc, texte noir, accents rouges<br/>4:5 · 1080×1350"]
     EX -- "D'autres" --> P
@@ -26,4 +26,5 @@ flowchart TD
 
 - Variantes : `skills/linkedin-image-infographic/references/variants.md`. Ajouter une variante = ajouter une ligne.
 - Seulement les chiffres et faits du post ou fournis avec une source. Toujours générée, jamais copiée.
-- Chaque infographie finit par une chute en gros en bas.
+- Chaque infographie finit par une chute en gros en bas, dans la dernière case.
+- Le découpage suit les temps du post et la section `Winning layouts` du playbook privé, sans question en plus.

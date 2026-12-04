@@ -16,7 +16,9 @@
 - Preserve catalog release history and verify downloaded published bytes before activating a catalogue entry.
 - Legacy skills use updates.json. Visual skills use image-updates.json because legacy clients reject unknown skill names. Preserve separate caches and helper allowlists.
 - Keep helper copies identical within each family. Do not imply image viewing or editing is available in every client. Record actual test limitations.
-- Commit and publish only on explicit user request. Permission to publish one batch does not authorize later batches. Do not merge an application PR unless requested.
+- In this repository, commit and push validated changes directly to `main` once tests pass; no pull request is needed. Never add Co-Authored-By.
+- Publishing a release and activating the update catalogues still require an explicit request for each batch.
+- Changes to the application (`barakasocial-v0`, public skills page) always go through a pull request, never pushed to its `main`. Do not merge an application PR unless requested.
 
 ## Checks
 

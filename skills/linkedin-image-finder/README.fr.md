@@ -29,6 +29,8 @@ Utilise linkedin-image-finder pour ce post :
 
 Le skill vérifie d'abord le post : un post faible se corrige avant toute image et certains posts n'en ont pas besoin. Il conseille ensuite un type d'image avec sa raison et te laisse choisir : mème (Image Meme), infographie (Image Infographic), image générée (fausse photo, cases, scène, faux écran, gérée ici), mélange ou pas d'image. Chaque type donne trois pistes par défaut. Pour une image générée il écrit le prompt final et la génère si ton agent sait le faire, sinon il te donne le prompt à utiliser dans un autre outil.
 
+Le skill choisit aussi le découpage de l'image en cases (3 cases empilées, grille 2×2, texte en haut + réaction en dessous…) en comptant les temps du post, avec la chute dans la dernière case. Si ton playbook privé contient une section `Winning layouts (apply by default)`, il applique ces lignes sans te redemander et signale en une ligne toute proposition qui s'en écarte. Tu peux toujours demander autre chose. Les propositions arrivent toujours dans un tableau : miniature (ou maquette rapide si l'image n'existe pas encore), découpage, texte exact de chaque case, case de la chute et raison.
+
 Les choix s'affichent comme de vraies questions quand l'agent le permet (Claude Code, Codex) et comme des listes numérotées ailleurs. Les aperçus des images sont montrés avant chaque choix.
 
 Pas de compte BarakaSocial requis pour un texte fourni. Le connecteur est nécessaire pour lire un post enregistré. Ton playbook privé reste dans `~/.config/barakasocial/visual-playbook.md` et n'est jamais inclus dans un ZIP. Rien ne sera publié.
