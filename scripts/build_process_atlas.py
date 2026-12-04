@@ -35,6 +35,20 @@ def render(md):
             html.append('<div class="mermaid">' + escape(diagram, quote=False) + "</div>")
             i = j + 1
             continue
+        if line.startswith("| "):
+            j = i
+            while j < len(lines) and lines[j].startswith("| "):
+                j += 1
+            if in_list:
+                html.append("</ul>"); in_list = False
+            rows = [[cell.strip() for cell in row.strip().strip("|").split("|")]
+                    for row in lines[i:j] if not re.match(r"^\|[\s\-:|]+\|$", row.strip())]
+            head, body = rows[0], rows[1:]
+            html.append("<table><tr>" + "".join(f"<th>{inline(c)}</th>" for c in head) + "</tr>"
+                        + "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in row) + "</tr>" for row in body)
+                        + "</table>")
+            i = j
+            continue
         if line.startswith("# "):
             title = line[2:].strip()
         elif line.startswith("- "):
@@ -78,6 +92,7 @@ h1 {{ font-size:1.4rem; margin-top:0; }}
 .mermaid {{ margin:1rem 0; }}
 .src {{ opacity:.6; font-size:.85rem; }}
 code {{ font-size:.85em; }}
+table {{ border-collapse:collapse; margin:.5em 0 1em; }} th, td {{ border:1px solid #ccc; padding:.3em .6em; text-align:left; }}
 </style></head>
 <body>
 <nav><b>Processus</b>{''.join(nav)}</nav>

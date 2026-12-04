@@ -12,7 +12,7 @@ flowchart TD
     S1 -- non --> Z([Pas d'image])
     S1 -- oui --> S2["2/7 · Mécanisme + playbook visuel<br/>découpage choisi d'office : temps du post<br/>+ Winning layouts"]
     S2 --> TYP{"3/7 · Type d'image ?<br/>conseillé avec sa raison<br/>(proven only : types confirmés)"}
-    TYP --> N{"Combien ?<br/>3 par défaut · 10 · 20"}
+    TYP --> N{"Combien ?<br/>3 par défaut · 10 · 20<br/>si mème : sources en choix multiple<br/>ProgrammerHumor · Imgflip<br/>nombre par source"}
     TYP -- "Pas d'image" --> Z
     N -- Mème --> M(["Image Meme"])
     N -- Infographie --> I(["Image Infographic"])
@@ -24,7 +24,8 @@ flowchart TD
     G2 --> T
     G3 --> T
     MIX --> T["Tableau dans le chat<br/>miniature ou maquette · découpage · case 1, 2, 3 · chute · pourquoi"]
-    T --> EX{Sorties}
+    T --> LK["Regarder puis go<br/>ou un numéro"]
+    LK --> EX{Sorties}
     EX -- Choisir --> S4["4/7 · Prompt"]
     EX -- "D'autres" --> N
     EX -- "Mon idée" --> S4
@@ -58,6 +59,8 @@ flowchart TD
 
 - Flux : verdict → type → spécialiste (Image Meme, Image Infographic ou génération dans Image Finder) → 3 pistes → choix → prompt ou montage → contrôle → enregistrer dans BarakaSocial.
 - Enregistrer : proposé en premier si un connecteur BarakaSocial est disponible. Brouillon sans date, image envoyée puis confirmée par l'utilisateur. Sans connecteur : le texte et le fichier. Le journal visuel n'est plus proposé d'office.
+- Mème : les sources sont demandées dans le même appel que le type, en bloc à choix multiple marqué « si mème » : ProgrammerHumor (en premier, conseillé) et Imgflip, sans option « les deux ». Le nombre vaut pour chaque source. Image Meme reçoit les sources et ne les redemande pas.
+- Tableau affiché : écrire le fichier ne suffit pas, la réponse porte la directive d'affichage de l'hôte (`::preview` dans Hermes desktop), jamais une liste de grandes images. Quand l'hôte n'affiche le tableau qu'à la fin de la réponse : regarder, puis go, puis choisir.
 - Si l'utilisateur nomme déjà le type (« je veux une infographie »), la question n'est pas reposée.
 - Mises en page et styles de rendu de l'image générée : `skills/linkedin-image-finder/references/styles.md`. Le même prompt peut changer de style.
 - Les aperçus : chaque image séparée, en petit, dans un tableau affiché dans le chat. Une image pas encore créée a une miniature maquette (cases dessinées avec leur texte, chute en rouge).

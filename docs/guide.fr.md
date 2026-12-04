@@ -96,9 +96,20 @@ Si la matière conduit à un texte générique, il explique ce qui manque et pro
 
 Post Writer détermine d'abord le type de post. Un post de vente ou d'opportunité (objectif opportunités, offre dans le brief ou demande explicite) est confié à [linkedin-post-writer-sales](../skills/linkedin-post-writer-sales/README.fr.md) avec la matière et tous les choix déjà faits. Ce skill construit le post en 5 temps : une histoire humaine vraie en tension dans laquelle le lecteur se reconnaît (l'auteur ou un client ou un pair réel qui a donné son accord, jamais une personne inventée), le pourquoi et ce que ça coûtait, le déclic montré en avant / après, des preuves vraies puis l'offre avec son prix et son lien. Il propose 2 ou 3 histoires, puis 2 ou 3 formes, puis 3 versions dans des voix différentes et liste les faits à confirmer. Il n'invente jamais de résultat, de prix ni de lien.
 
+Avant l'histoire, il part d'une fiche de l'offre remplie une fois (promesse, transformation, pour qui, mécanisme, prix et lien, problèmes, objections, déclencheurs, désirs, preuves sociales), préremplie avec ce que ton site ou tes posts disent déjà et vérifiée pour les contradictions. Chaque post choisit un angle dans cette fiche (jamais repris dans une série) et un des 9 types de post de vente (histoire humaine, problème-agitation-solution, calcul, cas client, coulisses, démonstration, objection, à contre-courant, annonce). Une fois l'histoire choisie, il collecte ce qui manque temps par temps en une question à choix multiple préremplie. À la fin, il propose d'enregistrer les versions en brouillons BarakaSocial puis de chercher une image avec Image Finder.
+
 ```text
 Utilise linkedin-post-writer. Rédige un post de vente pour mon offre [nom, prix, lien].
 Mon histoire : [le moment difficile, ce qu'il coûtait, ce qui a changé, les résultats avec leur source].
+```
+
+## Trouver une image
+
+[linkedin-image-finder](../skills/linkedin-image-finder/README.fr.md) vérifie que le post est prêt, conseille un type d'image puis confie les mèmes à [linkedin-image-meme](../skills/linkedin-image-meme/README.fr.md) et les infographies à [linkedin-image-infographic](../skills/linkedin-image-infographic/README.fr.md). Pour un mème, tu coches les sources dans une question à choix multiple : ProgrammerHumor (mèmes déjà montés pour les développeurs, en premier) et Imgflip (modèles vides). Le nombre de propositions vaut pour chaque source. Image Meme lance alors [linkedin-image-meme-programmerhumor](../skills/linkedin-image-meme-programmerhumor/README.fr.md) et [linkedin-image-meme-imgflip](../skills/linkedin-image-meme-imgflip/README.fr.md) puis affiche un tableau par source dans la conversation. Quand l'agent n'affiche le tableau qu'à la fin de sa réponse, il te laisse regarder puis attend ton go ou ton numéro.
+
+```text
+Utilise linkedin-image-finder pour ce post. Je veux un mème, ProgrammerHumor et Imgflip, 3 chacune :
+[post]
 ```
 
 ## Analyser un post

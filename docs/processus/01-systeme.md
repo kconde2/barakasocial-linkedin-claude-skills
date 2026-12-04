@@ -15,7 +15,7 @@ flowchart TD
     ECR --> VER{"Verdict<br/>Post Analyzer<br/>ou verdict rapide de Post Writer"}
     VER -- faible --> ECR
     VER -- prêt --> IMG["Trouver une image<br/>Image Finder"]
-    IMG --> MEM["Mème<br/>Image Meme"]
+    IMG --> MEM["Mème<br/>Image Meme<br/>ProgrammerHumor · Imgflip"]
     IMG --> INF["Infographie<br/>Image Infographic"]
     IMG --> ENR["Enregistrer dans BarakaSocial<br/>brouillon sans date + image<br/>avec accord"]
     MEM --> ENR
@@ -41,5 +41,5 @@ flowchart TD
 - Profile Optimizer vit à côté du flux : profil (titre, à propos, bannière) appliqué à la main.
 - Skills : `skills/` du dépôt. Playbooks et journal : `~/.config/barakasocial/` (privés).
 - Règle : un skill par étape, un fichier par variante (formes, styles, variantes d'infographie).
-- Skills d'image : préfixe `linkedin-image-*`. Image Finder aiguille, Image Meme et Image Infographic sont les spécialistes.
+- Skills d'image : préfixe `linkedin-image-*`. Image Finder aiguille, Image Meme et Image Infographic sont les spécialistes. Image Meme aiguille à son tour vers ses spécialistes de source : Image Meme ProgrammerHumor et Image Meme Imgflip.
 - Écriture : Post Writer aiguille selon le type de post. Les posts de vente et d'opportunité vont à Post Writer Sales (5 temps), les autres restent dans Post Writer. D'autres spécialistes (histoire, opinion, calcul) pourront s'ajouter à la table de routage.

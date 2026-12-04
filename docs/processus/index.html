@@ -15,6 +15,7 @@ h1 { font-size:1.4rem; margin-top:0; }
 .mermaid { margin:1rem 0; }
 .src { opacity:.6; font-size:.85rem; }
 code { font-size:.85em; }
+table { border-collapse:collapse; margin:.5em 0 1em; } th, td { border:1px solid #ccc; padding:.3em .6em; text-align:left; }
 </style></head>
 <body>
 <nav><b>Processus</b><a href="#01-systeme" data-slug="01-systeme">Le système</a><a href="#02-ecrire-un-post" data-slug="02-ecrire-un-post">Écrire un post</a><a href="#03-trouver-une-image" data-slug="03-trouver-une-image">Trouver une image</a><a href="#04-meme" data-slug="04-meme">Mème</a><a href="#05-bilan" data-slug="05-bilan">Bilan</a><a href="#06-infographie" data-slug="06-infographie">Infographie</a><a href="#07-onboarding" data-slug="07-onboarding">Onboarding</a><a href="#08-post-de-vente" data-slug="08-post-de-vente">Post de vente</a></nav>
@@ -30,7 +31,7 @@ code { font-size:.85em; }
     ECR --&gt; VER{"Verdict&lt;br/&gt;Post Analyzer&lt;br/&gt;ou verdict rapide de Post Writer"}
     VER -- faible --&gt; ECR
     VER -- prêt --&gt; IMG["Trouver une image&lt;br/&gt;Image Finder"]
-    IMG --&gt; MEM["Mème&lt;br/&gt;Image Meme"]
+    IMG --&gt; MEM["Mème&lt;br/&gt;Image Meme&lt;br/&gt;ProgrammerHumor · Imgflip"]
     IMG --&gt; INF["Infographie&lt;br/&gt;Image Infographic"]
     IMG --&gt; ENR["Enregistrer dans BarakaSocial&lt;br/&gt;brouillon sans date + image&lt;br/&gt;avec accord"]
     MEM --&gt; ENR
@@ -55,7 +56,7 @@ code { font-size:.85em; }
 <li>Profile Optimizer vit à côté du flux : profil (titre, à propos, bannière) appliqué à la main.</li>
 <li>Skills : <code>skills/</code> du dépôt. Playbooks et journal : <code>~/.config/barakasocial/</code> (privés).</li>
 <li>Règle : un skill par étape, un fichier par variante (formes, styles, variantes d'infographie).</li>
-<li>Skills d'image : préfixe <code>linkedin-image-*</code>. Image Finder aiguille, Image Meme et Image Infographic sont les spécialistes.</li>
+<li>Skills d'image : préfixe <code>linkedin-image-*</code>. Image Finder aiguille, Image Meme et Image Infographic sont les spécialistes. Image Meme aiguille à son tour vers ses spécialistes de source : Image Meme ProgrammerHumor et Image Meme Imgflip.</li>
 <li>Écriture : Post Writer aiguille selon le type de post. Les posts de vente et d'opportunité vont à Post Writer Sales (5 temps), les autres restent dans Post Writer. D'autres spécialistes (histoire, opinion, calcul) pourront s'ajouter à la table de routage.</li>
 </ul><p class="src">Source : <code>docs/processus/01-systeme.md</code></p></section><section id="02-ecrire-un-post"><h1>Écrire un post</h1><p>Skills : Post Writer (aiguilleur, histoire, forme, écriture), Post Writer Sales (posts de vente), Hook Generator (accroche), Takeaway Line (phrase à emporter, facultatif), Post Analyzer (verdict). Lit le playbook d'écriture.</p>
 <div class="mermaid">flowchart TD
@@ -110,7 +111,7 @@ code { font-size:.85em; }
     S1 -- non --&gt; Z([Pas d'image])
     S1 -- oui --&gt; S2["2/7 · Mécanisme + playbook visuel&lt;br/&gt;découpage choisi d'office : temps du post&lt;br/&gt;+ Winning layouts"]
     S2 --&gt; TYP{"3/7 · Type d'image ?&lt;br/&gt;conseillé avec sa raison&lt;br/&gt;(proven only : types confirmés)"}
-    TYP --&gt; N{"Combien ?&lt;br/&gt;3 par défaut · 10 · 20"}
+    TYP --&gt; N{"Combien ?&lt;br/&gt;3 par défaut · 10 · 20&lt;br/&gt;si mème : sources en choix multiple&lt;br/&gt;ProgrammerHumor · Imgflip&lt;br/&gt;nombre par source"}
     TYP -- "Pas d'image" --&gt; Z
     N -- Mème --&gt; M(["Image Meme"])
     N -- Infographie --&gt; I(["Image Infographic"])
@@ -122,7 +123,8 @@ code { font-size:.85em; }
     G2 --&gt; T
     G3 --&gt; T
     MIX --&gt; T["Tableau dans le chat&lt;br/&gt;miniature ou maquette · découpage · case 1, 2, 3 · chute · pourquoi"]
-    T --&gt; EX{Sorties}
+    T --&gt; LK["Regarder puis go&lt;br/&gt;ou un numéro"]
+    LK --&gt; EX{Sorties}
     EX -- Choisir --&gt; S4["4/7 · Prompt"]
     EX -- "D'autres" --&gt; N
     EX -- "Mon idée" --&gt; S4
@@ -155,34 +157,45 @@ code { font-size:.85em; }
 <ul>
 <li>Flux : verdict → type → spécialiste (Image Meme, Image Infographic ou génération dans Image Finder) → 3 pistes → choix → prompt ou montage → contrôle → enregistrer dans BarakaSocial.</li>
 <li>Enregistrer : proposé en premier si un connecteur BarakaSocial est disponible. Brouillon sans date, image envoyée puis confirmée par l'utilisateur. Sans connecteur : le texte et le fichier. Le journal visuel n'est plus proposé d'office.</li>
+<li>Mème : les sources sont demandées dans le même appel que le type, en bloc à choix multiple marqué « si mème » : ProgrammerHumor (en premier, conseillé) et Imgflip, sans option « les deux ». Le nombre vaut pour chaque source. Image Meme reçoit les sources et ne les redemande pas.</li>
+<li>Tableau affiché : écrire le fichier ne suffit pas, la réponse porte la directive d'affichage de l'hôte (<code>::preview</code> dans Hermes desktop), jamais une liste de grandes images. Quand l'hôte n'affiche le tableau qu'à la fin de la réponse : regarder, puis go, puis choisir.</li>
 <li>Si l'utilisateur nomme déjà le type (« je veux une infographie »), la question n'est pas reposée.</li>
 <li>Mises en page et styles de rendu de l'image générée : <code>skills/linkedin-image-finder/references/styles.md</code>. Le même prompt peut changer de style.</li>
 <li>Les aperçus : chaque image séparée, en petit, dans un tableau affiché dans le chat. Une image pas encore créée a une miniature maquette (cases dessinées avec leur texte, chute en rouge).</li>
 <li>Découpage : Image Finder compte les temps du post (situation, montée, chute) et choisit les cases sans poser de question. La section <code>Winning layouts (apply by default)</code> du playbook privé passe en premier. Une proposition qui s'en écarte est signalée en une ligne. Catalogue partagé : <code>skills/linkedin-image-finder/references/panels.md</code>.</li>
 <li>Le découpage recommandé est transmis à Image Meme et Image Infographic. Les prompts sortent déjà découpés avec le texte exact de chaque case.</li>
-</ul><p class="src">Source : <code>docs/processus/03-trouver-une-image.md</code></p></section><section id="04-meme"><h1>Mème</h1><p>Skill : Image Meme (<code>linkedin-image-meme</code>, ex-Meme Finder), appelé par Image Finder ou directement.</p>
+</ul><p class="src">Source : <code>docs/processus/03-trouver-une-image.md</code></p></section><section id="04-meme"><h1>Mème</h1><p>Skills : Image Meme (<code>linkedin-image-meme</code>, ex-Meme Finder), aiguilleur des sources de mèmes, appelé par Image Finder ou directement. Il confie chaque source à son spécialiste : Image Meme ProgrammerHumor (<code>linkedin-image-meme-programmerhumor</code>, mèmes déjà montés pour les développeurs) et Image Meme Imgflip (<code>linkedin-image-meme-imgflip</code>, modèles vides). Lit le playbook visuel.</p>
 <div class="mermaid">flowchart TD
-    A([Post + mécanisme + nombre]) --&gt; SRC{Source}
-    SRC -- "Mème vide" --&gt; IF["Imgflip&lt;br/&gt;modèles à légender"]
-    SRC -- "Mème monté" --&gt; PH["ProgrammerHumor&lt;br/&gt;search?q=mots-clés en anglais"]
-    IF --&gt; INS["Ouvrir et regarder chaque image&lt;br/&gt;compter les cases, repérer la chute"]
-    PH --&gt; INS
+    A([Post + mécanisme + temps]) --&gt; Q{"Sources et nombre&lt;br/&gt;un appel, un bloc par décision"}
+    Q --&gt; SRC["Sources : choix multiple&lt;br/&gt;ProgrammerHumor en premier, conseillé&lt;br/&gt;Imgflip&lt;br/&gt;pas d'option « les deux »"]
+    Q --&gt; NB["Nombre : 3 par défaut&lt;br/&gt;valable pour chaque source"]
+    SRC -- "ProgrammerHumor coché" --&gt; PH["Image Meme ProgrammerHumor&lt;br/&gt;search?q=mots-clés en anglais&lt;br/&gt;mèmes déjà montés"]
+    SRC -- "Imgflip coché" --&gt; IF["Image Meme Imgflip&lt;br/&gt;modèles vides&lt;br/&gt;cherchés par mécanisme"]
+    NB -.-&gt; PH
+    NB -.-&gt; IF
+    PH --&gt; INS["Regarder chaque image&lt;br/&gt;compter les cases, repérer la chute&lt;br/&gt;écarter les mèmes déjà utilisés&lt;br/&gt;dans la campagne ou la série&lt;br/&gt;un grand classique au plus"]
+    IF --&gt; INS
     INS --&gt; RK["Classer selon Winning layouts&lt;br/&gt;cases nettes + chute en dernier d'abord&lt;br/&gt;un seul bloc ensuite, signalé"]
-    RK --&gt; T["Tableau&lt;br/&gt;miniature · découpage · case 1, 2, 3 · chute · pourquoi"]
-    T --&gt; EX{Sorties}
+    RK --&gt; T["Un tableau par source, ProgrammerHumor d'abord&lt;br/&gt;miniature · découpage · case 1, 2, 3 · chute · pourquoi&lt;br/&gt;aucun mème dans les deux tableaux"]
+    T --&gt; LOOK["Regarder&lt;br/&gt;tableau affiché dans le chat&lt;br/&gt;puis go ou un numéro"]
+    LOOK --&gt; EX{Sorties}
     EX -- Choisir --&gt; ED["Monter ou adapter&lt;br/&gt;texte en français, réplique changée"]
-    EX -- "D'autres" --&gt; SRC
+    EX -- "D'autres" --&gt; Q
+    EX -- "Changer de sources" --&gt; Q
     EX -- "Mon idée" --&gt; ED
     EX -- "Autre type d'image" --&gt; BACK(["Trouver une image"])
-    ED --&gt; CK["Contrôle&lt;br/&gt;texte exact, lisible mobile"]
+    ED --&gt; CK["Contrôle&lt;br/&gt;texte exact, restes de l'ancien texte&lt;br/&gt;lisible mobile"]
     CK -- défaut --&gt; ED
     CK -- OK --&gt; OUT{"Image prête"}
     OUT -- "lancé par Image Finder" --&gt; RET(["Retour à Image Finder"])
     OUT -- "lancé seul" --&gt; SAVE["Enregistrer dans BarakaSocial&lt;br/&gt;brouillon + image, avec accord"]
     click BACK href "#03-trouver-une-image"</div>
 <ul>
-<li>Jamais un seul mème choisi d'office : toujours plusieurs en aperçu.</li>
-<li>Classement par découpage sur Imgflip comme sur ProgrammerHumor. Au montage les cases restent : une phrase courte par case, la chute dans la dernière.</li>
+<li>Les sources ne sont jamais choisies d'office. Image Finder les demande avec le type d'image et les transmet, sinon Image Meme les demande avec le nombre.</li>
+<li>Le nombre vaut pour chaque source cochée : ProgrammerHumor et Imgflip avec 3 donnent 3 + 3 propositions. Une source ne complète jamais le quota de l'autre ; si elle trouve moins de candidats vérifiés, le tableau en montre moins et le dit.</li>
+<li>Les spécialistes cherchent, regardent et classent. Image Meme affiche les tableaux, demande le choix et monte le mème. Ajouter une source = une ligne dans la table de routage et un spécialiste.</li>
+<li>Tableaux dans la conversation (dans Hermes desktop avec <code>::preview</code>). Quand l'hôte ne les affiche qu'à la fin de la réponse : d'abord le tableau, puis la question quand l'utilisateur dit go. Un numéro donné directement est le choix.</li>
+<li>Classement par découpage dans les deux sources. Au montage les cases restent : une phrase courte par case, la chute dans la dernière.</li>
 </ul><p class="src">Source : <code>docs/processus/04-meme.md</code></p></section><section id="05-bilan"><h1>Bilan</h1><p>Skill : Performance Review. Lecture seule sur BarakaSocial. Met à jour les playbooks après accord.</p>
 <div class="mermaid">flowchart TD
     A(["Hebdo, mensuel ou premier playbook"]) --&gt; P["Période&lt;br/&gt;stats à J+7 et plus"]
@@ -257,12 +270,20 @@ code { font-size:.85em; }
 <div class="mermaid">flowchart TD
     A(["Post Writer : post de vente&lt;br/&gt;ou sujet opportunités&lt;br/&gt;ou demande directe"]) --&gt; P{"Profil : cible, preuves, offre ?"}
     P -- "section manquante" --&gt; J["Onboarding au fil de l'eau&lt;br/&gt;cette section, 3 questions max"]
-    J --&gt; HS
-    P -- "continuer sans" --&gt; HS
-    P -- complet --&gt; HS["Histoires humaines&lt;br/&gt;2 ou 3 en tableau&lt;br/&gt;personne · tension · transformation&lt;br/&gt;preuve · à confirmer"]
+    J --&gt; FO
+    P -- "continuer sans" --&gt; FO
+    P -- complet --&gt; FO["Fiche d'offre&lt;br/&gt;une fois par offre, réutilisée&lt;br/&gt;préremplie : site, posts, playbook&lt;br/&gt;marquée déduite, avec la source"]
+    FO --&gt; CT{"Contradictions ?&lt;br/&gt;deux prix, deux promesses"}
+    CT -- oui --&gt; RS["L'auteur tranche"] --&gt; AT
+    CT -- non --&gt; AT["Angle + type&lt;br/&gt;un appel, un bloc chacun&lt;br/&gt;angle = un élément de la fiche&lt;br/&gt;type = un des 9"]
+    AT --&gt; HS["Histoires humaines&lt;br/&gt;2 ou 3 en tableau&lt;br/&gt;personne · tension · transformation&lt;br/&gt;preuve · à confirmer"]
     HS --&gt; CH{Choix}
     CH -- "d'autres / mon histoire" --&gt; HS
-    CH -- "une histoire" --&gt; F["Formes&lt;br/&gt;chronologie · avant / après en blocs&lt;br/&gt;chiffre qui tombe · dialogue"]
+    CH -- "une histoire" --&gt; COL["Collecte de la matière&lt;br/&gt;un bloc par temps manquant, 5 max&lt;br/&gt;préremplie, choix multiple + texte libre"]
+    COL --&gt; CC{"Réponses contradictoires ?"}
+    CC -- oui --&gt; FU["Une question de suivi&lt;br/&gt;qui nomme le conflit"] --&gt; RC
+    CC -- non --&gt; RC["Récap : une ligne par temps"]
+    RC --&gt; F["Formes&lt;br/&gt;chronologie · avant / après en blocs&lt;br/&gt;chiffre qui tombe · dialogue"]
     F --&gt; CF{Choix}
     CF -- "d'autres / retour" --&gt; F
     CF -- "une forme" --&gt; B["Brief&lt;br/&gt;qui parle · à qui · offre, prix, lien&lt;br/&gt;place du lien · pourquoi maintenant"]
@@ -270,15 +291,25 @@ code { font-size:.85em; }
     V --&gt; CV{Choix}
     CV -- "autres voix / modifier" --&gt; V
     CV -- "retour" --&gt; HS
-    CV -- "une version" --&gt; NEXT{"Étape suivante ?&lt;br/&gt;une question, la recommandée en premier"}
-    NEXT -- image --&gt; IMG(["Trouver une image"])
-    NEXT -- "analyse" --&gt; ANA(["Post Analyzer"])
-    NEXT -- enregistrer --&gt; SAVE(["Brouillon BarakaSocial&lt;br/&gt;avec accord, sans date"])
-    NEXT -- "post de vente suivant" --&gt; HS
-    NEXT -- "arrêter ici" --&gt; STOP([Fin])
+    CV -- "versions prêtes" --&gt; SV{"1. Enregistrer ?&lt;br/&gt;toutes · la choisie · aucune"}
+    SV --&gt; SAVE(["Brouillons BarakaSocial&lt;br/&gt;avec accord, sans date"])
+    SV --&gt; IM{"2. Image ?"}
+    SAVE --&gt; IM
+    IM -- non --&gt; STOP([Fin])
+    IM -- oui --&gt; IMG(["Trouver une image&lt;br/&gt;sur la version choisie&lt;br/&gt;puis image jointe au brouillon"])
     click A href "#02-ecrire-un-post"
     click J href "#07-onboarding"
     click IMG href "#03-trouver-une-image"</div>
+<p>Avant d'écrire :</p>
+<ul>
+<li>Fiche d'offre : promesse, transformation (de → vers), pour qui et pour qui pas, mécanisme unique, prix et lien, problèmes, objections et croyances derrière, déclencheurs, désirs, preuves sociales avec leur source. Lue dans le profil (<code>editorial.offers</code>) ou fournie par l'auteur. Une preuve sociale sans source vérifiable ni accord de la personne reste une piste, pas un fait.</li>
+<li>Angle : chaque post vend à partir d'UN élément de la fiche (problème, objection, déclencheur, désir, preuve). 3 angles proposés, le conseillé en premier. Dans une série, jamais deux fois le même angle.</li>
+<li>Type : un des 9 types de post de vente, demandé avec l'angle.</li>
+</ul>
+<table><tr><th>Type</th><th>Angle adapté</th></tr><tr><td>Histoire humaine / transformation</td><td>déclencheur, désir</td></tr><tr><td>Problème, agitation, solution</td><td>problème</td></tr><tr><td>Calcul / retour sur investissement</td><td>objection sur le prix, problème</td></tr><tr><td>Cas client</td><td>preuve</td></tr><tr><td>Coulisses</td><td>preuve, objection de confiance</td></tr><tr><td>Démonstration</td><td>désir</td></tr><tr><td>Objection</td><td>objection</td></tr><tr><td>À contre-courant</td><td>croyance derrière une objection</td></tr><tr><td>Annonce</td><td>seulement pour une vraie nouveauté</td></tr></table>
+<p>Chaque type garde les 5 temps comme noyau fixe et finit par l'offre, son prix et son lien.</p>
+<p>Collecte de la matière (après le choix de l'histoire) : un bloc par temps que le profil, la conversation ou la matière ne couvrent pas encore, 5 questions au plus, préremplies avec ce qui est connu. Plusieurs réponses cochables plus du texte libre. Deux réponses contradictoires donnent une question de suivi qui nomme le conflit, jamais un choix silencieux. Les 5 temps sont le noyau fixe ; les formulations et les blocs sautés viennent de la matière.</p>
+<p>Fin de l'écriture, dans cet ordre : enregistrer (toutes les versions, la choisie ou aucune, brouillons sans date) puis image (non : fin ; oui : Image Finder sur la version choisie, image jointe au brouillon après confirmation). Les campagnes et les dates restent à l'auteur.</p>
 <p>Les 5 temps, dans l'ordre :</p>
 <p>1. Histoire humaine en tension : une personne que le lecteur reconnaît, dans un moment négatif. L'auteur ou une personne réelle (client, pair) avec son accord, jamais une personne inventée présentée comme réelle. La situation est celle de la cible.</p>
 <p>2. Le pourquoi : ce que ça coûtait vraiment (argent, temps, famille, risque) et le lien avec l'enjeu de la cible.</p>
