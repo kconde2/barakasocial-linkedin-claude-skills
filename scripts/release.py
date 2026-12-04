@@ -203,8 +203,11 @@ def main():
 
             if args.dry_run:
                 step("Dry run: would do next")
-                print(f"c. gh release create {tag} --target main --prerelease --title {args.title or '<title>'!r} "
-                      f"--notes-file {args.notes_file or '<notes>'} " + " ".join(f"dist/{n}" for n in expected))
+                if args.resume:
+                    print(f"c. skipped: {tag} exists with exactly these assets")
+                else:
+                    print(f"c. gh release create {tag} --target main --prerelease --title {args.title or '<title>'!r} "
+                          f"--notes-file {args.notes_file or '<notes>'} " + " ".join(f"dist/{n}" for n in expected))
                 print("d. wait for the assets, then --verify-published for updates.json ("
                       + ", ".join(n for n in released if n in legacy) + ") and image-updates.json ("
                       + ", ".join(n for n in released if n in image) + "), sha256 check of "
