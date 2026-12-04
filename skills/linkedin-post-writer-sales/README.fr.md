@@ -43,9 +43,29 @@ Utilise linkedin-post-writer-sales.
 | 4. La preuve | Uniquement des résultats vrais avec leur source, les chiffres douteux sont vérifiés avec toi |
 | 5. L'offre | Ce que tu as construit pour ce problème, son prix et son lien |
 
+**Avant l'histoire : fiche d'offre, angle et type.** Le skill part d'une fiche de ton offre, remplie une fois puis réutilisée (promesse, de → vers, pour qui et pour qui pas, mécanisme, prix et lien, problèmes, objections et croyances derrière, déclencheurs, désirs, preuves sociales avec leur source). Il préremplit ce que ton site, tes posts ou ton playbook disent déjà (marqué déduit, avec la source), demande seulement le reste et te fait trancher les contradictions (deux prix, deux promesses) avant d'écrire. Chaque post vend ensuite à partir d'UN élément de la fiche, son angle (un problème, une objection, un déclencheur, un désir ou une preuve, jamais repris dans une série) et d'un des 9 types, demandés ensemble :
+
+| Type | Angle adapté |
+| --- | --- |
+| Histoire humaine / transformation | déclencheur, désir |
+| Problème, agitation, solution | problème |
+| Calcul / retour sur investissement | objection sur le prix, problème |
+| Cas client | preuve |
+| Coulisses | preuve, objection de confiance |
+| Démonstration | désir |
+| Objection | objection |
+| À contre-courant | croyance derrière une objection |
+| Annonce | seulement pour une vraie nouveauté |
+
+Chaque type garde les 5 temps comme colonne vertébrale et finit par l'offre, son prix et son lien.
+
+**La collecte de la matière.** Une fois l'histoire choisie, le skill demande ce qui manque temps par temps en un seul appel (5 questions au plus), chaque bloc prérempli avec ce qu'il sait déjà. Tu peux cocher plusieurs réponses et ajouter la tienne. Quand deux réponses se contredisent, il te demande laquelle tient au lieu de choisir.
+
 **Ce que tu obtiens :** 2 ou 3 histoires humaines que ta matière appuie, dans un tableau (personne, tension, transformation, preuve, à confirmer). Tu en choisis une. Puis 2 ou 3 formes pour la raconter (chronologie, avant / après en blocs, chiffre qui tombe, dialogue...). Tu en choisis une. Puis 3 versions dans des voix différentes côte à côte, prêtes à copier, avec la liste des faits encore à confirmer.
 
 Aucune personne, aucun résultat, aucun prix ni aucun lien inventé : quand le prix ou le lien de ton offre manque, le skill le demande. Le lien va dans le post par défaut ou dans le premier commentaire si tu préfères. Le skill te dit une fois qu'un lien externe peut réduire la portée et qu'un post de vente se juge en inscriptions plutôt qu'en impressions. Si tu en as un, ton playbook d'écriture privé (`~/.config/barakasocial/writing-playbook.md`) est lu pour savoir ce qui vend chez toi. Pour une série, il écrit un post à la fois et varie les histoires et les preuves.
+
+**Fin de l'écriture :** d'abord l'enregistrement des versions en brouillons BarakaSocial (toutes pour les comparer plus tard, seulement la choisie ou aucune, sans date) puis la question de l'image : non s'arrête là, oui lance Image Finder sur la version choisie et joint l'image contrôlée à son brouillon après ta confirmation. Les campagnes et les dates restent de ton côté.
 
 **Étape suivante :** à la fin, le skill propose en une question une image (Image Finder), l'analyse officielle (Post Analyzer), l'enregistrement en brouillon dans BarakaSocial (seulement avec ton accord explicite, sans date) ou le post de vente suivant, la recommandée en premier. Rien n'est jamais programmé ni publié.
 

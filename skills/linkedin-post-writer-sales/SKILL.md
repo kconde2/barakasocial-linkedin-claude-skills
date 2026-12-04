@@ -40,6 +40,28 @@ The post must stay useful to a reader who never buys: the story, the cost and th
 
 An opportunity post needs the sections who_i_am, target, proof and offer (see "Objectives and required sections" in the schema). Check target, proof and offer first: they decide whether the reader recognizes themselves, whether the results are true and what is sold. When one is missing or partial, apply the just-in-time rule of [the shared process](references/process.md) ("Missing profile section"): offer to fill that section now in this chat with linkedin-onboarding (that section only, 3 questions at most, written after explicit agreement) or to continue without it, then resume here exactly where you stopped. Continuing without proof means no figures; continuing without an offer means placeholders for the offer, price and link.
 
+## 0. Offer sheet, angle and type
+
+**Offer sheet.** A sales post starts from a sheet of the offer, given once and reused: promise, transformation (from → to), for whom and not for whom, unique mechanism, price and link, main problems (with sub-problems), objections (with the beliefs behind them), triggers (the event that makes the reader act, and its emotion), desires (expressed and real), social proof (with its source). Read it from the profile (`editorial.offers`, extra fields kept as unknown fields) or from what the author supplies. When fields are missing, pre-fill what the author's site, posts or playbook state (marked inferred, with source) and ask only for the rest. Check the sheet for contradictions (two prices, two promises, two targets) and resolve them with the author before writing. A social proof without a verifiable source or the person's agreement is a candidate, not a fact.
+
+**Angle.** Each sales post sells from ONE element of the sheet: a problem, an objection, a trigger, a desire or a proof. Propose 3 angles, recommended first, each naming the element (with its id when the sheet has one) and the reader situation it opens on. In a series, never reuse the angle of a previous post.
+
+**Type.** Then propose the type of sales post that fits the angle, recommended first:
+
+| Type | Principle | Fits angle |
+| --- | --- | --- |
+| Human story / transformation | A real person in tension, the turn, before / after (the 5 beats below, fully) | trigger, desire |
+| Problem, agitation, solution | The reader's problem, made sharper, then the solution, no story | problem |
+| Calculation / ROI | The cost of the problem in money or time against the price | objection on price, problem |
+| Customer case | A real user's story, with their agreement | proof |
+| Behind the scenes | The product's true figures, mistakes and decisions | proof, objection on trust |
+| Demonstration | The offer in action, step by step (risky as a plain feature list) | desire |
+| Objection | Name the objection, answer it, "not for you if" | objection |
+| Contrarian | Break a belief the reader holds | belief behind an objection |
+| Announcement | A real new feature, launch or limited offer | only for a true novelty |
+
+Read the author's playbook for which types work for them and say it in one line. Every type keeps the 5 beats as its spine (some lighter: a calculation's "human story" can be the reader's own situation, marked as such), and always ends with the offer, its price and its link. Ask angle and type in one call, one block each.
+
 ## 2. Human stories
 
 Propose 2 or 3 human stories the material actually supports, as a table, recommended first:
@@ -98,6 +120,15 @@ For several sales posts (a launch, a campaign), write one post at a time and wai
 ## Boundaries
 
 Never present an invented person, testimonial, result, figure, price, link, emotion or event as real. Never imitate a reference author's persona. No promise of reach, sales or sign-ups. This skill does not schedule or publish. It does not save a draft or attach media without the user's explicit agreement; saving is the save step of the shared process.
+
+## End of writing: save, then image
+
+When the versions are written and checked, close in this order, one question at a time, with the native question tool:
+
+1. **Save?** Offer to save the versions as drafts in BarakaSocial when a connector is available: all versions (recommended when the author wants to compare them later), only the chosen one, or none. On agreement, save without a date and say which draft holds which version. Without a connector, hand over the texts and say nothing was saved.
+2. **Image?** Then ask whether to find and attach an image. No: stop here. Yes: run linkedin-image-finder with the post (the chosen version) and every choice already made; once the image passes its check, attach it to that draft through the connector's upload, confirmed by the author.
+
+Campaigns, dates and scheduling are not part of this flow: the author handles them, or asks for them explicitly.
 
 ## Next step
 

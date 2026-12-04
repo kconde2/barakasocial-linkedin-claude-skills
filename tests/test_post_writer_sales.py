@@ -59,6 +59,37 @@ class PostSalesTest(unittest.TestCase):
         for needle in ("linkedin-image-finder", "linkedin-post-analyzer", "draft", "next sales post", "stop here"):
             self.assertIn(needle, next_step)
 
+    def test_offer_sheet_angle_and_nine_types(self):
+        section = self.skill.split("## 0. Offer sheet, angle and type", 1)[1].split("\n## ", 1)[0]
+        for needle in ("**Offer sheet.**", "promise", "transformation (from → to)", "not for whom", "unique mechanism",
+                       "price and link", "objections (with the beliefs behind them)", "triggers", "desires",
+                       "social proof (with its source)", "`editorial.offers`", "marked inferred", "contradictions",
+                       "is a candidate, not a fact", "**Angle.**", "ONE element of the sheet",
+                       "never reuse the angle of a previous post", "**Type.**", "keeps the 5 beats as its spine",
+                       "Ask angle and type in one call, one block each"):
+            self.assertIn(needle, section)
+        types = ("Human story / transformation", "Problem, agitation, solution", "Calculation / ROI", "Customer case",
+                 "Behind the scenes", "Demonstration", "Objection", "Contrarian", "Announcement")
+        rows = [line for line in section.splitlines() if line.startswith("| ") and not line.startswith("| Type")
+                and not line.startswith("| ---")]
+        self.assertEqual([row.split(" | ")[0][2:] for row in rows], list(types))
+        self.assertLess(self.skill.index("## 0. Offer sheet"), self.skill.index("## 2. Human stories"))
+
+    def test_material_is_collected_per_beat(self):
+        section = self.skill.split("## 2b. Collect the material (interview)", 1)[1].split("\n## ", 1)[0]
+        for needle in ("one question block per beat", "5 questions at most", "marked inferred", "multi-select",
+                       "contradict", "names the conflict", "fixed core", "recap"):
+            self.assertIn(needle, section)
+        self.assertLess(self.skill.index("## 2b."), self.skill.index("## 3. Form"))
+
+    def test_end_of_writing_saves_then_asks_for_an_image(self):
+        section = self.skill.split("## End of writing: save, then image", 1)[1].split("\n## ", 1)[0]
+        save, image = section.index("**Save?**"), section.index("**Image?**")
+        self.assertLess(save, image)
+        for needle in ("all versions", "only the chosen one", "without a date", "No: stop here",
+                       "linkedin-image-finder", "confirmed by the author", "Campaigns, dates and scheduling are not part"):
+            self.assertIn(needle, section)
+
     def test_post_writer_routes_sales_posts_here(self):
         routing = self.writer.split("## Post type and routing", 1)[1].split("\n## ", 1)[0]
         for needle in (NAME, "`opportunities`", "offer", "../linkedin-post-writer-sales/SKILL.md", "specialist is missing",

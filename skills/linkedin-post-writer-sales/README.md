@@ -43,9 +43,29 @@ Write a sales post for my coaching offer. Use my profile for the target, proof a
 | 4. The proof | True results only, with their source; doubtful figures are checked with you |
 | 5. The offer | What you built for this problem, its price and its link |
 
+**Before the story: offer sheet, angle and type.** The skill starts from a sheet of your offer, filled once and reused (promise, from → to, for whom and not for whom, mechanism, price and link, problems, objections and the beliefs behind them, triggers, desires, social proof with its source). It pre-fills what your site, posts or playbook already say (marked inferred, with the source), asks only for the rest and has you settle contradictions (two prices, two promises) before writing. Each post then sells from ONE element of the sheet, its angle (a problem, an objection, a trigger, a desire or a proof, never reused within a series), and from one of 9 types, asked together:
+
+| Type | Fits angle |
+| --- | --- |
+| Human story / transformation | trigger, desire |
+| Problem, agitation, solution | problem |
+| Calculation / ROI | objection on price, problem |
+| Customer case | proof |
+| Behind the scenes | proof, objection on trust |
+| Demonstration | desire |
+| Objection | objection |
+| Contrarian | belief behind an objection |
+| Announcement | only for a true novelty |
+
+Every type keeps the 5 beats as its spine and ends with the offer, its price and its link.
+
+**Collecting the material.** Once the story is chosen, the skill asks what is missing beat by beat in one call (5 questions at most), each block pre-filled with what it already knows. You can tick several answers and add your own; when two answers contradict each other, it asks you which one holds instead of choosing.
+
 **What you get:** 2 or 3 human stories your material supports, in a table (person, tension, transformation, proof, what to confirm). You pick one. Then 2 or 3 forms to tell it (chronology, before and after in blocks, the number that falls, dialogue...). You pick one. Then 3 versions in different voices side by side, ready to copy, with the list of facts still to confirm.
 
 No invented person, result, price or link: when your offer's price or link is missing, the skill asks for it. The link goes in the post by default, or in the first comment if you prefer; the skill tells you once that an external link can reduce reach and that a sales post is judged on sign-ups rather than impressions. If you have one, your private writing playbook (`~/.config/barakasocial/writing-playbook.md`) is read for what sells for you. For a series, it writes one post at a time and varies the stories and proofs.
+
+**End of writing:** first, saving the versions as BarakaSocial drafts (all of them to compare later, only the chosen one, or none; no date), then whether to find an image: no stops here, yes runs Image Finder on the chosen version and attaches the checked image to its draft once you confirm. Campaigns and dates stay with you.
 
 **Next step:** at the end, the skill offers in one question an image (Image Finder), the official analysis (Post Analyzer), saving as a draft in BarakaSocial (only with your explicit agreement, no date) or the next sales post, recommended first. Nothing is ever scheduled or published.
 
