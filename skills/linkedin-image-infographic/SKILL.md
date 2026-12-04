@@ -20,7 +20,7 @@ Read the author's private visual playbook if available, following [the playbook 
 
 ## Let the user choose
 
-Start each step with one short line naming it, for example "Step 2/5 · Proposals". At each choice, show the options first, then ask with the native question tool actually available and permitted (in Claude Code `AskUserQuestion` when exposed; in Codex `request_user_input_async` when available and permitted, otherwise `request_user_input` if the mode allows it; elsewhere the client's exposed choice tool). Put the recommended option first and allow free text when supported. Without a native tool, ask one short question in chat with numbered options. Do not assume a tool exists from the product name. An asynchronous tool returning, a preselected option or silence is not a choice. If the user asks you to decide, pick the recommended option and say so in one line.
+Start each step with one short line naming it, for example "Step 2/5 · Proposals". At each choice, show the options first, then ask with the native question tool actually available and permitted (in Claude Code `AskUserQuestion` when exposed; in Codex `request_user_input_async` when available and permitted, otherwise `request_user_input` if the mode allows it; in Hermes `clarify`; elsewhere the client's exposed choice tool). Put the recommended option first and allow free text when supported. Without a native tool, ask one short question in chat with numbered options. Do not assume a tool exists from the product name. An asynchronous tool returning, a preselected option or silence is not a choice. If the user asks you to decide, pick the recommended option and say so in one line.
 
 ## 1. Variant
 

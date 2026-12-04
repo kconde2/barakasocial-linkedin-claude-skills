@@ -48,7 +48,7 @@ Offer only the steps that make sense for this result: do not offer an image for 
 
 At the end of each run, including after a targeted fix:
 
-1. Propose the 2 to 4 relevant next steps from the table above in ONE question, with the native question tool actually available and permitted (`AskUserQuestion` in Claude Code; `request_user_input_async` or `request_user_input` in Codex when permitted; another client's exposed choice tool), otherwise one short numbered question in chat. Put the recommended step first, add "stop here", and allow a free-text answer when the tool supports it.
+1. Propose the 2 to 4 relevant next steps from the table above in ONE question, with the native question tool actually available and permitted (`AskUserQuestion` in Claude Code; `request_user_input_async` or `request_user_input` in Codex when permitted; `clarify` in Hermes; another client's exposed choice tool), otherwise one short numbered question in chat. Put the recommended step first, add "stop here", and allow a free-text answer when the tool supports it.
 2. Never start a next step without the user's choice. Silence, a preselected option or an asynchronous tool returning is not a choice.
 3. When the user picks a step, load the matching skill (sibling path `../<skill>/SKILL.md` first, otherwise the host's skill catalogue) and follow it, passing the post, the choices already made (story, form, voice, hook, image type, layout) and the image, so it does not ask again. Loading instructions does not require a subagent.
 4. If that skill is not installed, say so plainly and offer to install it or pick another step. Never claim to have run a skill you did not load.
@@ -63,3 +63,14 @@ At the end of each run, including after a targeted fix:
 - To attach a local image, use the upload the connector provides (for example `request_post_image_upload`, upload the file, `get_post_image_upload` to show the preview), ask the user to confirm the preview, then confirm with the tool (for example `confirm_post_image`, mode add when the post has no media; replacing an existing image is the user's explicit choice).
 - Report what was actually saved: draft id or link when returned, image attached or not. If a call fails, say so and do not retry blindly.
 - Without a connector, give the final text in a copyable block and the image file (path or download), and say nothing was saved.
+
+## Native question tools
+
+| Client | Native question tool | Several decisions at once |
+|---|---|---|
+| Claude Code | `AskUserQuestion` | Up to 4 question blocks per call, 2 to 4 options each, plus a free-text "Other" |
+| Codex | `request_user_input_async` when available and permitted, otherwise `request_user_input` (only in modes that allow it, mainly Plan mode) | Several questions in one call |
+| Hermes | `clarify` | Up to 5 question blocks per call, recommended option first, free-text "Other" row added automatically |
+| Other clients | Their exposed native choice tool, if any | Follow its schema |
+
+Use the tool actually exposed in the current session; never assume one from the product name. Without any native tool, ask one short chat message with numbered options (numbered sub-questions for several decisions).

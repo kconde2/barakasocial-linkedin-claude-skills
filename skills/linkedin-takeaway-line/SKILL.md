@@ -58,7 +58,7 @@ Keep the author's voice, language and conventions (in French: straight apostroph
 
 ## 4. Let the user choose
 
-Ask with the native question tool actually available and permitted (`AskUserQuestion` in Claude Code; `request_user_input_async` or `request_user_input` in Codex when permitted; otherwise one short numbered question in chat). Options: pick one (recommended first), modify one, other candidates, none. An asynchronous tool returning, a preselected option or silence is not a choice. Never re-propose a rejected line.
+Ask with the native question tool actually available and permitted (`AskUserQuestion` in Claude Code; `request_user_input_async` or `request_user_input` in Codex when permitted; `clarify` in Hermes; otherwise one short numbered question in chat). Options: pick one (recommended first), modify one, other candidates, none. An asynchronous tool returning, a preselected option or silence is not a choice. Never re-propose a rejected line.
 
 Never rewrite the whole post. Only add or replace one line (two if the user explicitly asks). If the post needs more than that, say so and point to linkedin-post-writer.
 
