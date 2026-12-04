@@ -41,7 +41,7 @@ flowchart TD
 
 Avant d'écrire :
 
-- Fiche d'offre : promesse, transformation (de → vers), pour qui et pour qui pas, mécanisme unique, prix et lien, problèmes, objections et croyances derrière, déclencheurs, désirs, preuves sociales avec leur source. Lue dans le profil (`editorial.offers`) ou fournie par l'auteur. Une preuve sociale sans source vérifiable ni accord de la personne reste une piste, pas un fait.
+- Fiche d'offre : promesse, transformation (de → vers), pour qui et pour qui pas, mécanisme unique, prix et lien, problèmes, objections et croyances derrière, déclencheurs, désirs, preuves sociales avec leur source, chiffres d'usage (inscriptions, utilisateurs, notes), mots des clients, alternatives (ce que la cible fait aujourd'hui), réduction du risque (plan gratuit, essai), coulisses (vrais chiffres, décisions, erreurs) et nouveautés. Le skill dit quels types de posts un bloc manquant bloque. Lue dans le profil (`editorial.offers`) ou fournie par l'auteur. Une preuve sociale sans source vérifiable ni accord de la personne reste une piste, pas un fait.
 - Angle : chaque post vend à partir d'UN élément de la fiche (problème, objection, déclencheur, désir, preuve). 3 angles proposés, le conseillé en premier. Dans une série, jamais deux fois le même angle.
 - Type : un des 9 types de post de vente, demandé avec l'angle.
 
