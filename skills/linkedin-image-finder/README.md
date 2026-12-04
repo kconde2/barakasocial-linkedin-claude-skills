@@ -8,9 +8,9 @@ Check that the post is ready, decide whether it needs an image and which type (m
 ## Installation
 
 ```text
-Install linkedin-image-finder, linkedin-image-meme and linkedin-image-infographic
+Install linkedin-image-finder, linkedin-image-meme, linkedin-image-meme-programmerhumor, linkedin-image-meme-imgflip and linkedin-image-infographic
 Repository: https://github.com/kconde2/barakasocial-linkedin-claude-skills
-Folders: skills/linkedin-image-finder, skills/linkedin-image-meme and skills/linkedin-image-infographic
+Folders: skills/linkedin-image-finder, skills/linkedin-image-meme, skills/linkedin-image-meme-programmerhumor, skills/linkedin-image-meme-imgflip and skills/linkedin-image-infographic
 Copy each complete folder, including references/ and scripts/.
 If linkedin-meme-finder is installed, delete that old folder after installing linkedin-image-meme.
 Compare existing installations before replacing them. Preserve personal preferences.
@@ -18,7 +18,7 @@ Compare existing installations before replacing them. Preserve personal preferen
 
 [ZIP preview.19](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.19/linkedin-image-finder.zip)
 
-Image Finder routes each image type to its specialist: [Image Meme](../linkedin-image-meme/README.md) for memes (formerly Meme Finder: delete the old `linkedin-meme-finder` folder after installing it) and [Image Infographic](../linkedin-image-infographic/README.md) for infographics. [Performance Review](../linkedin-performance-review/README.md) builds the private playbook this skill reads.
+Image Finder routes each image type to its specialist: [Image Meme](../linkedin-image-meme/README.md) for memes (formerly Meme Finder: delete the old `linkedin-meme-finder` folder after installing it) and [Image Infographic](../linkedin-image-infographic/README.md) for infographics. For a meme, the sources are asked in the same call as the type, as a multiple-choice block: ProgrammerHumor (ready-made developer memes, recommended, first) and Imgflip (blank templates), no separate "both" option; the number of proposals applies to each source ticked. Image Meme then runs [Image Meme ProgrammerHumor](../linkedin-image-meme-programmerhumor/README.md) and [Image Meme Imgflip](../linkedin-image-meme-imgflip/README.md). [Performance Review](../linkedin-performance-review/README.md) builds the private playbook this skill reads.
 
 ## Usage
 
@@ -27,7 +27,7 @@ Use linkedin-image-finder for this post:
 [paste the post]
 ```
 
-The skill first checks the post: a weak post is fixed before any image, and some posts need none. It then recommends an image type with its reason and lets you choose: meme (Image Meme), infographic (Image Infographic), generated image (fake photo, panels, scene, fake screen, handled here), mixed or none. Each type gives three proposals by default. For a generated image it writes the final prompt and generates it if your agent can, otherwise it gives you the prompt to use in another tool.
+The skill first checks the post: a weak post is fixed before any image, and some posts need none. It then recommends an image type with its reason and lets you choose: meme (Image Meme), infographic (Image Infographic), generated image (fake photo, panels, scene, fake screen, handled here), mixed or none. Each type gives three proposals by default. The proposal table is shown in the chat (in Hermes desktop through its preview directive, never a list of large images). When your agent displays it only at the end of its reply, the skill asks you to look, then say go or answer with a number, and asks the question only then. For a generated image it writes the final prompt and generates it if your agent can, otherwise it gives you the prompt to use in another tool.
 
 The skill also picks how the image is cut into panels (3 stacked panels, 2×2 grid, text on top + reaction below…) by counting the post's beats, with the punchline in the last panel. If your private playbook has a `Winning layouts (apply by default)` section, it applies those lines without asking and flags in one line any proposal that departs from them; ask for something else whenever you want. Proposals always come as a table: thumbnail (or a quick mock-up when the image does not exist yet), layout, exact text of each panel, which panel holds the punchline, and why.
 

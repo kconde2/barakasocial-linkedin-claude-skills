@@ -128,12 +128,18 @@ class WinningLayoutsTest(unittest.TestCase):
             for column in ('Thumbnail','Layout','Panel 1','Panel 2','Panel 3','Punchline','Why'):
                 self.assertIn(column,text,(name,column))
             self.assertIn('never as a bare list',text,name)
-            self.assertIn('real punchline',text,name)
+            if name!='linkedin-image-meme':
+                self.assertIn('real punchline',text,name)
+        # The meme specialists quote the post's sentence carrying the punchline in the Why column.
+        for name in ('linkedin-image-meme-programmerhumor','linkedin-image-meme-imgflip'):
+            self.assertIn("the post's sentence that carries the punchline",(ROOT/'skills'/name/'SKILL.md').read_text(),name)
     def test_meme_ranks_by_layout_on_both_sources(self):
-        text=(ROOT/'skills/linkedin-image-meme/SKILL.md').read_text()
-        self.assertIn('## Rank by layout',text)
-        self.assertIn('on Imgflip and ProgrammerHumor alike',text)
-        self.assertIn('single-block images',text)
+        # Image Meme routes the sources; each source specialist ranks by layout.
+        for name in ('linkedin-image-meme-programmerhumor','linkedin-image-meme-imgflip'):
+            text=(ROOT/'skills'/name/'SKILL.md').read_text()
+            self.assertIn('## Rank by layout',text,name)
+            self.assertIn('single-block',text,name)
+            self.assertIn('Winning layouts',text,name)
     def test_infographic_has_panel_variants(self):
         variants=(ROOT/'skills/linkedin-image-infographic/references/variants.md').read_text()
         for variant in ('**2 stacked panels**','**2×2 grid**'):

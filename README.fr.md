@@ -2,7 +2,7 @@
 
 [English](README.md) | **Français**
 
-Trouver des sujets et des accroches, rédiger ou relire un post ou améliorer son profil. Douze skills gratuits qui travaillent avec ta matière et répondent dans ta langue.
+Trouver des sujets et des accroches, rédiger ou relire un post ou améliorer son profil. Quatorze skills gratuits qui travaillent avec ta matière et répondent dans ta langue.
 
 [Skills](#skills) · [Installation](#installation) · [Personnalisation](#personnalisation) · [Documentation](#documentation)
 
@@ -22,6 +22,8 @@ Ouvre la fiche d'un skill pour retrouver sa description, son installation et un 
 | Améliorer mon profil LinkedIn | [Profile Optimizer](skills/linkedin-profile-optimizer/README.fr.md) | [Installer](skills/linkedin-profile-optimizer/README.fr.md#install) | Facultatif |
 | Trouver un visuel pour mon post | [Image Finder](skills/linkedin-image-finder/README.fr.md) | [Installer](skills/linkedin-image-finder/README.fr.md#install) | Pas nécessaire |
 | Trouver et monter un mème | [Image Meme](skills/linkedin-image-meme/README.fr.md) | [Installer](skills/linkedin-image-meme/README.fr.md#install) | Pas nécessaire |
+| Trouver des mèmes déjà montés pour les développeurs sur ProgrammerHumor | [Image Meme ProgrammerHumor](skills/linkedin-image-meme-programmerhumor/README.fr.md) | [Installer](skills/linkedin-image-meme-programmerhumor/README.fr.md#install) | Pas nécessaire |
+| Trouver des modèles de mèmes vides sur Imgflip | [Image Meme Imgflip](skills/linkedin-image-meme-imgflip/README.fr.md) | [Installer](skills/linkedin-image-meme-imgflip/README.fr.md#install) | Pas nécessaire |
 | Transformer les faits de mon post en infographie | [Image Infographic](skills/linkedin-image-infographic/README.fr.md) | [Installer](skills/linkedin-image-infographic/README.fr.md#install) | Pas nécessaire |
 | Voir ce qui a marché dans mes derniers posts | [Performance Review](skills/linkedin-performance-review/README.fr.md) | [Installer](skills/linkedin-performance-review/README.fr.md#install) | Nécessaire, avec le connecteur MCP |
 
@@ -30,6 +32,8 @@ L'analyse utilise les critères actuels et le calcul du score de BarakaSocial. U
 Post Writer est le point d'entrée de l'écriture : il confie les posts de vente et d'opportunité à Post Writer Sales (5 temps : une histoire humaine vraie en tension, le pourquoi, la transformation, des preuves vraies, l'offre avec son prix et son lien) et écrit les autres lui-même.
 
 Les skills d'image partagent le préfixe `linkedin-image-*` : Image Finder décide si un post a besoin d'une image et de quel type puis confie les mèmes à Image Meme et les infographies à Image Infographic. **Meme Finder s'appelle désormais Image Meme** (`linkedin-image-meme`) : installe-le puis supprime l'ancien dossier `linkedin-meme-finder`.
+
+Image Meme aiguille à son tour vers ses spécialistes de source : Image Meme ProgrammerHumor (mèmes déjà montés pour les développeurs) et Image Meme Imgflip (modèles vides). Tu coches les sources dans une seule question à choix multiple (ProgrammerHumor en premier, Imgflip), sans option « les deux » à part. Le nombre de propositions vaut pour chaque source : ProgrammerHumor et Imgflip avec 3 donnent deux tableaux de 3. Un mème déjà utilisé dans ta campagne ou ta série n'est jamais reproposé.
 
 ## Installation
 

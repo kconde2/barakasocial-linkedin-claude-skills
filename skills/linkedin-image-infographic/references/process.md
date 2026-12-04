@@ -18,6 +18,13 @@ Write = linkedin-post-writer, which routes by post type:
    sales or opportunity ──> linkedin-post-writer-sales (5 beats: human story, why, transformation, proof, offer)
    any other post ──> linkedin-post-writer
 
+Image = linkedin-image-finder, which routes by image type:
+   meme ──> linkedin-image-meme, which routes by source (multiple choice, count per source):
+               ProgrammerHumor ──> linkedin-image-meme-programmerhumor (ready-made developer memes)
+               Imgflip ──> linkedin-image-meme-imgflip (blank templates)
+   infographic ──> linkedin-image-infographic
+   generated image ──> stays in linkedin-image-finder
+
 Profile (separate track, any time)
 ```
 
@@ -27,7 +34,7 @@ Profile (separate track, any time)
 | Topic | linkedin-topic-finder | A chosen topic and angle with its brief |
 | Write | linkedin-post-writer (entry point and router), then linkedin-post-writer-sales for sales and opportunity posts; linkedin-hook-generator, linkedin-takeaway-line (optional) | A finished post |
 | Verdict | linkedin-post-analyzer (official score), or the quick verdict of linkedin-post-writer or step 0 of linkedin-image-finder | Ready, or one targeted fix |
-| Image | linkedin-image-finder, then linkedin-image-meme, linkedin-image-infographic or a generated image | A checked image, or a reasoned "no image" |
+| Image | linkedin-image-finder, then linkedin-image-meme (which runs linkedin-image-meme-programmerhumor and linkedin-image-meme-imgflip), linkedin-image-infographic or a generated image | A checked image, or a reasoned "no image" |
 | Save to BarakaSocial | Any skill, through the BarakaSocial connector (see below) | A draft with its image, no date |
 | Publication | The author, outside these skills | A published post |
 | Review | linkedin-performance-review | Approved playbook updates that feed Write and Image |
@@ -47,8 +54,10 @@ A post already written enters at Verdict (linkedin-post-writer's "finished post 
 | linkedin-takeaway-line | A finished post | Image, possibly carrying the line (linkedin-image-finder); official analysis (linkedin-post-analyzer); save as draft |
 | linkedin-post-analyzer | A finished post or draft | Ready: image (linkedin-image-finder), save as draft. To strengthen: targeted fix or rework (linkedin-post-writer), takeaway line (linkedin-takeaway-line) |
 | linkedin-image-finder | A ready post | Image checked: save post and image as draft (recommended); other image; stop. No image: save the post as draft; stop. Weak post: back to linkedin-post-writer |
-| linkedin-image-meme | linkedin-image-finder or a direct request | Routed: return the image to linkedin-image-finder. Direct: save post and image as draft (recommended); another image type (linkedin-image-finder); stop |
+| linkedin-image-meme | linkedin-image-finder or a direct request | Runs the source specialists ticked by the user, then edits the chosen meme. Routed: return the image to linkedin-image-finder. Direct: save post and image as draft (recommended); another image type (linkedin-image-finder); stop |
 | linkedin-image-infographic | linkedin-image-finder or a direct request | Same as linkedin-image-meme |
+| linkedin-image-meme-programmerhumor | linkedin-image-meme (routed), a direct request | Routed: return the proposal table to linkedin-image-meme, which asks the choice and edits the meme. Direct: same as linkedin-image-meme |
+| linkedin-image-meme-imgflip | linkedin-image-meme (routed), a direct request | Same as linkedin-image-meme-programmerhumor |
 | linkedin-performance-review | Published posts with stats of 7 days or more | Find the next topic with the updated playbooks (linkedin-topic-finder); write a post (linkedin-post-writer); rework a weak post as a new draft; stop |
 | linkedin-profile-optimizer | A profile, a goal | Write a post that supports the new positioning (linkedin-topic-finder or linkedin-post-writer); stop |
 
@@ -74,7 +83,7 @@ At the end of each run, including after a targeted fix:
 2. Never start a next step without the user's choice. Silence, a preselected option or an asynchronous tool returning is not a choice.
 3. When the user picks a step, load the matching skill (sibling path `../<skill>/SKILL.md` first, otherwise the host's skill catalogue) and follow it, passing the post, the choices already made (story, form, voice, hook, image type, layout) and the image, so it does not ask again. Loading instructions does not require a subagent.
 4. If that skill is not installed, say so plainly and offer to install it or pick another step. Never claim to have run a skill you did not load.
-5. When a skill was routed here by another one (for example linkedin-image-meme from linkedin-image-finder), hand the result back to the caller instead of asking: the caller asks the next-step question.
+5. When a skill was routed here by another one (for example linkedin-image-meme from linkedin-image-finder, or a meme source specialist from linkedin-image-meme), hand the result back to the caller instead of asking: the caller asks the next-step question.
 6. **Several decisions at once.** When a step needs several independent decisions (for example image type, meme source and number of proposals), ask them in one call to the native tool with **one question block per decision**, each with its own options (`AskUserQuestion` accepts several questions; `request_user_input` too when permitted). Never merge independent decisions into combined options such as "Meme · both sources, 3 proposals": the user must be able to choose each one freely. A decision that depends on another (the meme source only matters if the type is Meme) still gets its own block, marked as applying only to that case. Without a native tool, ask the blocks as numbered sub-questions in one chat message.
 
 ## Save to BarakaSocial

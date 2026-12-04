@@ -1,0 +1,62 @@
+# LinkedIn Image Meme Imgflip
+
+[← Tous les skills](../../README.fr.md) · [English](README.md)
+
+Trouve sur Imgflip des modèles de mèmes vides qui portent le mécanisme de ton post, avec un texte proposé pour chaque case.
+
+**Prérequis :** un post terminé. Aucun compte BarakaSocial nécessaire. Fonctionne au mieux avec [Image Meme](../linkedin-image-meme/README.fr.md) qui demande dans quelles sources chercher, affiche les tableaux et monte le mème choisi.
+
+[Installer](#install) · [Utiliser](#use) · [Exemples à copier](#examples)
+
+<a id="install"></a>
+## Installer ce skill
+
+**Dans Claude Code ou Codex**, copie cette demande dans une conversation :
+
+```text
+Installe linkedin-image-meme-imgflip et linkedin-image-meme dans mes skills personnels pour ce client.
+Dépôt : https://github.com/kconde2/barakasocial-linkedin-claude-skills
+Dossiers : skills/linkedin-image-meme-imgflip et skills/linkedin-image-meme
+Utilise la version du dépôt et copie SKILL.md avec tout le dossier references/.
+Lis les instructions avant l'installation. Si ce skill existe déjà,
+compare son origine et son contenu avant de le remplacer.
+Conserve mes préférences personnelles et ma configuration MCP.
+```
+
+**Dans Claude avec import ZIP :** télécharge le [ZIP preview.20](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.20/linkedin-image-meme-imgflip.zip) une fois cette version publiée puis importe l'archive complète dans la gestion des skills. Cette preview n'a pas de vérification automatique des mises à jour : mets-la à jour à la main.
+
+C'est un spécialiste de source d'[Image Meme](../linkedin-image-meme/README.fr.md), lui-même appelé par [Image Finder](../linkedin-image-finder/README.fr.md) pour le type d'image mème. Installe les trois pour le parcours complet.
+
+<a id="use"></a>
+## Utiliser le skill
+
+```text
+Utilise linkedin-image-meme pour ce post. Source : Imgflip.
+[colle ton post]
+```
+
+**Ce que tu obtiens :** Cherche les modèles Imgflip selon le mécanisme de ton post (attente puis déception, choix difficile, fausse victoire, escalade...) plutôt qu'un mot-clé, regarde chaque modèle, écarte ceux déjà utilisés dans ta campagne ou ta série (ou dans tes posts des 30 derniers jours quand cet historique est disponible), garde au plus un grand classique par tableau (Drake, Gru's Plan...) puis classe par découpage : cases nettes avec la chute dans la dernière case d'abord. Tu obtiens un tableau titré Imgflip : miniature, découpage, texte proposé pour chaque case tiré de ton post, case de la chute et raison, avec le lien du modèle.
+
+Le skill cherche et propose seulement : Image Meme affiche le tableau, te demande ton choix et monte le mème choisi. Lancé seul, il suit les mêmes règles d'affichage et de choix (tableau dans la conversation, tu regardes puis tu dis go ou tu réponds par un numéro). Aucune API Imgflip, aucune clé ni compte : seulement les outils web et image de ton agent. Rien ne sera publié.
+
+**Étape suivante :** Via Image Meme, le tableau lui revient et c'est lui qui propose l'étape suivante. Lancé seul, à la fin le skill propose en une question les étapes suivantes possibles du processus BarakaSocial (enregistrer le post et le mème en brouillon dans BarakaSocial, un autre type d'image), la recommandée en premier, puis attend ton choix. L'enregistrement d'un brouillon dans BarakaSocial se fait seulement avec ton accord explicite. Rien n'est jamais programmé ni publié.
+
+<a id="examples"></a>
+## Demandes prêtes à copier
+
+### Directement
+
+```text
+Utilise linkedin-image-meme-imgflip.
+Trouve 3 modèles vides sur Imgflip pour ce post :
+[post]
+```
+
+### Les deux sources via Image Meme
+
+```text
+Utilise linkedin-image-meme. Sources : ProgrammerHumor et Imgflip, 3 chacune :
+[post]
+```
+
+[Lire les instructions du skill](SKILL.md) · [Retour au catalogue](../../README.fr.md)

@@ -2,7 +2,7 @@
 
 **English** | [Français](README.fr.md)
 
-Find topics and openings, write or review a post, or improve your profile. Twelve free skills that work from your material and respond in your language.
+Find topics and openings, write or review a post, or improve your profile. Fourteen free skills that work from your material and respond in your language.
 
 [Skills](#skills) · [Installation](#installation) · [Personalization](#personalization) · [Documentation](#documentation)
 
@@ -22,6 +22,8 @@ Open a skill's page for its description, installation instructions and usage exa
 | Improve my LinkedIn profile | [Profile Optimizer](skills/linkedin-profile-optimizer/README.md) | [Install](skills/linkedin-profile-optimizer/README.md#install) | Optional |
 | Find a visual for my post | [Image Finder](skills/linkedin-image-finder/README.md) | [Install](skills/linkedin-image-finder/README.md#install) | Not required |
 | Find and prepare a meme | [Image Meme](skills/linkedin-image-meme/README.md) | [Install](skills/linkedin-image-meme/README.md#install) | Not required |
+| Find ready-made developer memes on ProgrammerHumor | [Image Meme ProgrammerHumor](skills/linkedin-image-meme-programmerhumor/README.md) | [Install](skills/linkedin-image-meme-programmerhumor/README.md#install) | Not required |
+| Find blank meme templates on Imgflip | [Image Meme Imgflip](skills/linkedin-image-meme-imgflip/README.md) | [Install](skills/linkedin-image-meme-imgflip/README.md#install) | Not required |
 | Turn my post's facts into an infographic | [Image Infographic](skills/linkedin-image-infographic/README.md) | [Install](skills/linkedin-image-infographic/README.md#install) | Not required |
 | See what worked in my recent posts | [Performance Review](skills/linkedin-performance-review/README.md) | [Install](skills/linkedin-performance-review/README.md#install) | Required, with the MCP connector |
 
@@ -30,6 +32,8 @@ The analyzer uses BarakaSocial's current criteria and score calculation. A score
 Post Writer is the entry point for writing: it sends sales and opportunity posts to Post Writer Sales (5 beats: a real human story in tension, why, transformation, true proof, the offer with its price and link) and writes the others itself.
 
 Image skills share the `linkedin-image-*` prefix: Image Finder decides whether a post needs an image and which type, then routes memes to Image Meme and infographics to Image Infographic. **Meme Finder is now called Image Meme** (`linkedin-image-meme`): install it, then delete the old `linkedin-meme-finder` folder.
+
+Image Meme routes in turn to its source specialists: Image Meme ProgrammerHumor (ready-made memes already captioned for developers) and Image Meme Imgflip (blank templates). You tick the sources in one multiple-choice question (ProgrammerHumor first, Imgflip), with no separate "both" option, and the number of proposals applies to each source: ProgrammerHumor and Imgflip with 3 give two tables of 3. A meme already used in your campaign or series is never proposed again.
 
 ## Installation
 

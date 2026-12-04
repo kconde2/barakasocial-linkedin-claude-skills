@@ -13,11 +13,11 @@ The [analyzer cases](../tests/analyzer-manual-cases.md) cover MCP availability, 
 The repository stays simple:
 
 ```text
-skills/<skill>/SKILL.md                   Installable instructions (12 skills)
+skills/<skill>/SKILL.md                   Installable instructions (14 skills)
 skills/*/references/process.md           Shared process map and interaction rules, identical in every skill
 skills/*/references/personalization.md   Shared personalization guidance
 skills/*/references/profile-schema.md    Shared private profile schema: sections, objectives and required sections, onboarding progress (identical in the 8 skills that read the profile)
-skills/linkedin-image-*/references/panels.md   Shared panel layouts for the image skills
+skills/linkedin-image-*/references/panels.md   Shared panel layouts, identical in the 5 image skills (finder, meme, its 2 source specialists, infographic)
 docs/processus/                          Process diagrams and atlas (scripts/build_process_atlas.py)
 tests/test_*.py                          Automated checks (packaging, shared copies, process)
 tests/*manual-cases.md                   Manual evaluation scenarios
@@ -40,6 +40,8 @@ python3 scripts/package_skill.py linkedin-profile-optimizer
 python3 scripts/package_skill.py linkedin-performance-review
 python3 scripts/package_skill.py linkedin-image-finder
 python3 scripts/package_skill.py linkedin-image-meme
+python3 scripts/package_skill.py linkedin-image-meme-programmerhumor
+python3 scripts/package_skill.py linkedin-image-meme-imgflip
 python3 scripts/package_skill.py linkedin-image-infographic
 python3 scripts/package_skill.py linkedin-onboarding
 ```
@@ -61,7 +63,7 @@ Every skill follows the same interaction rules, written in [AGENTS.md](../AGENTS
 - **Missing profile section, just in time**: a skill that needs a missing section of the shared profile offers to fill it right there in the chat with linkedin-onboarding (that section only, 3 questions at most, written after agreement), then resumes its task where it stopped; or it continues without and says what will be weaker. The full onboarding is never a prerequisite.
 - **Next step at the end of each run**: 2 to 4 steps of the shared process, recommended first, plus "stop here".
 - **Changing or adding a skill**: update `references/process.md` in one skill folder, copy it to all the others (the tests check the copies are identical), update the process diagrams in `docs/processus/`, rebuild the atlas with `python3 scripts/build_process_atlas.py` and update both READMEs.
-- **Naming of specialists**: a router's specialist takes the router's name plus its specialty. Image Finder routes to `linkedin-image-meme` and `linkedin-image-infographic`; Post Writer routes to `linkedin-post-writer-<specialty>` (`linkedin-post-writer-sales` today; later `-story`, `-opinion`, `-calcul`). The router keeps an extensible routing table, passes the material and every choice already made, looks for the sibling `../<specialist>/SKILL.md` first and, when the specialist is missing, says so and offers to install it.
+- **Naming of specialists**: a router's specialist takes the router's name plus its specialty. Image Finder routes to `linkedin-image-meme` and `linkedin-image-infographic`, and Image Meme routes its sources to `linkedin-image-meme-programmerhumor` and `linkedin-image-meme-imgflip`; Post Writer routes to `linkedin-post-writer-<specialty>` (`linkedin-post-writer-sales` today; later `-story`, `-opinion`, `-calcul`). The router keeps an extensible routing table, passes the material and every choice already made, looks for the sibling `../<specialist>/SKILL.md` first and, when the specialist is missing, says so and offers to install it.
 
 ## Update helper distribution
 
