@@ -13,16 +13,14 @@ The [analyzer cases](../tests/analyzer-manual-cases.md) cover MCP availability, 
 The repository stays simple:
 
 ```text
-skills/linkedin-topic-finder/SKILL.md     Topic discovery and campaign subjects
-skills/linkedin-hook-generator/SKILL.md   Installable instructions
-tests/manual-cases.md                    Manual editorial evaluation
-skills/linkedin-post-writer/SKILL.md      Installable writing instructions
-tests/writer-manual-cases.md              Writer evaluation
-skills/linkedin-post-analyzer/SKILL.md    Analysis instructions
-skills/*/references/personalization.md   Shared personalization guidance in each ZIP
-skills/*/references/profile-schema.md   Shared private profile schema
-tests/analyzer-manual-cases.md           Analyzer evaluation
-tests/personalization-manual-cases.md    Personalization evaluation
+skills/<skill>/SKILL.md                   Installable instructions (10 skills)
+skills/*/references/process.md           Shared process map and interaction rules, identical in every skill
+skills/*/references/personalization.md   Shared personalization guidance
+skills/*/references/profile-schema.md    Shared private profile schema
+skills/linkedin-image-*/references/panels.md   Shared panel layouts for the image skills
+docs/processus/                          Process diagrams and atlas (scripts/build_process_atlas.py)
+tests/test_*.py                          Automated checks (packaging, shared copies, process)
+tests/*manual-cases.md                   Manual evaluation scenarios
 scripts/package_skill.py                 ZIP packaging
 ```
 
@@ -33,8 +31,13 @@ python3 -m unittest discover -s tests -p 'test_*.py'
 python3 scripts/package_skill.py linkedin-topic-finder
 python3 scripts/package_skill.py linkedin-hook-generator
 python3 scripts/package_skill.py linkedin-post-writer
+python3 scripts/package_skill.py linkedin-takeaway-line
 python3 scripts/package_skill.py linkedin-post-analyzer
 python3 scripts/package_skill.py linkedin-profile-optimizer
+python3 scripts/package_skill.py linkedin-performance-review
+python3 scripts/package_skill.py linkedin-image-finder
+python3 scripts/package_skill.py linkedin-image-meme
+python3 scripts/package_skill.py linkedin-image-infographic
 ```
 
 The generated `dist/` directory is ignored by Git. Each ZIP contains only the skill's files, without local configuration or user data.
@@ -43,6 +46,16 @@ The generated `dist/` directory is ignored by Git. Each ZIP contains only the sk
 
 The [Topic Finder cases](../tests/topic-finder-manual-cases.md) cover responses, campaigns, writer handoff, and preferences. See the [preview.10 smoke results](../tests/topic-finder-smoke-results.md) for executed checks and remaining evaluation.
 
+
+## Interaction rules for skills
+
+Every skill follows the same interaction rules, written in [AGENTS.md](../AGENTS.md) and in each skill's `references/process.md`:
+
+- **Native question tool of the client**: `AskUserQuestion` in Claude Code, `request_user_input_async` or `request_user_input` in Codex (when the mode allows it), `clarify` in Hermes, otherwise the client's own choice tool or numbered options in chat.
+- **One question block per decision**: several independent decisions go in one call, never merged into combined options.
+- **Visual options in a table in the chat** before asking: thumbnail or mock-up, exact text of each panel, the punchline panel.
+- **Next step at the end of each run**: 2 to 4 steps of the shared process, recommended first, plus "stop here".
+- **Changing or adding a skill**: update `references/process.md` in one skill folder, copy it to all the others (the tests check the copies are identical), update the process diagrams in `docs/processus/`, rebuild the atlas with `python3 scripts/build_process_atlas.py` and update both READMEs.
 
 ## Update helper distribution
 

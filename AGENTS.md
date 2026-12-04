@@ -8,6 +8,15 @@
 - The catalogue Install link points to each skill's installation section, not directly to a ZIP. Keep ZIP downloads on the skill's page. Explain required companion skills.
 - Never publish, schedule or attach media to LinkedIn through these skills. A skill may offer to save the post and its image as a BarakaSocial draft (no date) only with the user's explicit agreement, as described in each skill's `references/process.md`. Respect each skill's boundaries and the user's scope.
 
+## Interaction rules (every skill)
+
+- Every skill knows the shared process in `references/process.md` (identical copy in each skill folder; edit one, copy to all, the tests check they match). At the end of each run, a skill proposes 2 to 4 next steps from that process in one question, recommended first, plus "stop here". It never starts a next step without the user's choice.
+- Ask with the native question tool of the current client: `AskUserQuestion` in Claude Code, `request_user_input_async` or `request_user_input` in Codex (when the mode allows it), `clarify` in Hermes, otherwise the client's own choice tool. Without one, ask one short chat message with numbered options. Never assume a tool from the product name.
+- Several independent decisions (for example image type, meme source, number of proposals) go in one call with one question block per decision, each with its own options. Never merge decisions into combined options. A dependent decision gets its own block marked with its condition ("if Meme").
+- Visual options (memes, generated images, infographics) are shown as a table in the chat before asking, one row per option with its own thumbnail or mock-up, the exact text of each panel and the panel that carries the punchline. A separate browser page is only a fallback for clients that cannot show images.
+- The recommended option comes first with its reason in one line. Silence, a preselected option or an asynchronous tool returning is never the user's choice.
+- When adding or changing a skill, update `references/process.md` (its row in the next-steps table), the process diagrams in `docs/processus/` (then rebuild the atlas with `scripts/build_process_atlas.py`) and both READMEs.
+
 ## Distribution
 
 - Keep AGENTS.md and repository README pages outside installed ZIPs.
