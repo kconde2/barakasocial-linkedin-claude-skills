@@ -10,6 +10,7 @@
 
 ## Interaction rules (every skill)
 
+- Naming: a router's specialist takes the router's name plus its specialty. Image Finder routes to `linkedin-image-meme` and `linkedin-image-infographic`; Post Writer routes to `linkedin-post-writer-<specialty>` (`linkedin-post-writer-sales` today; future `-story`, `-opinion`, `-calcul`). The router keeps an extensible routing table, passes the material and every choice already made, looks for the sibling `../<specialist>/SKILL.md` first and, when the specialist is missing, says so and offers to install it.
 - Every skill knows the shared process in `references/process.md` (identical copy in each skill folder; edit one, copy to all, the tests check they match). At the end of each run, a skill proposes 2 to 4 next steps from that process in one question, recommended first, plus "stop here". It never starts a next step without the user's choice.
 - Ask with the native question tool of the current client: `AskUserQuestion` in Claude Code, `request_user_input_async` or `request_user_input` in Codex (when the mode allows it), `clarify` in Hermes, otherwise the client's own choice tool. Without one, ask one short chat message with numbered options. Never assume a tool from the product name.
 - Several independent decisions (for example image type, meme source, number of proposals) go in one call with one question block per decision, each with its own options. Never merge decisions into combined options. A dependent decision gets its own block marked with its condition ("if Meme").
