@@ -20,6 +20,8 @@ docs/processus/                          Schémas du processus et atlas (scripts
 tests/test_*.py                          Vérifications automatiques (packaging, copies partagées, processus)
 tests/*manual-cases.md                   Scénarios de recette manuelle
 scripts/package_skill.py                 Fabrication des ZIP
+scripts/release.py                       Publication d'une version en une commande (sur demande explicite de Kaba)
+public-skills.json                       Version publiée de chaque skill, lue par les pages publiques de l'application
 ```
 
 Pour vérifier le packaging et reconstruire le ZIP avec Python 3 :
@@ -53,3 +55,16 @@ Tous les skills suivent les mêmes règles d'interaction, écrites dans [AGENTS.
 - **Options visuelles en tableau dans le chat** avant de demander : miniature ou maquette, texte exact de chaque case, case de la chute.
 - **Étape suivante à la fin de chaque exécution** : 2 à 4 étapes du processus partagé, la recommandée en premier, plus « arrêter ici ».
 - **Modifier ou ajouter un skill** : mettre à jour `references/process.md` dans un dossier de skill, le copier dans tous les autres (les tests vérifient que les copies sont identiques), mettre à jour les schémas de `docs/processus/`, régénérer l'atlas avec `python3 scripts/build_process_atlas.py` et mettre à jour les deux README.
+
+## Publier une version
+
+Uniquement sur demande explicite de Kaba. Monte la `metadata.version` de chaque skill modifié, ajoute une note par skill du catalogue dans `RELEASE_NOTES` de `scripts/build_update_catalog.py`, committe et pousse sur `main`, puis lance :
+
+```sh
+python3 scripts/release.py 0.1.0-preview.20 --dry-run
+python3 scripts/release.py 0.1.0-preview.20 --title "LinkedIn skills preview.20: ..." --notes-file ~/notes-preview.20.md
+```
+
+La commande s'arrête à la première erreur. Elle vérifie que `main` est propre et identique à `origin/main`, que les tests passent, que la release n'existe pas, qu'au moins un skill porte cette version et que chaque skill du catalogue qui y passe a sa note de release. Elle vide `dist/` puis package uniquement les skills de cette version (jamais un ancien ZIP), crée la prerelease GitHub avec exactement ces ZIP, attend qu'ils soient téléchargeables, active `updates.json` et `image-updates.json` avec `--verify-published`, vérifie les autres ZIP, régénère `public-skills.json`, fait pointer les liens ZIP des README et de `docs/guide*.md` vers le nouveau tag, relance les tests, committe et pousse. `--dry-run` s'arrête après les vérifications et le packaging. `--resume` reprend après une erreur survenue une fois la release créée. Garde le fichier de notes hors du dépôt (l'arbre doit rester propre).
+
+`public-skills.json` donne la version publiée de chaque skill (`python3 scripts/build_public_manifest.py --verify-published`). Les pages publiques de l'application le lisent sur GitHub : une release ne demande donc plus de pull request sur l'application. On en ouvre une seulement quand le texte d'une fiche change ou pour un nouveau skill.

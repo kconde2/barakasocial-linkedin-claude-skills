@@ -26,8 +26,8 @@
 - Legacy skills use updates.json. Visual skills use image-updates.json because legacy clients reject unknown skill names. Preserve separate caches and helper allowlists.
 - Keep helper copies identical within each family. Do not imply image viewing or editing is available in every client. Record actual test limitations.
 - In this repository, commit and push validated changes directly to `main` once tests pass; no pull request is needed. Never add Co-Authored-By.
-- Publishing a release and activating the update catalogues still require an explicit request for each batch.
-- Changes to the application (`barakasocial-v0`, public skills page) always go through a pull request, never pushed to its `main`. Do not merge an application PR unless requested.
+- Publishing a release and activating the update catalogues still require an explicit request for each batch. Then run `python3 scripts/release.py <version> --title ... --notes-file ...` (try `--dry-run` first): it checks, packages only the skills at that version, creates the release with exactly those ZIPs, activates both catalogues and `public-skills.json` from verified downloads, moves the README and guide ZIP links, tests, commits and pushes. Never upload `dist/*.zip` by hand.
+- `public-skills.json` lists the published version of each skill and is read by the application's public pages. A release needs no application change. Changes to the application (`barakasocial-v0`, public skills page) are only needed when a skill page's text changes or for a new skill; they always go through a pull request, never pushed to its `main`. Do not merge an application PR unless requested.
 
 ## Checks
 

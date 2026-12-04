@@ -22,6 +22,8 @@ docs/processus/                          Process diagrams and atlas (scripts/bui
 tests/test_*.py                          Automated checks (packaging, shared copies, process)
 tests/*manual-cases.md                   Manual evaluation scenarios
 scripts/package_skill.py                 ZIP packaging
+scripts/release.py                       One-command release (on Kaba's explicit request)
+public-skills.json                       Published version of each skill, read by the application's public pages
 ```
 
 Check the packaging and rebuild the ZIP with Python 3:
@@ -63,6 +65,19 @@ The preview.14 candidate includes a Python standard-library helper and three ref
 
 Build each ZIP with python3 scripts/package_skill.py <skill-name>, then prepare the candidate catalog with python3 scripts/build_update_catalog.py. The candidate is written to dist/updates.json. Do not expose it as the public catalog before uploading the exact release assets.
 
-After publication is explicitly authorized and the release assets are uploaded, run python3 scripts/build_update_catalog.py --verify-published --output updates.json. This checks the remotely downloaded bytes before writing the public catalog. Commit/push that catalog separately, then update the application's advertised versions. Existing published archives must never be replaced.
+The public catalogs are only written with --verify-published, which checks the remotely downloaded bytes first. `scripts/release.py` runs this step for you (see below). Existing published archives must never be replaced.
 
 Keep the earlier catalog release records so local modifications can be distinguished from an official installed version. No post content or private profile belongs in this catalog. The first release with the helper still requires manual installation on older clients.
+
+## Publish a release
+
+Only on Kaba's explicit request. Bump the `metadata.version` of every changed skill, add a note per catalogue skill to `RELEASE_NOTES` in `scripts/build_update_catalog.py`, commit and push to `main`, then run:
+
+```sh
+python3 scripts/release.py 0.1.0-preview.20 --dry-run
+python3 scripts/release.py 0.1.0-preview.20 --title "LinkedIn skills preview.20: ..." --notes-file ~/notes-preview.20.md
+```
+
+The command stops at the first error. It checks a clean `main` identical to `origin/main`, the tests, that the release does not exist, that at least one skill has this version and that each catalogue skill moving to it has its release note. It empties `dist/` and packages only the skills at this version (never an old ZIP), creates the GitHub prerelease with exactly these ZIPs, waits for the downloads, activates `updates.json` and `image-updates.json` with `--verify-published`, checks the other ZIPs, rebuilds `public-skills.json`, moves the ZIP links of the READMEs and `docs/guide*.md` to the new tag, reruns the tests, commits and pushes. `--dry-run` stops after the checks and packaging. `--resume` continues after a failure that happened once the release existed. Keep the notes file outside the repository (the tree must be clean).
+
+`public-skills.json` lists the published version of each skill (`python3 scripts/build_public_manifest.py --verify-published`). The application's public pages read it from GitHub, so a release needs no application pull request. Open one only when the text of a skill page changes or for a new skill.

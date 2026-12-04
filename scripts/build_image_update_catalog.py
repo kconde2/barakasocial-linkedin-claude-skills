@@ -18,10 +18,11 @@ builder.unpack = updater.unpack
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--verify-published', action='store_true')
+    parser.add_argument('--archives', type=Path, default=ROOT / 'dist')
     args = parser.parse_args()
     public = ROOT / 'image-updates.json'
     previous = json.loads(public.read_text()) if public.exists() else {'schema_version': 1, 'skills': {}}
-    result = builder.build(previous, ROOT / 'dist', args.verify_published)
+    result = builder.build(previous, args.archives, args.verify_published)
     # Preview.16 records kept their historical note; newer notes come from builder.RELEASE_NOTES.
     output = public if args.verify_published else ROOT / 'dist/image-updates.json'
     output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
