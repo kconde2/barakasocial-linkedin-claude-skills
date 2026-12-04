@@ -16,6 +16,12 @@ RELEASE_NOTES = {
     ("linkedin-hook-generator", "0.1.0-preview.17"): "Choix avec l'outil de question natif.",
     ("linkedin-image-finder", "0.1.0-preview.17"): "Choix du type d'image (mème, infographie, image générée) puis routage vers le spécialiste. Meme Finder s'appelle désormais Image Meme : installez son ZIP depuis la release preview.17.",
     ("linkedin-image-finder", "0.1.0-preview.18"): "Découpage automatique en cases selon les temps du post, chute dans la dernière case, propositions toujours en tableau avec miniature ou maquette.",
+    ("linkedin-image-finder", "0.1.0-preview.19"): "Demande la source du mème (Imgflip, ProgrammerHumor ou les deux), propose d'enregistrer le post et l'image en brouillon BarakaSocial à la fin. Connaît tout le processus BarakaSocial et propose l'étape suivante à la fin, avec l'outil de question natif du client (un bloc par décision).",
+    ("linkedin-post-writer", "0.1.0-preview.19"): "Nouvelle entrée « post déjà écrit » : verdict en tableau (faits vrais, qui parle, chute, phrase à emporter) puis étapes suivantes. Connaît tout le processus BarakaSocial et propose l'étape suivante à la fin, avec l'outil de question natif du client (un bloc par décision).",
+    ("linkedin-hook-generator", "0.1.0-preview.19"): "Connaît tout le processus BarakaSocial et propose l'étape suivante à la fin, avec l'outil de question natif du client (un bloc par décision).",
+    ("linkedin-topic-finder", "0.1.0-preview.19"): "Connaît tout le processus BarakaSocial et propose l'étape suivante à la fin, avec l'outil de question natif du client (un bloc par décision).",
+    ("linkedin-post-analyzer", "0.1.0-preview.19"): "Peut proposer d'enregistrer le post en brouillon après accord. Connaît tout le processus BarakaSocial et propose l'étape suivante à la fin, avec l'outil de question natif du client (un bloc par décision).",
+    ("linkedin-profile-optimizer", "0.1.0-preview.19"): "Connaît tout le processus BarakaSocial et propose l'étape suivante à la fin, avec l'outil de question natif du client (un bloc par décision).",
 }
 
 
