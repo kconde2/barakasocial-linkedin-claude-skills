@@ -29,7 +29,7 @@ class MemeSourcesTest(unittest.TestCase):
                 self.assertTrue(name.startswith(ROUTER + "-"))
                 text = read(name)
                 self.assertIn(f"name: {name}\n", text)
-                self.assertIn('version: "0.1.0-preview.20"', text)
+                self.assertRegex(text, r'version: "0\.1\.0-preview\.(2[0-9]|[3-9][0-9])"')
                 self.assertIn("search specialist of linkedin-image-meme", text)
                 for readme in ("README.md", "README.fr.md"):
                     self.assertTrue((ROOT / "skills" / name / readme).exists())

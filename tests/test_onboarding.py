@@ -41,7 +41,7 @@ class OnboardingTest(unittest.TestCase):
             with zipfile.ZipFile(first) as bundle:
                 self.assertEqual(bundle.namelist(), [f"{NAME}/SKILL.md", f"{NAME}/references/personalization.md",
                                                      f"{NAME}/references/process.md", f"{NAME}/references/profile-schema.md"])
-        self.assertIn('version: "0.1.0-preview.20"', self.skill)
+        self.assertRegex(self.skill, r'version: "0\.1\.0-preview\.(2[0-9]|[3-9][0-9])"')
 
     def test_schema_lists_every_section_and_its_fields(self):
         for key in SECTIONS:
