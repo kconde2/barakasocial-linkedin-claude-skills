@@ -37,7 +37,7 @@ Utilise linkedin-post-analyzer.
 Analyse ce brouillon sans rien enregistrer. Garde le texte inchangé et identifie l'amélioration la plus utile : [colle le post].
 ```
 
-**Ce que tu obtiens :** Les points forts, le défaut principal, les retouches proposées et le score renvoyé par BarakaSocial. L'assistant évalue le texte puis BarakaSocial calcule le score. Cette note ne prédit pas la portée. À part, sans toucher au score, deux avertissements sur le pourquoi : aucun pourquoi (même à deviner), ou un pourquoi qui est ton produit.
+**Ce que tu obtiens :** Les points forts, le défaut principal, les retouches proposées et le score renvoyé par BarakaSocial. L'assistant évalue le texte puis BarakaSocial calcule le score. Cette note ne prédit pas la portée. À part, sans toucher au score, deux avertissements sur le pourquoi : aucun pourquoi (même à deviner), ou un pourquoi qui est ton produit ; et deux sur qui agit : propos abstrait où personne n'agit, conseil abstrait donné au lecteur.
 
 Par défaut, aucun diagnostic n'est enregistré et le texte reste inchangé. Demande explicitement une correction ou la sauvegarde du diagnostic si tu le souhaites. Sans MCP, le skill explique ce qui manque puis s'arrête. Il ne publie jamais de post.
 

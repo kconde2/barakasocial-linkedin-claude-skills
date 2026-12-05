@@ -43,6 +43,8 @@ Write a sales post for my coaching offer. Use my profile for the target, proof a
 | 4. The proof | True results only, with their source; doubtful figures are checked with you |
 | 5. The offer | What you built for this problem, its price and its link |
 
+In every type, a real person acts, a lived story is told in the past tense and the reader may be put in a situation without receiving abstract advice (except the Calculation type).
+
 **Before the story: offer sheet, angle and type.** The skill starts from a sheet of your offer, filled once and reused (promise, from → to, for whom and not for whom, mechanism, price and link, problems, objections and the beliefs behind them, triggers, desires, social proof with its source, usage figures, customers' words, alternatives, risk reversal, behind the scenes, novelties). It tells you which post types a missing block blocks. It pre-fills what your site, posts or playbook already say (marked inferred, with the source), asks only for the rest and has you settle contradictions (two prices, two promises) before writing. Each post then sells from ONE element of the sheet, its angle (a problem, an objection, a trigger, a desire or a proof, never reused within a series), and from one of 9 types, asked together:
 
 | Type | Fits angle |

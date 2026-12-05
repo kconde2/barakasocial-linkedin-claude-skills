@@ -43,6 +43,8 @@ Utilise linkedin-post-writer-sales.
 | 4. La preuve | Uniquement des résultats vrais avec leur source, les chiffres douteux sont vérifiés avec toi |
 | 5. L'offre | Ce que tu as construit pour ce problème, son prix et son lien |
 
+Dans tous les types, une vraie personne agit, l'histoire vécue se raconte au passé et le lecteur peut être mis en situation sans recevoir de conseil abstrait (sauf le type Calcul).
+
 **Avant l'histoire : fiche d'offre, angle et type.** Le skill part d'une fiche de ton offre, remplie une fois puis réutilisée (promesse, de → vers, pour qui et pour qui pas, mécanisme, prix et lien, problèmes, objections et croyances derrière, déclencheurs, désirs, preuves sociales avec leur source, chiffres d'usage, mots des clients, alternatives, réduction du risque, coulisses, nouveautés). Il te dit quels types de posts un bloc manquant bloque. Il préremplit ce que ton site, tes posts ou ton playbook disent déjà (marqué déduit, avec la source), demande seulement le reste et te fait trancher les contradictions (deux prix, deux promesses) avant d'écrire. Chaque post vend ensuite à partir d'UN élément de la fiche, son angle (un problème, une objection, un déclencheur, un désir ou une preuve, jamais repris dans une série) et d'un des 9 types, demandés ensemble :
 
 | Type | Angle adapté |

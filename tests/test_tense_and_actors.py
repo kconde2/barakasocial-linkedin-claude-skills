@@ -1,0 +1,46 @@
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def read(skill):
+    return (ROOT / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
+
+
+class TenseAndActorsTest(unittest.TestCase):
+    def test_writer_tells_a_past_event_then_the_lesson(self):
+        text = read("linkedin-post-writer")
+        self.assertIn("## Tense and who acts", text)
+        self.assertIn("open on it in the past tense", text)
+        self.assertIn("draw the lesson in the present", text)
+        self.assertIn("Let a real person act in the text", text)
+        self.assertIn("never invent a memory", text)
+        self.assertIn("putting the reader in a situation", text)
+        self.assertLess(text.index("## Tense and who acts"), text.index("## Find the story"))
+
+    def test_analyzer_flags_abstract_text_and_advice_to_the_reader(self):
+        text = read("linkedin-post-analyzer")
+        self.assertIn("## Who acts", text)
+        self.assertIn("**Abstract, nobody acts:**", text)
+        self.assertIn("**Advice to the reader:**", text)
+        self.assertIn("do not hunt every \"you\"", text)
+        self.assertIn("never changing the score", text)
+        self.assertIn("who-acts warnings in a separate block", text)
+
+    def test_sales_applies_it_to_every_type(self):
+        text = read("linkedin-post-writer-sales")
+        self.assertIn("**Tense and who acts, in every type.**", text)
+        self.assertIn("even in the PAS and Objection types", text)
+        self.assertIn("The Calculation type keeps its exception", text)
+
+    def test_no_private_data_or_em_dash(self):
+        for skill in ("linkedin-post-writer", "linkedin-post-writer-sales", "linkedin-post-analyzer"):
+            text = read(skill)
+            for private in ("BarakaPresence", "Costco", "Kaba"):
+                self.assertNotIn(private, text, skill)
+            self.assertNotIn("\u2014", text, skill)
+
+
+if __name__ == "__main__":
+    unittest.main()

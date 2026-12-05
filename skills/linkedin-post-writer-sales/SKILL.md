@@ -64,6 +64,8 @@ Each block opens post types; say which ones a missing block blocks, in a short t
 
 Read the author's playbook for which types work for them and say it in one line. Every type keeps the 5 beats as its spine (some lighter: a calculation's "human story" can be the reader's own situation, marked as such), and always ends with the offer, its price and its link. Ask angle and type in one call, one block each.
 
+**Tense and who acts, in every type.** A real person acts in the post (the author or someone real), the story is told in the past tense when it is a lived event, and the lesson is drawn in the present. The reader may be placed in a situation ("For you if you...", "You open LinkedIn for 5 minutes...") but never receives abstract advice ("Stop scrolling", "You must comment"), even in the PAS and Objection types. The Calculation type keeps its exception: a raw calculation may stay abstract.
+
 ## 2. Human stories
 
 Propose 2 or 3 human stories the material actually supports, as a table, recommended first:

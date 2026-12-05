@@ -17,7 +17,7 @@ flowchart TD
     CH -- "une histoire" --> F["Forme<br/>3 à 5 du catalogue<br/>priorité aux formes confirmées"]
     CH -- "d'autres / mon idée" --> H
     F --> CF{Choix}
-    CF -- "une forme" --> Q["Pourquoi lui : scène vue ou vécu, dit ou à deviner<br/>(noté dans la fiche, 1 question facultative, jamais le produit)<br/>qui parle · à qui · pourquoi maintenant si actu"]
+    CF -- "une forme" --> Q["Pourquoi lui : scène vue ou vécu, dit ou à deviner<br/>(noté dans la fiche, 1 question facultative, jamais le produit)<br/>un fait au passé puis la leçon au présent<br/>une vraie personne agit, pas de conseil abstrait<br/>qui parle · à qui · pourquoi maintenant si actu"]
     CF -- "d'autres / retour" --> F
     Q --> VX["3 versions · 3 voix<br/>ironique, aveu, chiffres…<br/>côte à côte"]
     VX --> CV{Choix}

@@ -65,6 +65,15 @@ Readers ask "why is this person telling me this?". Beside the diagnostic, check 
 
 For each, quote the sentence concerned and suggest a direction: ask the author for the scene that made them write (never invent it), place it in the hook, push the product to the end. Do not flag a post built on a raw money calculation; it works without a personal why. Do not flag timing ("why now"), teasers, or images. This rule applies by default; the author's private playbook may confirm or nuance it.
 
+## Who acts
+
+Beside the why, check two more signals, under the same rules (client commentary, never sent for calculation, never changing the score, warnings only):
+
+- **Abstract, nobody acts:** ideas and advice without a single real person doing something concrete. Do not flag a raw money calculation.
+- **Advice to the reader:** the reader receives abstract advice ("you must...", "stop doing..."). Do not flag a "you" placed in a situation ("You walk into a store..."), and do not hunt every "you".
+
+For each, quote the passage and suggest a direction: tell a real event in the past tense (from the author's material, never invented), let someone act, then draw the lesson in the present. Do not flag tense alone, the number of action verbs or images.
+
 ## Optional multi-agent review
 
 Use multiple agents only when requested and supported by the environment. Give reviewers the same selected text, current criteria, and relevant author constraints. Assign complementary scopes such as opening/promise, progression/clarity, and factual support. Ask for passage-based findings, not rewrites or external actions. Reviewers do not submit diagnostics or change files or posts.
@@ -73,7 +82,7 @@ Read actual reviewer outputs, reconcile disagreements against the text, and synt
 
 ## Deliver and stop
 
-Return the analyzed version, actual score and provenance, strengths, main weakness, and prioritized suggestions, with any why warnings in a separate block after the score. Include a returned analysis link only if it exists and state whether the diagnostic was saved. Attribute judgments to the client and calculation to BarakaSocial, not an independent server-model evaluation.
+Return the analyzed version, actual score and provenance, strengths, main weakness, and prioritized suggestions, with any why and who-acts warnings in a separate block after the score. Include a returned analysis link only if it exists and state whether the diagnostic was saved. Attribute judgments to the client and calculation to BarakaSocial, not an independent server-model evaluation.
 
 An analysis-only request leaves the text unchanged. For requested corrections, tie each change to a finding and preserve facts, author choices, and passages outside scope. Label the revised version separately: the original score does not automatically apply to it. Do not reanalyze or save the revision unless requested. Never invent a missing event, number, quotation, or result to improve the text.
 
