@@ -60,6 +60,10 @@ Fill the last column from the author's private writing playbook when it exists (
 
 When the supplied post is a sales or opportunity post (it ends on an offer, a price or a sign-up link), keep this verdict and offer, in the same question, to check it against the 5 beats of linkedin-post-writer-sales (human story in tension, why, transformation, proof, offer) instead.
 
+## The why (why me, why this)
+
+A reader who sees the author's name wonders "why is this person telling me this?". Before writing, find in the author's material what makes them write this post: a scene they saw or heard, something they lived ("A client asked me...", "I watched a colleague...", "I lost a deal because..."). If the material holds none, ask ONE optional question with the native question tool, inside the other collection questions when there are any: "What made you think of this? Did you live it, see it or hear it?", with a "none, write without it" option. Never invent a scene or a memory. Put the why in the hook or the first lines; it may be set up there and completed further down. Never make the author's product or offer the why of the post ("I shipped this in my tool", "I can help"). A raw calculation or a hard figure can stand in for the why; then do not ask. This is the default; the author's private playbook may confirm or qualify it.
+
 ## Find the story
 
 Before writing a new post or rewriting a weak one, state the story in one sentence: who, in which situation, and what turns. Propose 2 or 3 stories the material actually supports and mark the recommended one. An opinion can be a story too when someone or something stands opposite it: a line someone says, a belief, a number everyone trusts. Skip this step for a narrow edit or when the user already chose the story.
@@ -72,7 +76,7 @@ Read the author's private writing playbook if available (`~/.config/barakasocial
 
 ## Choose the voice and compare versions
 
-There are many ways to tell the same story. Before writing, state who speaks (the author's posture, based on true facts), to whom, the goal and lever, and why now (a current fact, date or trigger, sourced or supplied, never invented), each on its own line so the user can check them at a glance. If the subject rests on a scene the author has not confirmed, or feels thin, search for real, sourced material first (public incidents, studies, the author's own published posts) and show it in a short table (fact, source and date, possible angle) for the user to pick before writing. Then write 3 versions by default (or the requested count), each in a different voice from [the voice catalogue](references/voices.md), and show them side by side as separate copyable blocks, each labelled with its voice and one line on what it changes. Prefer voices the author's playbook supports. If the user brings a reference author, borrow their mechanics, not their persona.
+There are many ways to tell the same story. Before writing, state who speaks (the author's posture, based on true facts), to whom, the goal and lever, and, only when one exists, why now (a current fact, date or trigger, sourced or supplied, never invented; optional, never required or asked for), each on its own line so the user can check them at a glance. If the subject rests on a scene the author has not confirmed, or feels thin, search for real, sourced material first (public incidents, studies, the author's own published posts) and show it in a short table (fact, source and date, possible angle) for the user to pick before writing. Then write 3 versions by default (or the requested count), each in a different voice from [the voice catalogue](references/voices.md), and show them side by side as separate copyable blocks, each labelled with its voice and one line on what it changes. Prefer voices the author's playbook supports. If the user brings a reference author, borrow their mechanics, not their persona.
 
 ## Takeaway line
 

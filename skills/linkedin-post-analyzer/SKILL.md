@@ -56,6 +56,15 @@ If the supplied revision differs from the remote post, analyze the supplied revi
 
 After an uncertain submission, verify with available read tools before retrying. `get_post_analysis` may help, but an old or mismatched diagnostic proves nothing about this attempt. If verification is impossible, report uncertainty and stop without resubmitting.
 
+## The why
+
+Readers ask "why is this person telling me this?". Beside the diagnostic, check two signals. They are the client's commentary, not BarakaSocial criteria: never add them to the evaluation sent for calculation, never let them change the score, and report them as warnings, never blocking.
+
+- **No why:** nothing tells the reader why the author speaks about this: no scene they witnessed, no lived experience, no raw figure that stands on its own.
+- **Product why:** the reason given is the author's product or offer ("I shipped this in my tool", "I can help with that").
+
+For each, quote the sentence concerned and suggest a direction: ask the author for the scene that made them write (never invent it), place it in the hook, push the product to the end. Do not flag a post built on a raw money calculation; it works without a personal why. Do not flag timing ("why now"), teasers, or images. This rule applies by default; the author's private playbook may confirm or nuance it.
+
 ## Optional multi-agent review
 
 Use multiple agents only when requested and supported by the environment. Give reviewers the same selected text, current criteria, and relevant author constraints. Assign complementary scopes such as opening/promise, progression/clarity, and factual support. Ask for passage-based findings, not rewrites or external actions. Reviewers do not submit diagnostics or change files or posts.
@@ -64,7 +73,7 @@ Read actual reviewer outputs, reconcile disagreements against the text, and synt
 
 ## Deliver and stop
 
-Return the analyzed version, actual score and provenance, strengths, main weakness, and prioritized suggestions. Include a returned analysis link only if it exists and state whether the diagnostic was saved. Attribute judgments to the client and calculation to BarakaSocial, not an independent server-model evaluation.
+Return the analyzed version, actual score and provenance, strengths, main weakness, and prioritized suggestions, with any why warnings in a separate block after the score. Include a returned analysis link only if it exists and state whether the diagnostic was saved. Attribute judgments to the client and calculation to BarakaSocial, not an independent server-model evaluation.
 
 An analysis-only request leaves the text unchanged. For requested corrections, tie each change to a finding and preserve facts, author choices, and passages outside scope. Label the revised version separately: the original score does not automatically apply to it. Do not reanalyze or save the revision unless requested. Never invent a missing event, number, quotation, or result to improve the text.
 

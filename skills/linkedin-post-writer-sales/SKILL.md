@@ -29,7 +29,7 @@ When the user supplies a finished sales post and asks for a verdict, use the 5 b
 Every sales post follows these 5 beats, in this order. Their length and form vary; none is skipped.
 
 1. **Human story in tension.** A person the reader recognizes, caught in a negative or tense moment ("I spent months on LinkedIn for 0 clients"). That person is the author (human story = me) or someone else who is REAL (a client, a peer) and agreed to be told. Never an invented person presented as real. The situation is the target's own (the profile's `audience` and `reader_world`): the reader must think "that's me". A composite or illustrative character is allowed only when the post says so plainly.
-2. **The why.** Why the author tells this story: what it really cost (money, time, family, risk) and how it connects to the target's stake. Concrete, with the author's true figures or details, never an announced emotion.
+2. **The why.** Why the author tells this story: what it really cost (money, time, family, risk) and how it connects to the target's stake. Concrete, with the author's true figures or details, never an announced emotion. The why is the scene (the author or someone in tension, lived, seen or heard), never the product: the product only appears at the offer. Never invent the scene.
 3. **The turn and the transformation.** What changed, shown as a before and after the reader can picture and project into: the same day, week or number, before and after. The reader must be able to see themselves in the "after".
 4. **The proof.** True results, from `editorial.proof` (only `reported` entries; an `inferred` entry is a candidate to confirm) or supplied by the author with their source. Never invented, never rounded up. When a figure looks doubtful, inconsistent with another one or unsourced, stop and check it with the author before using it.
 5. **The offer.** What the author built for this problem, its price and its link, from `editorial.offers` or supplied by the author. Never invent a price, a link, a discount, a deadline or a testimonial; when one is missing, ask for it (or write the post with a visible placeholder such as `[price]` the author must fill, and list it). The link goes in the post body by default, or in the first comment if the author prefers. Tell the author ONCE per conversation that an external link can reduce reach and that a sales post is judged on sign-ups or requests, not impressions.
@@ -81,8 +81,8 @@ Once the human story is chosen, and before choosing a form, collect what the pos
 
 | Beat | What to ask |
 | --- | --- |
-| 1. Tension | The exact moment: when, where, what the author saw or did, a line someone said (real words) |
-| 2. Why | What it cost: hours, money, missed clients, family time; why tell it now |
+| 1. Tension | The exact moment: when, where, what the author saw or did, a line someone said (real words). When the material holds no scene, ask "What made you think of this? Did you live it, see it or hear it?" with a "none, write without it" option |
+| 2. Why | What it cost: hours, money, missed clients, family time; why tell it now only if a current fact exists (optional, never required) |
 | 3. Turn | The trigger (what made them change) and what they did differently, concretely |
 | 4. Proof | The results with their figure, date and source; what may be said publicly |
 | 5. Offer | Price, link, link placement (body or first comment) |
@@ -109,7 +109,7 @@ These forms are a starting set, not a closed list. Prefer forms the author's pla
 
 ## 4. Brief and 3 versions
 
-Before writing, show the brief, each item on its own line so the user checks it at a glance: who speaks (posture, based on true facts), to whom (the target), the human story, the offer with its price and link (or what is missing), link placement (body or first comment), why now (a current fact, date or trigger, sourced or supplied, never invented).
+Before writing, show the brief, each item on its own line so the user checks it at a glance: who speaks (posture, based on true facts), to whom (the target), the human story, the offer with its price and link (or what is missing), link placement (body or first comment), and, only when one exists, why now (a current fact, date or trigger, sourced or supplied, never invented; optional).
 
 Then write 3 versions by default (or the requested count), each in a different voice from [the voice catalogue](references/voices.md) that fits a sales post (for example confidant, I in the scene, practitioner, mirror), and show them side by side as separate copyable blocks, each labelled with its voice and one line on what it changes. Each version holds the 5 beats in order. Keep the author's facts, words and figures; use digits for quantities. In French, use straight apostrophes, no em dashes, no comma before et, ou, ni, mais, donc, or, car.
 
