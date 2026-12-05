@@ -130,7 +130,7 @@
       }
     },
     "linkedin-post-writer": {
-      "latest": "0.1.0-preview.20",
+      "latest": "0.1.0-preview.21",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-post-writer.zip",
@@ -197,11 +197,26 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Devient aiguilleur : un post de vente ou d'opportunité est confié au nouveau skill Post Writer Sales (histoire humaine vraie en tension, pourquoi, transformation, preuve, offre avec prix et lien), à installer à part. Post Writer Sales part d'une fiche d'offre, choisit un angle et un type de post de vente puis propose d'enregistrer les versions et de chercher une image. Connaît l'onboarding au fil de l'eau : quand une section du profil manque (qui je suis, ma cible, mes preuves, mon offre), propose de la remplir dans la conversation en 3 questions puis reprend la tâche là où elle s'était arrêtée. Sinon il continue sans et dit ce qui sera plus faible."
+        },
+        "0.1.0-preview.21": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.21/linkedin-post-writer.zip",
+          "sha256": "ca0131eb06758591a764f324564a037befa449096d98c58685f59949211abb1a",
+          "files": {
+            "SKILL.md": "30a5e0dd0ccabacd4bc54ac5fe256bfd717a0ae867c1e525ce58f7eb4ecaa531",
+            "references/forms.md": "4cc50c3d4723d3ec2e1606f43a03b02f2b3c60d89a78411f43211fde52a4aae5",
+            "references/personalization.md": "a7c988a27d8c900030f285594c817d665e0e7f1eacfa042c50cdb46983b30859",
+            "references/process.md": "3ab79a8f219d308b239b7ccf2791eb03e84968e24c997d67c5366e00b5d80450",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "references/voices.md": "2ae6dfd70b9f7c24887ffe8567a4cac5bc8bc3207622895c6d11b6bf9aefa039",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Cherche le pourquoi du post (une scène vue ou vécue) et le note dans la fiche, dit ou à deviner ; pose une question facultative s'il manque, n'en fait jamais ton produit. Quand ta matière contient un fait vécu, il l'ouvre au passé puis tire la leçon au présent, fait agir une vraie personne et évite le conseil abstrait au lecteur. Le « pourquoi maintenant » devient facultatif."
         }
       }
     },
     "linkedin-post-analyzer": {
-      "latest": "0.1.0-preview.20",
+      "latest": "0.1.0-preview.21",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-post-analyzer.zip",
@@ -260,6 +275,19 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Connaît l'onboarding au fil de l'eau : quand une section du profil manque (qui je suis, ma cible, mes preuves, mon offre), propose de la remplir dans la conversation en 3 questions puis reprend la tâche là où elle s'était arrêtée. Sinon il continue sans et dit ce qui sera plus faible."
+        },
+        "0.1.0-preview.21": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.21/linkedin-post-analyzer.zip",
+          "sha256": "c7f45844aa2b197a514db457835281f40ee2805d735f9a2d680543461e2a0f0f",
+          "files": {
+            "SKILL.md": "f2f78ff83c838bbd4b160575edecbd10f40872dba992a93b5403729ca940288d",
+            "references/personalization.md": "a7c988a27d8c900030f285594c817d665e0e7f1eacfa042c50cdb46983b30859",
+            "references/process.md": "3ab79a8f219d308b239b7ccf2791eb03e84968e24c997d67c5366e00b5d80450",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Ajoute, à côté du score et sans le changer, des avertissements tirés de tes meilleurs posts : aucun pourquoi (même à deviner), un pourquoi qui est ton produit, un propos abstrait où personne n'agit, un conseil abstrait donné au lecteur."
         }
       }
     },

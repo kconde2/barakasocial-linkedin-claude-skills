@@ -28,8 +28,8 @@ Chaque ZIP contient `SKILL.md` avec trois références communes et le script de 
 
 - [linkedin-topic-finder](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.20/linkedin-topic-finder.zip)
 - [linkedin-hook-generator](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.20/linkedin-hook-generator.zip)
-- [linkedin-post-writer](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.20/linkedin-post-writer.zip)
-- [linkedin-post-analyzer](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.20/linkedin-post-analyzer.zip)
+- [linkedin-post-writer](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.21/linkedin-post-writer.zip)
+- [linkedin-post-analyzer](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.21/linkedin-post-analyzer.zip)
 - [linkedin-profile-optimizer](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.20/linkedin-profile-optimizer.zip)
 
 Pour construire un ZIP depuis les sources, consulte le [guide de contribution](contributing.fr.md).
@@ -79,7 +79,7 @@ Pour une campagne, demande des sujets complémentaires autour de ton offre et de
 
 ## Rédiger un post complet
 
-Télécharge le [ZIP linkedin-post-writer preview.20](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.20/linkedin-post-writer.zip) pour l'essayer.
+Télécharge le [ZIP linkedin-post-writer preview.21](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.21/linkedin-post-writer.zip) pour l'essayer.
 
 ```text
 Utilise linkedin-post-writer. Rédige un seul post pour les designers freelances.
@@ -114,7 +114,7 @@ Utilise linkedin-image-finder pour ce post. Je veux un mème, ProgrammerHumor et
 
 ## Analyser un post
 
-`linkedin-post-analyzer` nécessite le MCP BarakaSocial. Sans les outils ou les accès requis, il explique ce qui manque puis s'arrête au lieu d'inventer un score officiel. Télécharge le [ZIP linkedin-post-analyzer preview.20](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.20/linkedin-post-analyzer.zip) pour l'essayer.
+`linkedin-post-analyzer` nécessite le MCP BarakaSocial. Sans les outils ou les accès requis, il explique ce qui manque puis s'arrête au lieu d'inventer un score officiel. Télécharge le [ZIP linkedin-post-analyzer preview.21](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.21/linkedin-post-analyzer.zip) pour l'essayer.
 
 ```text
 Utilise linkedin-post-analyzer. Analyse ce brouillon sans rien enregistrer.

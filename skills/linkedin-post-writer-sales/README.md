@@ -23,7 +23,7 @@ compare its origin and contents before replacing it.
 Preserve my personal preferences and MCP configuration.
 ```
 
-**In Claude with ZIP import:** download the [preview.20 ZIP](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.20/linkedin-post-writer-sales.zip) once that release is published, and upload the complete archive through skill management. It contains `SKILL.md` with four references (process, profile, personalization, voices). This preview has no automatic update check: update it manually.
+**In Claude with ZIP import:** download the [preview.21 ZIP](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.21/linkedin-post-writer-sales.zip) once that release is published, and upload the complete archive through skill management. It contains `SKILL.md` with four references (process, profile, personalization, voices). This preview has no automatic update check: update it manually.
 
 <a id="use"></a>
 ## Use the skill
