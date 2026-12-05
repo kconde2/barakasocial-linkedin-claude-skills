@@ -364,10 +364,10 @@ table { border-collapse:collapse; margin:.5em 0 1em; } th, td { border:1px solid
 <ul>
 <li>Post de vente construit sur une image : Post Writer From Image l'écrit en gardant les 5 temps de Post Writer Sales en tête.</li>
 <li>Fin : analyse officielle, enregistrement en brouillon avec l'image (accord explicite, sans date) ou phrase à emporter, la recommandée en premier, plus « arrêter ici ».</li>
-</ul><p class="src">Source : <code>docs/processus/09-post-depuis-une-image.md</code></p></section><section id="10-premier-commentaire"><h1>Premier commentaire</h1><p>Skill : Comment Writer. Écrit le premier commentaire sous le propre post de l'auteur, étape facultative après l'écriture ou l'enregistrement d'un post. Seul ce parcours est disponible : le deuxième commentaire et la réponse à un commentaire sont annoncés « pas encore ». Lit le profil (qui je suis, cible, voix) et le playbook d'écriture.</p>
+</ul><p class="src">Source : <code>docs/processus/09-post-depuis-une-image.md</code></p></section><section id="10-premier-commentaire"><h1>Premier commentaire</h1><p>Skill : Comment Writer. Écrit le premier commentaire sous le propre post de l'auteur, étape facultative après l'écriture ou l'enregistrement d'un post. Il écrit aussi un deuxième commentaire ou la réponse au commentaire de quelqu'un (schéma plus bas). Sans parcours précisé, il demande d'abord « Que voulez-vous faire ? ». Lit le profil (qui je suis, cible, voix) et le playbook d'écriture.</p>
 <div class="mermaid">flowchart TD
     A(["Post écrit ou enregistré&lt;br/&gt;ou demande directe"]) --&gt; F{"Parcours ?"}
-    F -- "deuxième commentaire&lt;br/&gt;réponse à un commentaire" --&gt; NY["Pas encore&lt;br/&gt;le dire et proposer le premier commentaire"] --&gt; L
+    F -- "deuxième commentaire&lt;br/&gt;réponse à un commentaire" --&gt; OT(["Voir le schéma&lt;br/&gt;des deux autres parcours"])
     F -- "premier commentaire (par défaut)" --&gt; L["1. Lire le post&lt;br/&gt;texte fourni ou post BarakaSocial, image comprise&lt;br/&gt;ce que le post laisse de côté"]
     L --&gt; EX{"Premier commentaire&lt;br/&gt;déjà là ?"}
     EX -- oui --&gt; RP["Le montrer&lt;br/&gt;demander s'il faut le remplacer"] --&gt; LK
@@ -393,6 +393,29 @@ table { border-collapse:collapse; margin:.5em 0 1em; } th, td { border:1px solid
 <p>5. Enregistrer (facultatif) : comme premier commentaire du post dans BarakaSocial, seulement avec l'accord explicite de l'auteur, puis vérifié. Jamais de publication ni de programmation.</p>
 <ul>
 <li>Fin : la boucle termine le skill. Une fois le commentaire validé et la question d'enregistrement tranchée, le skill s'arrête.</li>
+</ul>
+<p>## Deuxième commentaire et réponse à un commentaire</p>
+<div class="mermaid">flowchart TD
+    S{"Que voulez-vous faire ?"} -- "deuxième commentaire" --&gt; D1["Lire le post et son premier commentaire&lt;br/&gt;ce qui s'est passé depuis"]
+    S -- "répondre à un commentaire" --&gt; R1["Lire le post&lt;br/&gt;+ le commentaire collé par l'auteur&lt;br/&gt;jamais imaginé"]
+    D1 --&gt; D2{"Ce qu'il apporte"}
+    D2 --&gt; D3["Une suite ou une mise à jour"]
+    D2 --&gt; D4["Ce que les commentaires&lt;br/&gt;ont fait ressortir"]
+    D2 --&gt; D5["Une précision ou une source"]
+    R1 --&gt; R2{"Type détecté&lt;br/&gt;confirmé par l'auteur"}
+    R2 --&gt; R3["Question : répondre précisément"]
+    R2 --&gt; R4["Accord : remercier, ajouter un détail&lt;br/&gt;ou poser une question en retour"]
+    R2 --&gt; R5["Nuance ou objection : reconnaître&lt;br/&gt;puis tenir ou préciser sa position"]
+    R2 --&gt; R6["Blague : rebondir sur le même ton"]
+    R2 --&gt; R7["Critique hostile : réponse courte et calme&lt;br/&gt;ou ne pas répondre"]
+    D3 &amp; D4 &amp; D5 &amp; R3 &amp; R4 &amp; R5 &amp; R6 &amp; R7 --&gt; M["Matière vraie facultative&lt;br/&gt;jamais d'anecdote inventée"]
+    M --&gt; W["Écrire UN commentaire&lt;br/&gt;carte Copier ou bloc text"]
+    W --&gt; L{"« Il vous plaît ? »"}
+    L -- ajuster --&gt; W
+    L -- oui --&gt; E(["À copier sur LinkedIn&lt;br/&gt;jamais enregistré dans BarakaSocial"])</div>
+<ul>
+<li>Deuxième commentaire : il ne répète pas le premier. BarakaSocial ne garde que le premier commentaire, le deuxième se copie.</li>
+<li>Réponse : BarakaSocial ne lit pas les commentaires LinkedIn, l'auteur colle le texte. La réponse s'adresse à cette personne : une idée, 1 à 4 lignes courtes, pas de « super commentaire », pas de lien sauf demande, une vraie question en retour possible.</li>
 </ul><p class="src">Source : <code>docs/processus/10-premier-commentaire.md</code></p></section></main>
 <script type="module">
 import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";

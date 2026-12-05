@@ -35,14 +35,29 @@ class CommentWriterTest(unittest.TestCase):
         positions = [self.skill.index(step) for step in STEPS]
         self.assertEqual(positions, sorted(positions))
 
-    def test_three_flows_only_the_first_comment_available(self):
+    def test_three_flows_available_and_asked_first(self):
         flows = section(self.skill, "## Flows")
         self.assertIn("| **First comment** (default) |", flows)
-        self.assertEqual(flows.count("| Available |"), 1)
-        self.assertEqual(flows.count("| Not yet: say so and offer the first-comment flow |"), 2)
-        for flow in ("| Second comment |", "| Reply to a comment |"):
+        self.assertEqual(flows.count("| Available |"), 3)
+        for flow in ("| **Second comment** |", "| **Reply to a comment** |"):
             self.assertIn(flow, flows)
-        self.assertIn("Without an explicit flow, use the first comment.", flows)
+        self.assertIn('"What do you want to do?"', flows)
+        self.assertIn("Skip it when the request already says it", flows)
+        self.assertIn("## Second comment", self.skill)
+        self.assertIn("## Reply to a comment", self.skill)
+
+    def test_reply_needs_the_pasted_comment_and_a_confirmed_type(self):
+        reply = section(self.skill, "## Reply to a comment")
+        for needle in ("BarakaSocial does not read LinkedIn comments", "never imagine it",
+                       "ask the author to confirm it", "**Question**", "**Agreement or testimony**",
+                       "**Disagreement, nuance or objection**", "**Joke**", "**Hostile criticism**",
+                       "A reply is never saved to BarakaSocial"):
+            self.assertIn(needle, reply)
+
+    def test_second_comment_is_never_saved(self):
+        second = section(self.skill, "## Second comment")
+        self.assertIn("BarakaSocial stores only the first comment", second)
+        self.assertIn("never save a second comment there", second)
 
     def test_announced_link_is_mandatory_and_never_invented(self):
         read = section(self.skill, "### 1. Read the post")

@@ -38,8 +38,10 @@ Write the first comment for this post: [post]
 | Flow | Status |
 | --- | --- |
 | First comment under your own post (default) | Available |
-| Second comment under your own post | Not yet: the skill says so and offers the first comment |
-| Reply to someone's comment | Not yet: the skill says so and offers the first comment |
+| Second comment under your own post | Available: a follow-up, what the comments brought out, or a precision. To copy, never saved |
+| Reply to someone's comment | Available: you paste the comment, the skill detects its type (question, agreement, nuance, joke, hostile criticism) and asks you to confirm it. To copy, never saved |
+
+Without a named flow, the skill first asks "What do you want to do?".
 
 **The 5 steps of the first comment:**
 

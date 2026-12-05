@@ -38,8 +38,10 @@ Utilise linkedin-comment-writer.
 | Parcours | État |
 | --- | --- |
 | Premier commentaire sous ton propre post (par défaut) | Disponible |
-| Deuxième commentaire sous ton propre post | Pas encore : le skill le dit et propose le premier commentaire |
-| Réponse au commentaire de quelqu'un | Pas encore : le skill le dit et propose le premier commentaire |
+| Deuxième commentaire sous ton propre post | Disponible : une suite, ce que les commentaires ont fait ressortir ou une précision. À copier, jamais enregistré |
+| Réponse au commentaire de quelqu'un | Disponible : tu colles le commentaire, le skill détecte son type (question, accord, nuance, blague, critique hostile) et te le fait confirmer. À copier, jamais enregistrée |
+
+Sans parcours précisé, le skill demande d'abord « Que veux-tu faire ? ».
 
 **Les 5 étapes du premier commentaire :**
 
