@@ -2,7 +2,7 @@
 name: linkedin-post-writer-sales
 description: Write a LinkedIn sales or opportunity post in 5 beats (a real human story in tension the target reader recognizes, why it is told and what it cost, the turn and the before/after transformation, true proof, the offer with its price and link), from the author's profile and material. Proposes human stories and forms to pick, then 3 versions in different voices. Never invents a person, a result, a price or a link. Use when a post must sell an offer or generate opportunities; linkedin-post-writer routes here.
 metadata:
-  version: "0.1.0-preview.22"
+  version: "0.1.0-preview.23"
   author: BarakaSocial
 ---
 
