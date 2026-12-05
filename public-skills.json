@@ -2,7 +2,7 @@
   "schema_version": 1,
   "skills": {
     "linkedin-comment-writer": {
-      "version": "0.1.0-preview.23"
+      "version": "0.1.0-preview.24"
     },
     "linkedin-hook-generator": {
       "version": "0.1.0-preview.23"

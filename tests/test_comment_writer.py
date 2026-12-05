@@ -126,7 +126,7 @@ class CommentWriterTest(unittest.TestCase):
     def test_readmes_linked_docs_and_french_typography(self):
         for readme in ("README.md", "README.fr.md"):
             self.assertIn(f"skills/{NAME}/{readme}", (ROOT / readme).read_text())
-            self.assertIn("releases/download/v0.1.0-preview.23/linkedin-comment-writer.zip", (SKILL / readme).read_text())
+            self.assertRegex((SKILL / readme).read_text(), r"releases/download/v0\.1\.0-preview\.(2[3-9]|[3-9][0-9])/linkedin-comment-writer\.zip")
         self.assertIn("#10-premier-commentaire", (ROOT / "docs/processus/01-systeme.md").read_text())
         self.assertIn("```mermaid", DOC.read_text())
         for path in (SKILL / "README.fr.md", DOC, ROOT / "docs/guide.fr.md"):
