@@ -110,6 +110,14 @@ Use linkedin-post-writer. Write a sales post for my offer [name, price, link].
 My story: [the hard moment, what it cost, what changed, results with their source].
 ```
 
+### Start from an image
+
+When you already have the image (meme, screenshot, photo), Post Writer sends the request to [linkedin-post-writer-from-image](../skills/linkedin-post-writer-from-image/README.md). It reads the image and its mechanism, checks where it comes from (and looks for the original post to credit its author), writes in the brief why you are the one posting it, proposes 3 angles (including a tribute to the people the image depicts) with one optional question on what you really lived, then writes 3 versions where the text tells what the image does not show. It never invents a memory and never describes the image in the post. At the end, it asks whether to keep the image as is or adapt it.
+
+```text
+Use linkedin-post-writer. Write a post from this image: [image].
+```
+
 ## Find an image
 
 [linkedin-image-finder](../skills/linkedin-image-finder/README.md) checks that the post is ready, recommends an image type, then routes memes to [linkedin-image-meme](../skills/linkedin-image-meme/README.md) and infographics to [linkedin-image-infographic](../skills/linkedin-image-infographic/README.md). For a meme, you tick the sources in one multiple-choice question: ProgrammerHumor (ready-made developer memes, first) and Imgflip (blank templates). The number of proposals applies to each source. Image Meme then runs [linkedin-image-meme-programmerhumor](../skills/linkedin-image-meme-programmerhumor/README.md) and [linkedin-image-meme-imgflip](../skills/linkedin-image-meme-imgflip/README.md) and shows one table per source in the chat. When the agent displays the table only at the end of its reply, it lets you look, then waits for your go or your number.

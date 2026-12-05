@@ -7,6 +7,7 @@ SKILLS = (
     "linkedin-post-analyzer", "linkedin-profile-optimizer", "linkedin-performance-review",
     "linkedin-image-finder", "linkedin-image-meme", "linkedin-image-infographic", "linkedin-onboarding",
     "linkedin-post-writer-sales", "linkedin-image-meme-programmerhumor", "linkedin-image-meme-imgflip",
+    "linkedin-post-writer-from-image",
 )
 SOURCE = ROOT / "skills/linkedin-post-writer/references/process.md"
 
@@ -25,6 +26,15 @@ class SharedProcessTest(unittest.TestCase):
         for needle in ("## End of every run", "## Save to BarakaSocial", "stop here", "explicit agreement",
                        "Never schedule, never publish", "../<skill>/SKILL.md", "AskUserQuestion", "not installed"):
             self.assertIn(needle, text)
+
+    def test_process_explains_how_to_show_a_post(self):
+        text = SOURCE.read_text()
+        self.assertIn("## Showing a post", text)
+        section = text.split("## Showing a post", 1)[1].split("\n## ", 1)[0]
+        for needle in ("label outside", "alone inside a code block", "exactly as it will be published",
+                       "One block per version", "side by side", "Copy button", "::preview", "terminal client",
+                       "A single post always goes in a code block"):
+            self.assertIn(needle, section)
 
     def test_every_skill_points_to_the_process_and_has_a_next_step(self):
         for name in SKILLS:

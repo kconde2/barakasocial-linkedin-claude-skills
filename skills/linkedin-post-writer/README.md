@@ -81,7 +81,7 @@ Use linkedin-post-writer. Write one post from the topic I selected with linkedin
 Keep the audience, intent, desired response, and evidence in the brief. Do not restart topic discovery.
 ```
 
-The writer also works without Topic Finder. Discussion or saving goals guide the substance without forcing a final question or promotion. A sales or opportunity post (opportunities objective, an offer in the brief or an explicit request) goes to [Post Writer Sales](../linkedin-post-writer-sales/README.md) with every choice already made. If that skill is not installed, Post Writer says so and offers to install it.
+The writer also works without Topic Finder. Discussion or saving goals guide the substance without forcing a final question or promotion. A sales or opportunity post (opportunities objective, an offer in the brief or an explicit request) goes to [Post Writer Sales](../linkedin-post-writer-sales/README.md) with every choice already made. If that skill is not installed, Post Writer says so and offers to install it. A post built on an image you already have (meme, screenshot, photo) goes the same way to [Post Writer From Image](../linkedin-post-writer-from-image/README.md), which writes a text that tells what the image does not show.
 
 <a id="personalize"></a>
 ## Personalize

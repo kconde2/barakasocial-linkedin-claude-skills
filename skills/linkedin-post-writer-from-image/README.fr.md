@@ -1,0 +1,78 @@
+# LinkedIn Post Writer From Image
+
+[← Tous les skills](../../README.fr.md) · [English](README.md)
+
+Écris un post à partir d'une image que tu as déjà (mème, capture d'écran, photo, dessin) : l'image reste telle quelle et le texte raconte ce qu'elle ne montre pas.
+
+**Prérequis :** l'image et, si tu en as un, un souvenir vrai qui s'y rattache. Aucun compte BarakaSocial nécessaire. Fonctionne au mieux avec [Post Writer](../linkedin-post-writer/README.fr.md) qui lui confie les demandes « fais un post à partir de cette image » et avec un profil rempli par [Onboarding](../linkedin-onboarding/README.fr.md) (qui je suis, cible).
+
+[Installer](#install) · [Utiliser](#use) · [Exemples à copier](#examples)
+
+<a id="install"></a>
+## Installer ce skill
+
+**Dans Claude Code ou Codex**, copie cette demande dans une conversation :
+
+```text
+Installe linkedin-post-writer-from-image dans mes skills personnels pour ce client.
+Dépôt : https://github.com/kconde2/barakasocial-linkedin-claude-skills
+Dossier : skills/linkedin-post-writer-from-image
+Utilise la version du dépôt et copie SKILL.md avec tout le dossier references/.
+Lis les instructions avant l'installation. Si ce skill existe déjà,
+compare son origine et son contenu avant de le remplacer.
+Conserve mes préférences personnelles et ma configuration MCP.
+```
+
+**Dans Claude avec import ZIP :** télécharge le [ZIP preview.22](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.22/linkedin-post-writer-from-image.zip) une fois cette version publiée puis importe l'archive complète dans la gestion des skills. Elle contient `SKILL.md` avec trois références (processus, profil, personnalisation). Cette preview n'a pas de vérification automatique des mises à jour : mets-la à jour à la main.
+
+<a id="use"></a>
+## Utiliser le skill
+
+```text
+Utilise linkedin-post-writer-from-image.
+Fais un post à partir de ce mème. [image]
+```
+
+**Les 7 étapes :**
+
+| Étape | Ce qu'elle fait |
+| --- | --- |
+| 1. Lire l'image | Personnages, tous les textes, découpage et son mécanisme : la situation reconnaissable et sa chute en une phrase |
+| 2. Vérifier l'image | D'où elle vient, crédits et filigranes gardés, un vrai visage ou des noms de tiers signalés. Si elle vient du post de quelqu'un d'autre, il cherche ce post pour créditer son auteur (en premier commentaire par défaut, avec ton accord) et prendre un autre angle |
+| 3. La relier à toi | Le pourquoi dans la fiche, dit ou à deviner : ton métier, une chose vécue ou vue. Ton produit n'est jamais le pourquoi |
+| 4. Trois angles | Trois lectures de la même image, par exemple ce qu'elle montre, ce que diraient les personnes représentées, un hommage à ces personnes |
+| 5. Une question de matière vraie | Facultative, posée avec les angles : ça t'est arrivé ? Un « non » garde le post en observation |
+| 6. Écrire | La fiche puis 3 versions dans des voix différentes, côte à côte et prêtes à copier, avec les faits à confirmer |
+| 7. Adapter l'image | La garder telle quelle (un choix valable) ou traduire ses textes, mettre la chute en évidence, recadrer, crédits gardés |
+
+**Exemple (synthétique).** L'image : un mème classique en trois cases où un développeur jure que le déploiement « marche sur ma machine ». Angles proposés : ce qui s'est passé après la capture, ce que répondrait le collègue d'astreinte, un hommage à ceux qu'on réveille la nuit. Question : « Ça t'est arrivé ? » Avec « non, écris-le en observation », le post reste une observation et raconte ce que le mème ne montre pas (l'appel du lendemain matin, le correctif d'une ligne) sans « sur cette image on voit ».
+
+**Règles suivies :**
+
+- Le texte raconte ce que l'image ne montre pas : l'avant ou l'après, ce qui a changé, ta réponse. Il ne décrit jamais l'image et ne recopie pas ses légendes.
+- Il peut faire un clin d'œil à l'image (« j'étais celui du milieu ») pour que les deux se lisent ensemble.
+- La chute vit dans l'image ou dans la dernière ligne, pas dans les deux avec les mêmes mots.
+- Aucun souvenir, personne, citation, chiffre ni date inventés. Aucun droit revendiqué sur une image que tu n'as pas faite. Le texte du post d'origine n'est jamais recopié.
+
+**Étape suivante :** à la fin, le skill propose en une question l'analyse officielle (Post Analyzer), l'enregistrement du post avec son image en brouillon BarakaSocial (seulement avec ton accord explicite, sans date) ou une phrase à emporter quand la fin en manque, la recommandée en premier. Rien n'est jamais programmé ni publié.
+
+<a id="examples"></a>
+## Demandes à copier
+
+### À partir d'un mème trouvé
+
+```text
+Utilise linkedin-post-writer-from-image.
+Fais un post à partir de cette image. Je l'ai trouvée sur [où]. [image]
+N'invente aucun souvenir : demande-moi si ça m'est arrivé.
+```
+
+### À partir de ta propre capture
+
+```text
+Utilise linkedin-post-writer-from-image.
+Voici une capture de mon travail : [image]. Ce qui s'est passé : [l'histoire vraie].
+Propose d'abord les angles.
+```
+
+[Lire les instructions du skill](SKILL.md) · [Retour au catalogue](../../README.fr.md)

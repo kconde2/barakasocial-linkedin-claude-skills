@@ -11,6 +11,8 @@ flowchart TD
     SUJ -- "sujet opportunités" --> VEN
     ECR -- "post de vente" --> VEN["Post de vente<br/>Post Writer Sales<br/>5 temps"]
     VEN --> VER
+    ECR -- "post depuis une image" --> PIM["Post depuis une image<br/>Post Writer From Image<br/>le texte raconte ce que l'image ne montre pas"]
+    PIM --> VER
     FINI(["Post déjà écrit"]) --> VER
     ECR --> VER{"Verdict<br/>Post Analyzer<br/>ou verdict rapide de Post Writer"}
     VER -- faible --> ECR
@@ -27,6 +29,7 @@ flowchart TD
     click ONB href "#07-onboarding" "Ouvrir le processus"
     click ECR href "#02-ecrire-un-post" "Ouvrir le processus"
     click VEN href "#08-post-de-vente" "Ouvrir le processus"
+    click PIM href "#09-post-depuis-une-image" "Ouvrir le processus"
     click VER href "#02-ecrire-un-post"
     click FINI href "#02-ecrire-un-post"
     click IMG href "#03-trouver-une-image"
@@ -35,11 +38,11 @@ flowchart TD
     click BIL href "#05-bilan"
 ```
 
-- Fin de chaque skill : une seule question avec les 2 à 4 étapes suivantes possibles, la recommandée en premier, plus « arrêter ici ». Rien ne s'enchaîne sans le choix de l'utilisateur. Carte partagée : `references/process.md`, identique dans les 12 skills.
+- Fin de chaque skill : une seule question avec les 2 à 4 étapes suivantes possibles, la recommandée en premier, plus « arrêter ici ». Rien ne s'enchaîne sans le choix de l'utilisateur. Carte partagée : `references/process.md`, identique dans les 15 skills.
 - Enregistrer : seulement avec un connecteur BarakaSocial et l'accord explicite de l'auteur. Brouillon sans date, image associée puis confirmée. Jamais de programmation ni de publication par les skills. Sans connecteur : le texte et le fichier.
 - Onboarding (étape 0) : jamais un préalable. Un skill qui a besoin d'une section manquante la fait remplir sur place puis reprend sa tâche (voir l'onboarding).
 - Profile Optimizer vit à côté du flux : profil (titre, à propos, bannière) appliqué à la main.
 - Skills : `skills/` du dépôt. Playbooks et journal : `~/.config/barakasocial/` (privés).
 - Règle : un skill par étape, un fichier par variante (formes, styles, variantes d'infographie).
 - Skills d'image : préfixe `linkedin-image-*`. Image Finder aiguille, Image Meme et Image Infographic sont les spécialistes. Image Meme aiguille à son tour vers ses spécialistes de source : Image Meme ProgrammerHumor et Image Meme Imgflip.
-- Écriture : Post Writer aiguille selon le type de post. Les posts de vente et d'opportunité vont à Post Writer Sales (5 temps), les autres restent dans Post Writer. D'autres spécialistes (histoire, opinion, calcul) pourront s'ajouter à la table de routage.
+- Écriture : Post Writer aiguille selon le type de post. Les posts de vente et d'opportunité vont à Post Writer Sales (5 temps), les posts construits sur une image que l'auteur a déjà vont à Post Writer From Image, les autres restent dans Post Writer. D'autres spécialistes (histoire, opinion, calcul) pourront s'ajouter à la table de routage.

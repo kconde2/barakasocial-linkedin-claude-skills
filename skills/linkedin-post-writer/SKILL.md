@@ -33,11 +33,12 @@ Post Writer is the entry point for every post and routes some post types to a sp
 | Post type | Signals | Who writes it |
 | --- | --- | --- |
 | **Sales or opportunity** | Objective `opportunities` (in the brief or the profile's `editorial.objectives` for this post), an offer in the brief or the request, or an explicit request for a sales, launch or offer post | linkedin-post-writer-sales |
+| **From an image** | The author supplies an image (meme, screenshot, photo) and asks for a post built on it | linkedin-post-writer-from-image |
 | **Any other post** | Discovery, trust, expertise, opinion, story, calculation | This skill (below) |
 
 Other specialists (story, opinion, calculation) may join this table later; until then those posts stay here. When the type is unclear, ask it as one question block with the native question tool, recommended type first.
 
-For a sales or opportunity post, load linkedin-post-writer-sales and follow it, passing the material, the brief, the offer, the objective and every choice already made (story, form, voice, opening, link placement) so it does not ask again. Look for the sibling path first (`../linkedin-post-writer-sales/SKILL.md`), otherwise the host's skill catalogue. Routing means loading instructions; it does not require a subagent. If the specialist is missing, say so and offer to install it, or to write the post here with its 5 beats in mind (a real human story in tension, why, transformation, true proof, offer with price and link), rather than claiming to have run it. The specialist asks the next-step question at the end.
+For a sales or opportunity post, load linkedin-post-writer-sales and follow it, passing the material, the brief, the offer, the objective and every choice already made (story, form, voice, opening, link placement) so it does not ask again. Look for the sibling path first (`../linkedin-post-writer-sales/SKILL.md`), otherwise the host's skill catalogue. Routing means loading instructions; it does not require a subagent. If the specialist is missing, say so and offer to install it, or to write the post here with its 5 beats in mind (a real human story in tension, why, transformation, true proof, offer with price and link), rather than claiming to have run it. The specialist asks the next-step question at the end. A post built from an image the author supplies follows the same routing to linkedin-post-writer-from-image (sibling path `../linkedin-post-writer-from-image/SKILL.md` first); when it is a sales post too, the image skill writes it with the sales beats in mind.
 
 ## Finished post supplied
 

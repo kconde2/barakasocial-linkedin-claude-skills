@@ -16,6 +16,7 @@ Topic ──> Write ──> Verdict ──> Image ──> Save to BarakaSocial �
 
 Write = linkedin-post-writer, which routes by post type:
    sales or opportunity ──> linkedin-post-writer-sales (5 beats: human story, why, transformation, proof, offer)
+   from an image the author has ──> linkedin-post-writer-from-image (the text tells what the image does not show)
    any other post ──> linkedin-post-writer
 
 Image = linkedin-image-finder, which routes by image type:
@@ -32,7 +33,7 @@ Profile (separate track, any time)
 | --- | --- | --- |
 | Onboarding (step 0) | linkedin-onboarding | Profile sections filled and validated by the author (who I am, target, proof, offer, references), resumable |
 | Topic | linkedin-topic-finder | A chosen topic and angle with its brief |
-| Write | linkedin-post-writer (entry point and router), then linkedin-post-writer-sales for sales and opportunity posts; linkedin-hook-generator, linkedin-takeaway-line (optional) | A finished post |
+| Write | linkedin-post-writer (entry point and router), then linkedin-post-writer-sales for sales and opportunity posts or linkedin-post-writer-from-image for a post built on an image the author has; linkedin-hook-generator, linkedin-takeaway-line (optional) | A finished post |
 | Verdict | linkedin-post-analyzer (official score), or the quick verdict of linkedin-post-writer or step 0 of linkedin-image-finder | Ready, or one targeted fix |
 | Image | linkedin-image-finder, then linkedin-image-meme (which runs linkedin-image-meme-programmerhumor and linkedin-image-meme-imgflip), linkedin-image-infographic or a generated image | A checked image, or a reasoned "no image" |
 | Save to BarakaSocial | Any skill, through the BarakaSocial connector (see below) | A draft with its image, no date |
@@ -48,8 +49,9 @@ A post already written enters at Verdict (linkedin-post-writer's "finished post 
 | --- | --- | --- |
 | linkedin-onboarding | First use, or a skill that found a needed profile section missing (just in time) | Just in time: no question, resume the calling skill's task where it stopped. Full mode: another missing section (the one the author's objective needs first); find a topic (linkedin-topic-finder); write a post (linkedin-post-writer); stop |
 | linkedin-topic-finder | Nothing, a theme, notes, a review | Write the chosen topic (linkedin-post-writer; an opportunities topic goes to linkedin-post-writer-sales); more topics; stop |
-| linkedin-post-writer | A topic, notes, a weak post, a verdict | Sales or opportunity post: route to linkedin-post-writer-sales, which asks the next step. Post ready: image (linkedin-image-finder), takeaway line (linkedin-takeaway-line) when flagged, official analysis (linkedin-post-analyzer), save as draft. Post weak: targeted fix or full rework, then verdict |
+| linkedin-post-writer | A topic, notes, an image, a weak post, a verdict | Sales or opportunity post: route to linkedin-post-writer-sales, which asks the next step. Post from an image: route to linkedin-post-writer-from-image, which asks the next step. Post ready: image (linkedin-image-finder), takeaway line (linkedin-takeaway-line) when flagged, official analysis (linkedin-post-analyzer), save as draft. Post weak: targeted fix or full rework, then verdict |
 | linkedin-post-writer-sales | linkedin-post-writer (routed), an opportunities topic, a direct request | Image (linkedin-image-finder); official analysis (linkedin-post-analyzer); save as draft; next sales post of the series (one at a time, another human story and proof); stop |
+| linkedin-post-writer-from-image | linkedin-post-writer (routed), a direct request with an image | Official analysis (linkedin-post-analyzer); save the post as draft with its image (adapted or not); takeaway line (linkedin-takeaway-line) when the ending lacks one; stop |
 | linkedin-hook-generator | A post, notes or a topic | Develop the chosen hook into a post (linkedin-post-writer); verdict on the post (linkedin-post-analyzer); stop |
 | linkedin-takeaway-line | A finished post | Image, possibly carrying the line (linkedin-image-finder); official analysis (linkedin-post-analyzer); save as draft |
 | linkedin-post-analyzer | A finished post or draft | Ready: image (linkedin-image-finder), save as draft. To strengthen: targeted fix or rework (linkedin-post-writer), takeaway line (linkedin-takeaway-line) |
@@ -85,6 +87,12 @@ At the end of each run, including after a targeted fix:
 4. If that skill is not installed, say so plainly and offer to install it or pick another step. Never claim to have run a skill you did not load.
 5. When a skill was routed here by another one (for example linkedin-image-meme from linkedin-image-finder, or a meme source specialist from linkedin-image-meme), hand the result back to the caller instead of asking: the caller asks the next-step question.
 6. **Several decisions at once.** When a step needs several independent decisions (for example image type, meme source and number of proposals), ask them in one call to the native tool with **one question block per decision**, each with its own options (`AskUserQuestion` accepts several questions; `request_user_input` too when permitted). Never merge independent decisions into combined options such as "Meme · both sources, 3 proposals": the user must be able to choose each one freely. A decision that depends on another (the meme source only matters if the type is Meme) still gets its own block, marked as applying only to that case. Without a native tool, ask the blocks as numbered sub-questions in one chat message.
+
+## Showing a post
+
+Whenever a skill shows a post or a version of a post, put the label outside and the post alone inside a code block: first a plain line with the number, the name (version, voice, device) and what changes; then one code block holding only the text to publish, exactly as it will be published, line breaks included. No title, comment, label or placeholder note inside the block, so the author copies it straight into LinkedIn. One block per version. This works in every client (Hermes, Claude Code, Codex).
+
+To compare several versions, show them side by side when the client can render an inline HTML view in the conversation (Hermes desktop: write a small HTML file, one card per version in a responsive grid that falls back to one column, each card with its label, the post in a pre-wrapped block and a Copy button that falls back to selecting the text, then put the host's display directive on its own line, `::preview{file="/abs/path.html"}`). Where the view renders only after the reply ends, show the versions first and ask the choice in the next turn. In a terminal client (Claude Code, Codex), keep the code blocks one after the other, or open the same grid as a local HTML page in the browser when permitted and give its path. A single post always goes in a code block.
 
 ## Save to BarakaSocial
 

@@ -11,10 +11,10 @@ Les [cas de recette de l'analyse](../tests/analyzer-manual-cases.md) couvrent l'
 Les fichiers restent simples :
 
 ```text
-skills/<skill>/SKILL.md                   Instructions installables (14 skills)
+skills/<skill>/SKILL.md                   Instructions installables (15 skills)
 skills/*/references/process.md           Carte du processus et règles d'interaction, identique dans chaque skill
 skills/*/references/personalization.md   Personnalisation commune
-skills/*/references/profile-schema.md    Schéma du profil privé partagé : sections, objectifs et sections exigées, avancement de l'onboarding (identique dans les 8 skills qui lisent le profil)
+skills/*/references/profile-schema.md    Schéma du profil privé partagé : sections, objectifs et sections exigées, avancement de l'onboarding (identique dans les 9 skills qui lisent le profil)
 skills/linkedin-image-*/references/panels.md   Découpages en cases, copie identique dans les 5 skills d'image (finder, meme, ses 2 spécialistes de source, infographic)
 docs/processus/                          Schémas du processus et atlas (scripts/build_process_atlas.py)
 tests/test_*.py                          Vérifications automatiques (packaging, copies partagées, processus)
@@ -32,6 +32,7 @@ python3 scripts/package_skill.py linkedin-topic-finder
 python3 scripts/package_skill.py linkedin-hook-generator
 python3 scripts/package_skill.py linkedin-post-writer
 python3 scripts/package_skill.py linkedin-post-writer-sales
+python3 scripts/package_skill.py linkedin-post-writer-from-image
 python3 scripts/package_skill.py linkedin-takeaway-line
 python3 scripts/package_skill.py linkedin-post-analyzer
 python3 scripts/package_skill.py linkedin-profile-optimizer
@@ -60,7 +61,7 @@ Tous les skills suivent les mêmes règles d'interaction, écrites dans [AGENTS.
 - **Section de profil manquante, au fil de l'eau** : un skill qui a besoin d'une section manquante du profil partagé propose de la remplir sur place dans la conversation avec linkedin-onboarding (cette section seulement, 3 questions au plus, écrite après accord) puis reprend sa tâche là où elle s'était arrêtée. Sinon il continue sans et dit ce qui sera plus faible. L'onboarding complet n'est jamais un préalable.
 - **Étape suivante à la fin de chaque exécution** : 2 à 4 étapes du processus partagé, la recommandée en premier, plus « arrêter ici ».
 - **Modifier ou ajouter un skill** : mettre à jour `references/process.md` dans un dossier de skill, le copier dans tous les autres (les tests vérifient que les copies sont identiques), mettre à jour les schémas de `docs/processus/`, régénérer l'atlas avec `python3 scripts/build_process_atlas.py` et mettre à jour les deux README.
-- **Nom des spécialistes** : le spécialiste d'un aiguilleur reprend le nom du parent suivi de sa spécialité. Image Finder confie à `linkedin-image-meme` et `linkedin-image-infographic` et Image Meme confie ses sources à `linkedin-image-meme-programmerhumor` et `linkedin-image-meme-imgflip` ; Post Writer confie à `linkedin-post-writer-<spécialité>` (`linkedin-post-writer-sales` aujourd'hui, plus tard `-story`, `-opinion`, `-calcul`). L'aiguilleur garde une table de routage extensible, transmet la matière et tous les choix déjà faits, cherche d'abord le dossier frère `../<spécialiste>/SKILL.md` et, si le spécialiste manque, le dit et propose de l'installer.
+- **Nom des spécialistes** : le spécialiste d'un aiguilleur reprend le nom du parent suivi de sa spécialité. Image Finder confie à `linkedin-image-meme` et `linkedin-image-infographic` et Image Meme confie ses sources à `linkedin-image-meme-programmerhumor` et `linkedin-image-meme-imgflip` ; Post Writer confie à `linkedin-post-writer-<spécialité>` (`linkedin-post-writer-sales` et `linkedin-post-writer-from-image` aujourd'hui, plus tard `-story`, `-opinion`, `-calcul`). L'aiguilleur garde une table de routage extensible, transmet la matière et tous les choix déjà faits, cherche d'abord le dossier frère `../<spécialiste>/SKILL.md` et, si le spécialiste manque, le dit et propose de l'installer.
 
 ## Publier une version
 

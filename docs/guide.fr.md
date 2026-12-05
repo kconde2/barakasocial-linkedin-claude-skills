@@ -103,6 +103,14 @@ Utilise linkedin-post-writer. Rédige un post de vente pour mon offre [nom, prix
 Mon histoire : [le moment difficile, ce qu'il coûtait, ce qui a changé, les résultats avec leur source].
 ```
 
+### Partir d'une image
+
+Quand tu as déjà l'image (mème, capture, photo), Post Writer confie la demande à [linkedin-post-writer-from-image](../skills/linkedin-post-writer-from-image/README.fr.md). Il lit l'image et son mécanisme, vérifie d'où elle vient (et cherche le post d'origine pour créditer son auteur), écrit dans la fiche pourquoi c'est toi qui la publies, propose 3 angles (dont un hommage aux personnes représentées) avec une question facultative sur ce que tu as vraiment vécu puis écrit 3 versions où le texte raconte ce que l'image ne montre pas. Il n'invente jamais de souvenir et ne décrit jamais l'image dans le post. À la fin, il demande s'il faut garder l'image telle quelle ou l'adapter.
+
+```text
+Utilise linkedin-post-writer. Fais un post à partir de cette image : [image].
+```
+
 ## Trouver une image
 
 [linkedin-image-finder](../skills/linkedin-image-finder/README.fr.md) vérifie que le post est prêt, conseille un type d'image puis confie les mèmes à [linkedin-image-meme](../skills/linkedin-image-meme/README.fr.md) et les infographies à [linkedin-image-infographic](../skills/linkedin-image-infographic/README.fr.md). Pour un mème, tu coches les sources dans une question à choix multiple : ProgrammerHumor (mèmes déjà montés pour les développeurs, en premier) et Imgflip (modèles vides). Le nombre de propositions vaut pour chaque source. Image Meme lance alors [linkedin-image-meme-programmerhumor](../skills/linkedin-image-meme-programmerhumor/README.fr.md) et [linkedin-image-meme-imgflip](../skills/linkedin-image-meme-imgflip/README.fr.md) puis affiche un tableau par source dans la conversation. Quand l'agent n'affiche le tableau qu'à la fin de sa réponse, il te laisse regarder puis attend ton go ou ton numéro.
