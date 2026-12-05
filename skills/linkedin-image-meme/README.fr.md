@@ -18,7 +18,7 @@ If linkedin-meme-finder is installed, delete that old folder after installing th
 Compare existing installations before replacing them. Preserve personal preferences.
 ```
 
-[ZIP preview.22](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.22/linkedin-image-meme.zip). Cette preview n'a pas de vérification automatique des mises à jour : mets-la à jour à la main. Anciens ZIP sous l'ancien nom : [Meme Finder preview.16](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.16/linkedin-meme-finder.zip).
+[ZIP preview.23](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.23/linkedin-image-meme.zip). Cette preview n'a pas de vérification automatique des mises à jour : mets-la à jour à la main. Anciens ZIP sous l'ancien nom : [Meme Finder preview.16](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.16/linkedin-meme-finder.zip).
 
 [Image Finder](../linkedin-image-finder/README.fr.md) décide si ton post a besoin d'une image et de quel type puis confie les mèmes à ce skill. Ce skill confie chaque source à son spécialiste : [Image Meme ProgrammerHumor](../linkedin-image-meme-programmerhumor/README.fr.md) pour les mèmes déjà montés pour les développeurs et [Image Meme Imgflip](../linkedin-image-meme-imgflip/README.fr.md) pour les modèles vides. Si un spécialiste manque, le skill le dit et propose de l'installer.
 

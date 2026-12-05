@@ -26,7 +26,7 @@ compare son origine et son contenu avant de le remplacer.
 Conserve mes préférences personnelles et ma configuration MCP.
 ```
 
-**Dans Claude avec import ZIP :** télécharge le [ZIP preview.22](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.22/linkedin-topic-finder.zip) puis importe l'archive complète dans la gestion des skills. Elle contient `SKILL.md` avec trois références communes et le script de mise à jour. [Options d'installation](../../docs/guide.fr.md).
+**Dans Claude avec import ZIP :** télécharge le [ZIP preview.23](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.23/linkedin-topic-finder.zip) puis importe l'archive complète dans la gestion des skills. Elle contient `SKILL.md` avec trois références communes et le script de mise à jour. [Options d'installation](../../docs/guide.fr.md).
 
 <a id="update"></a>
 ## Mettre à jour ce skill

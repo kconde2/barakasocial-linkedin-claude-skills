@@ -89,9 +89,23 @@
             "scripts/skill_updates.py": "d994f9b92a752db860b2bc9f510592bfa43aeb8c004d3b50dd2f66c571590c7a"
           },
           "notes": "Carte du processus à jour avec le nouveau skill Post Writer From Image (partir d'une image pour écrire le post). Les posts s'affichent en blocs de code copiables (le titre au-dessus, le post seul dans le bloc) et, pour comparer plusieurs versions dans Hermes, côte à côte avec un bouton Copier."
+        },
+        "0.1.0-preview.23": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.23/linkedin-image-finder.zip",
+          "sha256": "b5a4915b5b228755137ff10614d80110f4767da70d6e1d5eb6a223701a02860d",
+          "files": {
+            "SKILL.md": "20057cb8d14e4e51c8d4ca90a2ab521064e1a2be802494ef35182355f33114dd",
+            "references/panels.md": "27747a73340844dfcb71e7cc751ef27e0b4e1004d0c1ec915415749612eefcab",
+            "references/playbook.md": "7f1015259f7319cef02a5b597d05c8285a7e4cedb741e8b83225ba4d19f3e967",
+            "references/process.md": "36e8307b14d0056c016ade31c1635eb93fb4a425577d279c33de96bc6e79fad6",
+            "references/styles.md": "3872dd75eaa308861720c56573f940ad5abd449504582850f11ab05f9c6e51b8",
+            "references/updates.md": "df555becdba45ad2e71da48e24bab495d11a8f9c5cdeed35ae64ce3fc00dd15d",
+            "scripts/skill_updates.py": "d994f9b92a752db860b2bc9f510592bfa43aeb8c004d3b50dd2f66c571590c7a"
+          },
+          "notes": "Carte du processus à jour avec le nouveau skill Comment Writer, qui écrit le premier commentaire sous ton post (à installer à part)."
         }
       },
-      "latest": "0.1.0-preview.22"
+      "latest": "0.1.0-preview.23"
     },
     "linkedin-meme-finder": {
       "releases": {

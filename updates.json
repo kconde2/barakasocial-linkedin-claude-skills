@@ -2,7 +2,7 @@
   "schema_version": 1,
   "skills": {
     "linkedin-topic-finder": {
-      "latest": "0.1.0-preview.22",
+      "latest": "0.1.0-preview.23",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-topic-finder.zip",
@@ -74,11 +74,24 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Les posts s'affichent en blocs de code copiables (le titre au-dessus, le post seul dans le bloc) et, pour comparer plusieurs versions dans Hermes, côte à côte avec un bouton Copier."
+        },
+        "0.1.0-preview.23": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.23/linkedin-topic-finder.zip",
+          "sha256": "171b6c328f8cfe7c545be42d610032307915fe467fa645fda94e47958541bbf6",
+          "files": {
+            "SKILL.md": "69f39c9700ac738aa338a7d3bf3a96959af676297239915b1bdabd517982b5cb",
+            "references/personalization.md": "a7c988a27d8c900030f285594c817d665e0e7f1eacfa042c50cdb46983b30859",
+            "references/process.md": "36e8307b14d0056c016ade31c1635eb93fb4a425577d279c33de96bc6e79fad6",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Carte du processus à jour avec le nouveau skill Comment Writer, qui écrit le premier commentaire sous ton post (à installer à part)."
         }
       }
     },
     "linkedin-hook-generator": {
-      "latest": "0.1.0-preview.22",
+      "latest": "0.1.0-preview.23",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-hook-generator.zip",
@@ -152,11 +165,24 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Les posts s'affichent en blocs de code copiables (le titre au-dessus, le post seul dans le bloc) et, pour comparer plusieurs versions dans Hermes, côte à côte avec un bouton Copier."
+        },
+        "0.1.0-preview.23": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.23/linkedin-hook-generator.zip",
+          "sha256": "53fc3aa2d520b4419c023f49abf4613657e390d43ce0e3f612d4d136dfe23fd9",
+          "files": {
+            "SKILL.md": "c82617a5e95e4f17f29e97151d3b281c041177d1e38909262a1ba54836755067",
+            "references/personalization.md": "a7c988a27d8c900030f285594c817d665e0e7f1eacfa042c50cdb46983b30859",
+            "references/process.md": "36e8307b14d0056c016ade31c1635eb93fb4a425577d279c33de96bc6e79fad6",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Carte du processus à jour avec le nouveau skill Comment Writer, qui écrit le premier commentaire sous ton post (à installer à part)."
         }
       }
     },
     "linkedin-post-writer": {
-      "latest": "0.1.0-preview.22",
+      "latest": "0.1.0-preview.23",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-post-writer.zip",
@@ -253,11 +279,26 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Aiguille vers le nouveau skill Post Writer From Image quand tu veux un post à partir d'une image (mème, capture, photo), à installer à part. Les posts s'affichent en blocs de code copiables (le titre au-dessus, le post seul dans le bloc) et, pour comparer plusieurs versions dans Hermes, côte à côte avec un bouton Copier."
+        },
+        "0.1.0-preview.23": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.23/linkedin-post-writer.zip",
+          "sha256": "5e2202373dcbd48a2ef8d0ee4387f555e6efe2a677415b32f47c7e4a1a4b4d18",
+          "files": {
+            "SKILL.md": "eb81fafa1126d81e8dcfe6a24d058b9774f4b2977faf88cca9534839593ef379",
+            "references/forms.md": "4cc50c3d4723d3ec2e1606f43a03b02f2b3c60d89a78411f43211fde52a4aae5",
+            "references/personalization.md": "a7c988a27d8c900030f285594c817d665e0e7f1eacfa042c50cdb46983b30859",
+            "references/process.md": "36e8307b14d0056c016ade31c1635eb93fb4a425577d279c33de96bc6e79fad6",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "references/voices.md": "2ae6dfd70b9f7c24887ffe8567a4cac5bc8bc3207622895c6d11b6bf9aefa039",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Propose, une fois le post écrit, d'en écrire le premier commentaire avec le nouveau skill Comment Writer (à installer à part)."
         }
       }
     },
     "linkedin-post-analyzer": {
-      "latest": "0.1.0-preview.22",
+      "latest": "0.1.0-preview.23",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-post-analyzer.zip",
@@ -342,11 +383,24 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Les posts s'affichent en blocs de code copiables (le titre au-dessus, le post seul dans le bloc) et, pour comparer plusieurs versions dans Hermes, côte à côte avec un bouton Copier."
+        },
+        "0.1.0-preview.23": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.23/linkedin-post-analyzer.zip",
+          "sha256": "f2a03fbfd8fedc69f5780cbb0f72e0b26528bdead3953468f0e3dd903a75c135",
+          "files": {
+            "SKILL.md": "70768e568dc3217cccabae1fdc12654b1e92e65dd7f6a6f9629d4c8b0993b7e6",
+            "references/personalization.md": "a7c988a27d8c900030f285594c817d665e0e7f1eacfa042c50cdb46983b30859",
+            "references/process.md": "36e8307b14d0056c016ade31c1635eb93fb4a425577d279c33de96bc6e79fad6",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Carte du processus à jour avec le nouveau skill Comment Writer, qui écrit le premier commentaire sous ton post (à installer à part)."
         }
       }
     },
     "linkedin-profile-optimizer": {
-      "latest": "0.1.0-preview.22",
+      "latest": "0.1.0-preview.23",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-profile-optimizer.zip",
@@ -408,6 +462,19 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Les posts s'affichent en blocs de code copiables (le titre au-dessus, le post seul dans le bloc) et, pour comparer plusieurs versions dans Hermes, côte à côte avec un bouton Copier."
+        },
+        "0.1.0-preview.23": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.23/linkedin-profile-optimizer.zip",
+          "sha256": "a09bdbc20762659740c3f0e9fa6d0623775aa9a26ab2ff0a8af6cfbe386dbf2d",
+          "files": {
+            "SKILL.md": "a195e9ae4ba4a1a9a167a7fff2077c1f305ea1c37af6ddd6006c08eae37d6a07",
+            "references/personalization.md": "a7c988a27d8c900030f285594c817d665e0e7f1eacfa042c50cdb46983b30859",
+            "references/process.md": "36e8307b14d0056c016ade31c1635eb93fb4a425577d279c33de96bc6e79fad6",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Carte du processus à jour avec le nouveau skill Comment Writer, qui écrit le premier commentaire sous ton post (à installer à part)."
         }
       }
     }

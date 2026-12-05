@@ -23,7 +23,7 @@ compare son origine et son contenu avant de le remplacer.
 Conserve mes préférences personnelles et ma configuration MCP.
 ```
 
-**Dans Claude avec import ZIP :** télécharge le [ZIP preview.22](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.22/linkedin-takeaway-line.zip) puis importe l'archive complète dans la gestion des skills. Elle contient `SKILL.md` avec deux références communes. Cette preview n'a pas de vérification automatique des mises à jour : mets-la à jour à la main.
+**Dans Claude avec import ZIP :** télécharge le [ZIP preview.23](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.23/linkedin-takeaway-line.zip) puis importe l'archive complète dans la gestion des skills. Elle contient `SKILL.md` avec deux références communes. Cette preview n'a pas de vérification automatique des mises à jour : mets-la à jour à la main.
 
 <a id="use"></a>
 ## Utiliser le skill
