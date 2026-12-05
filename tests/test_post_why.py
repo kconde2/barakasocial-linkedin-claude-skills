@@ -45,6 +45,15 @@ class PostWhyTest(unittest.TestCase):
                 self.assertNotIn(private, text, skill)
             self.assertNotIn("\u2014", text, skill)
 
+    def test_why_may_stay_implicit(self):
+        writer = read("linkedin-post-writer")
+        self.assertIn("Always write the why in the brief, on its own line, marked said or implicit", writer)
+        self.assertIn("do not force an explicit why", writer)
+        self.assertIn("the why (the scene, said or implicit)", read("linkedin-post-writer-sales"))
+        analyzer = read("linkedin-post-analyzer")
+        self.assertIn("the reader cannot even guess why", analyzer)
+        self.assertIn("An implicit why the reader can guess is not flagged", analyzer)
+
 
 if __name__ == "__main__":
     unittest.main()

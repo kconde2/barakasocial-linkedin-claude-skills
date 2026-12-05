@@ -37,7 +37,7 @@ Utilise linkedin-post-writer.
 Rédige un seul post : un client valide ma maquette puis demande 2 écrans supplémentaires. Je propose un devis séparé. Garde un ton direct et n'invente pas le résultat.
 ```
 
-**Ce que tu obtiens :** Un post ou des variantes cohérentes selon ta demande. Une accroche choisie est conservée. La matière essentielle manquante est signalée plutôt qu'inventée. Le skill cherche aussi le pourquoi du post (une scène que tu as vue ou vécue) : s'il ne le trouve pas, il te pose une question facultative, le place dans l'accroche et n'en fait jamais ton produit.
+**Ce que tu obtiens :** Un post ou des variantes cohérentes selon ta demande. Une accroche choisie est conservée. La matière essentielle manquante est signalée plutôt qu'inventée. Le skill cherche aussi le pourquoi du post (une scène que tu as vue ou vécue) : s'il ne le trouve pas, il te pose une question facultative, le note dans la fiche, le dit ou le laisse deviner selon le post, et n'en fait jamais ton produit.
 
 Le skill répond dans la langue demandée. Il ne publie jamais de post.
 

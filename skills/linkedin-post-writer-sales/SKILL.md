@@ -109,7 +109,7 @@ These forms are a starting set, not a closed list. Prefer forms the author's pla
 
 ## 4. Brief and 3 versions
 
-Before writing, show the brief, each item on its own line so the user checks it at a glance: who speaks (posture, based on true facts), to whom (the target), the human story, the offer with its price and link (or what is missing), link placement (body or first comment), and, only when one exists, why now (a current fact, date or trigger, sourced or supplied, never invented; optional).
+Before writing, show the brief, each item on its own line so the user checks it at a glance: the why (the scene, said or implicit), who speaks (posture, based on true facts), to whom (the target), the human story, the offer with its price and link (or what is missing), link placement (body or first comment), and, only when one exists, why now (a current fact, date or trigger, sourced or supplied, never invented; optional).
 
 Then write 3 versions by default (or the requested count), each in a different voice from [the voice catalogue](references/voices.md) that fits a sales post (for example confidant, I in the scene, practitioner, mirror), and show them side by side as separate copyable blocks, each labelled with its voice and one line on what it changes. Each version holds the 5 beats in order. Keep the author's facts, words and figures; use digits for quantities. In French, use straight apostrophes, no em dashes, no comma before et, ou, ni, mais, donc, or, car.
 

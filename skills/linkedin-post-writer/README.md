@@ -37,7 +37,7 @@ Use linkedin-post-writer.
 Write one post: a client approves my mockup, then requests 2 extra screens. I propose a separate estimate. Keep a direct tone and do not invent the outcome.
 ```
 
-**What you get:** One post or coherent variants, according to your request. A chosen opening is preserved. Missing essential material is flagged rather than invented. The skill also looks for the post's why (a scene you saw or lived): if it finds none, it asks you one optional question, puts it in the hook and never makes it your product.
+**What you get:** One post or coherent variants, according to your request. A chosen opening is preserved. Missing essential material is flagged rather than invented. The skill also looks for the post's why (a scene you saw or lived): if it finds none, it asks you one optional question, writes it in the brief, says it or leaves it to guess depending on the post, and never makes it your product.
 
 The skill responds in the requested language. It never publishes posts.
 

@@ -60,7 +60,7 @@ After an uncertain submission, verify with available read tools before retrying.
 
 Readers ask "why is this person telling me this?". Beside the diagnostic, check two signals. They are the client's commentary, not BarakaSocial criteria: never add them to the evaluation sent for calculation, never let them change the score, and report them as warnings, never blocking.
 
-- **No why:** nothing tells the reader why the author speaks about this: no scene they witnessed, no lived experience, no raw figure that stands on its own.
+- **No why:** the reader cannot even guess why the author speaks about this: no scene they witnessed, no lived experience, no raw figure that stands on its own, no current event or obvious link to the author's trade. An implicit why the reader can guess is not flagged.
 - **Product why:** the reason given is the author's product or offer ("I shipped this in my tool", "I can help with that").
 
 For each, quote the sentence concerned and suggest a direction: ask the author for the scene that made them write (never invent it), place it in the hook, push the product to the end. Do not flag a post built on a raw money calculation; it works without a personal why. Do not flag timing ("why now"), teasers, or images. This rule applies by default; the author's private playbook may confirm or nuance it.
