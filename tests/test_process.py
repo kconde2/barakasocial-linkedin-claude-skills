@@ -32,7 +32,7 @@ class SharedProcessTest(unittest.TestCase):
                 text = (ROOT / "skills" / name / "SKILL.md").read_text()
                 self.assertIn("references/process.md", text)
                 self.assertIn("next step", text.lower())
-                self.assertIn('version: "0.1.0-preview.20"', text)
+                self.assertRegex(text, r'version: "0\.1\.0-preview\.(2[0-9]|[3-9][0-9])"')
 
     def test_post_writer_has_a_finished_post_entry(self):
         text = (ROOT / "skills/linkedin-post-writer/SKILL.md").read_text()

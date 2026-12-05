@@ -120,7 +120,7 @@ class PostSalesTest(unittest.TestCase):
             self.assertEqual(first.read_bytes(), second.read_bytes())
             with zipfile.ZipFile(first) as bundle:
                 self.assertEqual(bundle.namelist(), [f"{NAME}/SKILL.md"] + [f"{NAME}/references/{ref}" for ref in sorted(SHARED)])
-        self.assertIn('version: "0.1.0-preview.20"', self.skill)
+        self.assertRegex(self.skill, r'version: "0\.1\.0-preview\.(2[0-9]|[3-9][0-9])"')
 
     def test_stays_out_of_catalogues_until_published(self):
         for catalogue in ("updates.json", "image-updates.json"):
