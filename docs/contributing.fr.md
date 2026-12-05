@@ -11,10 +11,10 @@ Les [cas de recette de l'analyse](../tests/analyzer-manual-cases.md) couvrent l'
 Les fichiers restent simples :
 
 ```text
-skills/<skill>/SKILL.md                   Instructions installables (15 skills)
+skills/<skill>/SKILL.md                   Instructions installables (16 skills)
 skills/*/references/process.md           Carte du processus et règles d'interaction, identique dans chaque skill
 skills/*/references/personalization.md   Personnalisation commune
-skills/*/references/profile-schema.md    Schéma du profil privé partagé : sections, objectifs et sections exigées, avancement de l'onboarding (identique dans les 9 skills qui lisent le profil)
+skills/*/references/profile-schema.md    Schéma du profil privé partagé : sections, objectifs et sections exigées, avancement de l'onboarding (identique dans les 10 skills qui lisent le profil)
 skills/linkedin-image-*/references/panels.md   Découpages en cases, copie identique dans les 5 skills d'image (finder, meme, ses 2 spécialistes de source, infographic)
 docs/processus/                          Schémas du processus et atlas (scripts/build_process_atlas.py)
 tests/test_*.py                          Vérifications automatiques (packaging, copies partagées, processus)
@@ -33,6 +33,7 @@ python3 scripts/package_skill.py linkedin-hook-generator
 python3 scripts/package_skill.py linkedin-post-writer
 python3 scripts/package_skill.py linkedin-post-writer-sales
 python3 scripts/package_skill.py linkedin-post-writer-from-image
+python3 scripts/package_skill.py linkedin-comment-writer
 python3 scripts/package_skill.py linkedin-takeaway-line
 python3 scripts/package_skill.py linkedin-post-analyzer
 python3 scripts/package_skill.py linkedin-profile-optimizer

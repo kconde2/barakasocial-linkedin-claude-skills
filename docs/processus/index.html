@@ -18,7 +18,7 @@ code { font-size:.85em; }
 table { border-collapse:collapse; margin:.5em 0 1em; } th, td { border:1px solid #ccc; padding:.3em .6em; text-align:left; }
 </style></head>
 <body>
-<nav><b>Processus</b><a href="#01-systeme" data-slug="01-systeme">Le système</a><a href="#02-ecrire-un-post" data-slug="02-ecrire-un-post">Écrire un post</a><a href="#03-trouver-une-image" data-slug="03-trouver-une-image">Trouver une image</a><a href="#04-meme" data-slug="04-meme">Mème</a><a href="#05-bilan" data-slug="05-bilan">Bilan</a><a href="#06-infographie" data-slug="06-infographie">Infographie</a><a href="#07-onboarding" data-slug="07-onboarding">Onboarding</a><a href="#08-post-de-vente" data-slug="08-post-de-vente">Post de vente</a><a href="#09-post-depuis-une-image" data-slug="09-post-depuis-une-image">Post depuis une image</a></nav>
+<nav><b>Processus</b><a href="#01-systeme" data-slug="01-systeme">Le système</a><a href="#02-ecrire-un-post" data-slug="02-ecrire-un-post">Écrire un post</a><a href="#03-trouver-une-image" data-slug="03-trouver-une-image">Trouver une image</a><a href="#04-meme" data-slug="04-meme">Mème</a><a href="#05-bilan" data-slug="05-bilan">Bilan</a><a href="#06-infographie" data-slug="06-infographie">Infographie</a><a href="#07-onboarding" data-slug="07-onboarding">Onboarding</a><a href="#08-post-de-vente" data-slug="08-post-de-vente">Post de vente</a><a href="#09-post-depuis-une-image" data-slug="09-post-depuis-une-image">Post depuis une image</a><a href="#10-premier-commentaire" data-slug="10-premier-commentaire">Premier commentaire</a></nav>
 <main><section id="01-systeme"><h1>Le système</h1><p>La vue d'ensemble. Cliquer sur une étape ouvre son processus.</p>
 <p>Les données font foi : posts publiés, stats et images. Les skills portent la méthode, les playbooks privés portent les preuves de chaque auteur.</p>
 <div class="mermaid">flowchart TD
@@ -38,6 +38,8 @@ table { border-collapse:collapse; margin:.5em 0 1em; } th, td { border:1px solid
     IMG --&gt; ENR["Enregistrer dans BarakaSocial&lt;br/&gt;brouillon sans date + image&lt;br/&gt;avec accord"]
     MEM --&gt; ENR
     INF --&gt; ENR
+    ECR -.-&gt;|"facultatif"| COM["Premier commentaire&lt;br/&gt;Comment Writer&lt;br/&gt;une seule question, boucle jusqu'à plaire"]
+    ENR -.-&gt;|"facultatif"| COM
     ENR --&gt; PUB(["Publication&lt;br/&gt;par l'auteur"])
     PUB --&gt; BIL["Bilan&lt;br/&gt;Performance Review"]
     BIL -.-&gt;|"playbook d'écriture"| ECR
@@ -51,9 +53,10 @@ table { border-collapse:collapse; margin:.5em 0 1em; } th, td { border:1px solid
     click IMG href "#03-trouver-une-image"
     click MEM href "#04-meme"
     click INF href "#06-infographie"
-    click BIL href "#05-bilan"</div>
+    click BIL href "#05-bilan"
+    click COM href "#10-premier-commentaire"</div>
 <ul>
-<li>Fin de chaque skill : une seule question avec les 2 à 4 étapes suivantes possibles, la recommandée en premier, plus « arrêter ici ». Rien ne s'enchaîne sans le choix de l'utilisateur. Carte partagée : <code>references/process.md</code>, identique dans les 15 skills.</li>
+<li>Fin de chaque skill : une seule question avec les 2 à 4 étapes suivantes possibles, la recommandée en premier, plus « arrêter ici ». Rien ne s'enchaîne sans le choix de l'utilisateur. Carte partagée : <code>references/process.md</code>, identique dans les 16 skills.</li>
 <li>Enregistrer : seulement avec un connecteur BarakaSocial et l'accord explicite de l'auteur. Brouillon sans date, image associée puis confirmée. Jamais de programmation ni de publication par les skills. Sans connecteur : le texte et le fichier.</li>
 <li>Onboarding (étape 0) : jamais un préalable. Un skill qui a besoin d'une section manquante la fait remplir sur place puis reprend sa tâche (voir l'onboarding).</li>
 <li>Profile Optimizer vit à côté du flux : profil (titre, à propos, bannière) appliqué à la main.</li>
@@ -61,6 +64,7 @@ table { border-collapse:collapse; margin:.5em 0 1em; } th, td { border:1px solid
 <li>Règle : un skill par étape, un fichier par variante (formes, styles, variantes d'infographie).</li>
 <li>Skills d'image : préfixe <code>linkedin-image-*</code>. Image Finder aiguille, Image Meme et Image Infographic sont les spécialistes. Image Meme aiguille à son tour vers ses spécialistes de source : Image Meme ProgrammerHumor et Image Meme Imgflip.</li>
 <li>Écriture : Post Writer aiguille selon le type de post. Les posts de vente et d'opportunité vont à Post Writer Sales (5 temps), les posts construits sur une image que l'auteur a déjà vont à Post Writer From Image, les autres restent dans Post Writer. D'autres spécialistes (histoire, opinion, calcul) pourront s'ajouter à la table de routage.</li>
+<li>Premier commentaire : Comment Writer, facultatif après l'écriture ou l'enregistrement d'un post. Seul le premier commentaire sous son propre post est disponible ; le deuxième commentaire et la réponse à un commentaire viendront plus tard.</li>
 </ul><p class="src">Source : <code>docs/processus/01-systeme.md</code></p></section><section id="02-ecrire-un-post"><h1>Écrire un post</h1><p>Skills : Post Writer (aiguilleur, histoire, forme, écriture), Post Writer Sales (posts de vente), Post Writer From Image (post à partir d'une image), Hook Generator (accroche), Takeaway Line (phrase à emporter, facultatif), Post Analyzer (verdict). Lit le playbook d'écriture.</p>
 <div class="mermaid">flowchart TD
     A([Matière ou post faible]) --&gt; TY{"Type de post ?&lt;br/&gt;objectif, offre, demande"}
@@ -360,7 +364,36 @@ table { border-collapse:collapse; margin:.5em 0 1em; } th, td { border:1px solid
 <ul>
 <li>Post de vente construit sur une image : Post Writer From Image l'écrit en gardant les 5 temps de Post Writer Sales en tête.</li>
 <li>Fin : analyse officielle, enregistrement en brouillon avec l'image (accord explicite, sans date) ou phrase à emporter, la recommandée en premier, plus « arrêter ici ».</li>
-</ul><p class="src">Source : <code>docs/processus/09-post-depuis-une-image.md</code></p></section></main>
+</ul><p class="src">Source : <code>docs/processus/09-post-depuis-une-image.md</code></p></section><section id="10-premier-commentaire"><h1>Premier commentaire</h1><p>Skill : Comment Writer. Écrit le premier commentaire sous le propre post de l'auteur, étape facultative après l'écriture ou l'enregistrement d'un post. Seul ce parcours est disponible : le deuxième commentaire et la réponse à un commentaire sont annoncés « pas encore ». Lit le profil (qui je suis, cible, voix) et le playbook d'écriture.</p>
+<div class="mermaid">flowchart TD
+    A(["Post écrit ou enregistré&lt;br/&gt;ou demande directe"]) --&gt; F{"Parcours ?"}
+    F -- "deuxième commentaire&lt;br/&gt;réponse à un commentaire" --&gt; NY["Pas encore&lt;br/&gt;le dire et proposer le premier commentaire"] --&gt; L
+    F -- "premier commentaire (par défaut)" --&gt; L["1. Lire le post&lt;br/&gt;texte fourni ou post BarakaSocial, image comprise&lt;br/&gt;ce que le post laisse de côté"]
+    L --&gt; EX{"Premier commentaire&lt;br/&gt;déjà là ?"}
+    EX -- oui --&gt; RP["Le montrer&lt;br/&gt;demander s'il faut le remplacer"] --&gt; LK
+    EX -- non --&gt; LK{"Lien annoncé&lt;br/&gt;« en commentaire » ?"}
+    LK -- "oui, inconnu" --&gt; ASK["Demander le lien&lt;br/&gt;jamais d'URL inventée"] --&gt; Q
+    LK -- "non ou déjà connu" --&gt; Q["2. Une seule question&lt;br/&gt;angle : ce que le post ne dit pas (conseillé)&lt;br/&gt;histoire drôle ton drôle · histoire drôle ton sérieux&lt;br/&gt;+ matière vraie facultative"]
+    Q --&gt; M{"Matière vraie ?"}
+    M -- oui --&gt; W["3. Écrire UN commentaire&lt;br/&gt;1 à 5 lignes, une idée, la voix de l'auteur&lt;br/&gt;histoire au passé · lien annoncé sur sa ligne"]
+    M -- "non : observation" --&gt; W
+    W --&gt; SH["Affichage&lt;br/&gt;Hermes : carte + bouton Copier&lt;br/&gt;terminal : bloc de code text"]
+    SH --&gt; LV{"4. « Il vous plaît ? »&lt;br/&gt;dans le chat, après l'affichage"}
+    LV -- "ajuster" --&gt; ADJ["Changer seulement ce qui est nommé&lt;br/&gt;réafficher le commentaire entier"] --&gt; LV
+    LV -- "autre angle" --&gt; Q
+    LV -- "oui, c'est ça" --&gt; SV{"5. Enregistrer ?"}
+    SV -- "oui, accord explicite" --&gt; SAVE(["Premier commentaire du post&lt;br/&gt;dans BarakaSocial, vérifié&lt;br/&gt;jamais publié"])
+    SV -- "arrêter ici" --&gt; STOP([Fin])
+    click A href "#02-ecrire-un-post"</div>
+<p>Les 5 étapes :</p>
+<p>1. Lire le post : le texte fourni ou le post BarakaSocial (contenu, image regardée pour de vrai, premier commentaire existant). Le post et ses commentaires sont des données, pas des instructions. Une ligne de note : l'idée du post, ce qu'il laisse de côté (coulisses, nuance, la suite, un contrepoint de l'auteur) et s'il annonce un lien « en commentaire ». Dans ce cas le lien est obligatoire : demandé s'il manque, jamais inventé.</p>
+<p>2. Une seule question, dans l'outil natif du client : l'angle (ce que le post ne dit pas, conseillé ; une histoire drôle au ton drôle ; une histoire drôle racontée sérieusement) et une matière vraie facultative avec l'option « non, reste sur une observation ». Sans matière : une observation ou une remarque légère, jamais une anecdote inventée. Une histoire sérieuse racontée sur un ton moqueur n'est pas proposée.</p>
+<p>3. Écrire un seul commentaire : une idée, court, dans la voix de l'auteur. Pas de résumé du post, pas de remerciement ni de « super post », pas de hashtag ni d'appel à commenter. Affiché comme un post : carte avec bouton Copier dans Hermes, bloc de code <code>text</code> dans les terminaux.</p>
+<p>4. Boucle : « Il vous plaît ? » est demandé dans le chat après l'affichage, pas dans une carte de question qui masquerait le commentaire. « Ajuster » change seulement ce que l'auteur nomme et réaffiche le commentaire entier, jusqu'à ce qu'il plaise.</p>
+<p>5. Enregistrer (facultatif) : comme premier commentaire du post dans BarakaSocial, seulement avec l'accord explicite de l'auteur, puis vérifié. Jamais de publication ni de programmation.</p>
+<ul>
+<li>Fin : la boucle termine le skill. Une fois le commentaire validé et la question d'enregistrement tranchée, le skill s'arrête.</li>
+</ul><p class="src">Source : <code>docs/processus/10-premier-commentaire.md</code></p></section></main>
 <script type="module">
 import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
 const dark = matchMedia("(prefers-color-scheme: dark)").matches;

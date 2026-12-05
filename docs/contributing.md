@@ -13,10 +13,10 @@ The [analyzer cases](../tests/analyzer-manual-cases.md) cover MCP availability, 
 The repository stays simple:
 
 ```text
-skills/<skill>/SKILL.md                   Installable instructions (15 skills)
+skills/<skill>/SKILL.md                   Installable instructions (16 skills)
 skills/*/references/process.md           Shared process map and interaction rules, identical in every skill
 skills/*/references/personalization.md   Shared personalization guidance
-skills/*/references/profile-schema.md    Shared private profile schema: sections, objectives and required sections, onboarding progress (identical in the 9 skills that read the profile)
+skills/*/references/profile-schema.md    Shared private profile schema: sections, objectives and required sections, onboarding progress (identical in the 10 skills that read the profile)
 skills/linkedin-image-*/references/panels.md   Shared panel layouts, identical in the 5 image skills (finder, meme, its 2 source specialists, infographic)
 docs/processus/                          Process diagrams and atlas (scripts/build_process_atlas.py)
 tests/test_*.py                          Automated checks (packaging, shared copies, process)
@@ -35,6 +35,7 @@ python3 scripts/package_skill.py linkedin-hook-generator
 python3 scripts/package_skill.py linkedin-post-writer
 python3 scripts/package_skill.py linkedin-post-writer-sales
 python3 scripts/package_skill.py linkedin-post-writer-from-image
+python3 scripts/package_skill.py linkedin-comment-writer
 python3 scripts/package_skill.py linkedin-takeaway-line
 python3 scripts/package_skill.py linkedin-post-analyzer
 python3 scripts/package_skill.py linkedin-profile-optimizer

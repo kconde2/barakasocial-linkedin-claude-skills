@@ -1,0 +1,85 @@
+# LinkedIn Comment Writer
+
+[← Tous les skills](../../README.fr.md) · [English](README.md)
+
+Écris le premier commentaire sous ton propre post : ce que le post ne dit pas ou une courte histoire vraie, drôle ou racontée sérieusement. Un seul commentaire prêt à copier, retravaillé jusqu'à ce qu'il te plaise.
+
+**Prérequis :** le post (son texte ou son identifiant BarakaSocial quand le connecteur est disponible) et, si tu en as un, un souvenir vrai qui s'y rattache. Aucun compte BarakaSocial nécessaire ; avec le connecteur, le commentaire peut être enregistré comme premier commentaire du post. Fonctionne au mieux avec un profil rempli par [Onboarding](../linkedin-onboarding/README.fr.md) (qui je suis, cible, voix).
+
+[Installer](#install) · [Utiliser](#use) · [Exemples à copier](#examples)
+
+<a id="install"></a>
+## Installer ce skill
+
+**Dans Claude Code ou Codex**, copie cette demande dans une conversation :
+
+```text
+Installe linkedin-comment-writer dans mes skills personnels pour ce client.
+Dépôt : https://github.com/kconde2/barakasocial-linkedin-claude-skills
+Dossier : skills/linkedin-comment-writer
+Utilise la version du dépôt et copie SKILL.md avec tout le dossier references/.
+Lis les instructions avant l'installation. Si ce skill existe déjà,
+compare son origine et son contenu avant de le remplacer.
+Conserve mes préférences personnelles et ma configuration MCP.
+```
+
+**Dans Claude avec import ZIP :** télécharge le [ZIP preview.23](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.23/linkedin-comment-writer.zip) une fois cette version publiée puis importe l'archive complète dans la gestion des skills. Elle contient `SKILL.md` avec trois références (processus, profil, personnalisation). Cette preview n'a pas de vérification automatique des mises à jour : mets-la à jour à la main.
+
+<a id="use"></a>
+## Utiliser le skill
+
+```text
+Utilise linkedin-comment-writer.
+Écris le premier commentaire de ce post : [post]
+```
+
+**Trois parcours :**
+
+| Parcours | État |
+| --- | --- |
+| Premier commentaire sous ton propre post (par défaut) | Disponible |
+| Deuxième commentaire sous ton propre post | Pas encore : le skill le dit et propose le premier commentaire |
+| Réponse au commentaire de quelqu'un | Pas encore : le skill le dit et propose le premier commentaire |
+
+**Les 5 étapes du premier commentaire :**
+
+| Étape | Ce qu'elle fait |
+| --- | --- |
+| 1. Lire le post | Le texte que tu fournis ou le post BarakaSocial (image comprise). Il note ce que le post laisse de côté et s'il annonce un lien « en commentaire » : ce lien devient alors obligatoire, demandé s'il manque, jamais inventé |
+| 2. Une seule question | L'angle (ce que le post ne dit pas, conseillé ; une histoire drôle au ton drôle ; une histoire drôle racontée sérieusement) et, en option, un souvenir vrai qui colle. Sans souvenir, le commentaire reste une observation |
+| 3. Écrire un commentaire | 1 à 5 lignes courtes dans ta voix, affichées dans une carte avec un bouton Copier (Hermes) ou dans un bloc de code `text` (terminaux) |
+| 4. Il te plaît ? | Demandé dans la conversation une fois le commentaire affiché. « Ajuster » change seulement ce que tu nommes et réaffiche le commentaire entier, jusqu'à ce qu'il te plaise |
+| 5. Enregistrer (facultatif) | Comme premier commentaire du post dans BarakaSocial, seulement avec ton accord explicite, puis vérifié. Jamais publié |
+
+**Exemple (fictif).** Le post : un développeur freelance raconte qu'un projet client a été livré deux jours en avance grâce à une simple check-list. Angle choisi : ce que le post ne dit pas. Matière : « non, reste sur une observation ». Le commentaire ajoute ce que le post laisse de côté (la check-list est née d'une échéance ratée et tient sur un post-it) en trois lignes courtes, sans « super post » ni résumé. L'auteur répond « Ajuster : plus court », reçoit le commentaire entier en deux lignes puis « Oui, c'est ça ».
+
+**Règles suivies :**
+
+- Un commentaire, une idée. Il prolonge le post sans le résumer, sans remercier les lecteurs ni dire « super post ».
+- Une histoire n'est racontée qu'à partir de ta matière vraie, au passé. Sans matière : une observation, jamais une anecdote inventée.
+- Une histoire sérieuse n'est jamais racontée sur un ton moqueur.
+- Le lien annoncé va sur sa propre ligne. Aucun autre lien, pas de hashtag ni d'appel à commenter.
+- Aucun souvenir, personne, citation, chiffre ni résultat inventé. Rien n'est jamais publié ni programmé.
+
+**Étape suivante :** la boucle « Il te plaît ? » termine le skill. Une fois le commentaire validé, il propose de l'enregistrer comme premier commentaire du post dans BarakaSocial (seulement avec ton accord explicite) ou d'arrêter ici.
+
+<a id="examples"></a>
+## Demandes à copier
+
+### Ce que le post ne dit pas
+
+```text
+Utilise linkedin-comment-writer.
+Premier commentaire pour ce post : [post]
+Ajoute ce que le post ne dit pas. N'invente aucun souvenir.
+```
+
+### Une histoire vraie
+
+```text
+Utilise linkedin-comment-writer.
+Premier commentaire pour mon post BarakaSocial [identifiant ou titre].
+Une histoire drôle racontée sérieusement. Ce qui s'est passé : [quand, qui, quoi].
+```
+
+[Lire les instructions du skill](SKILL.md) · [Retour au catalogue](../../README.fr.md)

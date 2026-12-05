@@ -22,6 +22,8 @@ flowchart TD
     IMG --> ENR["Enregistrer dans BarakaSocial<br/>brouillon sans date + image<br/>avec accord"]
     MEM --> ENR
     INF --> ENR
+    ECR -.->|"facultatif"| COM["Premier commentaire<br/>Comment Writer<br/>une seule question, boucle jusqu'à plaire"]
+    ENR -.->|"facultatif"| COM
     ENR --> PUB(["Publication<br/>par l'auteur"])
     PUB --> BIL["Bilan<br/>Performance Review"]
     BIL -.->|"playbook d'écriture"| ECR
@@ -36,9 +38,10 @@ flowchart TD
     click MEM href "#04-meme"
     click INF href "#06-infographie"
     click BIL href "#05-bilan"
+    click COM href "#10-premier-commentaire"
 ```
 
-- Fin de chaque skill : une seule question avec les 2 à 4 étapes suivantes possibles, la recommandée en premier, plus « arrêter ici ». Rien ne s'enchaîne sans le choix de l'utilisateur. Carte partagée : `references/process.md`, identique dans les 15 skills.
+- Fin de chaque skill : une seule question avec les 2 à 4 étapes suivantes possibles, la recommandée en premier, plus « arrêter ici ». Rien ne s'enchaîne sans le choix de l'utilisateur. Carte partagée : `references/process.md`, identique dans les 16 skills.
 - Enregistrer : seulement avec un connecteur BarakaSocial et l'accord explicite de l'auteur. Brouillon sans date, image associée puis confirmée. Jamais de programmation ni de publication par les skills. Sans connecteur : le texte et le fichier.
 - Onboarding (étape 0) : jamais un préalable. Un skill qui a besoin d'une section manquante la fait remplir sur place puis reprend sa tâche (voir l'onboarding).
 - Profile Optimizer vit à côté du flux : profil (titre, à propos, bannière) appliqué à la main.
@@ -46,3 +49,4 @@ flowchart TD
 - Règle : un skill par étape, un fichier par variante (formes, styles, variantes d'infographie).
 - Skills d'image : préfixe `linkedin-image-*`. Image Finder aiguille, Image Meme et Image Infographic sont les spécialistes. Image Meme aiguille à son tour vers ses spécialistes de source : Image Meme ProgrammerHumor et Image Meme Imgflip.
 - Écriture : Post Writer aiguille selon le type de post. Les posts de vente et d'opportunité vont à Post Writer Sales (5 temps), les posts construits sur une image que l'auteur a déjà vont à Post Writer From Image, les autres restent dans Post Writer. D'autres spécialistes (histoire, opinion, calcul) pourront s'ajouter à la table de routage.
+- Premier commentaire : Comment Writer, facultatif après l'écriture ou l'enregistrement d'un post. Seul le premier commentaire sous son propre post est disponible ; le deuxième commentaire et la réponse à un commentaire viendront plus tard.

@@ -2,7 +2,7 @@
 
 [English](README.md) | **Français**
 
-Trouver des sujets et des accroches, rédiger ou relire un post ou améliorer son profil. Quinze skills gratuits qui travaillent avec ta matière et répondent dans ta langue.
+Trouver des sujets et des accroches, rédiger ou relire un post ou améliorer son profil. Seize skills gratuits qui travaillent avec ta matière et répondent dans ta langue.
 
 [Skills](#skills) · [Installation](#installation) · [Personnalisation](#personnalisation) · [Documentation](#documentation)
 
@@ -18,6 +18,7 @@ Ouvre la fiche d'un skill pour retrouver sa description, son installation et un 
 | Transformer mes notes en post complet | [Post Writer](skills/linkedin-post-writer/README.fr.md) | [Installer](skills/linkedin-post-writer/README.fr.md#install) | Pas nécessaire |
 | Vendre mon offre dans un post : une histoire vraie, le changement, la preuve puis le prix et le lien | [Post Writer Sales](skills/linkedin-post-writer-sales/README.fr.md) | [Installer](skills/linkedin-post-writer-sales/README.fr.md#install) | Pas nécessaire |
 | Écrire un post à partir d'une image que j'ai déjà (mème, capture, photo) | [Post Writer From Image](skills/linkedin-post-writer-from-image/README.fr.md) | [Installer](skills/linkedin-post-writer-from-image/README.fr.md#install) | Pas nécessaire |
+| Écrire le premier commentaire sous mon propre post | [Comment Writer](skills/linkedin-comment-writer/README.fr.md) | [Installer](skills/linkedin-comment-writer/README.fr.md#install) | Pas nécessaire |
 | Ajouter à un post terminé une phrase que le lecteur retient | [Takeaway Line](skills/linkedin-takeaway-line/README.fr.md) | [Installer](skills/linkedin-takeaway-line/README.fr.md#install) | Pas nécessaire |
 | Comprendre quoi améliorer dans un brouillon | [Post Analyzer](skills/linkedin-post-analyzer/README.fr.md) | [Installer](skills/linkedin-post-analyzer/README.fr.md#install) | Nécessaire, avec le connecteur MCP |
 | Améliorer mon profil LinkedIn | [Profile Optimizer](skills/linkedin-profile-optimizer/README.fr.md) | [Installer](skills/linkedin-profile-optimizer/README.fr.md#install) | Facultatif |

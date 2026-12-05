@@ -118,6 +118,14 @@ When you already have the image (meme, screenshot, photo), Post Writer sends the
 Use linkedin-post-writer. Write a post from this image: [image].
 ```
 
+### Write the first comment
+
+Once the post is written or saved, [linkedin-comment-writer](../skills/linkedin-comment-writer/README.md) writes the first comment under your own post. It reads the post (and asks for the link when the post announces one "in the comments"), then asks one question: the angle (what the post does not say, recommended; a funny story, funny tone; a funny story told seriously) and, optionally, a true memory. Without one, the comment stays an observation, never an invented anecdote. It shows one comment ready to copy, asks whether you like it and reworks it until you do. It saves it as the post's first comment in BarakaSocial only with your explicit agreement. The second comment and replies to comments are not available yet.
+
+```text
+Use linkedin-comment-writer. Write the first comment for this post: [post].
+```
+
 ## Find an image
 
 [linkedin-image-finder](../skills/linkedin-image-finder/README.md) checks that the post is ready, recommends an image type, then routes memes to [linkedin-image-meme](../skills/linkedin-image-meme/README.md) and infographics to [linkedin-image-infographic](../skills/linkedin-image-infographic/README.md). For a meme, you tick the sources in one multiple-choice question: ProgrammerHumor (ready-made developer memes, first) and Imgflip (blank templates). The number of proposals applies to each source. Image Meme then runs [linkedin-image-meme-programmerhumor](../skills/linkedin-image-meme-programmerhumor/README.md) and [linkedin-image-meme-imgflip](../skills/linkedin-image-meme-imgflip/README.md) and shows one table per source in the chat. When the agent displays the table only at the end of its reply, it lets you look, then waits for your go or your number.

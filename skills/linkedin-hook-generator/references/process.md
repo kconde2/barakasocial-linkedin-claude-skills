@@ -19,6 +19,9 @@ Write = linkedin-post-writer, which routes by post type:
    from an image the author has ──> linkedin-post-writer-from-image (the text tells what the image does not show)
    any other post ──> linkedin-post-writer
 
+Comment = linkedin-comment-writer, optional after Write or Save:
+   first comment under the author's own post ──> linkedin-comment-writer (second comment and reply: not yet)
+
 Image = linkedin-image-finder, which routes by image type:
    meme ──> linkedin-image-meme, which routes by source (multiple choice, count per source):
                ProgrammerHumor ──> linkedin-image-meme-programmerhumor (ready-made developer memes)
@@ -37,6 +40,7 @@ Profile (separate track, any time)
 | Verdict | linkedin-post-analyzer (official score), or the quick verdict of linkedin-post-writer or step 0 of linkedin-image-finder | Ready, or one targeted fix |
 | Image | linkedin-image-finder, then linkedin-image-meme (which runs linkedin-image-meme-programmerhumor and linkedin-image-meme-imgflip), linkedin-image-infographic or a generated image | A checked image, or a reasoned "no image" |
 | Save to BarakaSocial | Any skill, through the BarakaSocial connector (see below) | A draft with its image, no date |
+| Comment (optional) | linkedin-comment-writer, after Write or Save | One first comment under the author's own post, liked by the author, saved as the post's first comment only with agreement |
 | Publication | The author, outside these skills | A published post |
 | Review | linkedin-performance-review | Approved playbook updates that feed Write and Image |
 | Profile | linkedin-profile-optimizer | Headline, About, banner to apply by hand |
@@ -49,17 +53,18 @@ A post already written enters at Verdict (linkedin-post-writer's "finished post 
 | --- | --- | --- |
 | linkedin-onboarding | First use, or a skill that found a needed profile section missing (just in time) | Just in time: no question, resume the calling skill's task where it stopped. Full mode: another missing section (the one the author's objective needs first); find a topic (linkedin-topic-finder); write a post (linkedin-post-writer); stop |
 | linkedin-topic-finder | Nothing, a theme, notes, a review | Write the chosen topic (linkedin-post-writer; an opportunities topic goes to linkedin-post-writer-sales); more topics; stop |
-| linkedin-post-writer | A topic, notes, an image, a weak post, a verdict | Sales or opportunity post: route to linkedin-post-writer-sales, which asks the next step. Post from an image: route to linkedin-post-writer-from-image, which asks the next step. Post ready: image (linkedin-image-finder), takeaway line (linkedin-takeaway-line) when flagged, official analysis (linkedin-post-analyzer), save as draft. Post weak: targeted fix or full rework, then verdict |
-| linkedin-post-writer-sales | linkedin-post-writer (routed), an opportunities topic, a direct request | Image (linkedin-image-finder); official analysis (linkedin-post-analyzer); save as draft; next sales post of the series (one at a time, another human story and proof); stop |
-| linkedin-post-writer-from-image | linkedin-post-writer (routed), a direct request with an image | Official analysis (linkedin-post-analyzer); save the post as draft with its image (adapted or not); takeaway line (linkedin-takeaway-line) when the ending lacks one; stop |
+| linkedin-post-writer | A topic, notes, an image, a weak post, a verdict | Sales or opportunity post: route to linkedin-post-writer-sales, which asks the next step. Post from an image: route to linkedin-post-writer-from-image, which asks the next step. Post ready: image (linkedin-image-finder), takeaway line (linkedin-takeaway-line) when flagged, official analysis (linkedin-post-analyzer), save as draft, first comment (linkedin-comment-writer). Post weak: targeted fix or full rework, then verdict |
+| linkedin-post-writer-sales | linkedin-post-writer (routed), an opportunities topic, a direct request | Image (linkedin-image-finder); official analysis (linkedin-post-analyzer); save as draft; first comment (linkedin-comment-writer); next sales post of the series (one at a time, another human story and proof); stop |
+| linkedin-post-writer-from-image | linkedin-post-writer (routed), a direct request with an image | Official analysis (linkedin-post-analyzer); save the post as draft with its image (adapted or not); takeaway line (linkedin-takeaway-line) when the ending lacks one; first comment (linkedin-comment-writer); stop |
 | linkedin-hook-generator | A post, notes or a topic | Develop the chosen hook into a post (linkedin-post-writer); verdict on the post (linkedin-post-analyzer); stop |
 | linkedin-takeaway-line | A finished post | Image, possibly carrying the line (linkedin-image-finder); official analysis (linkedin-post-analyzer); save as draft |
 | linkedin-post-analyzer | A finished post or draft | Ready: image (linkedin-image-finder), save as draft. To strengthen: targeted fix or rework (linkedin-post-writer), takeaway line (linkedin-takeaway-line) |
-| linkedin-image-finder | A ready post | Image checked: save post and image as draft (recommended); other image; stop. No image: save the post as draft; stop. Weak post: back to linkedin-post-writer |
+| linkedin-image-finder | A ready post | Image checked: save post and image as draft (recommended); other image; stop. No image: save the post as draft; stop. Once saved: first comment (linkedin-comment-writer). Weak post: back to linkedin-post-writer |
 | linkedin-image-meme | linkedin-image-finder or a direct request | Runs the source specialists ticked by the user, then edits the chosen meme. Routed: return the image to linkedin-image-finder. Direct: save post and image as draft (recommended); another image type (linkedin-image-finder); stop |
 | linkedin-image-infographic | linkedin-image-finder or a direct request | Same as linkedin-image-meme |
 | linkedin-image-meme-programmerhumor | linkedin-image-meme (routed), a direct request | Routed: return the proposal table to linkedin-image-meme, which asks the choice and edits the meme. Direct: same as linkedin-image-meme |
 | linkedin-image-meme-imgflip | linkedin-image-meme (routed), a direct request | Same as linkedin-image-meme-programmerhumor |
+| linkedin-comment-writer | A written or saved post (Post Writer, its specialists, Image Finder), a direct request | None: the "Do you like it?" loop ends the skill. Once the author likes the comment: save it as the post's first comment in BarakaSocial (explicit agreement) or stop |
 | linkedin-performance-review | Published posts with stats of 7 days or more | Find the next topic with the updated playbooks (linkedin-topic-finder); write a post (linkedin-post-writer); rework a weak post as a new draft; stop |
 | linkedin-profile-optimizer | A profile, a goal | Write a post that supports the new positioning (linkedin-topic-finder or linkedin-post-writer); stop |
 

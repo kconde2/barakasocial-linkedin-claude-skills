@@ -111,6 +111,14 @@ Quand tu as déjà l'image (mème, capture, photo), Post Writer confie la demand
 Utilise linkedin-post-writer. Fais un post à partir de cette image : [image].
 ```
 
+### Écrire le premier commentaire
+
+Une fois le post écrit ou enregistré, [linkedin-comment-writer](../skills/linkedin-comment-writer/README.fr.md) écrit le premier commentaire sous ton propre post. Il lit le post (et demande le lien quand le post en annonce un « en commentaire ») puis pose une seule question : l'angle (ce que le post ne dit pas, conseillé ; une histoire drôle au ton drôle ; une histoire drôle racontée sérieusement) et, en option, un souvenir vrai. Sans souvenir, le commentaire reste une observation, jamais une anecdote inventée. Il affiche un seul commentaire prêt à copier, demande s'il te plaît et le retravaille jusqu'à ce qu'il te plaise. Il ne l'enregistre comme premier commentaire du post dans BarakaSocial qu'avec ton accord explicite. Le deuxième commentaire et la réponse aux commentaires ne sont pas encore disponibles.
+
+```text
+Utilise linkedin-comment-writer. Écris le premier commentaire de ce post : [post].
+```
+
 ## Trouver une image
 
 [linkedin-image-finder](../skills/linkedin-image-finder/README.fr.md) vérifie que le post est prêt, conseille un type d'image puis confie les mèmes à [linkedin-image-meme](../skills/linkedin-image-meme/README.fr.md) et les infographies à [linkedin-image-infographic](../skills/linkedin-image-infographic/README.fr.md). Pour un mème, tu coches les sources dans une question à choix multiple : ProgrammerHumor (mèmes déjà montés pour les développeurs, en premier) et Imgflip (modèles vides). Le nombre de propositions vaut pour chaque source. Image Meme lance alors [linkedin-image-meme-programmerhumor](../skills/linkedin-image-meme-programmerhumor/README.fr.md) et [linkedin-image-meme-imgflip](../skills/linkedin-image-meme-imgflip/README.fr.md) puis affiche un tableau par source dans la conversation. Quand l'agent n'affiche le tableau qu'à la fin de sa réponse, il te laisse regarder puis attend ton go ou ton numéro.

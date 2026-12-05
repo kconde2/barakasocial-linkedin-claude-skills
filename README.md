@@ -2,7 +2,7 @@
 
 **English** | [Français](README.fr.md)
 
-Find topics and openings, write or review a post, or improve your profile. Fifteen free skills that work from your material and respond in your language.
+Find topics and openings, write or review a post, or improve your profile. Sixteen free skills that work from your material and respond in your language.
 
 [Skills](#skills) · [Installation](#installation) · [Personalization](#personalization) · [Documentation](#documentation)
 
@@ -18,6 +18,7 @@ Open a skill's page for its description, installation instructions and usage exa
 | Turn notes into a complete post | [Post Writer](skills/linkedin-post-writer/README.md) | [Install](skills/linkedin-post-writer/README.md#install) | Not required |
 | Sell my offer in a post: a real story, the change, proof, then price and link | [Post Writer Sales](skills/linkedin-post-writer-sales/README.md) | [Install](skills/linkedin-post-writer-sales/README.md#install) | Not required |
 | Write a post from an image I already have (meme, screenshot, photo) | [Post Writer From Image](skills/linkedin-post-writer-from-image/README.md) | [Install](skills/linkedin-post-writer-from-image/README.md#install) | Not required |
+| Write the first comment under my own post | [Comment Writer](skills/linkedin-comment-writer/README.md) | [Install](skills/linkedin-comment-writer/README.md#install) | Not required |
 | Add a line readers remember to a finished post | [Takeaway Line](skills/linkedin-takeaway-line/README.md) | [Install](skills/linkedin-takeaway-line/README.md#install) | Not required |
 | Understand what to improve in a draft | [Post Analyzer](skills/linkedin-post-analyzer/README.md) | [Install](skills/linkedin-post-analyzer/README.md#install) | Required, with the MCP connector |
 | Improve my LinkedIn profile | [Profile Optimizer](skills/linkedin-profile-optimizer/README.md) | [Install](skills/linkedin-profile-optimizer/README.md#install) | Optional |
