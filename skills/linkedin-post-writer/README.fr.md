@@ -23,7 +23,7 @@ compare son origine et son contenu avant de le remplacer.
 Conserve mes préférences personnelles et ma configuration MCP.
 ```
 
-**Dans Claude avec import ZIP :** télécharge le [ZIP preview.21](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.21/linkedin-post-writer.zip) puis importe l'archive complète dans la gestion des skills. Elle contient `SKILL.md`, ses références (dont les catalogues des formes et des voix) et le script de mise à jour. [Options d'installation](../../docs/guide.fr.md).
+**Dans Claude avec import ZIP :** télécharge le [ZIP preview.22](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.22/linkedin-post-writer.zip) puis importe l'archive complète dans la gestion des skills. Elle contient `SKILL.md`, ses références (dont les catalogues des formes et des voix) et le script de mise à jour. [Options d'installation](../../docs/guide.fr.md).
 
 [Voir les options d'installation et de mise à jour](../../docs/guide.fr.md)
 

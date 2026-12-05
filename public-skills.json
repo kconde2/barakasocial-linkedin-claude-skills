@@ -2,46 +2,49 @@
   "schema_version": 1,
   "skills": {
     "linkedin-hook-generator": {
-      "version": "0.1.0-preview.20"
+      "version": "0.1.0-preview.22"
     },
     "linkedin-image-finder": {
-      "version": "0.1.0-preview.20"
+      "version": "0.1.0-preview.22"
     },
     "linkedin-image-infographic": {
-      "version": "0.1.0-preview.20"
+      "version": "0.1.0-preview.22"
     },
     "linkedin-image-meme": {
-      "version": "0.1.0-preview.20"
+      "version": "0.1.0-preview.22"
     },
     "linkedin-image-meme-imgflip": {
-      "version": "0.1.0-preview.20"
+      "version": "0.1.0-preview.22"
     },
     "linkedin-image-meme-programmerhumor": {
-      "version": "0.1.0-preview.20"
+      "version": "0.1.0-preview.22"
     },
     "linkedin-onboarding": {
-      "version": "0.1.0-preview.20"
+      "version": "0.1.0-preview.22"
     },
     "linkedin-performance-review": {
-      "version": "0.1.0-preview.20"
+      "version": "0.1.0-preview.22"
     },
     "linkedin-post-analyzer": {
-      "version": "0.1.0-preview.21"
+      "version": "0.1.0-preview.22"
     },
     "linkedin-post-writer": {
-      "version": "0.1.0-preview.21"
+      "version": "0.1.0-preview.22"
+    },
+    "linkedin-post-writer-from-image": {
+      "version": "0.1.0-preview.22"
     },
     "linkedin-post-writer-sales": {
-      "version": "0.1.0-preview.21"
+      "version": "0.1.0-preview.22"
     },
     "linkedin-profile-optimizer": {
-      "version": "0.1.0-preview.20"
+      "version": "0.1.0-preview.22"
     },
     "linkedin-takeaway-line": {
-      "version": "0.1.0-preview.20"
+      "version": "0.1.0-preview.22"
     },
     "linkedin-topic-finder": {
-      "version": "0.1.0-preview.20"
+      "version": "0.1.0-preview.22"
     }
   }
 }

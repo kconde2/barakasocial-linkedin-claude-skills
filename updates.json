@@ -2,7 +2,7 @@
   "schema_version": 1,
   "skills": {
     "linkedin-topic-finder": {
-      "latest": "0.1.0-preview.20",
+      "latest": "0.1.0-preview.22",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-topic-finder.zip",
@@ -61,11 +61,24 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Un sujet « opportunités » part de la situation du lecteur et s'écrit avec le nouveau skill Post Writer Sales (post de vente en 5 temps). Connaît l'onboarding au fil de l'eau : quand une section du profil manque (qui je suis, ma cible, mes preuves, mon offre), propose de la remplir dans la conversation en 3 questions puis reprend la tâche là où elle s'était arrêtée. Sinon il continue sans et dit ce qui sera plus faible."
+        },
+        "0.1.0-preview.22": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.22/linkedin-topic-finder.zip",
+          "sha256": "c7e85e04520d72848fa6b02a469b1ada82e6458c0451602b6e3f64efb1eada6d",
+          "files": {
+            "SKILL.md": "f6b827235a63daf48880e462f33695b8a7933082cc37272f7a78beea428e05e3",
+            "references/personalization.md": "a7c988a27d8c900030f285594c817d665e0e7f1eacfa042c50cdb46983b30859",
+            "references/process.md": "a5e52e359ad9454124c72e89766ca8dd3dce69cae357a47fee6ae35137af0720",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Les posts s'affichent en blocs de code copiables (le titre au-dessus, le post seul dans le bloc) et, pour comparer plusieurs versions dans Hermes, côte à côte avec un bouton Copier."
         }
       }
     },
     "linkedin-hook-generator": {
-      "latest": "0.1.0-preview.20",
+      "latest": "0.1.0-preview.22",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-hook-generator.zip",
@@ -126,11 +139,24 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Connaît l'onboarding au fil de l'eau : quand une section du profil manque (qui je suis, ma cible, mes preuves, mon offre), propose de la remplir dans la conversation en 3 questions puis reprend la tâche là où elle s'était arrêtée. Sinon il continue sans et dit ce qui sera plus faible."
+        },
+        "0.1.0-preview.22": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.22/linkedin-hook-generator.zip",
+          "sha256": "1d4de45ebcbb25018ae756ab1e308893d6c65e2acbc4721df2cc47cdae18407e",
+          "files": {
+            "SKILL.md": "5df1caf47e58a2c3185cae67bf267f5d6760908f8d61436d9a77ae31758447e6",
+            "references/personalization.md": "a7c988a27d8c900030f285594c817d665e0e7f1eacfa042c50cdb46983b30859",
+            "references/process.md": "a5e52e359ad9454124c72e89766ca8dd3dce69cae357a47fee6ae35137af0720",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Les posts s'affichent en blocs de code copiables (le titre au-dessus, le post seul dans le bloc) et, pour comparer plusieurs versions dans Hermes, côte à côte avec un bouton Copier."
         }
       }
     },
     "linkedin-post-writer": {
-      "latest": "0.1.0-preview.21",
+      "latest": "0.1.0-preview.22",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-post-writer.zip",
@@ -212,11 +238,26 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Cherche le pourquoi du post (une scène vue ou vécue) et le note dans la fiche, dit ou à deviner ; pose une question facultative s'il manque, n'en fait jamais ton produit. Quand ta matière contient un fait vécu, il l'ouvre au passé puis tire la leçon au présent, fait agir une vraie personne et évite le conseil abstrait au lecteur. Le « pourquoi maintenant » devient facultatif."
+        },
+        "0.1.0-preview.22": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.22/linkedin-post-writer.zip",
+          "sha256": "dc89d1d3a8a7db813bb1051e4b360623aec5b949b6fb6e24fe6436c66c092218",
+          "files": {
+            "SKILL.md": "6cacbeab813663b296e8f331b91276816f30fc8bb984182c09fe5684c21d4739",
+            "references/forms.md": "4cc50c3d4723d3ec2e1606f43a03b02f2b3c60d89a78411f43211fde52a4aae5",
+            "references/personalization.md": "a7c988a27d8c900030f285594c817d665e0e7f1eacfa042c50cdb46983b30859",
+            "references/process.md": "a5e52e359ad9454124c72e89766ca8dd3dce69cae357a47fee6ae35137af0720",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "references/voices.md": "2ae6dfd70b9f7c24887ffe8567a4cac5bc8bc3207622895c6d11b6bf9aefa039",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Aiguille vers le nouveau skill Post Writer From Image quand tu veux un post à partir d'une image (mème, capture, photo), à installer à part. Les posts s'affichent en blocs de code copiables (le titre au-dessus, le post seul dans le bloc) et, pour comparer plusieurs versions dans Hermes, côte à côte avec un bouton Copier."
         }
       }
     },
     "linkedin-post-analyzer": {
-      "latest": "0.1.0-preview.21",
+      "latest": "0.1.0-preview.22",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-post-analyzer.zip",
@@ -288,11 +329,24 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Ajoute, à côté du score et sans le changer, des avertissements tirés de tes meilleurs posts : aucun pourquoi (même à deviner), un pourquoi qui est ton produit, un propos abstrait où personne n'agit, un conseil abstrait donné au lecteur."
+        },
+        "0.1.0-preview.22": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.22/linkedin-post-analyzer.zip",
+          "sha256": "3566851b97907efef1ab2c4024d676e7ac2de67d2d6fde72a28245a61ca95cb3",
+          "files": {
+            "SKILL.md": "c506ba6c24da45c86666a18f85f646da916ea4fb4cf3e81dc600bcd89053f992",
+            "references/personalization.md": "a7c988a27d8c900030f285594c817d665e0e7f1eacfa042c50cdb46983b30859",
+            "references/process.md": "a5e52e359ad9454124c72e89766ca8dd3dce69cae357a47fee6ae35137af0720",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Les posts s'affichent en blocs de code copiables (le titre au-dessus, le post seul dans le bloc) et, pour comparer plusieurs versions dans Hermes, côte à côte avec un bouton Copier."
         }
       }
     },
     "linkedin-profile-optimizer": {
-      "latest": "0.1.0-preview.20",
+      "latest": "0.1.0-preview.22",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-profile-optimizer.zip",
@@ -341,6 +395,19 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Connaît l'onboarding au fil de l'eau : quand une section du profil manque (qui je suis, ma cible, mes preuves, mon offre), propose de la remplir dans la conversation en 3 questions puis reprend la tâche là où elle s'était arrêtée. Sinon il continue sans et dit ce qui sera plus faible."
+        },
+        "0.1.0-preview.22": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.22/linkedin-profile-optimizer.zip",
+          "sha256": "a48befa46fa8a649b2ad9a4320ee63ce1c1c6c5e2a8246dc737d08e534d14343",
+          "files": {
+            "SKILL.md": "b3b49aa2f17c62891fb8cadc3f26bde690a6d6fd02bc75552b4c24b8e8b899c8",
+            "references/personalization.md": "a7c988a27d8c900030f285594c817d665e0e7f1eacfa042c50cdb46983b30859",
+            "references/process.md": "a5e52e359ad9454124c72e89766ca8dd3dce69cae357a47fee6ae35137af0720",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Les posts s'affichent en blocs de code copiables (le titre au-dessus, le post seul dans le bloc) et, pour comparer plusieurs versions dans Hermes, côte à côte avec un bouton Copier."
         }
       }
     }

@@ -75,9 +75,23 @@
             "scripts/skill_updates.py": "d994f9b92a752db860b2bc9f510592bfa43aeb8c004d3b50dd2f66c571590c7a"
           },
           "notes": "Carte du processus à jour : l'onboarding du profil (qui je suis, ma cible, mes preuves, mon offre) devient l'étape 0, jamais obligatoire. Sources du mème en choix multiple (ProgrammerHumor en premier, Imgflip), nombre de propositions par source. Tableau des propositions affiché dans le chat : regarde, dis go, puis choisis."
+        },
+        "0.1.0-preview.22": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.22/linkedin-image-finder.zip",
+          "sha256": "c3935e77883ee140237e8ca91f1c47061e516489fa749324a230b2c50c7fd17b",
+          "files": {
+            "SKILL.md": "5c14ae54bebf277f48d9f48b22fd20ffc1cc0cc48aebd609f99489555970a876",
+            "references/panels.md": "27747a73340844dfcb71e7cc751ef27e0b4e1004d0c1ec915415749612eefcab",
+            "references/playbook.md": "7f1015259f7319cef02a5b597d05c8285a7e4cedb741e8b83225ba4d19f3e967",
+            "references/process.md": "a5e52e359ad9454124c72e89766ca8dd3dce69cae357a47fee6ae35137af0720",
+            "references/styles.md": "3872dd75eaa308861720c56573f940ad5abd449504582850f11ab05f9c6e51b8",
+            "references/updates.md": "df555becdba45ad2e71da48e24bab495d11a8f9c5cdeed35ae64ce3fc00dd15d",
+            "scripts/skill_updates.py": "d994f9b92a752db860b2bc9f510592bfa43aeb8c004d3b50dd2f66c571590c7a"
+          },
+          "notes": "Carte du processus à jour avec le nouveau skill Post Writer From Image (partir d'une image pour écrire le post). Les posts s'affichent en blocs de code copiables (le titre au-dessus, le post seul dans le bloc) et, pour comparer plusieurs versions dans Hermes, côte à côte avec un bouton Copier."
         }
       },
-      "latest": "0.1.0-preview.20"
+      "latest": "0.1.0-preview.22"
     },
     "linkedin-meme-finder": {
       "releases": {

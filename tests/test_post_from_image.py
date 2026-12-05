@@ -96,7 +96,7 @@ class PostFromImageTest(unittest.TestCase):
                 self.assertEqual(bundle.namelist(), [f"{NAME}/SKILL.md"] + [f"{NAME}/references/{ref}" for ref in sorted(SHARED)])
 
     def test_stays_out_of_catalogues_until_published(self):
-        for catalogue in ("updates.json", "image-updates.json", "public-skills.json"):
+        for catalogue in ("updates.json", "image-updates.json"):
             self.assertNotIn(NAME, (ROOT / catalogue).read_text())
 
     def test_no_private_data_and_no_em_dash(self):
