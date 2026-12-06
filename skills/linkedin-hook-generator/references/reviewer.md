@@ -7,7 +7,7 @@ Always pass the reviewer the lines the author wrote or explicitly validated in t
 ## Checks, in order
 
 1. **Built from the post.** Each hook uses only the post's own facts, numbers, words, scene or point, or a source the author picked; no invented number, quote, client, result, memory, emotion or drama.
-2. **One second.** Each hook is understood in one second: subject and reason to read on are clear without the rest.
+2. **One second.** Each hook is understood in one second: subject and reason to read on are clear without the rest. It names or evokes **who** it is for (the reader recognizes themselves or someone stands opposite) and a **promise** (what reading on brings).
 3. **Promise kept.** The body delivers what each hook promises; a risk is flagged in the table when it may not.
 4. **Settings respected.** The requested count and types; no type forced where the material does not hold it; a contrarian alone or a flat statement is marked as risky unless the author's playbook says otherwise.
 5. **Graft intact.** For a grafted post: only the opening changed, plus a flagged transition of one or two lines at most; the rest is word for word.

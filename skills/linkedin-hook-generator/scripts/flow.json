@@ -19,18 +19,18 @@
     },
     "settings": {
       "label": "réglages",
-      "do": "toujours demander, sauf si la demande le dit déjà (la citer) : une seule carte avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis) avec un bloc par décision : combien d'accroches (3, 5 ou 10) ; types mélangés (recommandé) ou un type précis (scène vécue, contre-pied, défaillance, curiosité, enjeu, chiffre) ; citer la réponse (--answer)",
+      "do": "toujours demander, sauf si la demande le dit déjà (la citer) : une seule carte avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis) avec un bloc par décision : combien d'accroches (3, 5 ou 10) ; types mélangés (recommandé) ou un type précis (scène vécue, contre-pied, défaillance, curiosité, enjeu, chiffre, promesse chiffrée à tester) ; citer la réponse (--answer)",
       "skippable": false,
       "author": true
     },
     "generate": {
       "label": "génération",
-      "do": "écrire le nombre choisi, réparti entre les types demandés et présents dans la matière (jamais forcer un type, jamais inventer un fait, une citation, une émotion ou un drame) ; scène vécue avec quelqu'un en face, racontée au passé, en premier quand le post en contient une ; défaillance ou drame d'autrui seulement depuis une vraie source (flow.py source) ou le vécu de l'auteur ; un contre-pied seul ou une affirmation plate est marqué « risqué » (ou selon les chiffres du playbook) ; pas de limite de mots imposée : elle doit se comprendre en une seconde ; chiffres en chiffres ; la promesse doit être tenue par la suite du post",
+      "do": "écrire le nombre choisi, réparti entre les types demandés et présents dans la matière (jamais forcer un type, jamais inventer un fait, une citation, une émotion ou un drame) ; scène vécue avec quelqu'un en face, racontée au passé, en premier quand le post en contient une ; défaillance ou drame d'autrui seulement depuis une vraie source (flow.py source) ou le vécu de l'auteur ; en types mélangés, environ une fois sur cinq une promesse chiffrée marquée « à tester » (combien + quoi + qui + ressenti + promesse, par exemple « 3 erreurs qui coûtent leurs missions aux freelances ») seulement si le post délivre bien cette liste ; un contre-pied seul ou une affirmation plate est marqué « risqué » (ou selon les chiffres du playbook) ; pas de limite de mots imposée : elle doit se comprendre en une seconde ; chiffres en chiffres ; la promesse doit être tenue par la suite du post",
       "skippable": false
     },
     "check": {
       "label": "contrôle",
-      "do": "pour chaque accroche : comprise en une seconde, spécifique au post, tension ou enjeu présent, promesse tenue par la suite ; retirer ou réécrire celles qui échouent ; lancer scripts/check_post.py sur chaque accroche (et lint_post si BarakaSocial est connecté) ; corriger tout défaut avant d'afficher",
+      "do": "pour chaque accroche : comprise en une seconde ; qui (le lecteur visé se reconnaît ou quelqu'un est en face) ; promesse (ce qu'on gagne à lire la suite) tenue par la suite ; spécifique au post ; tension ou enjeu présent ; retirer ou réécrire celles qui échouent ; lancer scripts/check_post.py sur chaque accroche (et lint_post si BarakaSocial est connecté) ; corriger tout défaut avant d'afficher",
       "skippable": false
     },
     "review": {

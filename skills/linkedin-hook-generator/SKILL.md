@@ -54,7 +54,7 @@ A weak post gets no hooks: say so plainly, propose 2 or 3 stronger angles taken 
 
 ## 3. Settings (`settings`)
 
-Always ask, in one native card with one block per decision, unless the request already says it (quote it): how many hooks (3, 5 or 10), and mixed types (recommended) or one type from the table below.
+Always ask, in one native card with one block per decision, unless the request already says it (quote it): how many hooks (3, 5 or 10), and mixed types (recommended) or one type from the table below (the numbered promise included, marked "to test").
 
 ## 4. Generate (`generate`)
 
@@ -66,6 +66,7 @@ Always ask, in one native card with one block per decision, unless the request a
 | Curiosity | Open a question without giving the answer | A surprising fact the body explains |
 | Stake | What the reader can lose or gain | A concrete, supported cost or benefit (money, time, work, health) |
 | Number or proof | Start with a precise fact or result | A true, sourced number |
+| Numbered promise (to test) | How many + what + who + feeling + promise ("3 mistakes that cost freelancers their missions"): the first half says what it is, the second touches a pain, the gap pulls the reader in | A body that really delivers that list; offer it about one time in five in mixed types, marked "to test", unless the author's playbook says otherwise |
 
 Defaults when the author's playbook says nothing:
 - Put first a lived scene with someone opposite, told in the past (« Une recruteuse m'a dit… »), when the post contains one.
@@ -76,7 +77,7 @@ Defaults when the author's playbook says nothing:
 
 ## 5. Check and review (`check`, `review`)
 
-For each hook: understood in one second, specific to this post, a tension or stake, a promise the body keeps. Drop or rewrite the ones that fail. Run `scripts/check_post.py` on each hook, then the reviewer contract.
+For each hook: understood in one second; **who**: the intended reader recognizes themselves or someone stands opposite; **promise**: what the reader gains by reading on, and the body keeps it; specific to this post; a tension or stake. Drop or rewrite the ones that fail. Run `scripts/check_post.py` on each hook, then the reviewer contract.
 
 ## 6. Choice (`choice`)
 
