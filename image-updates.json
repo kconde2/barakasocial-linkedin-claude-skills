@@ -103,9 +103,25 @@
             "scripts/skill_updates.py": "d994f9b92a752db860b2bc9f510592bfa43aeb8c004d3b50dd2f66c571590c7a"
           },
           "notes": "Carte du processus à jour avec le nouveau skill Comment Writer, qui écrit le premier commentaire sous ton post (à installer à part)."
+        },
+        "0.1.0-preview.25": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.25/linkedin-image-finder.zip",
+          "sha256": "665850026d72c81ee9201e4ec00153356ad958d56b94f7ed1cb35f7247dac6ba",
+          "files": {
+            "SKILL.md": "780b6a23bee2a484e5e99a8cebeb74d61d604ecdb2eba5c4e123765e0b8a451a",
+            "references/panels.md": "27747a73340844dfcb71e7cc751ef27e0b4e1004d0c1ec915415749612eefcab",
+            "references/playbook.md": "7f1015259f7319cef02a5b597d05c8285a7e4cedb741e8b83225ba4d19f3e967",
+            "references/process.md": "b84f49c8af3762b1cc6af76d11b5ca4416602f8b4100c26bda67f64d9ba0c6c7",
+            "references/styles.md": "3872dd75eaa308861720c56573f940ad5abd449504582850f11ab05f9c6e51b8",
+            "references/updates.md": "df555becdba45ad2e71da48e24bab495d11a8f9c5cdeed35ae64ce3fc00dd15d",
+            "scripts/flow.json": "95bf52eb3fcc7312d7754a074c5a75048dc97866fa0973c4f0fb5f44731d317e",
+            "scripts/flow.py": "ac79847d9d35c4dffe7872a2c32884b3a8a3c4c5545dec0f28a6d675221e9383",
+            "scripts/skill_updates.py": "d994f9b92a752db860b2bc9f510592bfa43aeb8c004d3b50dd2f66c571590c7a"
+          },
+          "notes": "Parcours verrouillé étape par étape. Rend toujours la main au skill qui l'a appelé, même si tu t'arrêtes ou changes de type d'image. L'image s'attache au brouillon déjà enregistré."
         }
       },
-      "latest": "0.1.0-preview.23"
+      "latest": "0.1.0-preview.25"
     },
     "linkedin-meme-finder": {
       "releases": {

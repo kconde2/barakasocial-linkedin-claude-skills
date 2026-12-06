@@ -2,7 +2,7 @@
   "schema_version": 1,
   "skills": {
     "linkedin-topic-finder": {
-      "latest": "0.1.0-preview.23",
+      "latest": "0.1.0-preview.25",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-topic-finder.zip",
@@ -87,11 +87,24 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Carte du processus à jour avec le nouveau skill Comment Writer, qui écrit le premier commentaire sous ton post (à installer à part)."
+        },
+        "0.1.0-preview.25": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.25/linkedin-topic-finder.zip",
+          "sha256": "77326134e14f402b0551c478019497570df502adc015ef8be1ffbcc8a8880779",
+          "files": {
+            "SKILL.md": "368e499a367a90ba7dd29218b6801661423c41ce42f7eb1cfdb1938a9d2bc473",
+            "references/personalization.md": "a7c988a27d8c900030f285594c817d665e0e7f1eacfa042c50cdb46983b30859",
+            "references/process.md": "b84f49c8af3762b1cc6af76d11b5ca4416602f8b4100c26bda67f64d9ba0c6c7",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Carte du processus à jour : enregistrement, puis image attachée au brouillon, puis premier commentaire."
         }
       }
     },
     "linkedin-hook-generator": {
-      "latest": "0.1.0-preview.23",
+      "latest": "0.1.0-preview.25",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-hook-generator.zip",
@@ -178,11 +191,24 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Carte du processus à jour avec le nouveau skill Comment Writer, qui écrit le premier commentaire sous ton post (à installer à part)."
+        },
+        "0.1.0-preview.25": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.25/linkedin-hook-generator.zip",
+          "sha256": "e2c1a08032f71b990fd1544aa55644eccf5be127a189b53d6602ea4930de3263",
+          "files": {
+            "SKILL.md": "a1049b0a5594b5c86e7145cc4cc0ce9ac7f2ed5302e2f1420859afc3677b6101",
+            "references/personalization.md": "a7c988a27d8c900030f285594c817d665e0e7f1eacfa042c50cdb46983b30859",
+            "references/process.md": "b84f49c8af3762b1cc6af76d11b5ca4416602f8b4100c26bda67f64d9ba0c6c7",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Carte du processus à jour : enregistrement, puis image attachée au brouillon, puis premier commentaire."
         }
       }
     },
     "linkedin-post-writer": {
-      "latest": "0.1.0-preview.23",
+      "latest": "0.1.0-preview.25",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-post-writer.zip",
@@ -294,11 +320,30 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Propose, une fois le post écrit, d'en écrire le premier commentaire avec le nouveau skill Comment Writer (à installer à part)."
+        },
+        "0.1.0-preview.25": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.25/linkedin-post-writer.zip",
+          "sha256": "c13db63af233b7285672e8a575bc958b06237f7eaf32b3ab23a8a8058b694d8c",
+          "files": {
+            "SKILL.md": "4bcac0ba354b96f58ea1297eadef2ec261ca34ff15bddfe4f7e3bcade9a0bcbb",
+            "references/forms.md": "4cc50c3d4723d3ec2e1606f43a03b02f2b3c60d89a78411f43211fde52a4aae5",
+            "references/personalization.md": "a7c988a27d8c900030f285594c817d665e0e7f1eacfa042c50cdb46983b30859",
+            "references/process.md": "b84f49c8af3762b1cc6af76d11b5ca4416602f8b4100c26bda67f64d9ba0c6c7",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/reviewer.md": "d7d6d198b57750d5b568a835378e30ff179841eafa7a02d05a5c07cdc28b1e9a",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "references/voices.md": "2ae6dfd70b9f7c24887ffe8567a4cac5bc8bc3207622895c6d11b6bf9aefa039",
+            "scripts/check_post.py": "9190efe6efb99c37e1bfcf35d5ed355778bdb238d769b48dd6360d8d52928574",
+            "scripts/flow.json": "daf607128bac6c88b6efecc273228a127261c3b71af57ca5acb8175d48a6f50c",
+            "scripts/flow.py": "ac79847d9d35c4dffe7872a2c32884b3a8a3c4c5545dec0f28a6d675221e9383",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Parcours verrouillé étape par étape (« Étape n/N »), tes décisions demandées avec l'outil de question natif, boucles pour revenir au texte, à l'histoire ou à la forme. Mise en forme lisible contrôlée (une phrase par ligne, texte aéré) et relecture avant de te montrer le post. Demande toujours « un post ou des versions ? »."
         }
       }
     },
     "linkedin-post-analyzer": {
-      "latest": "0.1.0-preview.23",
+      "latest": "0.1.0-preview.25",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-post-analyzer.zip",
@@ -396,11 +441,28 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Carte du processus à jour avec le nouveau skill Comment Writer, qui écrit le premier commentaire sous ton post (à installer à part)."
+        },
+        "0.1.0-preview.25": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.25/linkedin-post-analyzer.zip",
+          "sha256": "119de4b0f90eedee5cc7459748d2d0f2eeaf75f78300780d331aa60523f75083",
+          "files": {
+            "SKILL.md": "9c4d2ef4aa0764c9d34539ead88139828f71c1ed6184f0965e3b082493b2af7e",
+            "references/personalization.md": "a7c988a27d8c900030f285594c817d665e0e7f1eacfa042c50cdb46983b30859",
+            "references/process.md": "b84f49c8af3762b1cc6af76d11b5ca4416602f8b4100c26bda67f64d9ba0c6c7",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/reviewer.md": "772a5bafd17c4f635366c0d5390cbb72b1b27ce01a131846a647dcf274ddecff",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/check_post.py": "9190efe6efb99c37e1bfcf35d5ed355778bdb238d769b48dd6360d8d52928574",
+            "scripts/flow.json": "413d27833a662c87ce9cceff7528612b9543cfcdbbcb806347abb9ed29210d1b",
+            "scripts/flow.py": "ac79847d9d35c4dffe7872a2c32884b3a8a3c4c5545dec0f28a6d675221e9383",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Parcours verrouillé étape par étape. Après l'enregistrement du brouillon : image puis premier commentaire, ou arrêt. Rend toujours la main au skill qui l'a appelé."
         }
       }
     },
     "linkedin-profile-optimizer": {
-      "latest": "0.1.0-preview.23",
+      "latest": "0.1.0-preview.25",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-profile-optimizer.zip",
@@ -475,6 +537,23 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Carte du processus à jour avec le nouveau skill Comment Writer, qui écrit le premier commentaire sous ton post (à installer à part)."
+        },
+        "0.1.0-preview.25": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.25/linkedin-profile-optimizer.zip",
+          "sha256": "ecb7c0f8b4682fe932e117d1aa769b7650470751b30db80915022f6d7d4e13f5",
+          "files": {
+            "SKILL.md": "07f47a9bbd7b1896414720ed4530bf77015d5784e00c3cc765d90dabdeb36a20",
+            "references/personalization.md": "a7c988a27d8c900030f285594c817d665e0e7f1eacfa042c50cdb46983b30859",
+            "references/process.md": "b84f49c8af3762b1cc6af76d11b5ca4416602f8b4100c26bda67f64d9ba0c6c7",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/reviewer.md": "01e92bd885ce2e366ad9d70cec3d3aa76657e5859725088354a3d18a1a504b38",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/check_post.py": "9190efe6efb99c37e1bfcf35d5ed355778bdb238d769b48dd6360d8d52928574",
+            "scripts/flow.json": "1f2588dc5d4367345f6768e6d210b7da0984037f9d666596b5f015c19b7dc2a0",
+            "scripts/flow.py": "ac79847d9d35c4dffe7872a2c32884b3a8a3c4c5545dec0f28a6d675221e9383",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Parcours verrouillé étape par étape, étape suivante toujours demandée avec l'outil de question natif."
         }
       }
     }
