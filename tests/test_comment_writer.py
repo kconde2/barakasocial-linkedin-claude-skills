@@ -9,6 +9,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from package_skill import package_skill
+from workflow_lock import archive_names
 
 NAME = "linkedin-comment-writer"
 SKILL = ROOT / "skills" / NAME
@@ -109,7 +110,7 @@ class CommentWriterTest(unittest.TestCase):
             second = package_skill(NAME, Path(folder) / "b.zip")
             self.assertEqual(first.read_bytes(), second.read_bytes())
             with zipfile.ZipFile(first) as bundle:
-                self.assertEqual(bundle.namelist(), [f"{NAME}/SKILL.md"] + [f"{NAME}/references/{ref}" for ref in sorted(SHARED)])
+                self.assertEqual(bundle.namelist(), archive_names(NAME, ["SKILL.md"] + [f"references/{ref}" for ref in SHARED]))
 
     def test_stays_out_of_catalogues_until_published(self):
         # public-skills.json is rebuilt by release.py at publication: not checked here.

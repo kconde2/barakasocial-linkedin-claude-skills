@@ -18,8 +18,13 @@ skills/*/references/process.md           Shared process map and interaction rule
 skills/*/references/personalization.md   Shared personalization guidance
 skills/*/references/profile-schema.md    Shared private profile schema: sections, objectives and required sections, onboarding progress (identical in the 10 skills that read the profile)
 skills/linkedin-image-*/references/panels.md   Shared panel layouts, identical in the 5 image skills (finder, meme, its 2 source specialists, infographic)
+skills/*/scripts/flow.json               Locked workflow of a skill: steps, modes, loops (14 skills)
+skills/*/scripts/flow.py                 Workflow gate, byte-identical in every locked skill
+skills/*/scripts/check_post.py           Mechanical post checks, identical in the 7 skills that write text (with references/reviewer.md)
 docs/processus/                          Process diagrams and atlas (scripts/build_process_atlas.py)
-tests/test_*.py                          Automated checks (packaging, shared copies, process)
+docs/processus/flows/                    Locked workflow diagrams, generated (scripts/build_flow_diagrams.py)
+tests/test_*.py                          Automated checks (packaging, shared copies, process, flow engine, diagrams)
+evals/                                   Behavior evals with Claude Code (not run by unittest, see evals/README.md)
 tests/*manual-cases.md                   Manual evaluation scenarios
 scripts/package_skill.py                 ZIP packaging
 scripts/release.py                       One-command release (on Kaba's explicit request)
@@ -54,6 +59,21 @@ The generated `dist/` directory is ignored by Git. Each ZIP contains only the sk
 
 The [Topic Finder cases](../tests/topic-finder-manual-cases.md) cover responses, campaigns, writer handoff, and preferences. See the [preview.10 smoke results](../tests/topic-finder-smoke-results.md) for executed checks and remaining evaluation.
 
+
+## Change a locked workflow
+
+A locked skill's steps, their order, which ones belong to the author (`author`), need a fresh yes (`consent`), may be skipped (`skippable`, `autoskip`) or need real material (`material`), and the loops of each mode live in its `scripts/flow.json`. `scripts/flow.py` is the same engine in every locked skill: never edit one copy alone.
+
+1. Edit `skills/<skill>/scripts/flow.json` (and the `## Workflow lock` section of its SKILL.md when the modes, steps or loops it names change). A loop goes back to an earlier step of the same mode.
+2. Regenerate the diagrams, then the atlas:
+
+   ```sh
+   python3 scripts/build_flow_diagrams.py
+   python3 scripts/build_process_atlas.py
+   ```
+
+3. Run the tests. `tests/test_flow_diagrams.py` fails when a committed diagram differs from `flow.json`, when a mode names an undefined step, when a loop goes forward or when the `flow.py` or `check_post.py` copies differ. `tests/test_flow_engine.py` covers the gate itself.
+4. Optionally run the [behavior evals](../evals/README.md) with Claude Code to see a real agent follow the new workflow.
 
 ## Interaction rules for skills
 

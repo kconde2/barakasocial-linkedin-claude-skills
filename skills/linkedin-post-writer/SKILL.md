@@ -10,6 +10,30 @@ metadata:
 
 Make the reader picture what happens and want to keep reading. Deliver the opening's promise without manufacturing a story.
 
+## Workflow lock (do this first, every time)
+
+This skill runs a fixed workflow enforced by a script. Do not improvise another one.
+
+1. **Pick the mode** from the request, then start it: `python3 <skill-dir>/scripts/flow.py start <mode>` (run from any directory; `<skill-dir>` is this file's folder; the flow id defaults to this skill's folder name, so a skill called mid-flow keeps its own flow and does not erase this one).
+   - `verdict` (read, verdict, verdict follow-up, save, image, next): the author pastes a text that already reads as a finished post (paragraphs, an ending) without explicitly asking for a rewrite, even with "let's go" or "what do you think".
+   - `fix` (targeted fix, check, review, before saving, save, image, next): after a verdict, the author picks a targeted fix; start it from the verdict follow-up step.
+   - `refine`: the author keeps their own text and asks for a change ("add my why", "fix these facts", "make it shorter"). **Refinement preserves**: their structure, sentences and form stay; only the asked change moves.
+   - `full`: new material, an idea, or an explicit full rewrite. **A rewrite replaces**, through story and form chosen by the author.
+   - Unsure between `refine` and `full`: ask that one question first. A follow-up message in the same conversation ("write it like last Saturday's post") is still this skill: decide its mode the same way and start a new flow.
+2. **Record every author message** with `flow.py author "<message>"` as soon as you read it (the request itself included), and every documented source you use as material (article, complaint, report, with its reference) with `flow.py source "<excerpt (reference)>"`. Steps that belong to the author (verdict follow-up, fix, sources, story, form, one post or versions, choice, before saving, save, image, next) need a quote of their words (`--answer`); the material step needs `--who --what --when` quoted from their messages or from recorded sources. Save and image only accept a quote given after the question was asked. When the author has not answered yet, ask, end your turn and wait. Never pass your own recommendation as their answer. If you explicitly offered a short reply as a choice, record and pass it verbatim (for example `--answer 'go'` after you mapped it to the recommended option). Record the resulting choice in `--note`, not in a paraphrased `--answer`.
+3. **At every step**, run `flow.py done <step>` (or `flow.py skip <step> --reason "..."` and tell the author the reason) using the step ID from `scripts/flow.json` (for example `done type`, not the displayed label). **Show the progress line it prints** at the top of your reply, for example `Étape 8/16 · fiche`. The script refuses a step whose earlier steps are neither done nor skipped: never write or show versions it has not allowed.
+4. **Before showing any text**, run `scripts/check_post.py` on it (and `lint_post` when BarakaSocial is connected), then the reviewer contract in [references/reviewer.md](references/reviewer.md); show only after `disposition: show`.
+5. **Thin material stops the flow**: if the material holds no fact, scene or person who acts, say so before writing, offer to add real material, a short form or to drop the topic, and run `flow.py stop --reason` when the author drops it.
+6. If the script cannot run (no shell), say so in one line before continuing, keep the same steps in the same order and still print the step line yourself.
+
+**Showing text to publish:** in the final message, each post, line or comment goes inside a code block (three backticks on their own lines), never as plain paragraphs and never only in an earlier message of the turn.
+
+**Loops** (the author asks for other stories or forms, another voice, to combine or modify a version, to adjust a fix, or to go back to the text from the save, image or next step): run `flow.py back <step> --answer "<the author's words>"`. It resets that step and every later one, so check, review and save run again before anything is shown or saved (an existing draft is updated only after a fresh yes). When a skill called from the next step hands back (analysis, first comment, takeaway line), do not run `flow.py back next` (the script refuses a loop to the same step): `next` stays open until the author's final choice, so just ask the remaining next steps again; mark `next` done only on "stop here" or a skill started without handback. A skill called from an earlier step (before saving) hands back to that step, which then continues. Only the loops declared in flow.json are allowed.
+
+**Display rule.** Whatever the author must read (a post, versions, a comment, tables, previews) ends the turn: put it in the final message, after the last tool call, followed by one line inviting a reply ("Regardez, puis dites go ou donnez votre choix"); in Hermes desktop, text written before a question card is folded away. The native question card (`clarify`, `AskUserQuestion`, `request_user_input`) then opens the next turn, unless the author already answered in their reply. Use the native card directly only when nothing has to be read right before it. One question block per independent decision.
+
+The sections below describe how to do each step.
+
 ## Updates
 
 Follow [the shared update workflow](references/updates.md) at invocation when client capabilities permit. Checks are shared across the five skills for 48 hours. Never block the requested work or replace files without the user's approval.
@@ -20,9 +44,9 @@ Read [shared personalization](references/personalization.md) to reuse an author 
 
 ## Input and format
 
-Reuse the supplied material, audience, voice, constraints, and previous choices. For a new full-post request, ask whether the user wants one post or variants only if that choice is missing. Never ask again when it is already specified. If variants are requested without a count, state that you will provide three and proceed. A narrow edit stays a narrow edit, without restarting this workflow.
+Reuse the supplied material, audience, voice, constraints, and previous choices. For a new full-post request, always ask "one post or versions?" when the request does not say it (the flow's "one post or versions" step); never assume three. Never ask again when it is already specified. If variants are requested without a count, state that you will provide three and proceed. A narrow edit ("make it shorter", one line changed) runs the `refine` mode (or `fix` after a verdict), never `full`: it does not restart the story, form or versions steps.
 
-When a topic brief is supplied, reuse its intent, reader, desired response, benefit, angle, reader stake, question addressed, supported contribution, promise, material/provenance, voice, optional CTA, and campaign role. "Write the selected topic" means one post unless variants are requested. Do not reopen topic selection, force a strategy workshop, or require the topic-finder skill. Selection without a writing request is not permission to draft. A current instruction overrides the brief only for this task; preserve unrelated choices. Resolve a consequential conflict or missing central fact with one focused question.
+When a topic brief is supplied, reuse its intent, reader, desired response, benefit, angle, reader stake, question addressed, supported contribution, promise, material/provenance, voice, optional CTA, and campaign role. "Write the selected topic" does not settle the count: ask one post or versions unless the request or the brief says it. Do not reopen topic selection, force a strategy workshop, or require the topic-finder skill. Selection without a writing request is not permission to draft. A current instruction overrides the brief only for this task; preserve unrelated choices. Resolve a consequential conflict or missing central fact with one focused question.
 
 Reuse relevant shared reader knowledge and author perspectives, including available memory under the personalization rules. Preserve their reported/inferred basis: a reader hypothesis can guide relevance but cannot supply a personal event, emotion, or conviction. Identify the author's point and the supporting facts. Whether the topic came from the user or the finder, do not mistake a proposed angle or topic selection for the author's belief. If their intended contribution is missing, ask one focused question about their view, observation, experience, or uncertainty, then follow the answer only as needed. Reuse prior answers; sufficient material goes straight to writing. Do not demand a firm opinion, emotion, lived scene, or sales goal for a neutral explanation or other already clear request. Distinguish supplied events, opinion, inference, and explicitly fictional scenes. Do not impose a personal brand, audience, or belief from another author.
 
@@ -38,7 +62,7 @@ Post Writer is the entry point for every post and routes some post types to a sp
 
 Other specialists (story, opinion, calculation) may join this table later; until then those posts stay here. When the type is unclear, ask it as one question block with the native question tool, recommended type first.
 
-For a sales or opportunity post, load linkedin-post-writer-sales and follow it, passing the material, the brief, the offer, the objective and every choice already made (story, form, voice, opening, link placement) so it does not ask again. Look for the sibling path first (`../linkedin-post-writer-sales/SKILL.md`), otherwise the host's skill catalogue. Routing means loading instructions; it does not require a subagent. If the specialist is missing, say so and offer to install it, or to write the post here with its 5 beats in mind (a real human story in tension, why, transformation, true proof, offer with price and link), rather than claiming to have run it. The specialist asks the next-step question at the end. A post built from an image the author supplies follows the same routing to linkedin-post-writer-from-image (sibling path `../linkedin-post-writer-from-image/SKILL.md` first); when it is a sales post too, the image skill writes it with the sales beats in mind.
+For a sales or opportunity post, stop this flow (`flow.py stop --reason "routed to linkedin-post-writer-sales"`), load linkedin-post-writer-sales and follow it (it starts its own flow), passing the material, the brief, the offer, the objective and every choice already made (story, form, voice, opening, link placement) so it does not ask again. Look for the sibling path first (`../linkedin-post-writer-sales/SKILL.md`), otherwise the host's skill catalogue. Routing means loading instructions; it does not require a subagent. If the specialist is missing, say so and offer to install it, or to write the post here with its 5 beats in mind (a real human story in tension, why, transformation, true proof, offer with price and link), rather than claiming to have run it. The specialist asks the next-step question at the end. A post built from an image the author supplies follows the same routing to linkedin-post-writer-from-image (sibling path `../linkedin-post-writer-from-image/SKILL.md` first); when it is a sales post too, the image skill writes it with the sales beats in mind.
 
 ## Finished post supplied
 
@@ -48,18 +72,19 @@ When the user pastes a post that is already written and does not ask for a rewri
 | --- | --- | --- |
 | Facts true or sourced | | |
 | No invented scene or memory presented as lived | | |
+| The why: why this author tells it (said, implicit or missing; never the product) | | |
 | Who speaks (posture, based on true facts) | | |
 | Someone or something opposite the reader | | |
 | Punchline or turn at the end | | |
 | Takeaway line (middle or end) | | |
 | No external link, no promotion | | |
 
-Fill the last column from the author's private writing playbook when it exists (see "Choose the form"); otherwise drop it. Then give one verdict, **ready** or **to strengthen**, with the single most useful fix.
+Fill the last column from the author's private writing playbook when it exists (see "Choose the form"); otherwise drop it. Then give one verdict, **ready** or **to strengthen**, with the single most useful fix. When the post tells someone else's story (news, case, quote), the author never appears in it and the link is not obvious from the author's trade or headline, flag the missing why and, in the same question as the next steps, ask the optional why question from "The why" below, so the author can tie the story to what they lived or saw (in the post or in the first comment) without having to ask for it. When the author keeps an implicit why, keep their structure and add at most one plain line; never rebuild a well-written post around the author to make the why loud.
 
 - **To strengthen**: offer to enter the normal path below (story, form, voice, versions) or a targeted fix of the weak point only (for example the ending). Rewrite nothing until the user picks.
-- **Ready**: propose the next steps of the shared process (see "Next step"): image, takeaway line when that row is missing, official analysis, save as draft.
+- **Ready**: propose the next steps of the shared process (see "Next step"): takeaway line when that row is missing, official analysis, save as draft; the image question always follows the save question.
 
-When the supplied post is a sales or opportunity post (it ends on an offer, a price or a sign-up link), keep this verdict and offer, in the same question, to check it against the 5 beats of linkedin-post-writer-sales (human story in tension, why, transformation, proof, offer) instead.
+When the supplied post is a sales or opportunity post (it ends on an offer, a price or a sign-up link), keep this verdict and offer, in the same question, to check it against the 5 beats of linkedin-post-writer-sales (human story in tension, why, transformation, proof, offer) instead. If the author picks that, stop this flow (`flow.py stop --reason "routé vers linkedin-post-writer-sales"`), load linkedin-post-writer-sales and start its `verdict` mode (its own flow).
 
 ## The why (why me, why this)
 
@@ -81,7 +106,7 @@ Read the author's private writing playbook if available (`~/.config/barakasocial
 
 ## Choose the voice and compare versions
 
-There are many ways to tell the same story. Before writing, state the why (said or implicit), who speaks (the author's posture, based on true facts), to whom, the goal and lever, and, only when one exists, why now (a current fact, date or trigger, sourced or supplied, never invented; optional, never required or asked for), each on its own line so the user can check them at a glance. If the subject rests on a scene the author has not confirmed, or feels thin, search for real, sourced material first (public incidents, studies, the author's own published posts) and show it in a short table (fact, source and date, possible angle) for the user to pick before writing. Then write 3 versions by default (or the requested count), each in a different voice from [the voice catalogue](references/voices.md), and show them side by side as separate copyable blocks, each labelled with its voice and one line on what it changes. Prefer voices the author's playbook supports. If the user brings a reference author, borrow their mechanics, not their persona.
+There are many ways to tell the same story. Before writing, state the why (said or implicit), who speaks (the author's posture, based on true facts), to whom, the goal and lever, and, only when one exists, why now (a current fact, date or trigger, sourced or supplied, never invented; optional, never required or asked for), each on its own line so the user can check them at a glance. If the subject rests on a scene the author has not confirmed, or feels thin, search for real, sourced material first (public incidents, studies, the author's own published posts) and show it in a short table (fact, source and date, possible angle) for the user to pick before writing. Then write the chosen count (one post, or the requested number of versions; three when versions are requested without a count), each version in a different voice from [the voice catalogue](references/voices.md), and show them side by side as separate copyable blocks, each labelled with its voice and one line on what it changes. Prefer voices the author's playbook supports. If the user brings a reference author, borrow their mechanics, not their persona.
 
 ## Takeaway line
 
@@ -89,15 +114,13 @@ Once a version is chosen, flag in one line when it holds no line the reader can 
 
 After the versions, always offer the exits: choose one, combine (for example this opening with that ending), modify a version, more versions in other voices, back to the story or form, or stop. Not choosing means none fits. Never re-propose a rejected version. When the client can render a richer view (cards, an HTML preview), use it; otherwise use numbered blocks.
 
-By default, let the user pick: first the story, then the form, using the native question tool actually available and permitted (`AskUserQuestion` in Claude Code; `request_user_input_async` or `request_user_input` in Codex when permitted; `clarify` in Hermes; another client's exposed choice tool; otherwise one short numbered question in chat). Put the recommended option first, wait for the answer, and do not ask again for something already chosen. An asynchronous tool returning, a preselected option or silence is not a choice. If the user asks you to just write or to decide, use the recommended story and form, say so in one line and write. The user can redirect the story, form, opening or text afterwards; rewrite from the point they change.
+By default, let the user pick: first the story, then the form, using the native question tool actually available and permitted (`AskUserQuestion` in Claude Code; `request_user_input_async` or `request_user_input` in Codex when permitted; `clarify` in Hermes; another client's exposed choice tool; otherwise one short numbered question in chat). Put the recommended option first, wait for the answer, and do not ask again for something already chosen. An asynchronous tool returning, a preselected option or silence is not a choice. Only when the author literally asks you to decide in their place ("choose for me", "decide"), take the recommended story and form, quote that request with `--answer` and say so in one line. Asking for versions or a count is not such a request. The user can redirect the story, form, opening or text afterwards; rewrite from the point they change.
 
 ## Choose the opening
 
 Keep an opening the user has already selected. If its promise requires a missing fact, flag the conflict instead of silently changing the choice or inventing the fact.
 
-Otherwise, use `linkedin-hook-generator` if it is available: load and apply its instructions, select the opening that best fits the material, then continue writing without an intermediate approval step. Briefly disclose that actual use and the chosen opening's rationale outside the post. Do not expose unrequested hook candidates.
-
-If the hook skill is absent or cannot be loaded, create the opening directly and continue without installing anything. Do not claim to have used a skill you did not apply. Choose a concrete scene, contrast, consequence, opinion, or useful question already supported by the material, rather than vague suspense. For variants, choose distinct approaches where the facts allow them and adapt each body and ending to its opening.
+Otherwise, write the opening yourself, directly from the material, as part of the writing step: no separate hook skill, no hidden selection among unshown candidates. Choose a concrete scene, contrast, consequence, opinion, or useful question already supported by the material, rather than vague suspense. Give each version its own distinct opening where the facts allow it, and adapt each body and ending to its opening.
 
 ## Write
 
@@ -105,6 +128,8 @@ If the hook skill is absent or cannot be loaded, create the opening directly and
 2. Make each paragraph advance the story or argument with an event, explanation, consequence, or decision. Connect ideas naturally, vary sentence lengths, and avoid a slogan on every line. Do not impose a fixed length or stretch a post to chase reading time.
 3. Deliver what the opening invites the reader to discover. End with an earned observation, consequence, or change of perspective. Include a question or call to action only when requested or genuinely useful, using only supplied destinations and offers. No automatic promotion or BarakaSocial signature.
 4. Read the whole post for fidelity, chronology, voice, transitions, repetition, and the opening's promise. When a brief includes an editorial question, check that the post contributes the supported answer or clarifies the alternatives and limits. Do not force that question into the visible text or invent a resolution. Fix specific weaknesses without repeatedly generating more versions.
+
+**Layout (the author's house style, measured on his published posts):** go to the line after each sentence; at most two short linked sentences on one line, never three; short lines (about 40 characters on average). Air the text: a blank line between most sentences, so each fact or idea stands alone; a block of 2 or 3 short lines without a blank line stays fine for a hook pair, a rhythm ("Il analyse... Il observe... Il sélectionne...") or a list. Example: "Casey perd progressivement la capacité de parler. / Grâce à l'IA, il communique près de 2 millions de mots en deux ans." as a two-line hook, then each following fact on its own paragraph. `scripts/check_post.py` flags three sentences or more on one line and very long lines: fix them before showing. When the author's private layout catalogue exists (`~/.config/barakasocial/layout-catalogue.md`, or the path the playbook gives; never package or publish it), lay out each case (hook, list, dialogue, calculation, rhythm, news with a source, ending, offer and link) the way its examples do.
 
 Let the requested reader response shape the content, not just its closing line: saving needs reusable substance, sharing needs a recognizable recipient or use, debate needs a real trade-off, and an inquiry needs a relevant next step. Do not force a question, checklist, opposing camp, or commercial pivot. Preserve uncertainty that affects the meaning; keep editorial commentary outside the copyable post. For campaign posts, retain distinct roles without repeating the same argument under different hooks or inventing urgency, proof, prices, or destinations.
 
@@ -130,9 +155,11 @@ Never present invented numbers, testimonials, results, emotions, or personal eve
 
 ## Next step
 
-Follow [the shared process](references/process.md). At the end of each run, including after a targeted fix or a verdict on a finished post, propose 2 to 4 next steps in one question, recommended first, plus "stop here", and wait for the choice:
+Follow [the shared process](references/process.md). Every run, including after a targeted fix or a verdict on a finished post, ends in this order, one question block per decision, recommended option first, waiting for each answer:
 
-- Post ready: find an image (linkedin-image-finder), add a takeaway line (linkedin-takeaway-line) when one was flagged as missing, official analysis (linkedin-post-analyzer), save the post as a draft in BarakaSocial when a connector is available.
-- Post to strengthen: targeted fix, or back to the story, form or voice.
+1. **Before saving** (optional): flag a missing takeaway line in one line, then offer to save, adjust again, add a takeaway line (linkedin-takeaway-line) or run the official analysis (linkedin-post-analyzer). A skill picked here runs in its routed mode, with its own flow, and hands the post back without asking to save; this skill then continues.
+2. **Save**: save the chosen version as a draft in BarakaSocial when a connector is available, only after a fresh, explicit yes to that question; update an existing draft instead of creating a second one. Without a connector, give the text and say nothing was saved.
+3. **Image or stop**: right after the save question, always ask whether to find an image (linkedin-image-finder, passing the post, the choices made and the draft id so the image goes on that draft) or stop.
+4. **Next steps**: 2 to 4 options plus "stop here": first comment (linkedin-comment-writer, routed), official analysis when not done yet, takeaway line when flagged and not done. When a called skill hands back, ask the remaining options again.
 
-When the user picks a step, load that skill and pass the post and the choices already made.
+Post to strengthen: targeted fix, or back to the story, form or voice. When the user picks a step, load that skill and pass the post and the choices already made.

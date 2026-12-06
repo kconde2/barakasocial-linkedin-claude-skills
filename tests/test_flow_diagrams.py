@@ -1,0 +1,136 @@
+"""Locked workflows: generated diagrams match flow.json, every flow.json is valid, shared scripts stay identical."""
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import sys
+import unittest
+
+from workflow_lock import LOCKED, NOT_LOCKED, WITH_TEXT_CHECK
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.dont_write_bytecode = True
+spec = importlib.util.spec_from_file_location("build_flow_diagrams", ROOT / "scripts/build_flow_diagrams.py")
+builder = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(builder)
+
+FLOWS_DIR = ROOT / "docs/processus/flows"
+STEP_KEYS = {"label", "do", "skippable", "author", "consent", "material", "autoskip"}
+
+
+def skills_with(relative):
+    return sorted(p.relative_to(ROOT / "skills").parts[0] for p in (ROOT / "skills").glob(f"*/{relative}"))
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+class FlowDiagramsTest(unittest.TestCase):
+    def test_committed_pages_equal_the_generator_output(self):
+        expected = builder.render()
+        committed = {p.name: p.read_text(encoding="utf-8") for p in FLOWS_DIR.glob("*.md")}
+        self.assertEqual(sorted(committed), sorted(expected),
+                         "Run python3 scripts/build_flow_diagrams.py and commit docs/processus/flows/.")
+        for name, content in expected.items():
+            with self.subTest(page=name):
+                self.assertEqual(committed[name], content,
+                                 f"docs/processus/flows/{name} drifted from flow.json: run python3 scripts/build_flow_diagrams.py")
+
+    def test_every_mode_has_a_diagram_with_numbered_steps_shapes_and_loops(self):
+        for name, flow in builder.flows():
+            page = (FLOWS_DIR / f"{name}.md").read_text(encoding="utf-8")
+            for mode, spec in flow["modes"].items():
+                with self.subTest(skill=name, mode=mode):
+                    self.assertIn(f"## Mode `{mode}` · {spec['label']} ({len(spec['steps'])} étape", page)
+                    chart = builder.diagram(flow, mode)
+                    self.assertTrue(chart.startswith("flowchart TD\n"))
+                    self.assertIn(chart, page)
+                    for index, step in enumerate(spec["steps"], 1):
+                        rule = flow["steps"][step]
+                        node = next(line for line in chart.splitlines() if line.strip().startswith(builder.node_id(step) + "["))
+                        self.assertIn(f"{index}. ", node)
+                        self.assertEqual("[[" in node, not rule.get("skippable", True), node)
+                        self.assertEqual(builder.AUTHOR in node, bool(rule.get("author")), node)
+                        self.assertEqual(builder.MATERIAL in node, bool(rule.get("material")), node)
+                    for source, targets in spec.get("loops", {}).items():
+                        for target in targets:
+                            self.assertIn(f"{builder.node_id(source)} -.->|boucle depuis "
+                                          f"{spec['steps'].index(source) + 1}| {builder.node_id(target)}", chart)
+
+    def test_index_lists_every_skill_and_mode(self):
+        index = (FLOWS_DIR / "README.md").read_text(encoding="utf-8")
+        for name, flow in builder.flows():
+            for mode in flow["modes"]:
+                self.assertIn(f"| [{name}]({name}.md) | `{mode}` |", index)
+
+    def test_pages_follow_french_typography(self):
+        for path in FLOWS_DIR.glob("*.md"):
+            text = path.read_text(encoding="utf-8")
+            self.assertNotIn("\u2014", text, path)
+            self.assertNotIn("\u2019", text, path)
+
+
+class FlowDefinitionTest(unittest.TestCase):
+    def test_locked_skills_are_the_ones_listed(self):
+        self.assertEqual(skills_with("scripts/flow.json"), sorted(LOCKED))
+        self.assertEqual(skills_with("scripts/flow.py"), sorted(LOCKED))
+        self.assertEqual(skills_with("scripts/check_post.py"), sorted(WITH_TEXT_CHECK))
+        self.assertEqual(skills_with("references/reviewer.md"), sorted(WITH_TEXT_CHECK))
+        for name in NOT_LOCKED:
+            self.assertFalse((ROOT / "skills" / name / "scripts/flow.json").exists(), name)
+
+    def test_every_flow_json_is_valid(self):
+        for name in LOCKED:
+            flow = json.loads((ROOT / "skills" / name / "scripts/flow.json").read_text(encoding="utf-8"))
+            with self.subTest(skill=name):
+                self.assertEqual(set(flow), {"steps", "modes"})
+                for step, rule in flow["steps"].items():
+                    self.assertRegex(step, r"^[a-z][a-z0-9_]*$")
+                    self.assertLessEqual(set(rule), STEP_KEYS, step)
+                    self.assertTrue(rule["label"].strip() and rule["do"].strip(), step)
+                    if rule.get("consent") or rule.get("autoskip"):
+                        self.assertTrue(rule.get("author"), f"{step}: consent and autoskip apply to author steps")
+                self.assertTrue(flow["modes"])
+                for mode, spec in flow["modes"].items():
+                    steps = spec["steps"]
+                    self.assertTrue(spec["label"].strip(), mode)
+                    self.assertTrue(steps, mode)
+                    self.assertEqual(len(steps), len(set(steps)), f"{mode}: a step appears twice")
+                    for step in steps:
+                        self.assertIn(step, flow["steps"], f"{mode}: step {step} is not defined")
+                    for source, targets in spec.get("loops", {}).items():
+                        self.assertIn(source, steps, f"{mode}: loop from {source}, not a step of this mode")
+                        for target in targets:
+                            self.assertIn(target, steps, f"{mode}: loop to {target}, not a step of this mode")
+                            self.assertLess(steps.index(target), steps.index(source),
+                                            f"{mode}: loop {source} -> {target} must go back to an earlier step")
+
+    def test_flow_engine_is_byte_identical_in_every_locked_skill(self):
+        hashes = {name: digest(ROOT / "skills" / name / "scripts/flow.py") for name in LOCKED}
+        self.assertEqual(len(set(hashes.values())), 1, hashes)
+
+    def test_post_checker_is_identical_where_present(self):
+        hashes = {name: digest(ROOT / "skills" / name / "scripts/check_post.py") for name in WITH_TEXT_CHECK}
+        self.assertEqual(len(set(hashes.values())), 1, hashes)
+
+    def test_locked_skill_md_has_the_workflow_lock_section(self):
+        for name in LOCKED:
+            text = (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+            with self.subTest(skill=name):
+                self.assertIn("## Workflow lock", text)
+                self.assertRegex(text, r"flow\.py start")
+                self.assertIn("flow.py back", text)
+        for name in NOT_LOCKED:
+            self.assertNotIn("## Workflow lock", (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8"))
+
+    def test_text_skills_run_the_checker(self):
+        for name in WITH_TEXT_CHECK:
+            text = (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+            with self.subTest(skill=name):
+                self.assertIn("check_post.py", text)
+                self.assertIn("reviewer.md", text)
+
+
+if __name__ == "__main__":
+    unittest.main()

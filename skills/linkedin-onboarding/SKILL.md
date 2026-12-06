@@ -12,6 +12,24 @@ Fill the shared editorial profile that every linkedin-* skill reads, one section
 
 Read [the shared schema](references/profile-schema.md) (sections, fields, objectives and required sections, merge rules) and [shared personalization](references/personalization.md) (where the profile lives, reuse before asking, keep or save). This preview has no automatic update check.
 
+## Workflow lock (do this first, every time)
+
+This skill runs a fixed workflow enforced by a script. Do not improvise another one.
+
+1. **Start the flow**: `python3 <skill-dir>/scripts/flow.py start <mode>` (`<skill-dir>` is this file's folder). Mode: `full` (direct invocation: set up, complete or review the profile) or `jit` (just in time: another skill needs one section). The flow id defaults to this skill's folder name, so `start jit` never overwrites the calling skill's flow: the caller keeps its own id and resumes it after `handback`. For another section after `next`, run `flow.py back choose`. A follow-up message in the same conversation is still this skill: keep the flow.
+2. **Record every author message** with `flow.py author "<message>"` as soon as you read it (the request itself included). Steps that belong to the author need a quote of their words (`--answer`). When the author has not answered yet, ask, end your turn and wait. Never pass your own recommendation as their answer.
+3. **At every step**, run `flow.py done <step>` (or `flow.py skip <step> --reason "..."` and tell the author the reason) and **show the line it prints** at the top of your reply, for example `Étape 3/10 · section`. The script refuses a step whose earlier steps are neither done nor skipped.
+4. **Nothing is read or written without explicit agreement**: `write` is a consent step and needs a yes quoted from a message received after the preview was shown; "do not write" is a skip quoting the author. Reading the LinkedIn profile or published posts through BarakaSocial goes through the `consent_read` step (skipped without a quote when there is no connector or nothing to read; objectives already filled are skipped the same way). This skill produces no text to publish, so it has no check or review step.
+5. If the script cannot run (no shell), say so in one line before continuing, keep the same steps in the same order and still print the step line yourself.
+
+**Showing text to publish:** in the final message, each post, line or comment goes inside a code block (three backticks on their own lines), never as plain paragraphs and never only in an earlier message of the turn.
+
+**Loops** (only those declared in flow.json): `flow.py back <step> --answer "<the author's words>"` resets that step and every later one. Declared: at `write` ("modify"), `back questions` (change answers) or `back preview` (fix the table), in both modes; at `next` (full mode), `back choose` (another section). The next-step choice is an author step (quote it); loop from `next` without marking it done.
+
+**Display rule.** Whatever the author must read (posts, versions, lines, tables, reports, previews) goes in the final message of the turn, after the last tool call, and the turn ends on that content with a one-line invitation ("Regardez, puis dites go ou donnez votre choix"): in Hermes desktop, text written before a question card is folded away. The native question card (`clarify` in Hermes, `AskUserQuestion` in Claude Code, `request_user_input` in Codex when permitted) then comes at the start of the next turn. Use the native card directly only when nothing has to be read right before it. One question block per independent decision.
+
+The sections below describe how to do each step.
+
 ## Two modes
 
 - **Just in time**: another skill needs one section to continue its task (see "Missing profile section" in [the shared process](references/process.md)). Work on that section only, in the same chat. Do not show the section menu, do not propose other sections, do not ask the next-step question. After the write (or the user's "continue without"), hand back to the calling skill with a one-line summary of what is now known; that skill resumes its task where it stopped.
@@ -33,7 +51,7 @@ Fields per section, the "done" minimum and the objectives table are in [the sche
 
 ## 1. Read where the author stopped (full mode)
 
-1. Read the selected profile (`~/.config/barakasocial/editorial-profile.json` by default, or the path the user chose). A missing file is normal. A malformed file or another author's profile: say so, do not overwrite, ask before going on.
+1. Read the selected profile (`~/.config/barakasocial/editorial-profile.json` by default, or the path the user chose). A missing file is normal. A malformed file or another author's profile: say so, do not overwrite, ask before going on; a refusal ends the flow.
 2. Read `onboarding.sections` and check each section against its minimum in the fields themselves (a profile filled by hand or by another skill counts).
 3. Show a short status table: section, status (done, partial with what is missing, skipped, not started), which skills use it.
 4. Ask the author's objectives if `editorial.objectives` is empty (one question, several choices allowed when the tool supports it: be discovered, build trust, show expertise, generate opportunities; free text accepted).
@@ -58,11 +76,11 @@ Before the questions, say in one line why the section matters (which skills use 
 | --- | --- | --- | --- |
 | Who I am | Your job and what you do for whom (`identity.role`) | How you speak: posture and voice (`identity.posture`, `voice`), for example confidant, in the scene, ironic witness, teacher | What you refuse to write or to be (`avoid`) |
 | My target | Who exactly: role and company size (`audience`) | Their stakes: money, time, risk (`reader_world` with `stake`) | Their situations and questions you hear (`reader_world` aspects situation, question) |
-| My proof | Missions or results you can cite (`proof.text`) | The exact figures and where they come from (`figure`, `source`) | What can be public: named, anonymized, private (`public`) |
+| My proof | What actually changed, in one concrete before/after or observed result (`proof.text`) | Where the result comes from, including firsthand observation; ask for an exact figure only if available (`source`, optional `figure`) | What can be public: named, anonymized, private (`public`) |
 | My offer | What you sell (`offers.name`, `description`) | To whom (`buyer`) | Which problem it solves for them, and a link if any (`problem`, `url`) |
 | My references | Authors you like to read (`references.name`) | What you borrow from each: structure, rhythm, device (`mechanism`) | What you do not borrow: persona, story, opinions (`not_borrowed`) |
 
-Proof without a source is not recorded: ask where it comes from, or leave it out and list it in `missing`. A figure read in a published post stays `inferred` until the author confirms it.
+Anchor the proof question on the observed result. A reply about the source or permission to publish does not supply or confirm the result itself. If the result is still missing, ask for it within the three-question limit or leave it unconfirmed. Proof without a source is not recorded: ask where it comes from, or leave it out and list it in `missing`. A result inferred from a post stays `inferred` until the author confirms the specific claim.
 
 The author can answer "skip": record the section as `skipped` (with agreement) and move on.
 

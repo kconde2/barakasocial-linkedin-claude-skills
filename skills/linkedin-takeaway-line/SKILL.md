@@ -10,6 +10,24 @@ metadata:
 
 A takeaway line is a sentence the reader can carry away and repeat without the rest of the post: a formula, a punchline, a sticky line. It helps a post that already holds up. It never saves a weak subject. Respond in the user's language.
 
+## Workflow lock (do this first, every time)
+
+This skill runs a fixed workflow enforced by a script. Do not improvise another one.
+
+1. **Start the flow**: `python3 <skill-dir>/scripts/flow.py start <mode>` (`<skill-dir>` is this file's folder). Mode: `full` (direct request) or `routed` (called mid-flow by another skill, for example linkedin-post-writer after the choice of a version: it ends with `handback`, with no save, image or next question here; the caller keeps its own flow and asks save, then image, then next). The flow id defaults to this skill's folder name, so the caller's flow is never overwritten. When the verdict is "does not need one", "subject too weak", or "already there" with no sharper wording, say so, propose the next step (linkedin-post-writer first when the subject is too weak) and end the flow with `flow.py stop --reason "<verdict>"` (in `routed`, hand that verdict back to the caller first), unless the author insists on candidates. A follow-up message in the same conversation is still this skill: keep the flow, or start a new one for a new request.
+2. **Record every author message** with `flow.py author "<message>"` as soon as you read it (the request itself included). Steps that belong to the author need a quote of their words (`--answer`). When the author has not answered yet, ask, end your turn and wait. Never pass your own recommendation as their answer.
+3. **At every step**, run `flow.py done <step>` (or `flow.py skip <step> --reason "..."` and tell the author the reason) and **show the line it prints** at the top of your reply, for example `Étape 4/10 · candidates`. The script refuses a step whose earlier steps are neither done nor skipped.
+4. **Before showing any text**, run `scripts/check_post.py` on it (and `lint_post` when BarakaSocial is connected), then the reviewer contract in [references/reviewer.md](references/reviewer.md); show only after `disposition: show`. Saving (`save`) is a consent step: it needs a yes quoted from a message received after the question was asked; after it (saved or refused), the `image` step always asks (direct mode only): image, no image, or stop. Image means linkedin-image-finder in its `routed` mode (`flow.py start routed` in its folder) with the post, the chosen line and the draft id; it hands back here and this skill then always asks `next` (first comment once the post is saved). Routed modes never offer an image: the caller does.
+5. If the script cannot run (no shell), say so in one line before continuing, keep the same steps in the same order and still print the step line yourself.
+
+**Showing text to publish:** in the final message, each post, line or comment goes inside a code block (three backticks on their own lines), never as plain paragraphs and never only in an earlier message of the turn.
+
+**Loops** (only those declared in flow.json): `flow.py back <step> --answer "<the author's words>"` resets that step and every later one, so check and review run again before anything is shown. Declared: at `choice`, `back candidates` (modify one, other candidates); at `save`, `image` or `next`, `back choice` or `back candidates` (the author changes the line; a saved draft is then updated after a fresh yes).
+
+**Display rule.** Whatever the author must read (posts, versions, lines, tables, reports, previews) goes in the final message of the turn, after the last tool call, and the turn ends on that content with a one-line invitation ("Regardez, puis dites go ou donnez votre choix"): in Hermes desktop, text written before a question card is folded away. The native question card (`clarify` in Hermes, `AskUserQuestion` in Claude Code, `request_user_input` in Codex when permitted) then comes at the start of the next turn. Use the native card directly only when nothing has to be read right before it. One question block per independent decision.
+
+The sections below describe how to do each step.
+
 ## Personalization
 
 Read [shared personalization](references/personalization.md) to reuse an author profile (audience, voice, things to avoid). Configuration is optional. This preview has no automatic update check.
@@ -62,9 +80,9 @@ Ask with the native question tool actually available and permitted (`AskUserQues
 
 Never rewrite the whole post. Only add or replace one line (two if the user explicitly asks). If the post needs more than that, say so and point to linkedin-post-writer.
 
-## 5. Optional: carry it on the image
+## 5. Image (direct mode)
 
-After the choice, offer once to check whether the line could also be the text on the post's image (short, readable, works without the post). If the user wants an image, point to linkedin-image-finder with the chosen line. Do not create the image here.
+After the save question (direct mode only), always ask: find an image, no image, or stop. Offer once to check whether the line could also be the text on the post's image (short, readable, works without the post). If the user wants an image, start linkedin-image-finder in its `routed` mode with the post, the chosen line and the draft id; it hands back here, then ask the next steps. Do not create the image here. In the routed mode, never offer an image: the caller asks it.
 
 ## Truth rules
 
@@ -74,8 +92,8 @@ After the choice, offer once to check whether the line could also be the text on
 
 ## Boundaries
 
-Work without an account. Use BarakaSocial read tools only when the user asks and they are available and authorized. Do not update, schedule or publish posts. Save the post as a draft only through the save step of the shared process, with the user's explicit agreement; otherwise return the modified text for the user to copy. Do not change the opening (that is linkedin-hook-generator) or rework the story (that is linkedin-post-writer).
+Work without an account. Use BarakaSocial read tools only when the user asks and they are available and authorized. Do not update, schedule or publish posts. Save the post as a draft only through the save step of the shared process, with the user's explicit agreement; otherwise return the modified text for the user to copy. Do not change the opening (it belongs to linkedin-post-writer) or rework the story (that is linkedin-post-writer).
 
 ## Next step
 
-Follow [the shared process](references/process.md). After the choice (a line added, replaced, or none), propose the next steps in one question, recommended first, plus "stop here": find an image, possibly carrying the line (linkedin-image-finder), official analysis (linkedin-post-analyzer), save the post as a draft in BarakaSocial when a connector is available. When the verdict was "subject too weak", recommend linkedin-post-writer instead.
+Follow [the shared process](references/process.md). Routed: hand the post with the chosen line (or none) back to the caller, no question here. Direct, after the choice (a line added, replaced, or none), in this order: save the post as a draft in BarakaSocial when a connector is available (explicit agreement); then always image (linkedin-image-finder in its `routed` mode, possibly carrying the line, with the draft id), no image, or stop; then, after the image step (and after linkedin-image-finder hands back), always the next steps in one question, recommended first, plus "stop here": first comment (linkedin-comment-writer, routed) once the post is saved, official analysis (linkedin-post-analyzer, routed). A routed skill hands back here and the question is asked again with the remaining options. When the verdict was "subject too weak", recommend linkedin-post-writer instead.

@@ -65,7 +65,7 @@ class SharedProcessTest(unittest.TestCase):
             text = (ROOT / "skills" / name / "SKILL.md").read_text()
             if "as a draft in BarakaSocial" in text:
                 with self.subTest(skill=name):
-                    self.assertIn("explicit agreement", text)
+                    self.assertRegex(text, r"explicit agreement|explicit yes|fresh yes|a yes given after")
                     self.assertNotIn("schedule the post", text.lower())
 
 if __name__ == "__main__":

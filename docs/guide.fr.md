@@ -49,6 +49,10 @@ Propose des accroches sobres sans inventer de chiffres ni de résultats clients.
 
 Par défaut, le skill compare trois accroches dans un tableau : l'ouverture, la raison de lire la suite et son avis éditorial. Il recommande ensuite une option. Tu peux demander un autre nombre ou format. Si ton accroche fonctionne déjà, il peut recommander de la conserver plutôt que de la remplacer sans raison. Il ne garantit pas une portée, un taux d'engagement ou une performance mesurée.
 
+## Étape par étape : la ligne « Étape n/N »
+
+La plupart des skills (tous sauf Hook Generator et Topic Finder) suivent un workflow fixe. À chaque étape, l'assistant affiche une ligne comme `Étape 3/7 · choix` pour que tu saches où tu en es. Aux étapes qui te reviennent (un choix, l'enregistrement, l'association d'une image, l'étape suivante), il pose sa question et attend ta réponse : il ne choisit pas à ta place et un « oui » donné plus tôt ne vaut pas pour une question suivante. Pour revenir en arrière (d'autres histoires, une autre version, changer le texte avant d'enregistrer), dis-le simplement : l'assistant revient à cette étape et refait les suivantes. Les [diagrammes de chaque workflow](processus/flows/README.md) montrent les étapes de chaque mode.
+
 ## Comment ça fonctionne
 
 | Tu fournis | Le skill travaille sur | Tu reçois |

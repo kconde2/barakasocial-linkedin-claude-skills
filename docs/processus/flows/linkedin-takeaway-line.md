@@ -1,0 +1,87 @@
+# linkedin-takeaway-line
+
+Workflow verrouillé de `linkedin-takeaway-line` : 2 modes. Page générée par `scripts/build_flow_diagrams.py` depuis `skills/linkedin-takeaway-line/scripts/flow.json` (ne pas la modifier à la main). Le script `scripts/flow.py` du skill refuse une étape tant que les précédentes ne sont pas faites ou sautées et affiche la ligne « Étape n/N ».
+
+Légende : `[[ double bordure ]]` étape obligatoire (ne peut pas être sautée) · `[ simple ]` étape que l'agent peut sauter en disant pourquoi · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche en pointillés : boucle que l'auteur peut demander, de l'étape d'où part la flèche vers une étape antérieure.
+
+## Mode `full` · phrase à emporter (10 étapes)
+
+Démarrage : `python3 <skill-dir>/scripts/flow.py start full`
+
+```mermaid
+flowchart TD
+    s_read[["1. lecture"]]
+    s_find[["2. lignes existantes"]]
+    s_verdict[["3. verdict"]]
+    s_candidates[["4. candidates"]]
+    s_check[["5. contrôle"]]
+    s_review[["6. relecture"]]
+    s_choice[["👤 7. choix<br/><small>réponse de l'auteur</small>"]]
+    s_save["👤 8. enregistrement<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
+    s_image[["👤 9. image<br/><small>accord de l'auteur donné après la question</small>"]]
+    s_next[["👤 10. suite<br/><small>réponse de l'auteur</small>"]]
+    s_read --> s_find
+    s_find --> s_verdict
+    s_verdict --> s_candidates
+    s_candidates --> s_check
+    s_check --> s_review
+    s_review --> s_choice
+    s_choice --> s_save
+    s_save --> s_image
+    s_image --> s_next
+    s_choice -.->|boucle depuis 7| s_candidates
+    s_save -.->|boucle depuis 8| s_choice
+    s_save -.->|boucle depuis 8| s_candidates
+    s_image -.->|boucle depuis 9| s_choice
+    s_image -.->|boucle depuis 9| s_candidates
+    s_next -.->|boucle depuis 10| s_choice
+    s_next -.->|boucle depuis 10| s_candidates
+```
+
+Boucles : 7. choice vers 4. candidates ; 8. save vers 7. choice, 4. candidates ; 9. image vers 7. choice, 4. candidates ; 10. next vers 7. choice, 4. candidates.
+
+1. **lecture** (`read`, obligatoire) : lire tout le post fini (fourni, venu de linkedin-post-writer ou d'un autre skill appelant ou lu dans BarakaSocial sur demande avec un outil de lecture autorisé) ; ne pas demander de brief ; sans post, le dire, proposer linkedin-post-writer et arrêter (mode routed : rendre d'abord la main à l'appelant comme à l'étape retour, « pas de post » ; puis flow.py stop --reason) ; lire le playbook d'écriture privé s'il existe (lignes sur phrases à emporter, formules, chutes, contrastes)
+2. **lignes existantes** (`find`, obligatoire) : citer mot pour mot les lignes qui marchent déjà hors contexte, avec leur position (milieu, fin) ; l'ouverture seule ne compte pas
+3. **verdict** (`verdict`, obligatoire) : un seul verdict avec sa raison en une phrase : déjà là (la citer), peut en gagner une, n'en a pas besoin, sujet trop faible (dire ce qui manque) ; dire en une ligne si chaque règle du playbook est confirmée, à tester ou abandonnée et la laisser peser ; « n'en a pas besoin », « sujet trop faible » ou « déjà là » sans reformulation : le dire, proposer la suite (linkedin-post-writer recommandé si sujet trop faible ou linkedin-post-analyzer) et arrêter (flow.py stop --reason) ; mode routed : rendre d'abord ce verdict à l'appelant comme à l'étape retour (il reprend son flow et pose sa suite), puis arrêter ; sauf si l'auteur insiste pour des candidates
+4. **candidates** (`candidates`, obligatoire) : selon le verdict : peut en gagner une (ou l'auteur insiste) : 3 lignes par défaut ou le nombre demandé ; déjà là : seulement une reformulation plus nette de la même ligne ; sujet trop faible et l'auteur insiste : lignes étiquetées « ne règle pas le sujet » ; bâties seulement sur la matière du post (faits, chiffres, mots, scène), procédés variés (contraste d'abord s'il y a une vraie opposition), procédés confirmés du playbook préférés ; pour chacune : la ligne, son procédé, où elle va (ligne suivie ou remplacée, citée), le post modifié d'une seule ligne seul dans un bloc copiable ; jamais une ligne déjà refusée ; matière manquante et web disponible : proposer une recherche, chaque fait externe avec source et date, marqué externe, enregistré avec flow.py source et utilisé seulement si l'auteur le choisit
+5. **contrôle** (`check`, obligatoire) : lancer scripts/check_post.py sur chaque post modifié (et lint_post si BarakaSocial est connecté) ; corriger tout défaut avant d'afficher
+6. **relecture** (`review`, obligatoire) : relecture du contrat (references/reviewer.md) par un sous-agent si possible, sinon soi-même avec la même liste ; disposition montrer ou corriger
+7. **choix** (`choice`, obligatoire, 👤 auteur) : afficher les candidates dans le message final du tour et le finir sur « Regardez, puis dites go ou donnez votre choix » ; au tour suivant (sauf si l'auteur a déjà choisi), demander avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis) : en choisir une (recommandée d'abord), en modifier une, d'autres, aucune ; attendre et citer avec --answer ; une option présélectionnée ou le silence n'est pas un choix ; « modifier » ou « d'autres » : flow.py back candidates ; une ou deux lignes au plus (deux seulement sur demande explicite), jamais réécrire le post
+8. **enregistrement** (`save`, sautable avec une raison, 👤 auteur, accord frais, sautable sans citation si la condition est remplie) : connecteur BarakaSocial disponible : demander avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis ; si un contenu à lire précède, finir le tour sur le contenu et poser la carte au tour suivant) d'enregistrer ce post exact (avec la ligne choisie) en brouillon sans date ; enregistrer seulement après un oui donné depuis la question (cité avec --answer), un brouillon existant transmis est mis à jour plutôt que dupliqué ; rapporter l'id ; refus : sauter en citant l'auteur ; sans connecteur : sauter sans citation, donner le post en bloc copiable et dire que rien n'est enregistré ; jamais publier ni programmer
+9. **image** (`image`, obligatoire, 👤 auteur, accord frais) : mode direct seulement (en mode routed, jamais : l'appelant le fait), toujours après l'enregistrement (ou son refus) : demander en une carte : trouver une image (linkedin-image-finder en mode routed, flow.py start routed dans son dossier, en lui passant le post avec la ligne choisie et l'id du brouillon pour associer l'image à ce brouillon sans en créer un second ; association seulement après un oui frais sur l'aperçu), pas d'image ou s'arrêter là ; avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis) ; carte directe si rien n'est à lire avant ; proposer une fois que la ligne choisie porte aussi le texte de l'image (courte, lisible, tient sans le post) ; ne pas créer l'image ici ; citer la réponse donnée depuis cette question (--answer) ; Image Finder rend la main ici, puis l'étape suite ; « s'arrêter là » : done en citant puis flow.py stop --reason ; changer la ligne avant l'image : flow.py back choice ou candidates
+10. **suite** (`next`, obligatoire, 👤 auteur) : toujours après l'image (et après le retour de linkedin-image-finder s'il a été lancé) : une question, 2 à 4 suites, la recommandée en premier, plus « s'arrêter là » : premier commentaire (linkedin-comment-writer en mode routed, avec le post et l'id du brouillon) si le post est enregistré (recommandé alors), analyse officielle (linkedin-post-analyzer en mode routed), reprendre le post (linkedin-post-writer) si le verdict l'exige ; outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis), carte directe si rien n'est à lire avant ; citer le choix (--answer) ; un skill appelé en mode routed rend la main ici : ne pas valider cette étape avant son retour, puis reposer la question avec les suites restantes ; « s'arrêter là » ou linkedin-post-writer : done en citant le choix ; changer la ligne : flow.py back choice ou candidates sans valider cette étape, puis nouvel enregistrement (mise à jour du brouillon) avec un oui frais
+
+## Mode `routed` · phrase à emporter appelée par un autre skill (retour à l'appelant) (8 étapes)
+
+Démarrage : `python3 <skill-dir>/scripts/flow.py start routed`
+
+```mermaid
+flowchart TD
+    s_read[["1. lecture"]]
+    s_find[["2. lignes existantes"]]
+    s_verdict[["3. verdict"]]
+    s_candidates[["4. candidates"]]
+    s_check[["5. contrôle"]]
+    s_review[["6. relecture"]]
+    s_choice[["👤 7. choix<br/><small>réponse de l'auteur</small>"]]
+    s_handback[["8. retour"]]
+    s_read --> s_find
+    s_find --> s_verdict
+    s_verdict --> s_candidates
+    s_candidates --> s_check
+    s_check --> s_review
+    s_review --> s_choice
+    s_choice --> s_handback
+    s_choice -.->|boucle depuis 7| s_candidates
+```
+
+Boucles : 7. choice vers 4. candidates.
+
+1. **lecture** (`read`, obligatoire) : lire tout le post fini (fourni, venu de linkedin-post-writer ou d'un autre skill appelant ou lu dans BarakaSocial sur demande avec un outil de lecture autorisé) ; ne pas demander de brief ; sans post, le dire, proposer linkedin-post-writer et arrêter (mode routed : rendre d'abord la main à l'appelant comme à l'étape retour, « pas de post » ; puis flow.py stop --reason) ; lire le playbook d'écriture privé s'il existe (lignes sur phrases à emporter, formules, chutes, contrastes)
+2. **lignes existantes** (`find`, obligatoire) : citer mot pour mot les lignes qui marchent déjà hors contexte, avec leur position (milieu, fin) ; l'ouverture seule ne compte pas
+3. **verdict** (`verdict`, obligatoire) : un seul verdict avec sa raison en une phrase : déjà là (la citer), peut en gagner une, n'en a pas besoin, sujet trop faible (dire ce qui manque) ; dire en une ligne si chaque règle du playbook est confirmée, à tester ou abandonnée et la laisser peser ; « n'en a pas besoin », « sujet trop faible » ou « déjà là » sans reformulation : le dire, proposer la suite (linkedin-post-writer recommandé si sujet trop faible ou linkedin-post-analyzer) et arrêter (flow.py stop --reason) ; mode routed : rendre d'abord ce verdict à l'appelant comme à l'étape retour (il reprend son flow et pose sa suite), puis arrêter ; sauf si l'auteur insiste pour des candidates
+4. **candidates** (`candidates`, obligatoire) : selon le verdict : peut en gagner une (ou l'auteur insiste) : 3 lignes par défaut ou le nombre demandé ; déjà là : seulement une reformulation plus nette de la même ligne ; sujet trop faible et l'auteur insiste : lignes étiquetées « ne règle pas le sujet » ; bâties seulement sur la matière du post (faits, chiffres, mots, scène), procédés variés (contraste d'abord s'il y a une vraie opposition), procédés confirmés du playbook préférés ; pour chacune : la ligne, son procédé, où elle va (ligne suivie ou remplacée, citée), le post modifié d'une seule ligne seul dans un bloc copiable ; jamais une ligne déjà refusée ; matière manquante et web disponible : proposer une recherche, chaque fait externe avec source et date, marqué externe, enregistré avec flow.py source et utilisé seulement si l'auteur le choisit
+5. **contrôle** (`check`, obligatoire) : lancer scripts/check_post.py sur chaque post modifié (et lint_post si BarakaSocial est connecté) ; corriger tout défaut avant d'afficher
+6. **relecture** (`review`, obligatoire) : relecture du contrat (references/reviewer.md) par un sous-agent si possible, sinon soi-même avec la même liste ; disposition montrer ou corriger
+7. **choix** (`choice`, obligatoire, 👤 auteur) : afficher les candidates dans le message final du tour et le finir sur « Regardez, puis dites go ou donnez votre choix » ; au tour suivant (sauf si l'auteur a déjà choisi), demander avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis) : en choisir une (recommandée d'abord), en modifier une, d'autres, aucune ; attendre et citer avec --answer ; une option présélectionnée ou le silence n'est pas un choix ; « modifier » ou « d'autres » : flow.py back candidates ; une ou deux lignes au plus (deux seulement sur demande explicite), jamais réécrire le post
+8. **retour** (`handback`, obligatoire) : mode routed : pas d'enregistrement, d'image ni de question de suite ici ; rendre au skill appelant le post avec la ligne choisie (ou « aucune ») et sa position ; l'appelant reprend son propre flow et pose enregistrement, puis image, puis suite

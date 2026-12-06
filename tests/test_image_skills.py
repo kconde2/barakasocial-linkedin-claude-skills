@@ -9,6 +9,7 @@ sys.path.insert(0,str(ROOT/'scripts'))
 import image_skill_updates as updates
 from package_skill import package_skill
 import skill_updates as legacy
+from workflow_lock import archive_names
 
 VERSIONS={'linkedin-image-finder':'0.1.0-preview.23','linkedin-image-meme':'0.1.0-preview.23','linkedin-image-infographic':'0.1.0-preview.23'}
 FILES={
@@ -32,7 +33,7 @@ class ImageSkillsTest(unittest.TestCase):
                 b=package_skill(name,Path(tmp)/'b.zip')
                 self.assertEqual(a.read_bytes(),b.read_bytes())
                 with zipfile.ZipFile(a) as z:
-                    self.assertEqual(set(z.namelist()),{f'{name}/{f}' for f in FILES[name]})
+                    self.assertEqual(z.namelist(),archive_names(name,FILES[name]))
     def test_cache_and_catalog_are_isolated_from_legacy(self):
         source=(ROOT/'scripts/image_skill_updates.py').read_text()
         self.assertIn('.cache/barakasocial/image-skill-updates', source)
@@ -153,7 +154,7 @@ class PerformanceReviewTest(unittest.TestCase):
             b=package_skill(name,Path(tmp)/'b.zip')
             self.assertEqual(a.read_bytes(),b.read_bytes())
             with zipfile.ZipFile(a) as z:
-                self.assertEqual(set(z.namelist()),{f'{name}/SKILL.md',f'{name}/references/process.md'})
+                self.assertEqual(z.namelist(),archive_names(name,['SKILL.md','references/process.md']))
                 text=z.read(f'{name}/SKILL.md').decode()
         self.assertRegex(text, r'version: "0\.1\.0-preview\.(2[0-9]|[3-9][0-9])"')
         self.assertIn('Read-only',text)

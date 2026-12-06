@@ -1,0 +1,71 @@
+{
+  "steps": {
+    "connect": {
+      "label": "connexion",
+      "do": "découvrir les outils BarakaSocial et leurs schémas ; il faut list_posts (vue complète ou get_post pour les textes) et get_post_images ; s'il en manque un ou si l'autorisation échoue, dire ce qui manque et s'arrêter (flow.py stop --reason) ; jamais de statistique inventée ; lecture seule : rien n'est enregistré, modifié, programmé, publié ni supprimé",
+      "skippable": false
+    },
+    "scope": {
+      "label": "période",
+      "do": "période de l'auteur, sinon 30 derniers jours (12 à 24 mois pour un premier playbook) ; semaine ou posts nommés comparés au reste de la période ; garder les posts dont les stats ont 7 jours ou plus et dire combien sont exclus ; moins de 3 jours de données ne fonde aucun jugement ; après une boucle, appliquer la nouvelle période demandée",
+      "skippable": false
+    },
+    "groups": {
+      "label": "groupes",
+      "do": "impressions divisées par la médiane du trimestre (ou du mois pour une revue courte) ; 15 % du haut et du bas selon ce ratio ou 10 et 10 pour un petit ensemble ; regarder aussi réactions et commentaires",
+      "skippable": false
+    },
+    "describe": {
+      "label": "description",
+      "do": "étiqueter chaque post sans regarder son groupe : sujet (plateforme, écriture de posts, produit ou offre de l'auteur), forme (catalogue de linkedin-post-writer ou nom court), ouverture et quelqu'un en face, habitudes du texte, image (style, chute visible ; vue avant d'être décrite, sinon le dire), contexte (autres posts du jour, actualité saturée)",
+      "skippable": false
+    },
+    "compare": {
+      "label": "comparaison",
+      "do": "lire d'abord les playbooks existants (écriture et visuel) ; un motif compte s'il est nettement plus fréquent chez les meilleurs que chez les plus faibles, deux pourcentages ; contre-exemples ; ne pas attribuer à l'image ce que le texte, un lien ou le calendrier explique ; tester les règles existantes et signaler celles que les données ne soutiennent pas ; comparer les choix passés du journal visuel (linkedin-image-finder) avec leurs résultats quand il existe ; peu de posts = preuve faible, le dire",
+      "skippable": false
+    },
+    "report": {
+      "label": "rapport",
+      "do": "dans le message final du tour : groupes comparés, tableau des motifs avec les deux pourcentages et les id de posts, contre-exemples, règles non soutenues, constats du journal visuel, puis au plus cinq changements par playbook (ajouter une hypothèse, confirmer, abandonner, promouvoir une forme « à tester » en « confirmée », promouvoir une mise en page gagnante dans le playbook visuel) selon les règles de statut ; finir le tour sur « Regardez, puis dites go ou donnez votre choix »",
+      "skippable": false
+    },
+    "update": {
+      "label": "mise à jour des playbooks",
+      "do": "au tour suivant (sauf si l'auteur a déjà choisi), demander lesquels écrire avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis), un bloc par playbook (écriture, visuel), plusieurs choix, plus « aucun » ; attendre ; écrire seulement les changements approuvés depuis la question (cités avec --answer) dans les playbooks privés hors skill (~/.config/barakasocial/writing-playbook.md, visual-playbook.md ou chemins choisis), relus d'abord, entrées et dates gardées ; refus : sauter en citant l'auteur ; autre période ou autres propositions : flow.py back scope ou flow.py back report ; rapporter chemins et changements écrits ou que rien n'est enregistré",
+      "skippable": true,
+      "author": true,
+      "consent": true
+    },
+    "next": {
+      "label": "suite",
+      "do": "une question, la recommandée en premier, plus « s'arrêter là » : prochain sujet avec les playbooks à jour (linkedin-topic-finder), écrire un post (linkedin-post-writer), reprendre un post faible en nouveau brouillon (linkedin-post-writer, jamais modifier un post publié), revoir une autre période ; outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis) ; si un contenu à lire précède, finir le tour sur le contenu et poser la carte au tour suivant ; citer le choix (--answer) ; autre période : flow.py back scope sans valider cette étape ; autre skill ou « s'arrêter là » : done en citant le choix, puis charger le skill choisi ; ce skill n'enregistre jamais de post",
+      "skippable": false,
+      "author": true
+    }
+  },
+  "modes": {
+    "review": {
+      "label": "revue de ce qui a marché",
+      "steps": [
+        "connect",
+        "scope",
+        "groups",
+        "describe",
+        "compare",
+        "report",
+        "update",
+        "next"
+      ],
+      "loops": {
+        "update": [
+          "scope",
+          "report"
+        ],
+        "next": [
+          "scope"
+        ]
+      }
+    }
+  }
+}

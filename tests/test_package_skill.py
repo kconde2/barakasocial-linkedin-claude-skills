@@ -3,6 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 import zipfile
+from workflow_lock import archive_names
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("package_skill", ROOT / "scripts/package_skill.py")
@@ -26,7 +27,7 @@ class SkillDistributionTest(unittest.TestCase):
                 archive = packaging.package_skill(name, Path(directory) / "skill.zip")
                 with zipfile.ZipFile(archive) as bundle:
                     refs = sorted(REFERENCES + PROCESS + EXTRA_REFERENCES.get(name, ()))
-                    self.assertEqual(bundle.namelist(), [f"{name}/SKILL.md", *[f"{name}/references/{ref}" for ref in refs], f"{name}/scripts/skill_updates.py"])
+                    self.assertEqual(bundle.namelist(), archive_names(name, ["SKILL.md", *[f"references/{ref}" for ref in refs], "scripts/skill_updates.py"]))
                     bundle.extractall(Path(directory) / "skills")
                 installed = Path(directory) / "skills" / name / "SKILL.md"
                 self.assertEqual(installed.read_bytes(), (ROOT / "skills" / name / "SKILL.md").read_bytes())

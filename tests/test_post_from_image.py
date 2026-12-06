@@ -9,6 +9,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from package_skill import package_skill
+from workflow_lock import archive_names
 
 NAME = "linkedin-post-writer-from-image"
 SKILL = ROOT / "skills" / NAME
@@ -78,9 +79,10 @@ class PostFromImageTest(unittest.TestCase):
         self.assertIn("Keeping it unchanged is a valid choice", adapt)
         self.assertIn("linkedin-image-meme", adapt)
         nxt = self.skill.split("## Next step", 1)[1]
-        for needle in ("references/process.md", "linkedin-post-analyzer", "explicit agreement", "no date",
+        for needle in ("references/process.md", "linkedin-post-analyzer", "no date",
                        "linkedin-takeaway-line", "stop here"):
             self.assertIn(needle, nxt)
+        self.assertRegex(nxt, r"explicit agreement|explicit yes|fresh yes|a yes given after")
 
     def test_shared_references_are_identical_copies(self):
         for ref in SHARED:
@@ -93,7 +95,7 @@ class PostFromImageTest(unittest.TestCase):
             second = package_skill(NAME, Path(folder) / "b.zip")
             self.assertEqual(first.read_bytes(), second.read_bytes())
             with zipfile.ZipFile(first) as bundle:
-                self.assertEqual(bundle.namelist(), [f"{NAME}/SKILL.md"] + [f"{NAME}/references/{ref}" for ref in sorted(SHARED)])
+                self.assertEqual(bundle.namelist(), archive_names(NAME, ["SKILL.md"] + [f"references/{ref}" for ref in SHARED]))
 
     def test_stays_out_of_catalogues_until_published(self):
         for catalogue in ("updates.json", "image-updates.json"):

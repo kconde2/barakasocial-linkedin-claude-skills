@@ -53,11 +53,16 @@ Tell the assistant your audience, tone and preferences. It asks only for what is
 
 [Keep preferences for later](docs/guide.md#personalize-the-skills)
 
+## Locked workflows
+
+14 skills follow a fixed workflow: the steps of each mode, their order, the steps that belong to you and the loops you can ask for are written in the skill's `scripts/flow.json`. The skill's `scripts/flow.py` acts as a gate: it refuses a step while the earlier ones are neither done nor skipped with a reason, needs your own words for your choices and a yes given after the question for saving or attaching, and prints the line "Étape n/N" that the assistant shows at each step. Hook Generator and Topic Finder are not locked. See [every workflow as a diagram](docs/processus/flows/README.md).
+
 ## Documentation
 
 - [User guide](docs/guide.md): installation, examples, personalization and updates.
 - [MCP tools](docs/mcp-tools.md): available tools and analysis workflow.
-- [Testing and contributing](docs/contributing.md): evaluation cases and ZIP packaging.
+- [Testing and contributing](docs/contributing.md): evaluation cases, locked workflows and ZIP packaging.
+- [Locked workflows](docs/processus/flows/README.md): one diagram per skill and mode, generated from `flow.json`.
 
 Built by [BarakaSocial](https://barakasocial.com). Free under the [MIT license](LICENSE). Independent of Anthropic and LinkedIn.
 

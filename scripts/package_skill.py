@@ -5,6 +5,9 @@ import re
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
+# Scripts a skill may ship: the update helper, the workflow lock (flow.py + flow.json)
+# and the deterministic post checker.
+SCRIPTS = {"scripts/skill_updates.py", "scripts/flow.py", "scripts/flow.json", "scripts/check_post.py"}
 
 
 def package_skill(name, destination):
@@ -18,10 +21,11 @@ def package_skill(name, destination):
     frontmatter = content.split("---", 2)[1]
     if f"name: {name}\n" not in frontmatter or not re.search(r"^description: .+", frontmatter, re.M):
         raise ValueError("Missing or mismatched name/description")
-    files = sorted(p for p in source.rglob("*") if p.is_file())
+    # Bytecode caches appear when a test or a run imports a skill script; never ship them.
+    files = sorted(p for p in source.rglob("*") if p.is_file() and "__pycache__" not in p.relative_to(source).parts)
     if any(p.is_symlink() for p in [source, *source.rglob("*")]):
         raise ValueError("Symlinks are not packaged")
-    if any(p.name.startswith(".") or (p.suffix not in {".md", ".yaml"} and p.relative_to(source).as_posix() != "scripts/skill_updates.py") for p in files):
+    if any(p.name.startswith(".") or (p.suffix not in {".md", ".yaml"} and p.relative_to(source).as_posix() not in SCRIPTS) for p in files):
         raise ValueError("Unexpected file in skill package")
     # Repository landing pages are for readers, not installed skill instructions.
     files = [p for p in files if p.relative_to(source).as_posix() not in {"README.md", "README.fr.md"}]

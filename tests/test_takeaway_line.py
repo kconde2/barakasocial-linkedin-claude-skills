@@ -3,6 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 import zipfile
+from workflow_lock import archive_names
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("package_skill", ROOT / "scripts/package_skill.py")
@@ -20,7 +21,7 @@ class TakeawayLineTest(unittest.TestCase):
             second = packaging.package_skill(NAME, Path(directory) / "b.zip")
             self.assertEqual(first.read_bytes(), second.read_bytes())
             with zipfile.ZipFile(first) as bundle:
-                self.assertEqual(bundle.namelist(), [f"{NAME}/SKILL.md", f"{NAME}/references/personalization.md", f"{NAME}/references/process.md", f"{NAME}/references/profile-schema.md"])
+                self.assertEqual(bundle.namelist(), archive_names(NAME, ["SKILL.md", "references/personalization.md", "references/process.md", "references/profile-schema.md"]))
                 text = bundle.read(f"{NAME}/SKILL.md").decode()
         self.assertRegex(text, r'version: "0\.1\.0-preview\.(2[0-9]|[3-9][0-9])"')
         self.assertIn("~/.config/barakasocial/writing-playbook.md", text)

@@ -16,8 +16,13 @@ skills/*/references/process.md           Carte du processus et règles d'interac
 skills/*/references/personalization.md   Personnalisation commune
 skills/*/references/profile-schema.md    Schéma du profil privé partagé : sections, objectifs et sections exigées, avancement de l'onboarding (identique dans les 10 skills qui lisent le profil)
 skills/linkedin-image-*/references/panels.md   Découpages en cases, copie identique dans les 5 skills d'image (finder, meme, ses 2 spécialistes de source, infographic)
+skills/*/scripts/flow.json               Workflow verrouillé d'un skill : étapes, modes, boucles (14 skills)
+skills/*/scripts/flow.py                 Garde-fou du workflow, identique octet pour octet dans chaque skill verrouillé
+skills/*/scripts/check_post.py           Contrôles mécaniques d'un post, identique dans les 7 skills qui écrivent du texte (avec references/reviewer.md)
 docs/processus/                          Schémas du processus et atlas (scripts/build_process_atlas.py)
-tests/test_*.py                          Vérifications automatiques (packaging, copies partagées, processus)
+docs/processus/flows/                    Diagrammes des workflows verrouillés, générés (scripts/build_flow_diagrams.py)
+tests/test_*.py                          Vérifications automatiques (packaging, copies partagées, processus, moteur de flow, diagrammes)
+evals/                                   Evals de comportement avec Claude Code (hors unittest, voir evals/README.md)
 tests/*manual-cases.md                   Scénarios de recette manuelle
 scripts/package_skill.py                 Fabrication des ZIP
 scripts/release.py                       Publication d'une version en une commande (sur demande explicite de Kaba)
@@ -51,6 +56,21 @@ Le dossier `dist/` est généré et ignoré par Git. Chaque ZIP est construit à
 Les [cas de l'optimiseur de profil](../tests/profile-optimizer-manual-cases.md) couvrent la matière fournie, le MCP facultatif, les versions anciennes ou locales, les images non consultées et l'absence d'écriture. Ces scénarios restent à exécuter dans le client cible.
 
 Les [cas du Topic Finder](../tests/topic-finder-manual-cases.md) couvrent les réactions, les campagnes, la transmission au writer et les préférences. Voir les [résultats des essais preview.10](../tests/topic-finder-smoke-results.md) pour distinguer les cas exécutés de ceux qui restent à tester.
+
+## Modifier un workflow verrouillé
+
+Les étapes d'un skill verrouillé, leur ordre, celles qui reviennent à l'auteur (`author`), qui demandent un oui frais (`consent`), qui peuvent être sautées (`skippable`, `autoskip`) ou qui exigent une matière réelle (`material`) ainsi que les boucles de chaque mode sont dans son `scripts/flow.json`. `scripts/flow.py` est le même moteur dans chaque skill verrouillé : ne jamais modifier une seule copie.
+
+1. Modifier `skills/<skill>/scripts/flow.json` (et la section `## Workflow lock` de son SKILL.md quand les modes, étapes ou boucles qu'elle cite changent). Une boucle revient vers une étape antérieure du même mode.
+2. Régénérer les diagrammes puis l'atlas :
+
+   ```sh
+   python3 scripts/build_flow_diagrams.py
+   python3 scripts/build_process_atlas.py
+   ```
+
+3. Lancer les tests. `tests/test_flow_diagrams.py` échoue quand un diagramme commité diffère de `flow.json`, quand un mode cite une étape non définie, quand une boucle va vers l'avant ou quand les copies de `flow.py` ou de `check_post.py` diffèrent. `tests/test_flow_engine.py` couvre le garde-fou lui-même.
+4. Facultatif : lancer les [evals de comportement](../evals/README.md) avec Claude Code pour voir un vrai agent suivre le nouveau workflow.
 
 ## Règles d'interaction des skills
 

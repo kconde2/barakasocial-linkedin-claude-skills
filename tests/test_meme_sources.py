@@ -9,6 +9,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from package_skill import package_skill
+from workflow_lock import archive_names
 
 ROUTER = "linkedin-image-meme"
 SPECIALISTS = ("linkedin-image-meme-programmerhumor", "linkedin-image-meme-imgflip")
@@ -88,7 +89,7 @@ class MemeSourcesTest(unittest.TestCase):
             self.assertIn("The router displays the table and asks", text)
             self.assertIn("## Next step", text)
             self.assertIn("references/process.md", text)
-            self.assertIn("explicit agreement", text)
+            self.assertRegex(text, r"explicit agreement|explicit yes|fresh yes|a yes given after")
 
     def test_shared_copies_are_identical(self):
         for name in SPECIALISTS:
@@ -107,8 +108,8 @@ class MemeSourcesTest(unittest.TestCase):
                 second = package_skill(name, Path(folder) / "b.zip")
                 self.assertEqual(first.read_bytes(), second.read_bytes())
                 with zipfile.ZipFile(first) as bundle:
-                    self.assertEqual(set(bundle.namelist()),
-                                     {f"{name}/SKILL.md"} | {f"{name}/references/{ref}" for ref in SHARED})
+                    self.assertEqual(bundle.namelist(),
+                                     archive_names(name, ["SKILL.md"] + [f"references/{ref}" for ref in SHARED]))
 
     def test_stay_out_of_catalogues_until_published(self):
         for catalogue in ("updates.json", "image-updates.json"):

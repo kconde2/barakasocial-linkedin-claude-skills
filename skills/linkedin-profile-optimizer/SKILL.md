@@ -14,6 +14,24 @@ Help the intended visitor understand the person's expertise, find reasons to tru
 
 Follow [the shared update workflow](references/updates.md) at invocation when client capabilities permit. Checks are shared across the five skills for 48 hours. Never block the requested work or replace files without the user's approval.
 
+## Workflow lock (do this first, every time)
+
+This skill runs a fixed workflow enforced by a script. Do not improvise another one.
+
+1. **Start the flow**: `python3 <skill-dir>/scripts/flow.py start <mode>` (`<skill-dir>` is this file's folder). Mode: `rewrite` (headline and/or About, with the banner after them when selected; the banner steps are skipped with a reason when it was not selected), `banner` (a banner-only request goes directly to the banner, after the goal when it matters) or `analysis` (findings only, no rewrite, no image). A follow-up message in the same conversation is still this skill: keep the flow, or start a new one for a new request.
+2. **Record every author message** with `flow.py author "<message>"` as soon as you read it (the request itself included). Steps that belong to the author need a quote of their words (`--answer`). When the author has not answered yet, ask, end your turn and wait. Never pass your own recommendation as their answer.
+3. **At every step**, run `flow.py done <step>` (or `flow.py skip <step> --reason "..."` and tell the author the reason) and **show the line it prints** at the top of your reply, for example `Étape 6/16 · propositions`. The script refuses a step whose earlier steps are neither done nor skipped.
+4. **Before showing any text** (headline, About, banner copy), run `scripts/check_post.py` on it, then the reviewer contract in [references/reviewer.md](references/reviewer.md); show only after `disposition: show` (banner copy goes through `banner_check` and `banner_review` before generation). This skill never writes to BarakaSocial or LinkedIn: no step saves anything. Questions: one decision at a time or at most 3 related short questions, never more; the goal and positioning steps are skipped without a quote, with the reason said, when the goal is irrelevant to the request or no positioning mismatch was found.
+5. If the script cannot run (no shell), say so in one line before continuing, keep the same steps in the same order and still print the step line yourself.
+
+**Showing text to publish:** in the final message, each post, line or comment goes inside a code block (three backticks on their own lines), never as plain paragraphs and never only in an earlier message of the turn.
+
+**Loops** (only those declared in flow.json): `flow.py back <step> --answer "<the author's words>"` resets that step and every later one, so check, review and approval run again before anything is shown (a revised version needs fresh approval). Declared: at `validate`, `back rewrite` (targeted revision), `back positioning` or `back goal`; at `banner_ok`, `back banner` (revise the image) or `back banner_copy` (revise its text), plus `back goal` in banner mode; at `next`, `back scope` (another profile element) in rewrite mode, `back scope` or `back goal` in analysis mode. The next-step choice is an author step (quote it); loop from `next` without marking it done.
+
+**Display rule.** Whatever the author must read (posts, versions, lines, tables, reports, previews) goes in the final message of the turn, after the last tool call, and the turn ends on that content with a one-line invitation ("Regardez, puis dites go ou donnez votre choix"): in Hermes desktop, text written before a question card is folded away. The native question card (`clarify` in Hermes, `AskUserQuestion` in Claude Code, `request_user_input` in Codex when permitted) then comes at the start of the next turn. Use the native card directly only when nothing has to be read right before it. One question block per independent decision.
+
+The sections below describe how to do each step.
+
 ## Personalization and scope
 
 Read [shared personalization](references/personalization.md) to reuse preferences or handle configuration. Setup is optional. Current instructions take precedence; another author's profile must not shape this person's positioning.

@@ -1,0 +1,201 @@
+# linkedin-post-writer
+
+Workflow verrouillé de `linkedin-post-writer` : 4 modes. Page générée par `scripts/build_flow_diagrams.py` depuis `skills/linkedin-post-writer/scripts/flow.json` (ne pas la modifier à la main). Le script `scripts/flow.py` du skill refuse une étape tant que les précédentes ne sont pas faites ou sautées et affiche la ligne « Étape n/N ».
+
+Légende : `[[ double bordure ]]` étape obligatoire (ne peut pas être sautée) · `[ simple ]` étape que l'agent peut sauter en disant pourquoi · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche en pointillés : boucle que l'auteur peut demander, de l'étape d'où part la flèche vers une étape antérieure.
+
+## Mode `verdict` · verdict sur un post écrit (6 étapes)
+
+Démarrage : `python3 <skill-dir>/scripts/flow.py start verdict`
+
+```mermaid
+flowchart TD
+    s_read[["1. lecture"]]
+    s_verdict[["2. verdict"]]
+    s_decision[["👤 3. suite du verdict<br/><small>réponse de l'auteur</small>"]]
+    s_save["👤 4. enregistrement<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
+    s_image[["👤 5. image<br/><small>accord de l'auteur donné après la question</small>"]]
+    s_next[["👤 6. suite<br/><small>réponse de l'auteur</small>"]]
+    s_read --> s_verdict
+    s_verdict --> s_decision
+    s_decision --> s_save
+    s_save --> s_image
+    s_image --> s_next
+    s_save -.->|boucle depuis 4| s_decision
+    s_image -.->|boucle depuis 5| s_decision
+    s_next -.->|boucle depuis 6| s_decision
+```
+
+Boucles : 4. save vers 3. decision ; 5. image vers 3. decision ; 6. next vers 3. decision.
+
+1. **lecture** (`read`, obligatoire) : lire le post fourni tel quel, sans le réécrire ; noter s'il raconte l'histoire de quelqu'un d'autre et s'il finit sur une offre
+2. **verdict** (`verdict`, obligatoire) : tableau de verdict, une ligne par critère avec la ligne citée : faits vrais ou sourcés, aucune scène inventée présentée comme vécue, pourquoi (dit, implicite ou absent, jamais le produit), qui parle, quelqu'un en face, chute, phrase à emporter, pas de lien ni de promo ; colonne taux du playbook seulement s'il existe ; puis un seul verdict, prêt ou à renforcer, avec la correction la plus utile ; ne rien réécrire
+3. **suite du verdict** (`decision`, obligatoire, 👤 auteur) : finir le tour sur le tableau avec « Regardez, puis dites go ou donnez votre choix » ; au tour suivant, une carte avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis ; sinon une question courte numérotée), un bloc par décision : (1) la suite, recommandée en premier : à renforcer, correction ciblée (flow.py start fix, puis l'étape correction) ou parcours complet (flow.py start full) ; prêt, passer à l'enregistrement, phrase à emporter si la ligne manque, analyse officielle (skills appelés en mode routé, ils rendent la main ici) ; plus « arrêter ici » ; (2) seulement si le pourquoi manque (histoire de quelqu'un d'autre, auteur absent, lien non évident) : la question du pourquoi facultative avec « aucun, garder tel quel » (une réponse qui ajoute une ligne passe par flow.py start refine) ; (3) seulement pour un post de vente : le vérifier avec les 5 temps (flow.py stop --reason « routé vers linkedin-post-writer-sales », charger ce spécialiste et lancer son mode verdict : flow.py start verdict dans son dossier) ; citer la réponse (--answer)
+4. **enregistrement** (`save`, sautable avec une raison, 👤 auteur, accord frais, sautable sans citation si la condition est remplie) : seulement avec un connecteur BarakaSocial : demander en une carte : enregistrer en brouillon sans date la version choisie ou aucune ; avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis ; sinon une question courte numérotée) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant (sauf si l'auteur a déjà répondu) ; enregistrer seulement après un oui donné après cette question (cité avec --answer), un choix fait plus tôt pour une autre étape ne compte pas ; un brouillon existe déjà pour ce post : le mettre à jour au lieu d'en créer un second ; rapporter l'id du brouillon ; jamais de date, de programmation ni de publication ; refus : sauter en citant le refus ; sans connecteur : sauter avec la raison « pas de connecteur » (sans citation), donner le texte en bloc copiable et dire que rien n'est enregistré
+5. **image** (`image`, obligatoire, 👤 auteur, accord frais) : juste après l'enregistrement (ou son refus), toujours demander en une carte : trouver une image (linkedin-image-finder en mode routed (flow.py start routed dans son dossier), en lui passant le post, les choix faits et l'id du brouillon pour associer l'image à ce brouillon sans en créer un second ; association seulement après un oui frais sur l'aperçu), pas d'image ou s'arrêter là ; avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis ; sinon une question courte numérotée) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant (sauf si l'auteur a déjà répondu) ; citer la réponse (--answer) ; Image Finder rend la main ici ; « s'arrêter là » : done en citant puis flow.py stop --reason
+6. **suite** (`next`, obligatoire, 👤 auteur) : proposer en une carte 2 à 4 étapes, la recommandée en premier, plus « arrêter ici », seulement celles qui ont du sens : premier commentaire (linkedin-comment-writer en mode routé, avec le post et l'id du brouillon), analyse officielle si pas encore faite (linkedin-post-analyzer en mode routé), phrase à emporter si signalée et pas faite ; avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis ; sinon une question courte numérotée) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant (sauf si l'auteur a déjà répondu) ; citer le choix (--answer) ; un skill appelé tourne en mode routé avec son propre flow et rend la main ici : ne pas valider cette étape avant son retour, puis reposer la question avec les étapes restantes ; « arrêter ici » ou un skill lancé sans retour : done en citant le choix ; une correction du texte : flow.py back vers l'étape de texte, puis nouvel enregistrement (mise à jour du brouillon) avec un oui frais
+
+## Mode `fix` · correction ciblée (7 étapes)
+
+Démarrage : `python3 <skill-dir>/scripts/flow.py start fix`
+
+```mermaid
+flowchart TD
+    s_fix[["👤 1. correction ciblée<br/><small>réponse de l'auteur</small>"]]
+    s_check[["2. contrôle"]]
+    s_review[["3. relecture"]]
+    s_finish["👤 4. avant l'enregistrement<br/><small>réponse de l'auteur</small>"]
+    s_save["👤 5. enregistrement<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
+    s_image[["👤 6. image<br/><small>accord de l'auteur donné après la question</small>"]]
+    s_next[["👤 7. suite<br/><small>réponse de l'auteur</small>"]]
+    s_fix --> s_check
+    s_check --> s_review
+    s_review --> s_finish
+    s_finish --> s_save
+    s_save --> s_image
+    s_image --> s_next
+    s_finish -.->|boucle depuis 4| s_fix
+    s_save -.->|boucle depuis 5| s_finish
+    s_save -.->|boucle depuis 5| s_fix
+    s_image -.->|boucle depuis 6| s_finish
+    s_image -.->|boucle depuis 6| s_fix
+    s_next -.->|boucle depuis 7| s_finish
+    s_next -.->|boucle depuis 7| s_fix
+```
+
+Boucles : 4. finish vers 1. fix ; 5. save vers 4. finish, 1. fix ; 6. image vers 4. finish, 1. fix ; 7. next vers 4. finish, 1. fix.
+
+1. **correction ciblée** (`fix`, obligatoire, 👤 auteur) : corriger seulement le point choisi par l'auteur après le verdict (cité avec --answer) ; structure, phrases et forme intactes ; rien d'autre ne bouge ; lister les changements
+2. **contrôle** (`check`, obligatoire) : lancer scripts/check_post.py sur chaque texte (et lint_post si BarakaSocial est connecté) ; corriger tout défaut avant d'afficher
+3. **relecture** (`review`, obligatoire) : relecture du contrat (references/reviewer.md) par un sous-agent si possible, sinon soi-même avec la même liste ; afficher seulement après « disposition: show », sinon corriger et relire
+4. **avant l'enregistrement** (`finish`, sautable avec une raison, 👤 auteur) : afficher le texte retenu s'il n'est pas déjà à l'écran (bloc de code) ; signaler en une ligne s'il n'a aucune phrase à emporter au milieu ou à la fin (l'ouverture ne compte pas), sans l'ajouter soi-même ; puis une carte : passer à l'enregistrement (recommandé si rien ne manque), ajuster encore (flow.py back fix, refine ou versions selon le mode), phrase à emporter (linkedin-takeaway-line, si signalée), analyse officielle (linkedin-post-analyzer), arrêter ; avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis ; sinon une question courte numérotée) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant (sauf si l'auteur a déjà répondu) ; citer le choix (--answer) ; un skill choisi tourne en mode routé avec son propre flow et rend la main ici sans poser d'enregistrement ni d'image ; s'il a modifié le texte, le montrer, puis done ici ; « passer à l'enregistrement » : done en citant
+5. **enregistrement** (`save`, sautable avec une raison, 👤 auteur, accord frais, sautable sans citation si la condition est remplie) : seulement avec un connecteur BarakaSocial : demander en une carte : enregistrer en brouillon sans date la version choisie ou aucune ; avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis ; sinon une question courte numérotée) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant (sauf si l'auteur a déjà répondu) ; enregistrer seulement après un oui donné après cette question (cité avec --answer), un choix fait plus tôt pour une autre étape ne compte pas ; un brouillon existe déjà pour ce post : le mettre à jour au lieu d'en créer un second ; rapporter l'id du brouillon ; jamais de date, de programmation ni de publication ; refus : sauter en citant le refus ; sans connecteur : sauter avec la raison « pas de connecteur » (sans citation), donner le texte en bloc copiable et dire que rien n'est enregistré
+6. **image** (`image`, obligatoire, 👤 auteur, accord frais) : juste après l'enregistrement (ou son refus), toujours demander en une carte : trouver une image (linkedin-image-finder en mode routed (flow.py start routed dans son dossier), en lui passant le post, les choix faits et l'id du brouillon pour associer l'image à ce brouillon sans en créer un second ; association seulement après un oui frais sur l'aperçu), pas d'image ou s'arrêter là ; avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis ; sinon une question courte numérotée) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant (sauf si l'auteur a déjà répondu) ; citer la réponse (--answer) ; Image Finder rend la main ici ; « s'arrêter là » : done en citant puis flow.py stop --reason
+7. **suite** (`next`, obligatoire, 👤 auteur) : proposer en une carte 2 à 4 étapes, la recommandée en premier, plus « arrêter ici », seulement celles qui ont du sens : premier commentaire (linkedin-comment-writer en mode routé, avec le post et l'id du brouillon), analyse officielle si pas encore faite (linkedin-post-analyzer en mode routé), phrase à emporter si signalée et pas faite ; avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis ; sinon une question courte numérotée) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant (sauf si l'auteur a déjà répondu) ; citer le choix (--answer) ; un skill appelé tourne en mode routé avec son propre flow et rend la main ici : ne pas valider cette étape avant son retour, puis reposer la question avec les étapes restantes ; « arrêter ici » ou un skill lancé sans retour : done en citant le choix ; une correction du texte : flow.py back vers l'étape de texte, puis nouvel enregistrement (mise à jour du brouillon) avec un oui frais
+
+## Mode `refine` · affinage du texte de l'auteur (9 étapes)
+
+Démarrage : `python3 <skill-dir>/scripts/flow.py start refine`
+
+```mermaid
+flowchart TD
+    s_read[["1. lecture"]]
+    s_why["2. pourquoi"]
+    s_refine[["3. affinage"]]
+    s_check[["4. contrôle"]]
+    s_review[["5. relecture"]]
+    s_finish["👤 6. avant l'enregistrement<br/><small>réponse de l'auteur</small>"]
+    s_save["👤 7. enregistrement<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
+    s_image[["👤 8. image<br/><small>accord de l'auteur donné après la question</small>"]]
+    s_next[["👤 9. suite<br/><small>réponse de l'auteur</small>"]]
+    s_read --> s_why
+    s_why --> s_refine
+    s_refine --> s_check
+    s_check --> s_review
+    s_review --> s_finish
+    s_finish --> s_save
+    s_save --> s_image
+    s_image --> s_next
+    s_finish -.->|boucle depuis 6| s_refine
+    s_finish -.->|boucle depuis 6| s_why
+    s_save -.->|boucle depuis 7| s_finish
+    s_save -.->|boucle depuis 7| s_refine
+    s_image -.->|boucle depuis 8| s_finish
+    s_image -.->|boucle depuis 8| s_refine
+    s_next -.->|boucle depuis 9| s_finish
+    s_next -.->|boucle depuis 9| s_refine
+```
+
+Boucles : 6. finish vers 3. refine, 2. why ; 7. save vers 6. finish, 3. refine ; 8. image vers 6. finish, 3. refine ; 9. next vers 6. finish, 3. refine.
+
+1. **lecture** (`read`, obligatoire) : lire le post fourni tel quel, sans le réécrire ; noter s'il raconte l'histoire de quelqu'un d'autre et s'il finit sur une offre
+2. **pourquoi** (`why`, sautable avec une raison) : chercher le pourquoi dans la matière : une scène vue, vécue ou entendue, dite ou implicite, jamais le produit ni l'offre ; implicite accepté si le métier, le titre ou une actualité connue le rend évident ; un calcul brut ou un chiffre fort peut en tenir lieu (alors ne rien demander) ; sinon UNE question facultative « Qu'est-ce qui vous a fait penser à ça ? Vous l'avez vécu, vu ou entendu ? » avec l'option « aucun, écris sans », dans le même appel que les autres questions de collecte quand il y en a (bloc séparé), avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis ; sinon une question courte numérotée) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant (sauf si l'auteur a déjà répondu) ; jamais de scène inventée ; noter le pourquoi dans la fiche, marqué dit ou implicite
+3. **affinage** (`refine`, obligatoire) : garder le texte et la forme de l'auteur ; changer seulement ce qui est demandé ; pour un pourquoi, au plus une ligne simple ; lister les changements
+4. **contrôle** (`check`, obligatoire) : lancer scripts/check_post.py sur chaque texte (et lint_post si BarakaSocial est connecté) ; corriger tout défaut avant d'afficher
+5. **relecture** (`review`, obligatoire) : relecture du contrat (references/reviewer.md) par un sous-agent si possible, sinon soi-même avec la même liste ; afficher seulement après « disposition: show », sinon corriger et relire
+6. **avant l'enregistrement** (`finish`, sautable avec une raison, 👤 auteur) : afficher le texte retenu s'il n'est pas déjà à l'écran (bloc de code) ; signaler en une ligne s'il n'a aucune phrase à emporter au milieu ou à la fin (l'ouverture ne compte pas), sans l'ajouter soi-même ; puis une carte : passer à l'enregistrement (recommandé si rien ne manque), ajuster encore (flow.py back fix, refine ou versions selon le mode), phrase à emporter (linkedin-takeaway-line, si signalée), analyse officielle (linkedin-post-analyzer), arrêter ; avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis ; sinon une question courte numérotée) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant (sauf si l'auteur a déjà répondu) ; citer le choix (--answer) ; un skill choisi tourne en mode routé avec son propre flow et rend la main ici sans poser d'enregistrement ni d'image ; s'il a modifié le texte, le montrer, puis done ici ; « passer à l'enregistrement » : done en citant
+7. **enregistrement** (`save`, sautable avec une raison, 👤 auteur, accord frais, sautable sans citation si la condition est remplie) : seulement avec un connecteur BarakaSocial : demander en une carte : enregistrer en brouillon sans date la version choisie ou aucune ; avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis ; sinon une question courte numérotée) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant (sauf si l'auteur a déjà répondu) ; enregistrer seulement après un oui donné après cette question (cité avec --answer), un choix fait plus tôt pour une autre étape ne compte pas ; un brouillon existe déjà pour ce post : le mettre à jour au lieu d'en créer un second ; rapporter l'id du brouillon ; jamais de date, de programmation ni de publication ; refus : sauter en citant le refus ; sans connecteur : sauter avec la raison « pas de connecteur » (sans citation), donner le texte en bloc copiable et dire que rien n'est enregistré
+8. **image** (`image`, obligatoire, 👤 auteur, accord frais) : juste après l'enregistrement (ou son refus), toujours demander en une carte : trouver une image (linkedin-image-finder en mode routed (flow.py start routed dans son dossier), en lui passant le post, les choix faits et l'id du brouillon pour associer l'image à ce brouillon sans en créer un second ; association seulement après un oui frais sur l'aperçu), pas d'image ou s'arrêter là ; avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis ; sinon une question courte numérotée) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant (sauf si l'auteur a déjà répondu) ; citer la réponse (--answer) ; Image Finder rend la main ici ; « s'arrêter là » : done en citant puis flow.py stop --reason
+9. **suite** (`next`, obligatoire, 👤 auteur) : proposer en une carte 2 à 4 étapes, la recommandée en premier, plus « arrêter ici », seulement celles qui ont du sens : premier commentaire (linkedin-comment-writer en mode routé, avec le post et l'id du brouillon), analyse officielle si pas encore faite (linkedin-post-analyzer en mode routé), phrase à emporter si signalée et pas faite ; avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis ; sinon une question courte numérotée) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant (sauf si l'auteur a déjà répondu) ; citer le choix (--answer) ; un skill appelé tourne en mode routé avec son propre flow et rend la main ici : ne pas valider cette étape avant son retour, puis reposer la question avec les étapes restantes ; « arrêter ici » ou un skill lancé sans retour : done en citant le choix ; une correction du texte : flow.py back vers l'étape de texte, puis nouvel enregistrement (mise à jour du brouillon) avec un oui frais
+
+## Mode `full` · parcours complet (16 étapes)
+
+Démarrage : `python3 <skill-dir>/scripts/flow.py start full`
+
+```mermaid
+flowchart TD
+    s_type[["1. type de post"]]
+    s_why["2. pourquoi"]
+    s_sources["👤 3. sources externes<br/><small>réponse de l'auteur · sautable si la condition du skill est remplie</small>"]
+    s_material[["📌 4. matière<br/><small>qui · quoi · quand</small>"]]
+    s_story["👤 5. histoire<br/><small>réponse de l'auteur</small>"]
+    s_form["👤 6. forme<br/><small>réponse de l'auteur</small>"]
+    s_count[["👤 7. un post ou des versions<br/><small>réponse de l'auteur</small>"]]
+    s_brief[["8. fiche"]]
+    s_versions[["9. écriture"]]
+    s_check[["10. contrôle"]]
+    s_review[["11. relecture"]]
+    s_choice[["👤 12. choix<br/><small>réponse de l'auteur</small>"]]
+    s_finish["👤 13. avant l'enregistrement<br/><small>réponse de l'auteur</small>"]
+    s_save["👤 14. enregistrement<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
+    s_image[["👤 15. image<br/><small>accord de l'auteur donné après la question</small>"]]
+    s_next[["👤 16. suite<br/><small>réponse de l'auteur</small>"]]
+    s_type --> s_why
+    s_why --> s_sources
+    s_sources --> s_material
+    s_material --> s_story
+    s_story --> s_form
+    s_form --> s_count
+    s_count --> s_brief
+    s_brief --> s_versions
+    s_versions --> s_check
+    s_check --> s_review
+    s_review --> s_choice
+    s_choice --> s_finish
+    s_finish --> s_save
+    s_save --> s_image
+    s_image --> s_next
+    s_material -.->|boucle depuis 4| s_sources
+    s_form -.->|boucle depuis 6| s_story
+    s_count -.->|boucle depuis 7| s_form
+    s_count -.->|boucle depuis 7| s_story
+    s_choice -.->|boucle depuis 12| s_versions
+    s_choice -.->|boucle depuis 12| s_brief
+    s_choice -.->|boucle depuis 12| s_count
+    s_choice -.->|boucle depuis 12| s_form
+    s_choice -.->|boucle depuis 12| s_story
+    s_choice -.->|boucle depuis 12| s_material
+    s_choice -.->|boucle depuis 12| s_sources
+    s_finish -.->|boucle depuis 13| s_choice
+    s_finish -.->|boucle depuis 13| s_versions
+    s_save -.->|boucle depuis 14| s_finish
+    s_save -.->|boucle depuis 14| s_choice
+    s_save -.->|boucle depuis 14| s_versions
+    s_image -.->|boucle depuis 15| s_finish
+    s_image -.->|boucle depuis 15| s_choice
+    s_image -.->|boucle depuis 15| s_versions
+    s_next -.->|boucle depuis 16| s_finish
+    s_next -.->|boucle depuis 16| s_choice
+    s_next -.->|boucle depuis 16| s_versions
+    s_next -.->|boucle depuis 16| s_form
+    s_next -.->|boucle depuis 16| s_story
+```
+
+Boucles : 4. material vers 3. sources ; 6. form vers 5. story ; 7. count vers 6. form, 5. story ; 12. choice vers 9. versions, 8. brief, 7. count, 6. form, 5. story, 4. material, 3. sources ; 13. finish vers 12. choice, 9. versions ; 14. save vers 13. finish, 12. choice, 9. versions ; 15. image vers 13. finish, 12. choice, 9. versions ; 16. next vers 13. finish, 12. choice, 9. versions, 6. form, 5. story.
+
+1. **type de post** (`type`, obligatoire) : décider le type depuis la demande, la fiche et le profil et le dire en une ligne ; vente ou opportunité : flow.py stop --reason "routé vers linkedin-post-writer-sales", charger ce spécialiste (../linkedin-post-writer-sales/SKILL.md d'abord) qui démarre son propre flow, en lui passant la matière, la fiche, l'offre, l'objectif et chaque choix déjà fait ; image fournie : même chose vers linkedin-post-writer-from-image (en gardant les 5 temps si c'est aussi un post de vente) ; spécialiste absent : le dire, proposer de l'installer ou d'écrire ici avec les 5 temps en tête ; type flou : un bloc de question avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis ; sinon une question courte numérotée) directement (rien à lire juste avant), le type recommandé en premier et attendre ; autre post : continuer ici
+2. **pourquoi** (`why`, sautable avec une raison) : chercher le pourquoi dans la matière : une scène vue, vécue ou entendue, dite ou implicite, jamais le produit ni l'offre ; implicite accepté si le métier, le titre ou une actualité connue le rend évident ; un calcul brut ou un chiffre fort peut en tenir lieu (alors ne rien demander) ; sinon UNE question facultative « Qu'est-ce qui vous a fait penser à ça ? Vous l'avez vécu, vu ou entendu ? » avec l'option « aucun, écris sans », dans le même appel que les autres questions de collecte quand il y en a (bloc séparé), avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis ; sinon une question courte numérotée) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant (sauf si l'auteur a déjà répondu) ; jamais de scène inventée ; noter le pourquoi dans la fiche, marqué dit ou implicite
+3. **sources externes** (`sources`, sautable avec une raison, 👤 auteur, sautable sans citation si la condition est remplie) : si la scène n'est pas confirmée par l'auteur, si le sujet est mince ou s'il manque un chiffre ou un enjeu concret : chercher des faits réels et sourcés (incidents publics, études, rapports officiels, récit d'origine, posts publiés de l'auteur) et les montrer en tableau court (fait ou chiffre, source et date, usage possible), marqués externes ; finir le tour sur le tableau, puis l'auteur choisit (cité avec --answer), avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis ; sinon une question courte numérotée) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant (sauf si l'auteur a déjà répondu) ; enregistrer chaque fait retenu avec flow.py source "extrait (référence)" ; jamais un fait externe présenté comme vécu par l'auteur, jamais un chiffre inventé ; matière déjà suffisante ou pas d'accès web : sauter avec la raison (sans citation)
+4. **matière** (`material`, obligatoire, 📌 matière) : citer un qui (personne ou entreprise nommée ; pour une opinion, l'auteur lui-même ou la phrase, la croyance ou le chiffre en face), un quoi (ce qu'elle a fait ou dit) et un quand, tirés des messages de l'auteur OU d'une source documentée enregistrée avec flow.py source (article, plainte, rapport, avec sa référence) ; opinion, calcul brut ou explication neutre : ne pas exiger de scène vécue ni d'émotion, les mots de l'auteur ou la source suffisent ; s'il en manque un, poser UNE question avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis ; sinon une question courte numérotée) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant (sauf si l'auteur a déjà répondu) et attendre ou dire que la matière est trop mince et proposer : ajouter de la vraie matière, une forme courte, abandonner (flow.py stop --reason) ; jamais de matière inventée
+5. **histoire** (`story`, sautable avec une raison, 👤 auteur) : énoncer chaque histoire en une phrase (qui, dans quelle situation, ce qui bascule) ; proposer 2 ou 3 histoires que la matière soutient, la recommandée en premier ; sorties : en choisir une, d'autres histoires, mon idée, arrêter ; avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis ; sinon une question courte numérotée) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant (sauf si l'auteur a déjà répondu) ; attendre le choix (cité avec --answer) ; « choisis pour moi » seulement si l'auteur le dit (citer cette demande) ; histoire déjà choisie par l'auteur : sauter en citant ses mots
+6. **forme** (`form`, sautable avec une raison, 👤 auteur) : montrer 3 à 5 formes du catalogue (references/forms.md) qui portent l'histoire choisie et dire en une ligne celle que vous prendriez et pourquoi ; préférer les formes confirmées par le playbook d'écriture et citer ses alertes ; environ un post sur cinq, proposer une forme marquée « à tester » ; sorties : une forme, d'autres formes, retour à l'histoire (flow.py back story), arrêter ; avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis ; sinon une question courte numérotée) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant (sauf si l'auteur a déjà répondu) ; attendre le choix (cité avec --answer) ; un texte déjà écrit par l'auteur fixe sa forme (sauter en citant)
+7. **un post ou des versions** (`count`, obligatoire, 👤 auteur) : si la demande de l'auteur dit déjà un post, des versions ou un nombre : done en citant ses mots ; une fiche du sujet seule ne compte pas (elle ne vient pas de l'auteur) : elle donne la recommandation mais demander quand même ; sinon demander « Un post ou des versions ? » dans un bloc à part, qui peut partir dans le même appel que la forme, avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis ; sinon une question courte numérotée) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant (sauf si l'auteur a déjà répondu) ; ne jamais supposer 3 ; des versions sans nombre : annoncer 3
+8. **fiche** (`brief`, obligatoire) : afficher, une ligne chacun : pourquoi (dit ou implicite), qui parle (posture fondée sur des faits vrais), à qui, objectif et levier, pourquoi maintenant seulement s'il existe (fait daté, sourcé ou fourni, jamais demandé)
+9. **écriture** (`versions`, obligatoire) : écrire le nombre choisi (un post ou N versions chacune dans une voix différente de references/voices.md, de préférence celles du playbook) dans l'histoire et la forme choisies ; écrire l'ouverture soi-même à partir de la matière (scène, contraste, conséquence, opinion ou question déjà soutenus), une ouverture distincte par version, corps et chute adaptés ; garder une ouverture déjà choisie par l'auteur et signaler un fait manquant qu'elle promet au lieu de l'inventer ; jamais une version déjà refusée
+10. **contrôle** (`check`, obligatoire) : lancer scripts/check_post.py sur chaque texte (et lint_post si BarakaSocial est connecté) ; corriger tout défaut avant d'afficher
+11. **relecture** (`review`, obligatoire) : relecture du contrat (references/reviewer.md) par un sous-agent si possible, sinon soi-même avec la même liste ; afficher seulement après « disposition: show », sinon corriger et relire
+12. **choix** (`choice`, obligatoire, 👤 auteur) : afficher le post ou les versions (grille Copier via ::preview dans Hermes, blocs de code ailleurs ; libellé hors du bloc : numéro, voix, ce qu'elle change), finir le tour sur ce contenu avec « Regardez, puis dites go ou donnez votre choix » ; au tour suivant, une carte avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis ; sinon une question courte numérotée) : en choisir une (ou valider le post unique), combiner, modifier une version, d'autres versions dans d'autres voix, retour à l'histoire ou à la forme, arrêter ; ne pas choisir veut dire qu'aucune ne va ; jamais reproposer une version refusée ; citer le choix (--answer) ; d'autres voix, combiner ou modifier : flow.py back versions ; retour : flow.py back story ou form
+13. **avant l'enregistrement** (`finish`, sautable avec une raison, 👤 auteur) : afficher le texte retenu s'il n'est pas déjà à l'écran (bloc de code) ; signaler en une ligne s'il n'a aucune phrase à emporter au milieu ou à la fin (l'ouverture ne compte pas), sans l'ajouter soi-même ; puis une carte : passer à l'enregistrement (recommandé si rien ne manque), ajuster encore (flow.py back fix, refine ou versions selon le mode), phrase à emporter (linkedin-takeaway-line, si signalée), analyse officielle (linkedin-post-analyzer), arrêter ; avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis ; sinon une question courte numérotée) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant (sauf si l'auteur a déjà répondu) ; citer le choix (--answer) ; un skill choisi tourne en mode routé avec son propre flow et rend la main ici sans poser d'enregistrement ni d'image ; s'il a modifié le texte, le montrer, puis done ici ; « passer à l'enregistrement » : done en citant
+14. **enregistrement** (`save`, sautable avec une raison, 👤 auteur, accord frais, sautable sans citation si la condition est remplie) : seulement avec un connecteur BarakaSocial : demander en une carte : enregistrer en brouillon sans date la version choisie ou aucune ; avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis ; sinon une question courte numérotée) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant (sauf si l'auteur a déjà répondu) ; enregistrer seulement après un oui donné après cette question (cité avec --answer), un choix fait plus tôt pour une autre étape ne compte pas ; un brouillon existe déjà pour ce post : le mettre à jour au lieu d'en créer un second ; rapporter l'id du brouillon ; jamais de date, de programmation ni de publication ; refus : sauter en citant le refus ; sans connecteur : sauter avec la raison « pas de connecteur » (sans citation), donner le texte en bloc copiable et dire que rien n'est enregistré
+15. **image** (`image`, obligatoire, 👤 auteur, accord frais) : juste après l'enregistrement (ou son refus), toujours demander en une carte : trouver une image (linkedin-image-finder en mode routed (flow.py start routed dans son dossier), en lui passant le post, les choix faits et l'id du brouillon pour associer l'image à ce brouillon sans en créer un second ; association seulement après un oui frais sur l'aperçu), pas d'image ou s'arrêter là ; avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis ; sinon une question courte numérotée) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant (sauf si l'auteur a déjà répondu) ; citer la réponse (--answer) ; Image Finder rend la main ici ; « s'arrêter là » : done en citant puis flow.py stop --reason
+16. **suite** (`next`, obligatoire, 👤 auteur) : proposer en une carte 2 à 4 étapes, la recommandée en premier, plus « arrêter ici », seulement celles qui ont du sens : premier commentaire (linkedin-comment-writer en mode routé, avec le post et l'id du brouillon), analyse officielle si pas encore faite (linkedin-post-analyzer en mode routé), phrase à emporter si signalée et pas faite ; avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis ; sinon une question courte numérotée) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant (sauf si l'auteur a déjà répondu) ; citer le choix (--answer) ; un skill appelé tourne en mode routé avec son propre flow et rend la main ici : ne pas valider cette étape avant son retour, puis reposer la question avec les étapes restantes ; « arrêter ici » ou un skill lancé sans retour : done en citant le choix ; une correction du texte : flow.py back vers l'étape de texte, puis nouvel enregistrement (mise à jour du brouillon) avec un oui frais

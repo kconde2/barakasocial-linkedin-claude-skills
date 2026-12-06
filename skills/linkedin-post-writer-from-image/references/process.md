@@ -8,7 +8,7 @@ Shared by every `linkedin-*` skill (identical copy in each). It tells each skill
 Onboarding (step 0: profile by sections, resumable, any time)
    │
    v
-Topic ──> Write ──> Verdict ──> Image ──> Save to BarakaSocial ──> Published by the author ──> Review
+Topic ──> Write ──> Verdict ──> Save to BarakaSocial ──> Image (attached to the draft) ──> First comment ──> Published by the author ──> Review
            ^          │ weak                                                                      │
            └──────────┘                                                                           │
            ^                                                                                      │
@@ -20,7 +20,7 @@ Write = linkedin-post-writer, which routes by post type:
    any other post ──> linkedin-post-writer
 
 Comment = linkedin-comment-writer, optional after Write or Save:
-   first comment under the author's own post ──> linkedin-comment-writer (second comment and reply: not yet)
+   first comment, second comment or reply to a comment on the author's own post ──> linkedin-comment-writer
 
 Image = linkedin-image-finder, which routes by image type:
    meme ──> linkedin-image-meme, which routes by source (multiple choice, count per source):
@@ -36,11 +36,11 @@ Profile (separate track, any time)
 | --- | --- | --- |
 | Onboarding (step 0) | linkedin-onboarding | Profile sections filled and validated by the author (who I am, target, proof, offer, references), resumable |
 | Topic | linkedin-topic-finder | A chosen topic and angle with its brief |
-| Write | linkedin-post-writer (entry point and router), then linkedin-post-writer-sales for sales and opportunity posts or linkedin-post-writer-from-image for a post built on an image the author has; linkedin-hook-generator, linkedin-takeaway-line (optional) | A finished post |
+| Write | linkedin-post-writer (entry point and router), then linkedin-post-writer-sales for sales and opportunity posts or linkedin-post-writer-from-image for a post built on an image the author has (Post Writer writes the opening itself); linkedin-takeaway-line (optional, routed) | A finished post |
 | Verdict | linkedin-post-analyzer (official score), or the quick verdict of linkedin-post-writer or step 0 of linkedin-image-finder | Ready, or one targeted fix |
 | Image | linkedin-image-finder, then linkedin-image-meme (which runs linkedin-image-meme-programmerhumor and linkedin-image-meme-imgflip), linkedin-image-infographic or a generated image | A checked image, or a reasoned "no image" |
 | Save to BarakaSocial | Any skill, through the BarakaSocial connector (see below) | A draft with its image, no date |
-| Comment (optional) | linkedin-comment-writer, after Write or Save | One first comment under the author's own post, liked by the author, saved as the post's first comment only with agreement |
+| Comment (optional) | linkedin-comment-writer, after Write or Save | A first comment, a second comment or a reply, liked by the author; only the first comment is saved, with agreement |
 | Publication | The author, outside these skills | A published post |
 | Review | linkedin-performance-review | Approved playbook updates that feed Write and Image |
 | Profile | linkedin-profile-optimizer | Headline, About, banner to apply by hand |
@@ -53,18 +53,18 @@ A post already written enters at Verdict (linkedin-post-writer's "finished post 
 | --- | --- | --- |
 | linkedin-onboarding | First use, or a skill that found a needed profile section missing (just in time) | Just in time: no question, resume the calling skill's task where it stopped. Full mode: another missing section (the one the author's objective needs first); find a topic (linkedin-topic-finder); write a post (linkedin-post-writer); stop |
 | linkedin-topic-finder | Nothing, a theme, notes, a review | Write the chosen topic (linkedin-post-writer; an opportunities topic goes to linkedin-post-writer-sales); more topics; stop |
-| linkedin-post-writer | A topic, notes, an image, a weak post, a verdict | Sales or opportunity post: route to linkedin-post-writer-sales, which asks the next step. Post from an image: route to linkedin-post-writer-from-image, which asks the next step. Post ready: image (linkedin-image-finder), takeaway line (linkedin-takeaway-line) when flagged, official analysis (linkedin-post-analyzer), save as draft, first comment (linkedin-comment-writer). Post weak: targeted fix or full rework, then verdict |
-| linkedin-post-writer-sales | linkedin-post-writer (routed), an opportunities topic, a direct request | Image (linkedin-image-finder); official analysis (linkedin-post-analyzer); save as draft; first comment (linkedin-comment-writer); next sales post of the series (one at a time, another human story and proof); stop |
-| linkedin-post-writer-from-image | linkedin-post-writer (routed), a direct request with an image | Official analysis (linkedin-post-analyzer); save the post as draft with its image (adapted or not); takeaway line (linkedin-takeaway-line) when the ending lacks one; first comment (linkedin-comment-writer); stop |
-| linkedin-hook-generator | A post, notes or a topic | Develop the chosen hook into a post (linkedin-post-writer); verdict on the post (linkedin-post-analyzer); stop |
-| linkedin-takeaway-line | A finished post | Image, possibly carrying the line (linkedin-image-finder); official analysis (linkedin-post-analyzer); save as draft |
-| linkedin-post-analyzer | A finished post or draft | Ready: image (linkedin-image-finder), save as draft. To strengthen: targeted fix or rework (linkedin-post-writer), takeaway line (linkedin-takeaway-line) |
-| linkedin-image-finder | A ready post | Image checked: save post and image as draft (recommended); other image; stop. No image: save the post as draft; stop. Once saved: first comment (linkedin-comment-writer). Weak post: back to linkedin-post-writer |
-| linkedin-image-meme | linkedin-image-finder or a direct request | Runs the source specialists ticked by the user, then edits the chosen meme. Routed: return the image to linkedin-image-finder. Direct: save post and image as draft (recommended); another image type (linkedin-image-finder); stop |
+| linkedin-post-writer | A topic, notes, an image, a weak post, a verdict | Sales or opportunity post: route to linkedin-post-writer-sales, which asks the next step. Post from an image: route to linkedin-post-writer-from-image, which asks the next step. Before saving: takeaway line (linkedin-takeaway-line, routed) when flagged, official analysis (linkedin-post-analyzer, routed). Then always: save as draft, then image or stop (linkedin-image-finder, routed, with the draft id), then first comment (linkedin-comment-writer). Post weak: targeted fix or full rework, then verdict |
+| linkedin-post-writer-sales | linkedin-post-writer (routed), an opportunities topic, a direct request | Save as draft, then image or stop (linkedin-image-finder, routed, with the draft id), then: official analysis (linkedin-post-analyzer); first comment (linkedin-comment-writer); next sales post of the series (one at a time, another human story and proof); stop |
+| linkedin-post-writer-from-image | linkedin-post-writer (routed), a direct request with an image | Before saving: official analysis (linkedin-post-analyzer, routed); takeaway line (linkedin-takeaway-line, routed) when the ending lacks one; image edit (linkedin-image-meme, edit mode). Then save the post as draft with its image, attach after the preview, then first comment (linkedin-comment-writer); stop |
+| linkedin-hook-generator | A finished post | Being redesigned: not called by Post Writer. Graft the chosen hook or rewrite the post from it (linkedin-post-writer); stop |
+| linkedin-takeaway-line | A finished post (routed from a writer, or direct) | Routed: hand the chosen line back to the caller. Direct: save as draft, then image or stop (the line may go on the image), then official analysis or first comment |
+| linkedin-post-analyzer | A finished post or draft (routed from a writer, or direct) | Routed: hand the diagnostic back to the caller. Direct: ready: save as draft, then image or stop (linkedin-image-finder, routed, with the draft id), then first comment (linkedin-comment-writer); to strengthen: targeted fix or rework (linkedin-post-writer), takeaway line (linkedin-takeaway-line) |
+| linkedin-image-finder | A ready post (routed from a writer with the draft id, or direct) | Routed: attach to the caller's draft after the author's yes, then hand back. Direct: image checked: save post and image as draft (recommended); other image; stop. No image: save the post as draft, an image anyway, or stop. Once saved: first comment (linkedin-comment-writer). Weak post: back to linkedin-post-writer |
+| linkedin-image-meme | linkedin-image-finder, linkedin-post-writer-from-image (edit mode) or a direct request | Runs the source specialists ticked by the user, then edits the chosen meme; edit mode only retouches a given image and hands it back. Routed: return the image to linkedin-image-finder. Direct: save post and image as draft (recommended); another image type (linkedin-image-finder); stop |
 | linkedin-image-infographic | linkedin-image-finder or a direct request | Same as linkedin-image-meme |
 | linkedin-image-meme-programmerhumor | linkedin-image-meme (routed), a direct request | Routed: return the proposal table to linkedin-image-meme, which asks the choice and edits the meme. Direct: same as linkedin-image-meme |
 | linkedin-image-meme-imgflip | linkedin-image-meme (routed), a direct request | Same as linkedin-image-meme-programmerhumor |
-| linkedin-comment-writer | A written or saved post (Post Writer, its specialists, Image Finder), a direct request | None: the "Do you like it?" loop ends the skill. Once the author likes the comment: save it as the post's first comment in BarakaSocial (explicit agreement) or stop |
+| linkedin-comment-writer | A written or saved post (Post Writer, its specialists, Image Finder), a direct request | First comment, second comment or reply. The "Do you like it?" loop ends the skill. First comment only: save it as the post's first comment in BarakaSocial (fresh explicit agreement) or stop; routed: hand back to the caller |
 | linkedin-performance-review | Published posts with stats of 7 days or more | Find the next topic with the updated playbooks (linkedin-topic-finder); write a post (linkedin-post-writer); rework a weak post as a new draft; stop |
 | linkedin-profile-optimizer | A profile, a goal | Write a post that supports the new positioning (linkedin-topic-finder or linkedin-post-writer); stop |
 
@@ -90,14 +90,14 @@ At the end of each run, including after a targeted fix:
 2. Never start a next step without the user's choice. Silence, a preselected option or an asynchronous tool returning is not a choice.
 3. When the user picks a step, load the matching skill (sibling path `../<skill>/SKILL.md` first, otherwise the host's skill catalogue) and follow it, passing the post, the choices already made (story, form, voice, hook, image type, layout) and the image, so it does not ask again. Loading instructions does not require a subagent.
 4. If that skill is not installed, say so plainly and offer to install it or pick another step. Never claim to have run a skill you did not load.
-5. When a skill was routed here by another one (for example linkedin-image-meme from linkedin-image-finder, or a meme source specialist from linkedin-image-meme), hand the result back to the caller instead of asking: the caller asks the next-step question.
+5. When a skill was routed here by another one (for example linkedin-image-meme from linkedin-image-finder, or a meme source specialist from linkedin-image-meme), hand the result back to the caller instead of asking, even when the author stops or picks another type: the caller asks the next-step question.
 6. **Several decisions at once.** When a step needs several independent decisions (for example image type, meme source and number of proposals), ask them in one call to the native tool with **one question block per decision**, each with its own options (`AskUserQuestion` accepts several questions; `request_user_input` too when permitted). Never merge independent decisions into combined options such as "Meme · both sources, 3 proposals": the user must be able to choose each one freely. A decision that depends on another (the meme source only matters if the type is Meme) still gets its own block, marked as applying only to that case. Without a native tool, ask the blocks as numbered sub-questions in one chat message.
 
 ## Showing a post
 
 Whenever a skill shows a post or a version of a post, put the label outside and the post alone inside a code block: first a plain line with the number, the name (version, voice, device) and what changes; then one code block holding only the text to publish, exactly as it will be published, line breaks included. No title, comment, label or placeholder note inside the block, so the author copies it straight into LinkedIn. One block per version. This works in every client (Hermes, Claude Code, Codex).
 
-To compare several versions, show them side by side when the client can render an inline HTML view in the conversation (Hermes desktop: write a small HTML file, one card per version in a responsive grid that falls back to one column, each card with its label, the post in a pre-wrapped block and a Copy button that falls back to selecting the text, then put the host's display directive on its own line, `::preview{file="/abs/path.html"}`). Where the view renders only after the reply ends, show the versions first and ask the choice in the next turn. In a terminal client (Claude Code, Codex), keep the code blocks one after the other, or open the same grid as a local HTML page in the browser when permitted and give its path. A single post always goes in a code block.
+To compare several versions, show them side by side when the client can render an inline HTML view in the conversation (Hermes desktop: write a small HTML file, one card per version in a responsive grid that falls back to one column, each card with its label, the post in a pre-wrapped block and a Copy button that falls back to selecting the text, then put the host's display directive on its own line, `::preview{file="/abs/path.html"}`). Where the view renders only after the reply ends, show the versions first and ask the choice in the next turn. In a terminal client (Claude Code, Codex), keep the code blocks one after the other, or open the same grid as a local HTML page in the browser when permitted and give its path. A single post always goes in a code block (three backticks on their own line before and after; never the word text alone). Whatever the author must read (a post, versions, a comment) goes in the final message of the turn, after the last tool call: in Hermes desktop, text written before a question card is folded into the thinking section and the author does not see it.
 
 ## Save to BarakaSocial
 

@@ -10,6 +10,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from package_skill import package_skill
+from workflow_lock import archive_names
 
 NAME = "linkedin-onboarding"
 SKILL = ROOT / "skills" / NAME
@@ -39,8 +40,8 @@ class OnboardingTest(unittest.TestCase):
             second = package_skill(NAME, Path(folder) / "b.zip")
             self.assertEqual(first.read_bytes(), second.read_bytes())
             with zipfile.ZipFile(first) as bundle:
-                self.assertEqual(bundle.namelist(), [f"{NAME}/SKILL.md", f"{NAME}/references/personalization.md",
-                                                     f"{NAME}/references/process.md", f"{NAME}/references/profile-schema.md"])
+                self.assertEqual(bundle.namelist(), archive_names(NAME, ["SKILL.md", "references/personalization.md",
+                                                                       "references/process.md", "references/profile-schema.md"]))
         self.assertRegex(self.skill, r'version: "0\.1\.0-preview\.(2[0-9]|[3-9][0-9])"')
 
     def test_schema_lists_every_section_and_its_fields(self):

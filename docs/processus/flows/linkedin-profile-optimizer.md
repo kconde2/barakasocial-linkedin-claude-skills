@@ -1,0 +1,136 @@
+# linkedin-profile-optimizer
+
+Workflow verrouillé de `linkedin-profile-optimizer` : 3 modes. Page générée par `scripts/build_flow_diagrams.py` depuis `skills/linkedin-profile-optimizer/scripts/flow.json` (ne pas la modifier à la main). Le script `scripts/flow.py` du skill refuse une étape tant que les précédentes ne sont pas faites ou sautées et affiche la ligne « Étape n/N ».
+
+Légende : `[[ double bordure ]]` étape obligatoire (ne peut pas être sautée) · `[ simple ]` étape que l'agent peut sauter en disant pourquoi · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche en pointillés : boucle que l'auteur peut demander, de l'étape d'où part la flèche vers une étape antérieure.
+
+## Mode `rewrite` · titre, À propos (et bannière) (16 étapes)
+
+Démarrage : `python3 <skill-dir>/scripts/flow.py start rewrite`
+
+```mermaid
+flowchart TD
+    s_scope[["👤 1. éléments<br/><small>réponse de l'auteur</small>"]]
+    s_goal["👤 2. objectif<br/><small>réponse de l'auteur · sautable si la condition du skill est remplie</small>"]
+    s_material[["3. matière"]]
+    s_diagnosis[["4. diagnostic"]]
+    s_positioning["👤 5. positionnement<br/><small>réponse de l'auteur · sautable si la condition du skill est remplie</small>"]
+    s_rewrite[["6. propositions"]]
+    s_check[["7. contrôle"]]
+    s_review[["8. relecture"]]
+    s_validate[["👤 9. validation des textes<br/><small>réponse de l'auteur</small>"]]
+    s_banner_copy["10. texte de bannière"]
+    s_banner_check["11. contrôle du texte de bannière"]
+    s_banner_review["12. relecture du texte de bannière"]
+    s_banner["13. bannière"]
+    s_banner_ok["👤 14. validation de la bannière<br/><small>réponse de l'auteur · sautable si la condition du skill est remplie</small>"]
+    s_handoff[["15. livraison"]]
+    s_next[["👤 16. suite<br/><small>réponse de l'auteur</small>"]]
+    s_scope --> s_goal
+    s_goal --> s_material
+    s_material --> s_diagnosis
+    s_diagnosis --> s_positioning
+    s_positioning --> s_rewrite
+    s_rewrite --> s_check
+    s_check --> s_review
+    s_review --> s_validate
+    s_validate --> s_banner_copy
+    s_banner_copy --> s_banner_check
+    s_banner_check --> s_banner_review
+    s_banner_review --> s_banner
+    s_banner --> s_banner_ok
+    s_banner_ok --> s_handoff
+    s_handoff --> s_next
+    s_validate -.->|boucle depuis 9| s_rewrite
+    s_validate -.->|boucle depuis 9| s_positioning
+    s_validate -.->|boucle depuis 9| s_goal
+    s_banner_ok -.->|boucle depuis 14| s_banner
+    s_banner_ok -.->|boucle depuis 14| s_banner_copy
+    s_next -.->|boucle depuis 16| s_scope
+```
+
+Boucles : 9. validate vers 6. rewrite, 5. positioning, 2. goal ; 14. banner_ok vers 13. banner, 10. banner_copy ; 16. next vers 1. scope.
+
+1. **éléments** (`scope`, obligatoire, 👤 auteur) : la demande dit déjà les éléments (titre, À propos, bannière ou combinaison) : faire done en la citant, sans redemander ; sinon demander quels éléments améliorer avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis), plusieurs choix, carte directe si rien n'est à lire avant ; finir le tour et attendre (cité avec --answer) ; ordre conseillé titre, puis À propos, puis bannière, sauf ordre demandé ; expérience et autres sections = preuves, pas des cibles ; retouche du portrait hors périmètre
+2. **objectif** (`goal`, sautable avec une raison, 👤 auteur, sautable sans citation si la condition est remplie) : objectif déjà dit : done en le citant ; s'il manque et compte pour la revue, demander « Qu'aimeriez-vous d'abord que votre profil LinkedIn vous aide à obtenir ? » (clients ou missions, emploi salarié, réputation, attirer des candidats, partenaires ou opportunités, clarifier sans but commercial, texte libre), puis seulement les précisions utiles du chemin ; une décision à la fois ou 3 questions courtes liées au plus ; s'arrêter dès qu'on en sait assez ; plusieurs objectifs : demander la priorité seulement si un arbitrage l'exige ; visibilité ou abonnés : clarifier ce qu'elle doit apporter ; options selon la limite réelle de l'outil ; outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis), carte directe si rien n'est à lire avant ; finir le tour et attendre (cité avec --answer) ; ne jamais le déduire du métier ; objectif sans effet sur la demande (ex. bannière déjà briefée) : sauter sans citation avec la raison
+3. **matière** (`material`, obligatoire) : partir des sections collées ou des captures ou de get_linkedin_profile sur demande (base BarakaSocial, pas LinkedIn en direct ; dire lastRetrievedAt ou date inconnue) ; get_config_profile seulement si demandé ou déjà autorisé ; un lien seul n'est pas une lecture ; ce qui n'est pas vu est « non évalué » ; versions collée et stockée différentes : suivre la version choisie, sinon demander laquelle avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis) et attendre ; bannière à modifier : obtenir l'image réelle (pas l'avatar), sinon la demander ou proposer une nouvelle bannière
+4. **diagnostic** (`diagnosis`, obligatoire) : dire ce que le profil communique face à l'objectif (interprétation étiquetée), évaluer clarté, précision, preuves, cohérence entre sections, prochaine action, avec extraits exacts ou détails visuels vus ; garder ce qui marche ; sans score arbitraire ; mode analyse : constats seulement, sans réécriture ni image ; repérer tout décalage de positionnement important (public, offre, rôle)
+5. **positionnement** (`positioning`, sautable avec une raison, 👤 auteur, sautable sans citation si la condition est remplie) : décalage de positionnement important repéré au diagnostic : le résoudre avant de réécrire ; diagnostic affiché dans le message final du tour, fini sur « Regardez, puis dites go ou donnez votre choix » ; au tour suivant, demander le positionnement à retenir avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis), 3 questions courtes au plus ; attendre et citer avec --answer ; aucun décalage : sauter sans citation avec la raison
+6. **propositions** (`rewrite`, obligatoire) : pour chaque texte choisi : original, proposition ou garder, raison courte ; titre 220 et À propos 2600 caractères au plus (compter si un compteur fiable existe) ; registre et langue de la personne ; jamais de client, chiffre, résultat, témoignage ou diplôme inventé ; demander la preuve manquante ou resserrer ; éléments déjà approuvés inchangés ; après une boucle, ne changer que ce que l'auteur nomme
+7. **contrôle** (`check`, obligatoire) : lancer scripts/check_post.py sur chaque texte proposé (titre, À propos) et corriger tout défaut avant d'afficher
+8. **relecture** (`review`, obligatoire) : relecture du contrat (references/reviewer.md) par un sous-agent si possible, sinon soi-même avec la même liste ; disposition montrer ou corriger
+9. **validation des textes** (`validate`, obligatoire, 👤 auteur) : afficher chaque texte choisi dans le message final du tour, fini sur « Regardez, puis dites go ou donnez votre choix » ; au tour suivant (sauf réponse déjà donnée), un bloc par élément avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis) : approuver, révision ciblée, garder l'original ; une réponse peut tout approuver ; attendre et citer avec --answer ; révision ciblée : flow.py back rewrite (la version révisée demande une nouvelle approbation) ; autre objectif ou positionnement : flow.py back goal ou flow.py back positioning ; le silence, une génération réussie ou « continue » n'approuvent rien
+10. **texte de bannière** (`banner_copy`, sautable avec une raison) : reprendre le texte approuvé ou fourni ; s'il manque, proposer un texte de bannière vrai, cohérent avec la direction choisie, sans slogan qui promet un résultat non prouvé ; demander seulement le message, les éléments visuels requis ou les préférences essentiels qui manquent (outil de question natif, 3 questions courtes au plus) ; sauter si la bannière n'est pas demandée ou n'aura aucun texte
+11. **contrôle du texte de bannière** (`banner_check`, sautable avec une raison) : lancer scripts/check_post.py sur le texte de bannière et corriger tout défaut avant de générer ; sauter seulement si la bannière n'est pas demandée ou n'a aucun texte
+12. **relecture du texte de bannière** (`banner_review`, sautable avec une raison) : relecture du contrat (references/reviewer.md) sur le texte de bannière, par un sous-agent si possible, sinon soi-même ; disposition montrer ou corriger ; sauter seulement si la bannière n'est pas demandée ou n'a aucun texte
+13. **bannière** (`banner`, sautable avec une raison) : créer ou modifier la bannière avec l'outil d'image s'il existe, sans validation préalable ni simple prompt à la place ; pour une modification, fournir l'image existante ; vérifier le format de bannière de profil personnel si la navigation est possible, sinon dire l'hypothèse ; texte loin du portrait et des bords ; inspecter le résultat (texte lisible et exact, contraste, recadrage), corriger un défaut concret sans boucle sans fin ; sans outil ou échec : brief étiqueté comme brief ; jamais d'envoi vers BarakaSocial ou LinkedIn ; sauter si la bannière n'est pas demandée
+14. **validation de la bannière** (`banner_ok`, sautable avec une raison, 👤 auteur, sautable sans citation si la condition est remplie) : montrer la bannière (ou le brief) dans le message final du tour, fini sur « Regardez, puis dites go ou donnez votre choix » ; au tour suivant (sauf réponse déjà donnée), demander approuver, révision ou garder l'original avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis) ; attendre et citer avec --answer ; révision de l'image : flow.py back banner ; révision du texte : flow.py back banner_copy ; une révision demande une nouvelle approbation ; bannière non demandée : sauter sans citation avec la raison
+15. **livraison** (`handoff`, obligatoire) : tableau Élément | Statut | Livrable | Action manuelle avec les seuls éléments choisis (approuvé, original gardé, en attente ; un brief reste un brief), titre et À propos exacts dans des blocs de code texte séparés sous le tableau, fichier de bannière réel sans lien inventé ; rappel : rien n'a été changé dans BarakaSocial ni sur LinkedIn, à appliquer soi-même ; finir le tour sur « Regardez, puis dites go ou donnez votre choix »
+16. **suite** (`next`, obligatoire, 👤 auteur) : une question, la recommandée en premier, plus « m'arrêter là » : trouver un sujet qui soutient le nouveau positionnement (linkedin-topic-finder), écrire un post (linkedin-post-writer), un autre élément du profil ; mode analyse : aussi réécrire les éléments analysés (flow.py start rewrite) ; outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis) ; si un contenu à lire précède, finir le tour sur le contenu et poser la carte au tour suivant ; citer le choix (--answer) ; un autre élément : flow.py back scope sans valider cette étape (modes rewrite et analyse) ou flow.py start rewrite (mode bannière) ; réécrire après l'analyse : done en citant, puis flow.py start rewrite ; autre skill ou « m'arrêter là » : done en citant le choix, puis charger le skill choisi
+
+## Mode `banner` · bannière seule (9 étapes)
+
+Démarrage : `python3 <skill-dir>/scripts/flow.py start banner`
+
+```mermaid
+flowchart TD
+    s_goal["👤 1. objectif<br/><small>réponse de l'auteur · sautable si la condition du skill est remplie</small>"]
+    s_material[["2. matière"]]
+    s_banner_copy["3. texte de bannière"]
+    s_banner_check["4. contrôle du texte de bannière"]
+    s_banner_review["5. relecture du texte de bannière"]
+    s_banner["6. bannière"]
+    s_banner_ok["👤 7. validation de la bannière<br/><small>réponse de l'auteur · sautable si la condition du skill est remplie</small>"]
+    s_handoff[["8. livraison"]]
+    s_next[["👤 9. suite<br/><small>réponse de l'auteur</small>"]]
+    s_goal --> s_material
+    s_material --> s_banner_copy
+    s_banner_copy --> s_banner_check
+    s_banner_check --> s_banner_review
+    s_banner_review --> s_banner
+    s_banner --> s_banner_ok
+    s_banner_ok --> s_handoff
+    s_handoff --> s_next
+    s_banner_ok -.->|boucle depuis 7| s_banner
+    s_banner_ok -.->|boucle depuis 7| s_banner_copy
+    s_banner_ok -.->|boucle depuis 7| s_goal
+```
+
+Boucles : 7. banner_ok vers 6. banner, 3. banner_copy, 1. goal.
+
+1. **objectif** (`goal`, sautable avec une raison, 👤 auteur, sautable sans citation si la condition est remplie) : objectif déjà dit : done en le citant ; s'il manque et compte pour la revue, demander « Qu'aimeriez-vous d'abord que votre profil LinkedIn vous aide à obtenir ? » (clients ou missions, emploi salarié, réputation, attirer des candidats, partenaires ou opportunités, clarifier sans but commercial, texte libre), puis seulement les précisions utiles du chemin ; une décision à la fois ou 3 questions courtes liées au plus ; s'arrêter dès qu'on en sait assez ; plusieurs objectifs : demander la priorité seulement si un arbitrage l'exige ; visibilité ou abonnés : clarifier ce qu'elle doit apporter ; options selon la limite réelle de l'outil ; outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis), carte directe si rien n'est à lire avant ; finir le tour et attendre (cité avec --answer) ; ne jamais le déduire du métier ; objectif sans effet sur la demande (ex. bannière déjà briefée) : sauter sans citation avec la raison
+2. **matière** (`material`, obligatoire) : partir des sections collées ou des captures ou de get_linkedin_profile sur demande (base BarakaSocial, pas LinkedIn en direct ; dire lastRetrievedAt ou date inconnue) ; get_config_profile seulement si demandé ou déjà autorisé ; un lien seul n'est pas une lecture ; ce qui n'est pas vu est « non évalué » ; versions collée et stockée différentes : suivre la version choisie, sinon demander laquelle avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis) et attendre ; bannière à modifier : obtenir l'image réelle (pas l'avatar), sinon la demander ou proposer une nouvelle bannière
+3. **texte de bannière** (`banner_copy`, sautable avec une raison) : reprendre le texte approuvé ou fourni ; s'il manque, proposer un texte de bannière vrai, cohérent avec la direction choisie, sans slogan qui promet un résultat non prouvé ; demander seulement le message, les éléments visuels requis ou les préférences essentiels qui manquent (outil de question natif, 3 questions courtes au plus) ; sauter si la bannière n'est pas demandée ou n'aura aucun texte
+4. **contrôle du texte de bannière** (`banner_check`, sautable avec une raison) : lancer scripts/check_post.py sur le texte de bannière et corriger tout défaut avant de générer ; sauter seulement si la bannière n'est pas demandée ou n'a aucun texte
+5. **relecture du texte de bannière** (`banner_review`, sautable avec une raison) : relecture du contrat (references/reviewer.md) sur le texte de bannière, par un sous-agent si possible, sinon soi-même ; disposition montrer ou corriger ; sauter seulement si la bannière n'est pas demandée ou n'a aucun texte
+6. **bannière** (`banner`, sautable avec une raison) : créer ou modifier la bannière avec l'outil d'image s'il existe, sans validation préalable ni simple prompt à la place ; pour une modification, fournir l'image existante ; vérifier le format de bannière de profil personnel si la navigation est possible, sinon dire l'hypothèse ; texte loin du portrait et des bords ; inspecter le résultat (texte lisible et exact, contraste, recadrage), corriger un défaut concret sans boucle sans fin ; sans outil ou échec : brief étiqueté comme brief ; jamais d'envoi vers BarakaSocial ou LinkedIn ; sauter si la bannière n'est pas demandée
+7. **validation de la bannière** (`banner_ok`, sautable avec une raison, 👤 auteur, sautable sans citation si la condition est remplie) : montrer la bannière (ou le brief) dans le message final du tour, fini sur « Regardez, puis dites go ou donnez votre choix » ; au tour suivant (sauf réponse déjà donnée), demander approuver, révision ou garder l'original avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis) ; attendre et citer avec --answer ; révision de l'image : flow.py back banner ; révision du texte : flow.py back banner_copy ; une révision demande une nouvelle approbation ; bannière non demandée : sauter sans citation avec la raison
+8. **livraison** (`handoff`, obligatoire) : tableau Élément | Statut | Livrable | Action manuelle avec les seuls éléments choisis (approuvé, original gardé, en attente ; un brief reste un brief), titre et À propos exacts dans des blocs de code texte séparés sous le tableau, fichier de bannière réel sans lien inventé ; rappel : rien n'a été changé dans BarakaSocial ni sur LinkedIn, à appliquer soi-même ; finir le tour sur « Regardez, puis dites go ou donnez votre choix »
+9. **suite** (`next`, obligatoire, 👤 auteur) : une question, la recommandée en premier, plus « m'arrêter là » : trouver un sujet qui soutient le nouveau positionnement (linkedin-topic-finder), écrire un post (linkedin-post-writer), un autre élément du profil ; mode analyse : aussi réécrire les éléments analysés (flow.py start rewrite) ; outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis) ; si un contenu à lire précède, finir le tour sur le contenu et poser la carte au tour suivant ; citer le choix (--answer) ; un autre élément : flow.py back scope sans valider cette étape (modes rewrite et analyse) ou flow.py start rewrite (mode bannière) ; réécrire après l'analyse : done en citant, puis flow.py start rewrite ; autre skill ou « m'arrêter là » : done en citant le choix, puis charger le skill choisi
+
+## Mode `analysis` · analyse seule (5 étapes)
+
+Démarrage : `python3 <skill-dir>/scripts/flow.py start analysis`
+
+```mermaid
+flowchart TD
+    s_scope[["👤 1. éléments<br/><small>réponse de l'auteur</small>"]]
+    s_goal["👤 2. objectif<br/><small>réponse de l'auteur · sautable si la condition du skill est remplie</small>"]
+    s_material[["3. matière"]]
+    s_diagnosis[["4. diagnostic"]]
+    s_next[["👤 5. suite<br/><small>réponse de l'auteur</small>"]]
+    s_scope --> s_goal
+    s_goal --> s_material
+    s_material --> s_diagnosis
+    s_diagnosis --> s_next
+    s_next -.->|boucle depuis 5| s_scope
+    s_next -.->|boucle depuis 5| s_goal
+```
+
+Boucles : 5. next vers 1. scope, 2. goal.
+
+1. **éléments** (`scope`, obligatoire, 👤 auteur) : la demande dit déjà les éléments (titre, À propos, bannière ou combinaison) : faire done en la citant, sans redemander ; sinon demander quels éléments améliorer avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis), plusieurs choix, carte directe si rien n'est à lire avant ; finir le tour et attendre (cité avec --answer) ; ordre conseillé titre, puis À propos, puis bannière, sauf ordre demandé ; expérience et autres sections = preuves, pas des cibles ; retouche du portrait hors périmètre
+2. **objectif** (`goal`, sautable avec une raison, 👤 auteur, sautable sans citation si la condition est remplie) : objectif déjà dit : done en le citant ; s'il manque et compte pour la revue, demander « Qu'aimeriez-vous d'abord que votre profil LinkedIn vous aide à obtenir ? » (clients ou missions, emploi salarié, réputation, attirer des candidats, partenaires ou opportunités, clarifier sans but commercial, texte libre), puis seulement les précisions utiles du chemin ; une décision à la fois ou 3 questions courtes liées au plus ; s'arrêter dès qu'on en sait assez ; plusieurs objectifs : demander la priorité seulement si un arbitrage l'exige ; visibilité ou abonnés : clarifier ce qu'elle doit apporter ; options selon la limite réelle de l'outil ; outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis), carte directe si rien n'est à lire avant ; finir le tour et attendre (cité avec --answer) ; ne jamais le déduire du métier ; objectif sans effet sur la demande (ex. bannière déjà briefée) : sauter sans citation avec la raison
+3. **matière** (`material`, obligatoire) : partir des sections collées ou des captures ou de get_linkedin_profile sur demande (base BarakaSocial, pas LinkedIn en direct ; dire lastRetrievedAt ou date inconnue) ; get_config_profile seulement si demandé ou déjà autorisé ; un lien seul n'est pas une lecture ; ce qui n'est pas vu est « non évalué » ; versions collée et stockée différentes : suivre la version choisie, sinon demander laquelle avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis) et attendre ; bannière à modifier : obtenir l'image réelle (pas l'avatar), sinon la demander ou proposer une nouvelle bannière
+4. **diagnostic** (`diagnosis`, obligatoire) : dire ce que le profil communique face à l'objectif (interprétation étiquetée), évaluer clarté, précision, preuves, cohérence entre sections, prochaine action, avec extraits exacts ou détails visuels vus ; garder ce qui marche ; sans score arbitraire ; mode analyse : constats seulement, sans réécriture ni image ; repérer tout décalage de positionnement important (public, offre, rôle)
+5. **suite** (`next`, obligatoire, 👤 auteur) : une question, la recommandée en premier, plus « m'arrêter là » : trouver un sujet qui soutient le nouveau positionnement (linkedin-topic-finder), écrire un post (linkedin-post-writer), un autre élément du profil ; mode analyse : aussi réécrire les éléments analysés (flow.py start rewrite) ; outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis) ; si un contenu à lire précède, finir le tour sur le contenu et poser la carte au tour suivant ; citer le choix (--answer) ; un autre élément : flow.py back scope sans valider cette étape (modes rewrite et analyse) ou flow.py start rewrite (mode bannière) ; réécrire après l'analyse : done en citant, puis flow.py start rewrite ; autre skill ou « m'arrêter là » : done en citant le choix, puis charger le skill choisi

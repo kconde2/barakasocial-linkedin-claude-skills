@@ -9,6 +9,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from package_skill import package_skill
+from workflow_lock import archive_names
 
 NAME = "linkedin-post-writer-sales"
 SKILL = ROOT / "skills" / NAME
@@ -55,12 +56,12 @@ class PostSalesTest(unittest.TestCase):
                        "Vary the human stories and the proofs", "~/.config/barakasocial/writing-playbook.md",
                        "Missing profile section", "linkedin-onboarding", "explicit agreement"):
             self.assertIn(needle, self.skill)
-        next_step = self.skill.split("## Next step", 1)[1]
+        next_step = self.skill.split("## End of writing", 1)[1]
         for needle in ("linkedin-image-finder", "linkedin-post-analyzer", "draft", "next sales post", "stop here"):
             self.assertIn(needle, next_step)
 
     def test_offer_sheet_angle_and_nine_types(self):
-        section = self.skill.split("## 0. Offer sheet, angle and type", 1)[1].split("\n## ", 1)[0]
+        section = self.skill.split("## 1. Offer sheet, angle and type", 1)[1].split("\n## ", 1)[0]
         for needle in ("**Offer sheet.**", "promise", "transformation (from → to)", "not for whom", "unique mechanism",
                        "price and link", "objections (with the beliefs behind them)", "triggers", "desires",
                        "social proof (with its source)", "`editorial.offers`", "marked inferred", "contradictions",
@@ -73,7 +74,7 @@ class PostSalesTest(unittest.TestCase):
         rows = [line for line in section.splitlines() if line.startswith("| ") and not line.startswith("| Type")
                 and not line.startswith("| ---")]
         self.assertEqual([row.split(" | ")[0][2:] for row in rows], list(types))
-        self.assertLess(self.skill.index("## 0. Offer sheet"), self.skill.index("## 2. Human stories"))
+        self.assertLess(self.skill.index("## 1. Offer sheet"), self.skill.index("## 2. Human stories"))
 
     def test_material_is_collected_per_beat(self):
         section = self.skill.split("## 2b. Collect the material (interview)", 1)[1].split("\n## ", 1)[0]
@@ -86,7 +87,7 @@ class PostSalesTest(unittest.TestCase):
         section = self.skill.split("## End of writing: save, then image", 1)[1].split("\n## ", 1)[0]
         save, image = section.index("**Save?**"), section.index("**Image?**")
         self.assertLess(save, image)
-        for needle in ("all versions", "only the chosen one", "without a date", "No: stop here",
+        for needle in ("all versions", "only the chosen one", "without a date", "or stop",
                        "linkedin-image-finder", "confirmed by the author", "Campaigns, dates and scheduling are not part"):
             self.assertIn(needle, section)
 
@@ -119,7 +120,7 @@ class PostSalesTest(unittest.TestCase):
             second = package_skill(NAME, Path(folder) / "b.zip")
             self.assertEqual(first.read_bytes(), second.read_bytes())
             with zipfile.ZipFile(first) as bundle:
-                self.assertEqual(bundle.namelist(), [f"{NAME}/SKILL.md"] + [f"{NAME}/references/{ref}" for ref in sorted(SHARED)])
+                self.assertEqual(bundle.namelist(), archive_names(NAME, ["SKILL.md"] + [f"references/{ref}" for ref in SHARED]))
         self.assertRegex(self.skill, r'version: "0\.1\.0-preview\.(2[0-9]|[3-9][0-9])"')
 
     def test_stays_out_of_catalogues_until_published(self):

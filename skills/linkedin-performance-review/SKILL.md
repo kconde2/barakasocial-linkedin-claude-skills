@@ -10,6 +10,24 @@ metadata:
 
 The author's published posts and their statistics are the source of truth. Rules, habits and guardrails, including ones already written in a playbook, are hypotheses until the data supports them. Keep the result simple: a few patterns with evidence, not a rulebook. Respond in the user's language.
 
+## Workflow lock (do this first, every time)
+
+This skill runs a fixed workflow enforced by a script. Do not improvise another one.
+
+1. **Start the flow**: `python3 <skill-dir>/scripts/flow.py start <mode>` (`<skill-dir>` is this file's folder). Mode: `review` (the only mode: routine review, named posts or a first playbook; the period is set in the `scope` step). A follow-up message in the same conversation is still this skill: keep the flow.
+2. **Record every author message** with `flow.py author "<message>"` as soon as you read it (the request itself included). Steps that belong to the author need a quote of their words (`--answer`). When the author has not answered yet, ask, end your turn and wait. Never pass your own recommendation as their answer.
+3. **At every step**, run `flow.py done <step>` (or `flow.py skip <step> --reason "..."` and tell the author the reason) and **show the line it prints** at the top of your reply, for example `Étape 3/8 · groupes`. The script refuses a step whose earlier steps are neither done nor skipped.
+4. **Playbooks change only with approval**: `update` is a consent step: it needs the author's approval of the proposed changes, quoted from a message received after the report was shown (one question block per playbook); a refusal is a skip quoting the author. This skill produces no text to publish, so it has no check or review step.
+5. If the script cannot run (no shell), say so in one line before continuing, keep the same steps in the same order and still print the step line yourself.
+
+**Showing text to publish:** in the final message, each post, line or comment goes inside a code block (three backticks on their own lines), never as plain paragraphs and never only in an earlier message of the turn.
+
+**Loops** (only those declared in flow.json): `flow.py back <step> --answer "<the author's words>"` resets that step and every later one. Declared: at `update`, `back scope` (another period or other posts) or `back report` (other or modified proposals); at `next`, `back scope` (review another period). The next-step choice is an author step (quote it); loop from `next` without marking it done.
+
+**Display rule.** Whatever the author must read (posts, versions, lines, tables, reports, previews) goes in the final message of the turn, after the last tool call, and the turn ends on that content with a one-line invitation ("Regardez, puis dites go ou donnez votre choix"): in Hermes desktop, text written before a question card is folded away. The native question card (`clarify` in Hermes, `AskUserQuestion` in Claude Code, `request_user_input` in Codex when permitted) then comes at the start of the next turn. Use the native card directly only when nothing has to be read right before it. One question block per independent decision.
+
+The sections below describe how to do each step.
+
 ## Requirements
 
 Discover the BarakaSocial MCP tools and inspect their current schemas. This review needs `list_posts` (full view, or `get_post`, for texts) and `get_post_images` for images. If the MCP is missing or authorization fails, explain what is missing and stop. Never invent statistics.
@@ -50,7 +68,7 @@ Status rules, for both playbooks:
 - **Confirmed**: clearly more frequent among the best than among the weakest, in at least two reviews.
 - **Dropped**: contradicted or unsupported. Keep one line so it is not retested.
 
-Compare past choices recorded in the visual journal (see linkedin-image-finder) with their results when it exists.
+Compare past choices recorded in the visual journal (see linkedin-image-finder) with their results when it exists. When a layout keeps winning, you may propose promoting it to the visual playbook's winning layouts, written only with the author's agreement like any other change.
 
 ## 6. Update only with approval
 
@@ -79,4 +97,4 @@ Source: {period, number of posts compared, review date}
 
 ## Next step
 
-Follow [the shared process](references/process.md). After the report (and the approved playbook updates, if any), propose the next steps in one question, recommended first, plus "stop here": find the next topic with the updated playbooks (linkedin-topic-finder), write a post (linkedin-post-writer), rework a weak post as a new draft (linkedin-post-writer; a published post is never modified). This skill stays read-only: it never saves itself.
+Follow [the shared process](references/process.md). After the report (and the approved playbook updates, if any), propose the next steps in one question, recommended first, plus "stop here": find the next topic with the updated playbooks (linkedin-topic-finder), write a post (linkedin-post-writer), rework a weak post as a new draft (linkedin-post-writer; a published post is never modified), review another period. This skill stays read-only: it never saves itself.

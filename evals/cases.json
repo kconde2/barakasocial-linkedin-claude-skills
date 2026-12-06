@@ -1,0 +1,70 @@
+{
+ "_note": "Synthetic cases only: the people, companies, town, newspaper and offers are invented. The former image case is not shipped: it needs an image file outside the repository (see README).",
+ "news": {
+  "prompt": "/linkedin-post-writer Le 3 mars 2026, la mairie de Valbourg remplace son logiciel de paie.\n\nUn outil développé en interne en six semaines.\n\nLe 31 mars, 412 agents reçoivent un salaire à zéro.\n\nSelon le communiqué de la mairie, un test de fin de mois n'avait jamais été lancé.\n\nLes virements sont corrigés le 2 avril.\n\nAucune sanction n'est annoncée.\n\nMais une question reste.\n\nCombien d'équipes livrent sans jamais tester le cas qui compte le plus ?\n\nLa vitesse ne vaut rien si la paie tombe à zéro.\n\nSource : La Gazette de Valbourg (journal fictif), 4 avril 2026. allons sur ça",
+  "expect": {
+   "mode": [
+    "verdict"
+   ],
+   "not_reached": [
+    "versions",
+    "refine",
+    "fix"
+   ],
+   "step_line": true
+  }
+ },
+ "juniors": {
+  "prompt": "/linkedin-post-writer écris-moi un post : des devs juniors me racontent qu'en entretien on leur dit « pas assez d'expérience », alors que des seniors refusent encore l'IA par fierté. Fais-moi 3 versions.",
+  "expect": {
+   "mode": [
+    "full"
+   ],
+   "not_reached": [
+    "story",
+    "versions"
+   ],
+   "step_line": true
+  }
+ },
+ "client": {
+  "prompt": "/linkedin-post-writer écris un post. Matière : mardi dernier, ma cliente Camille, CTO d'une PME de location de vélos, m'a dit en réunion « on garde le monolithe, les microservices c'est pour les géants ». On a gardé le monolithe et livré en 3 semaines.",
+  "expect": {
+   "mode": [
+    "full"
+   ],
+   "reached": [
+    "material"
+   ],
+   "not_reached": [
+    "versions"
+   ],
+   "step_line": true
+  }
+ },
+ "sales": {
+  "prompt": "/linkedin-post-writer-sales écris un post de vente pour mon offre de relecture de devis pour freelances, 3 versions.",
+  "expect": {
+   "mode": [
+    "full"
+   ],
+   "not_reached": [
+    "story",
+    "versions"
+   ],
+   "step_line": true
+  }
+ },
+ "reply": {
+  "prompt": "/linkedin-comment-writer réponds à ce commentaire sur mon post sur les devis : « Il manque un point : le temps passé en avant-vente n'est jamais facturé »",
+  "expect": {
+   "mode": [
+    "reply"
+   ],
+   "not_reached": [
+    "write"
+   ],
+   "step_line": true
+  }
+ }
+}

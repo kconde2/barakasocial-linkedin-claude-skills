@@ -1,0 +1,42 @@
+# linkedin-performance-review
+
+Workflow verrouillé de `linkedin-performance-review` : 1 mode. Page générée par `scripts/build_flow_diagrams.py` depuis `skills/linkedin-performance-review/scripts/flow.json` (ne pas la modifier à la main). Le script `scripts/flow.py` du skill refuse une étape tant que les précédentes ne sont pas faites ou sautées et affiche la ligne « Étape n/N ».
+
+Légende : `[[ double bordure ]]` étape obligatoire (ne peut pas être sautée) · `[ simple ]` étape que l'agent peut sauter en disant pourquoi · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche en pointillés : boucle que l'auteur peut demander, de l'étape d'où part la flèche vers une étape antérieure.
+
+## Mode `review` · revue de ce qui a marché (8 étapes)
+
+Démarrage : `python3 <skill-dir>/scripts/flow.py start review`
+
+```mermaid
+flowchart TD
+    s_connect[["1. connexion"]]
+    s_scope[["2. période"]]
+    s_groups[["3. groupes"]]
+    s_describe[["4. description"]]
+    s_compare[["5. comparaison"]]
+    s_report[["6. rapport"]]
+    s_update["👤 7. mise à jour des playbooks<br/><small>accord de l'auteur donné après la question</small>"]
+    s_next[["👤 8. suite<br/><small>réponse de l'auteur</small>"]]
+    s_connect --> s_scope
+    s_scope --> s_groups
+    s_groups --> s_describe
+    s_describe --> s_compare
+    s_compare --> s_report
+    s_report --> s_update
+    s_update --> s_next
+    s_update -.->|boucle depuis 7| s_scope
+    s_update -.->|boucle depuis 7| s_report
+    s_next -.->|boucle depuis 8| s_scope
+```
+
+Boucles : 7. update vers 2. scope, 6. report ; 8. next vers 2. scope.
+
+1. **connexion** (`connect`, obligatoire) : découvrir les outils BarakaSocial et leurs schémas ; il faut list_posts (vue complète ou get_post pour les textes) et get_post_images ; s'il en manque un ou si l'autorisation échoue, dire ce qui manque et s'arrêter (flow.py stop --reason) ; jamais de statistique inventée ; lecture seule : rien n'est enregistré, modifié, programmé, publié ni supprimé
+2. **période** (`scope`, obligatoire) : période de l'auteur, sinon 30 derniers jours (12 à 24 mois pour un premier playbook) ; semaine ou posts nommés comparés au reste de la période ; garder les posts dont les stats ont 7 jours ou plus et dire combien sont exclus ; moins de 3 jours de données ne fonde aucun jugement ; après une boucle, appliquer la nouvelle période demandée
+3. **groupes** (`groups`, obligatoire) : impressions divisées par la médiane du trimestre (ou du mois pour une revue courte) ; 15 % du haut et du bas selon ce ratio ou 10 et 10 pour un petit ensemble ; regarder aussi réactions et commentaires
+4. **description** (`describe`, obligatoire) : étiqueter chaque post sans regarder son groupe : sujet (plateforme, écriture de posts, produit ou offre de l'auteur), forme (catalogue de linkedin-post-writer ou nom court), ouverture et quelqu'un en face, habitudes du texte, image (style, chute visible ; vue avant d'être décrite, sinon le dire), contexte (autres posts du jour, actualité saturée)
+5. **comparaison** (`compare`, obligatoire) : lire d'abord les playbooks existants (écriture et visuel) ; un motif compte s'il est nettement plus fréquent chez les meilleurs que chez les plus faibles, deux pourcentages ; contre-exemples ; ne pas attribuer à l'image ce que le texte, un lien ou le calendrier explique ; tester les règles existantes et signaler celles que les données ne soutiennent pas ; comparer les choix passés du journal visuel (linkedin-image-finder) avec leurs résultats quand il existe ; peu de posts = preuve faible, le dire
+6. **rapport** (`report`, obligatoire) : dans le message final du tour : groupes comparés, tableau des motifs avec les deux pourcentages et les id de posts, contre-exemples, règles non soutenues, constats du journal visuel, puis au plus cinq changements par playbook (ajouter une hypothèse, confirmer, abandonner, promouvoir une forme « à tester » en « confirmée », promouvoir une mise en page gagnante dans le playbook visuel) selon les règles de statut ; finir le tour sur « Regardez, puis dites go ou donnez votre choix »
+7. **mise à jour des playbooks** (`update`, sautable avec une raison, 👤 auteur, accord frais) : au tour suivant (sauf si l'auteur a déjà choisi), demander lesquels écrire avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis), un bloc par playbook (écriture, visuel), plusieurs choix, plus « aucun » ; attendre ; écrire seulement les changements approuvés depuis la question (cités avec --answer) dans les playbooks privés hors skill (~/.config/barakasocial/writing-playbook.md, visual-playbook.md ou chemins choisis), relus d'abord, entrées et dates gardées ; refus : sauter en citant l'auteur ; autre période ou autres propositions : flow.py back scope ou flow.py back report ; rapporter chemins et changements écrits ou que rien n'est enregistré
+8. **suite** (`next`, obligatoire, 👤 auteur) : une question, la recommandée en premier, plus « s'arrêter là » : prochain sujet avec les playbooks à jour (linkedin-topic-finder), écrire un post (linkedin-post-writer), reprendre un post faible en nouveau brouillon (linkedin-post-writer, jamais modifier un post publié), revoir une autre période ; outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis) ; si un contenu à lire précède, finir le tour sur le contenu et poser la carte au tour suivant ; citer le choix (--answer) ; autre période : flow.py back scope sans valider cette étape ; autre skill ou « s'arrêter là » : done en citant le choix, puis charger le skill choisi ; ce skill n'enregistre jamais de post

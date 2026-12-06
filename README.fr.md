@@ -53,11 +53,16 @@ Indique ton public, ton ton et tes préférences. L'assistant demande seulement 
 
 [Conserver les préférences pour la suite](docs/guide.fr.md#personnaliser-les-skills)
 
+## Workflows verrouillés
+
+14 skills suivent un workflow fixe : les étapes de chaque mode, leur ordre, les étapes qui te reviennent et les boucles que tu peux demander sont écrites dans le `scripts/flow.json` du skill. Le `scripts/flow.py` du skill sert de garde-fou : il refuse une étape tant que les précédentes ne sont pas faites ou sautées avec une raison, exige tes propres mots pour tes choix et un oui donné après la question pour enregistrer ou associer une image, puis affiche la ligne « Étape n/N » que l'assistant montre à chaque étape. Hook Generator et Topic Finder ne sont pas verrouillés. Voir [tous les workflows en diagramme](docs/processus/flows/README.md).
+
 ## Documentation
 
 - [Guide d'utilisation](docs/guide.fr.md) : installation, exemples, personnalisation et mises à jour.
 - [Outils MCP](docs/mcp-tools.fr.md) : outils disponibles et parcours d'analyse.
-- [Tests et contribution](docs/contributing.fr.md) : cas de recette et fabrication des ZIP.
+- [Tests et contribution](docs/contributing.fr.md) : cas de recette, workflows verrouillés et fabrication des ZIP.
+- [Workflows verrouillés](docs/processus/flows/README.md) : un diagramme par skill et par mode, généré depuis `flow.json`.
 
 Créé par [BarakaSocial](https://barakasocial.com). Gratuit sous [licence MIT](LICENSE). Indépendant d'Anthropic et de LinkedIn.
 

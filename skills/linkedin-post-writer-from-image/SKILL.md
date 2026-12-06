@@ -12,6 +12,24 @@ Here the image is fixed and the text adapts to it, the reverse of the usual path
 
 This skill is a specialist of linkedin-post-writer, which routes "write a post from this image" requests here. It can also be used alone.
 
+## Workflow lock (do this first, every time)
+
+This skill runs a fixed workflow enforced by a script. Do not improvise another one.
+
+1. **Start the flow**: `python3 <skill-dir>/scripts/flow.py start full` (`<skill-dir>` is this file's folder; the flow id defaults to this skill's folder name, so the caller's flow is kept). Mode `full`, the only one: read the image, check it, credit and flags, why, angles, brief, versions, check, review, choice, adapt the image?, retouch, retouch approved, before saving, save, attach the image, next. A follow-up message in the same conversation is still this skill: keep the flow, or start a new one for a new post.
+2. **Record every author message** with `flow.py author "<message>"` as soon as you read it (the request itself included). When routed from linkedin-post-writer, first record here the author messages that already carry their choices, so those steps can be done by quoting them instead of asking again. Steps that belong to the author (credit and flags, angles, choice, adapt, retouch approved, before saving, save, attach, next) need a quote of their words (`--answer`); save and attach only accept a quote given after the question was asked. This flow has no who/what/when material step: true material comes only from the author's answer to the optional material question, never invented. When the author has not answered yet, ask, end your turn and wait. Never pass your own recommendation as their answer.
+3. **At every step**, run `flow.py done <step>` (or `flow.py skip <step> --reason "..."` and tell the author the reason) and **show the line it prints** at the top of your reply, for example `Étape 7/17 · versions`. The script refuses a step whose earlier steps are neither done nor skipped.
+4. **Before showing any text**, run `scripts/check_post.py` on it (and `lint_post` when BarakaSocial is connected), then the reviewer contract in [references/reviewer.md](references/reviewer.md); show only after `disposition: show`.
+5. If the script cannot run (no shell), say so in one line before continuing, keep the same steps in the same order and still print the step line yourself.
+
+**Showing text to publish:** in the final message, each post, line or comment goes inside a code block (three backticks on their own lines), never as plain paragraphs and never only in an earlier message of the turn.
+
+**Loops** (the author asks for another angle, other voices, to combine or modify a version, to retouch the image again, or to go back to the text or the image from the save, attach or next step): run `flow.py back <step> --answer "<the author's words>"`. It resets that step and every later one, so check, review and save run again before anything is shown or saved (an existing draft is updated only after a fresh yes). When a skill called from the next step hands back (analysis, first comment, takeaway line), do not run `flow.py back next` (the script refuses a loop to the same step): `next` stays open until the author's final choice, so just ask the remaining next steps again; mark `next` done only on "stop here" or a skill started without handback. A skill called from an earlier step (before saving) hands back to that step, which then continues. Only the loops declared in flow.json are allowed.
+
+**Display rule.** Whatever the author must read (a post, versions, a comment, tables, previews) ends the turn: put it in the final message, after the last tool call, followed by one line inviting a reply ("Regardez, puis dites go ou donnez votre choix"); in Hermes desktop, text written before a question card is folded away. The native question card (`clarify`, `AskUserQuestion`, `request_user_input`) then opens the next turn, unless the author already answered in their reply. Use the native card directly only when nothing has to be read right before it. One question block per independent decision.
+
+The sections below describe how to do each step.
+
 ## Personalization
 
 Read [shared personalization](references/personalization.md) and [the shared profile schema](references/profile-schema.md) to reuse the author profile: `identity` (role, trade), `audience` and `editorial.reader_world`, `voice`. Configuration is optional; without it, ask nothing beyond the material question below and say what would be stronger with the profile.
@@ -28,7 +46,7 @@ Actually view the image. Describe in a few lines: characters and their expressio
 
 ## 2. Check the image
 
-Say where it seems to come from (known meme, screenshot of someone's post, stock or personal photo), keep its credits and watermarks, and flag in one line: a real person's face (celebrity or private person), a screenshot showing other people's names or posts, text that may hurt a group. Do not block a common meme; let the author decide.
+Say where it seems to come from (known meme, screenshot of someone's post, stock or personal photo), keep its credits and watermarks, and flag in one line: a real person's face (celebrity or private person), a screenshot showing other people's names or posts, text that may hurt a group. Do not block a common meme; let the author decide (one question block per decision: keep the image, credit the original author, reuse or change the original angle).
 
 When the image comes from someone else's post, look for that original post (reverse search, the watermark, the handle in the image, or ask the author where they found it). Use it to credit its author (by default in the first comment, with the author's agreement) and to see the angle already taken: pick another one, or take it up and say so. Never copy the original post's text.
 
@@ -46,19 +64,20 @@ Ask ONE optional question, in the same call as the angles when possible: "Did th
 
 ## 6. Write
 
-Follow linkedin-post-writer's rules for the why, tense and who acts, form and voices (sibling `../linkedin-post-writer/SKILL.md` and its references when installed): show the brief first (why, who speaks, to whom, why now only if a current fact exists, what the image does), then 3 versions in different voices, side by side as copyable blocks.
+Follow linkedin-post-writer's rules for the why, tense and who acts, form and voices (sibling `../linkedin-post-writer/SKILL.md` and its references when installed): show the brief first (why, who speaks, to whom, why now only if a current fact exists, what the image does), then one post or the number of versions the author chose (ask "One post or versions?" when the request does not say it), each version in a different voice, side by side as copyable blocks.
 
 Rules specific to this skill:
 - **The text tells what the image does not show**: what happened before or after, what changed, the author's answer. Never "In this image we see…", never re-list the image's labels as the post.
 - The text may refer to the image lightly ("I was the one in the middle") so they read together.
 - The punchline lives in the image or in the last line, not in both with the same words.
 - In French, straight apostrophes, no em dashes, no comma before et, ou, ni, mais, donc, or, car.
+- **A sales post built on an image** keeps the 5 beats of linkedin-post-writer-sales (human story in tension, why, turn, true proof, offer with its price and link), in order, with the offer in the brief.
 
-After the versions, list the facts to confirm, then let the author choose one, combine, modify or ask for other voices.
+After the versions, list the facts to confirm, then let the author choose one, combine, modify, ask for other voices or another angle, or stop.
 
 ## 7. Adapt the image (optional)
 
-Ask whether to keep the image as is or adapt it (translate its texts, highlight the punchline in red, crop). Adapting follows the "Edit the selected candidate" section of linkedin-image-meme when installed: same image, text replaced cleanly, credits kept, result checked at full size. Keeping it unchanged is a valid choice.
+Ask whether to keep the image as is or adapt it (translate its texts, highlight the punchline in red, crop). Adapting runs linkedin-image-meme in its `edit` mode when installed (`flow.py start edit` in its folder, its own flow, which hands the checked image back here): same image, text replaced cleanly, credits kept, result checked at full size. Keeping it unchanged is a valid choice. An adapted image is shown at full size for the author's approval before going on.
 
 ## Boundaries
 
@@ -66,4 +85,9 @@ Never present an invented memory, person, quote or result as real. Never claim r
 
 ## Next step
 
-Follow [the shared process](references/process.md). At the end, propose in one question, recommended first, plus "stop here": official analysis (linkedin-post-analyzer), save the post as a draft in BarakaSocial with the image when a connector is available (explicit agreement, no date, image uploaded then confirmed), takeaway line (linkedin-takeaway-line) when the ending lacks one.
+Follow [the shared process](references/process.md). The run ends in this order, one question block per decision, recommended option first:
+
+1. **Before saving** (optional): flag a missing takeaway line in one line, then offer to save, adjust again, add a takeaway line (linkedin-takeaway-line) or run the official analysis (linkedin-post-analyzer). A skill picked here runs in its routed mode and hands the post back without asking to save.
+2. **Save**: the chosen version as a draft in BarakaSocial with its image (adapted or not) when a connector is available, only after a fresh, explicit yes, no date; update an existing draft instead of creating a second one.
+3. **Attach**: upload the image, show the preview, and confirm the attachment only after a yes given after the preview.
+4. **Next steps**: 2 to 4 options plus "stop here": first comment (linkedin-comment-writer, routed; it can carry the credit to the original author), official analysis when not done yet, takeaway line when the ending lacks one and it was not done. No image question here: the post already has its image.

@@ -56,6 +56,10 @@ une demande après la validation du devis. Propose trois accroches sobres.
 
 By default, the skill compares three hooks in a compact table: the opening, the reason to keep reading, and its editorial assessment. It then recommends one option. You can request another count or format. If your existing opening already works well, it can recommend keeping it rather than replacing it for the sake of change. It does not guarantee reach, engagement, or measured performance.
 
+## Step by step: the "Étape n/N" line
+
+Most skills (all except Hook Generator and Topic Finder) follow a fixed workflow. At each step the assistant shows a line such as `Étape 3/7 · choix` so you know where you are. At the steps that belong to you (a choice, saving, attaching an image, the next step), it asks its question and waits for your answer: it does not choose for you, and an earlier "yes" does not count for a later question. To go back (other stories, another version, change the text before saving), just say so: the assistant returns to that step and redoes the following ones. The [diagrams of every workflow](processus/flows/README.md) show the steps of each mode.
+
 ## How it works
 
 | You provide | The skill does | You receive |

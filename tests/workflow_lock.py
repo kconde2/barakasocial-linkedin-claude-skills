@@ -1,0 +1,50 @@
+"""Which skills ship the workflow lock, shared by the packaging tests.
+
+A locked skill ships scripts/flow.py (identical engine) and its own scripts/flow.json.
+A locked skill that produces post text also ships scripts/check_post.py and
+references/reviewer.md. test_flow_diagrams.py checks these lists against the files.
+"""
+
+LOCKED = (
+    "linkedin-comment-writer",
+    "linkedin-image-finder",
+    "linkedin-image-infographic",
+    "linkedin-image-meme",
+    "linkedin-image-meme-imgflip",
+    "linkedin-image-meme-programmerhumor",
+    "linkedin-onboarding",
+    "linkedin-performance-review",
+    "linkedin-post-analyzer",
+    "linkedin-post-writer",
+    "linkedin-post-writer-from-image",
+    "linkedin-post-writer-sales",
+    "linkedin-profile-optimizer",
+    "linkedin-takeaway-line",
+)
+
+WITH_TEXT_CHECK = (
+    "linkedin-comment-writer",
+    "linkedin-post-analyzer",
+    "linkedin-post-writer",
+    "linkedin-post-writer-from-image",
+    "linkedin-post-writer-sales",
+    "linkedin-profile-optimizer",
+    "linkedin-takeaway-line",
+)
+
+NOT_LOCKED = ("linkedin-hook-generator", "linkedin-topic-finder")
+
+
+def lock_files(name):
+    """Paths, relative to the skill folder, that the workflow lock adds to its archive."""
+    files = []
+    if name in LOCKED:
+        files += ["scripts/flow.json", "scripts/flow.py"]
+    if name in WITH_TEXT_CHECK:
+        files += ["references/reviewer.md", "scripts/check_post.py"]
+    return files
+
+
+def archive_names(name, files):
+    """Expected sorted ZIP entries: the skill's own files plus its workflow lock files."""
+    return sorted(f"{name}/{path}" for path in [*files, *lock_files(name)])
