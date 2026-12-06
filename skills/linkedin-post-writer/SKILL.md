@@ -2,7 +2,7 @@
 name: linkedin-post-writer
 description: Write or rework a complete LinkedIn post from notes, an idea, or a draft, or give a verdict on a finished post before any rewrite. Find the story, choose a form that carries it (favoring forms the author's own results support), then develop the opening into a readable post while preserving the author's facts and voice. Routes sales and opportunity posts to linkedin-post-writer-sales. Use for full-post writing, not hook-only requests or publishing.
 metadata:
-  version: "0.1.0-preview.23"
+  version: "0.1.0-preview.25"
   author: BarakaSocial
 ---
 

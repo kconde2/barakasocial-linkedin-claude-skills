@@ -2,7 +2,7 @@
 name: linkedin-takeaway-line
 description: Check whether a finished LinkedIn post holds a takeaway line (a line the reader can remember and quote out of context), give an honest verdict, and when useful propose a few candidates built only from the post's material, each with where to insert it, for the user to pick. Adds or replaces one line, never rewrites the post. Use after writing a post, not for openings or full rewrites.
 metadata:
-  version: "0.1.0-preview.23"
+  version: "0.1.0-preview.25"
   author: BarakaSocial
 ---
 

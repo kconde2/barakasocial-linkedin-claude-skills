@@ -2,7 +2,7 @@
 name: linkedin-image-infographic
 description: Build an infographic for a LinkedIn post (comparison, before and after, panels, iceberg) from facts already in the post, always ending on a large punchline. Recommends a variant, proposes three content drafts for the user to pick, writes the final prompt, generates the image when the agent can or hands over the prompt, then checks it. Use directly or through linkedin-image-finder.
 metadata:
-  version: "0.1.0-preview.23"
+  version: "0.1.0-preview.25"
   author: BarakaSocial
 ---
 

@@ -2,7 +2,7 @@
 name: linkedin-onboarding
 description: Fill the author's shared editorial profile section by section (who I am, target, proof, offer, references), with at most 3 questions per section, pre-filled answers to validate and nothing written without explicit agreement. Resumable at any time. Runs in full mode when the user asks to set up or complete the profile, or just in time for one section when another linkedin-* skill needs it mid-task. Not for writing posts or editing a LinkedIn profile.
 metadata:
-  version: "0.1.0-preview.23"
+  version: "0.1.0-preview.25"
   author: BarakaSocial
 ---
 

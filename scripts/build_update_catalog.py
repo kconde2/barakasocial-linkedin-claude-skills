@@ -42,6 +42,12 @@ RELEASE_NOTES = {
     ("linkedin-post-analyzer", "0.1.0-preview.20"): "Connaît l'onboarding au fil de l'eau : quand une section du profil manque (qui je suis, ma cible, mes preuves, mon offre), propose de la remplir dans la conversation en 3 questions puis reprend la tâche là où elle s'était arrêtée. Sinon il continue sans et dit ce qui sera plus faible.",
     ("linkedin-profile-optimizer", "0.1.0-preview.20"): "Connaît l'onboarding au fil de l'eau : quand une section du profil manque (qui je suis, ma cible, mes preuves, mon offre), propose de la remplir dans la conversation en 3 questions puis reprend la tâche là où elle s'était arrêtée. Sinon il continue sans et dit ce qui sera plus faible.",
     ("linkedin-image-finder", "0.1.0-preview.20"): "Carte du processus à jour : l'onboarding du profil (qui je suis, ma cible, mes preuves, mon offre) devient l'étape 0, jamais obligatoire. Sources du mème en choix multiple (ProgrammerHumor en premier, Imgflip), nombre de propositions par source. Tableau des propositions affiché dans le chat : regarde, dis go, puis choisis.",
+    ("linkedin-post-writer", "0.1.0-preview.25"): "Parcours verrouillé étape par étape (« Étape n/N »), tes décisions demandées avec l'outil de question natif, boucles pour revenir au texte, à l'histoire ou à la forme. Mise en forme lisible contrôlée (une phrase par ligne, texte aéré) et relecture avant de te montrer le post. Demande toujours « un post ou des versions ? ».",
+    ("linkedin-post-analyzer", "0.1.0-preview.25"): "Parcours verrouillé étape par étape. Après l'enregistrement du brouillon : image puis premier commentaire, ou arrêt. Rend toujours la main au skill qui l'a appelé.",
+    ("linkedin-image-finder", "0.1.0-preview.25"): "Parcours verrouillé étape par étape. Rend toujours la main au skill qui l'a appelé, même si tu t'arrêtes ou changes de type d'image. L'image s'attache au brouillon déjà enregistré.",
+    ("linkedin-profile-optimizer", "0.1.0-preview.25"): "Parcours verrouillé étape par étape, étape suivante toujours demandée avec l'outil de question natif.",
+    ("linkedin-topic-finder", "0.1.0-preview.25"): "Carte du processus à jour : enregistrement, puis image attachée au brouillon, puis premier commentaire.",
+    ("linkedin-hook-generator", "0.1.0-preview.25"): "Carte du processus à jour : enregistrement, puis image attachée au brouillon, puis premier commentaire.",
 }
 
 
