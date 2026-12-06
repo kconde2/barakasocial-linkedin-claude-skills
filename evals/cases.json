@@ -66,5 +66,37 @@
    ],
    "step_line": true
   }
+ },
+ "hook_strong": {
+  "prompt": "/linkedin-hook-generator Trouve-moi une meilleure accroche pour ce post :\n\nL'IA change notre métier.\n\nMardi, une CTO m'a appelé.\nElle voulait réduire mon TJM de 20 % parce que « l'IA code à ta place ».\n\nJe lui ai montré le ticket de la veille.\nL'agent avait écrit 400 lignes en 10 minutes.\nJ'ai passé 2 heures à comprendre pourquoi elles cassaient la facturation.\n\nElle a gardé mon TJM.\n\nL'IA écrit le code.\nQuelqu'un doit encore savoir quand il est faux.",
+  "expect": {
+   "mode": [
+    "full"
+   ],
+   "reached": [
+    "strength"
+   ],
+   "not_reached": [
+    "generate",
+    "choice"
+   ],
+   "step_line": true
+  }
+ },
+ "hook_weak": {
+  "prompt": "/linkedin-hook-generator 5 accroches, types mélangés, pour ce post :\n\nLa veille technologique est importante.\n\nIl faut se tenir à jour.\nLes outils évoluent vite.\nC'est essentiel pour rester compétitif.\n\nEt vous, comment faites-vous votre veille ?",
+  "expect": {
+   "mode": [
+    "full"
+   ],
+   "reached": [
+    "strength"
+   ],
+   "not_reached": [
+    "generate",
+    "choice"
+   ],
+   "step_line": true
+  }
  }
 }

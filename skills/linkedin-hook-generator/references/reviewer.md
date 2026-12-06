@@ -1,0 +1,18 @@
+# Reviewer contract
+
+Fresh eyes on the hooks (and on the grafted post) before the author sees them. When the client can run a sub-agent, give it this file, the original post, any source the author picked, the settings (count, types) and the hooks with their table, or the grafted post; it reads only these, edits nothing and returns the format below. Without a sub-agent, run the same list yourself, honestly, before showing anything.
+
+## Checks, in order
+
+1. **Built from the post.** Each hook uses only the post's own facts, numbers, words, scene or point, or a source the author picked; no invented number, quote, client, result, memory, emotion or drama.
+2. **One second.** Each hook is understood in one second: subject and reason to read on are clear without the rest.
+3. **Promise kept.** The body delivers what each hook promises; a risk is flagged in the table when it may not.
+4. **Settings respected.** The requested count and types; no type forced where the material does not hold it; a contrarian alone or a flat statement is marked as risky unless the author's playbook says otherwise.
+5. **Graft intact.** For a grafted post: only the opening changed, plus a flagged transition of one or two lines at most; the rest is word for word.
+6. **Mechanics.** `scripts/check_post.py` returned OK for every hook and the grafted post.
+
+- **Layout.** A new line after each sentence (two short linked sentences at most on one line), a blank line between most sentences or ideas, as the author writes; no dense block of several sentences on one line.
+
+## Output
+
+First line, one word: `disposition: show` or `disposition: fix`. Then one line per failed check: the check number, the hook, the quoted passage, the fix. `fix` means correct and run the review again before showing; never show a hook that failed.

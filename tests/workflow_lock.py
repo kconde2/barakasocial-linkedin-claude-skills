@@ -7,6 +7,7 @@ references/reviewer.md. test_flow_diagrams.py checks these lists against the fil
 
 LOCKED = (
     "linkedin-comment-writer",
+    "linkedin-hook-generator",
     "linkedin-image-finder",
     "linkedin-image-infographic",
     "linkedin-image-meme",
@@ -24,6 +25,7 @@ LOCKED = (
 
 WITH_TEXT_CHECK = (
     "linkedin-comment-writer",
+    "linkedin-hook-generator",
     "linkedin-post-analyzer",
     "linkedin-post-writer",
     "linkedin-post-writer-from-image",
@@ -32,7 +34,7 @@ WITH_TEXT_CHECK = (
     "linkedin-takeaway-line",
 )
 
-NOT_LOCKED = ("linkedin-hook-generator", "linkedin-topic-finder")
+NOT_LOCKED = ("linkedin-topic-finder",)
 
 
 def lock_files(name):

@@ -2,7 +2,7 @@
 
 [← All skills](../../README.md) · [Français](README.fr.md)
 
-Find an opening that makes readers want to continue, using the facts in your topic or draft.
+Find an opening that makes readers want to continue, using the facts in your post. It first says whether the post is strong enough, asks how many hooks and which types, then grafts the one you choose onto your post.
 
 **Requires:** a topic, notes or a draft. No BarakaSocial account needed.
 
@@ -23,7 +23,7 @@ compare its origin and contents before replacing it.
 Preserve my personal preferences and MCP configuration.
 ```
 
-**In Claude with ZIP import:** download the [preview.25 ZIP](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.25/linkedin-hook-generator.zip) and upload the complete archive through skill management. It contains `SKILL.md` with three shared references and the update helper. [Installation options](../../docs/guide.md).
+**In Claude with ZIP import:** download the [preview.25 ZIP](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.25/linkedin-hook-generator.zip) and upload the complete archive through skill management. It contains `SKILL.md`, its references, the update helper and the workflow gate. [Installation options](../../docs/guide.md).
 
 [Installation options and updates](../../docs/guide.md)
 
@@ -37,7 +37,7 @@ Use linkedin-hook-generator.
 My audience is freelancers. A client adds a request after approving the estimate. Suggest 3 understated openings without inventing facts.
 ```
 
-**What you get:** 3 openings compared in a table and one recommendation. An effective original opening can be kept.
+**What you get:** a verdict on the post's strength, then the number of hooks you asked for, ranked in a table (type, why keep reading, risk) with one recommendation. An effective original opening can be kept. A weak post gets stronger angles instead of hooks. The workflow is locked step by step ([diagram](../../docs/processus/flows/linkedin-hook-generator.md)).
 
 The skill responds in the requested language. It does not save or publish posts.
 

@@ -2,9 +2,9 @@
 
 [← Tous les skills](../../README.fr.md) · [English](README.md)
 
-Trouve une ouverture qui donne envie de lire la suite à partir des faits de ton sujet ou de ton brouillon.
+Trouve une ouverture qui donne envie de lire la suite à partir des faits de ton post. Il dit d'abord si le post est assez fort, te demande combien d'accroches et quels types, puis greffe celle que tu choisis sur ton post.
 
-**Prérequis :** un sujet, des notes ou un brouillon. Aucun compte BarakaSocial nécessaire.
+**Prérequis :** un post fini (des notes suffisent pour copier une accroche). Aucun compte BarakaSocial nécessaire.
 
 [Installer](#install) · [Utiliser](#use) · [Exemples à copier](#examples) · [Personnaliser](#personalize)
 
@@ -23,7 +23,7 @@ compare son origine et son contenu avant de le remplacer.
 Conserve mes préférences personnelles et ma configuration MCP.
 ```
 
-**Dans Claude avec import ZIP :** télécharge le [ZIP preview.25](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.25/linkedin-hook-generator.zip) puis importe l'archive complète dans la gestion des skills. Elle contient `SKILL.md` avec trois références communes et le script de mise à jour. [Options d'installation](../../docs/guide.fr.md).
+**Dans Claude avec import ZIP :** télécharge le [ZIP preview.25](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.25/linkedin-hook-generator.zip) puis importe l'archive complète dans la gestion des skills. Elle contient `SKILL.md`, ses références, le script de mise à jour et le gardien du parcours. [Options d'installation](../../docs/guide.fr.md).
 
 [Voir les options d'installation et de mise à jour](../../docs/guide.fr.md)
 
@@ -37,7 +37,7 @@ Utilise linkedin-hook-generator.
 Je parle aux freelances. Un client ajoute une demande après la validation du devis. Propose 3 accroches sobres sans inventer de faits.
 ```
 
-**Ce que tu obtiens :** 3 accroches comparées dans un tableau et une recommandation. Une ouverture existante efficace peut être conservée.
+**Ce que tu obtiens :** un verdict sur la force du post, puis le nombre d'accroches demandé, classées dans un tableau (type, pourquoi lire la suite, risque) avec une recommandation. Une ouverture existante efficace peut être conservée. Un post faible ne reçoit pas d'accroches mais des angles plus forts. Le parcours est verrouillé étape par étape ([schéma](../../docs/processus/flows/linkedin-hook-generator.md)).
 
 Le skill répond dans la langue demandée. Il n'enregistre ni ne publie de post.
 

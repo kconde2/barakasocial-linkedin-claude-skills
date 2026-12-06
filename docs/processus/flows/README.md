@@ -1,6 +1,6 @@
 # Workflows verrouillés
 
-14 skills suivent un workflow fixe, décrit dans leur `scripts/flow.json` et imposé par leur `scripts/flow.py` : l'agent démarre un mode, valide chaque étape dans l'ordre, cite les mots de l'auteur aux étapes qui lui reviennent et ne revient en arrière que par une boucle déclarée. Ces pages sont générées par `scripts/build_flow_diagrams.py` ; `tests/test_flow_diagrams.py` échoue si un diagramme ne correspond plus au code.
+15 skills suivent un workflow fixe, décrit dans leur `scripts/flow.json` et imposé par leur `scripts/flow.py` : l'agent démarre un mode, valide chaque étape dans l'ordre, cite les mots de l'auteur aux étapes qui lui reviennent et ne revient en arrière que par une boucle déclarée. Ces pages sont générées par `scripts/build_flow_diagrams.py` ; `tests/test_flow_diagrams.py` échoue si un diagramme ne correspond plus au code.
 
 Hook Generator et Topic Finder ne sont pas verrouillés.
 
@@ -12,6 +12,7 @@ Légende : `[[ double bordure ]]` étape obligatoire (ne peut pas être sautée)
 | [linkedin-comment-writer](linkedin-comment-writer.md) | `routed` | premier commentaire (appelé par un autre skill) | 10 |
 | [linkedin-comment-writer](linkedin-comment-writer.md) | `second` | deuxième commentaire | 6 |
 | [linkedin-comment-writer](linkedin-comment-writer.md) | `reply` | réponse à un commentaire | 6 |
+| [linkedin-hook-generator](linkedin-hook-generator.md) | `full` | accroches | 14 |
 | [linkedin-image-finder](linkedin-image-finder.md) | `full` | trouver une image pour un post | 13 |
 | [linkedin-image-finder](linkedin-image-finder.md) | `routed` | image pour un post déjà relu, appelée par une autre skill | 11 |
 | [linkedin-image-infographic](linkedin-image-infographic.md) | `direct` | infographie, appel direct | 10 |
