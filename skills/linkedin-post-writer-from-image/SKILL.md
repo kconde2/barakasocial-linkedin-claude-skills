@@ -2,7 +2,7 @@
 name: linkedin-post-writer-from-image
 description: Write a LinkedIn post starting from an image the author already has (meme, screenshot, photo, drawing). Reads the image and its mechanism, checks its origin, links it to the author, proposes 3 angles, asks at most one question for true material, then writes 3 versions where the text tells what the image does not show. Specialist of linkedin-post-writer; never invents a memory, never describes the image in the text.
 metadata:
-  version: "0.1.0-preview.25"
+  version: "0.1.0-preview.26"
   author: BarakaSocial
 ---
 

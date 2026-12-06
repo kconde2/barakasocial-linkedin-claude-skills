@@ -3,7 +3,7 @@ name: linkedin-image-finder
 description: >-
   Decide whether a LinkedIn post is ready and needs an image, propose visual directions in different styles informed by the author's own results, then let the user pick the image type and route it: memes to linkedin-image-meme, infographics to linkedin-image-infographic, generated images (fake photo, panels, scene, fake screen) handled here with a final prompt generated when the agent can or handed over.
 metadata:
-  version: "0.1.0-preview.25"
+  version: "0.1.0-preview.26"
   author: BarakaSocial
 ---
 
@@ -160,6 +160,8 @@ Then, in mode `full`, ask the next step: **first comment** (linkedin-comment-wri
 The private visual journal is not offered by default. Write a journal entry only when the user asks for it, as described in [the playbook guide](references/playbook.md): post, readiness, need for an image, image type, chosen style or variant, layout, reason, final prompt.
 
 Do not rewrite the post. Do not save the post or attach media without the user's explicit agreement; never schedule or publish on LinkedIn or BarakaSocial.
+
+Keep candidate downloads, contact sheets, render scripts, previews and browser exports in a task-specific scratch directory or track their exact paths across the specialists. If the author cancels and asks for cleanup, close the routed flow, cancel any still-pending upload for that run, then remove only its disposable local artifacts and verify they are gone. Retain the attached remote visual, the post and its schedule, and unrelated caches or reusable tooling. A request to continue the search resumes the current step; it does not authorize an attachment.
 
 ## Updates
 

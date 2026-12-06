@@ -48,6 +48,12 @@ RELEASE_NOTES = {
     ("linkedin-profile-optimizer", "0.1.0-preview.25"): "Parcours verrouillé étape par étape, étape suivante toujours demandée avec l'outil de question natif.",
     ("linkedin-topic-finder", "0.1.0-preview.25"): "Carte du processus à jour : enregistrement, puis image attachée au brouillon, puis premier commentaire.",
     ("linkedin-hook-generator", "0.1.0-preview.25"): "Carte du processus à jour : enregistrement, puis image attachée au brouillon, puis premier commentaire.",
+    ("linkedin-hook-generator", "0.1.0-preview.26"): "Parcours verrouillé étape par étape : dit d'abord si le post est assez fort (sinon propose des angles), demande combien d'accroches et quels types, classe le top 3 avec le risque de promesse non tenue, puis greffe l'accroche choisie sur ton post avant enregistrement, image et premier commentaire.",
+    ("linkedin-post-writer", "0.1.0-preview.26"): "Nouvelle forme à tester : l'histoire avec révélation tardive. La question de l'enregistrement est posée seule, avant celle de l'image.",
+    ("linkedin-post-analyzer", "0.1.0-preview.26"): "Juge la promesse de l'ouverture : la question laissée ouverte, ce que chaque bloc apporte et où le post y répond.",
+    ("linkedin-image-finder", "0.1.0-preview.26"): "Nettoie seulement les fichiers temporaires de la recherche si tu annules, sans toucher à l'image déjà attachée ni au post.",
+    ("linkedin-profile-optimizer", "0.1.0-preview.26"): "Carte du processus à jour, Hook Generator verrouillé.",
+    ("linkedin-topic-finder", "0.1.0-preview.26"): "Carte du processus à jour, Hook Generator verrouillé.",
 }
 
 
