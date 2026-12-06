@@ -1,6 +1,6 @@
 # LinkedIn Topic Finder
 
-**Suzie · Sujets**, le chercheur de sujets de ton [équipe éditoriale](../../README.fr.md#ton-équipe-éditoriale).
+**Suzie · Sujets**, la chercheuse de sujets de ton [équipe éditoriale](../../README.fr.md#ton-équipe-éditoriale).
 
 [← Tous les skills](../../README.fr.md) · [English](README.md)
 

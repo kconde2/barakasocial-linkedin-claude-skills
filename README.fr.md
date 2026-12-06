@@ -18,7 +18,7 @@ Chaque membre de l'équipe est un skill. Son nom technique ne change pas.
 
 | Membre | Rôle | Skill |
 | --- | --- | --- |
-| **Suzie · Sujets** | Le chercheur de sujets | [`linkedin-topic-finder`](skills/linkedin-topic-finder/README.fr.md) |
+| **Suzie · Sujets** | La chercheuse de sujets | [`linkedin-topic-finder`](skills/linkedin-topic-finder/README.fr.md) |
 | **Rémi · Rédacteur** | Le rédacteur | [`linkedin-post-writer`](skills/linkedin-post-writer/README.fr.md) |
 | **Vincent · Rédacteur - Vente** | Écrit les posts de vente | [`linkedin-post-writer-sales`](skills/linkedin-post-writer-sales/README.fr.md) |
 | **Imane · Rédactrice - Image** | Écrit un post à partir d'une image | [`linkedin-post-writer-from-image`](skills/linkedin-post-writer-from-image/README.fr.md) |
