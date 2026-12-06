@@ -1,5 +1,7 @@
 # LinkedIn Hook Generator
 
+**Achille · Accroches**, le spécialiste des accroches de ton [équipe éditoriale](../../README.fr.md#ton-équipe-éditoriale).
+
 [← Tous les skills](../../README.fr.md) · [English](README.md)
 
 Trouve une ouverture qui donne envie de lire la suite à partir des faits de ton post. Il dit d'abord si le post est assez fort, te demande combien d'accroches et quels types, puis greffe celle que tu choisis sur ton post.

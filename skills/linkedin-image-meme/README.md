@@ -1,5 +1,7 @@
 # LinkedIn Image Meme
 
+**Mehdi · Visuals - Memes** picks and edits the memes of your [editorial team](../../README.md#your-editorial-team).
+
 [Catalogue](../../README.md) · [Français](README.fr.md) · [English](README.md)
 
 Router of the meme sources: ask which sources to search (ready-made ProgrammerHumor memes, blank Imgflip templates, one or both) and how many per source, run the source specialists, show one table per source, then edit the selected meme.

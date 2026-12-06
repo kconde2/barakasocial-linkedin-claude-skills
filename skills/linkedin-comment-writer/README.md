@@ -1,5 +1,7 @@
 # LinkedIn Comment Writer
 
+**Côme · Comments**, the community manager of your [editorial team](../../README.md#your-editorial-team).
+
 [← All skills](../../README.md) · [Français](README.fr.md)
 
 Write the first comment under your own post: what the post does not say, or a short true story, funny or told seriously. One comment, ready to copy, reworked until you like it.

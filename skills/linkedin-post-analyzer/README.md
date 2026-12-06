@@ -1,5 +1,7 @@
 # LinkedIn Post Analyzer
 
+**Rachel · Reviewer**, the reviewer of your [editorial team](../../README.md#your-editorial-team), who says whether a post is ready.
+
 [← All skills](../../README.md) · [Français](README.fr.md)
 
 Understand what works in a draft and the most useful improvement, using BarakaSocial analysis.

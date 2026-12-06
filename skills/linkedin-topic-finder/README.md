@@ -1,5 +1,7 @@
 # LinkedIn Topic Finder
 
+**Suzie · Topics**, the topic finder of your [editorial team](../../README.md#your-editorial-team).
+
 [← All skills](../../README.md) · [Français](README.fr.md)
 
 Find concrete topics and angles for your readers from an intention, a theme, notes, or existing work. Prepare one post or complementary subjects for a campaign without inventing experiences.

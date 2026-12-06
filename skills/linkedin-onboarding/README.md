@@ -1,5 +1,7 @@
 # LinkedIn Onboarding
 
+**Alice · Welcome**, the welcome desk of your [editorial team](../../README.md#your-editorial-team), who gets to know you.
+
 [← All skills](../../README.md) · [Français](README.fr.md)
 
 Tell the skills who you are, who you write for, what you can prove and what you sell, one section at a time. Stop whenever you want and resume later.

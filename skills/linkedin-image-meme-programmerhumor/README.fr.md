@@ -1,5 +1,7 @@
 # LinkedIn Image Meme ProgrammerHumor
 
+**Hugo · Visuels - ProgrammerHumor** cherche des mèmes de développeurs pour ton [équipe éditoriale](../../README.fr.md#ton-équipe-éditoriale).
+
 [← Tous les skills](../../README.fr.md) · [English](README.md)
 
 Trouve sur ProgrammerHumor des mèmes déjà montés pour les développeurs qui collent à la situation et à la chute de ton post, à traduire et à adapter.

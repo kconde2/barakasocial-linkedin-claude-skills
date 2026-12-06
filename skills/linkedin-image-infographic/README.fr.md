@@ -1,5 +1,7 @@
 # LinkedIn Image Infographic
 
+**Inès · Visuels - Infographies** crée les infographies de ton [équipe éditoriale](../../README.fr.md#ton-équipe-éditoriale).
+
 [← Tous les skills](../../README.fr.md) · [English](README.md)
 
 Transforme les faits de ton post en infographie qui finit sur une chute : comparatif, avant / après, cases (2 cases empilées, grille 2×2) ou iceberg.

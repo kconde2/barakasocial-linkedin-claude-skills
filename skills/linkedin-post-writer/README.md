@@ -1,5 +1,7 @@
 # LinkedIn Post Writer
 
+**Rémi · Writer**, the writer of your [editorial team](../../README.md#your-editorial-team).
+
 [← All skills](../../README.md) · [Français](README.fr.md)
 
 Turn your notes or draft into a complete LinkedIn post while keeping your facts and voice.

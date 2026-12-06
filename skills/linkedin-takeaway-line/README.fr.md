@@ -1,5 +1,7 @@
 # LinkedIn Takeaway Line
 
+**Flora · Formules**, la spécialiste des phrases à emporter de ton [équipe éditoriale](../../README.fr.md#ton-équipe-éditoriale).
+
 [← Tous les skills](../../README.fr.md) · [English](README.md)
 
 Vérifie si ton post terminé contient une phrase à emporter (une phrase que le lecteur retient et peut citer). N'en ajoute une que si elle sert le post.

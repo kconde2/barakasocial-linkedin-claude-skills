@@ -1,5 +1,7 @@
 # LinkedIn Image Finder
 
+**Iris · Visuals**, the art director of your [editorial team](../../README.md#your-editorial-team).
+
 [Catalogue](../../README.md) · [Français](README.fr.md) · [English](README.md)
 
 Check that the post is ready, decide whether it needs an image and which type (meme, infographic, generated image), then route to the right specialist or propose generated directions and hand over the prompt.

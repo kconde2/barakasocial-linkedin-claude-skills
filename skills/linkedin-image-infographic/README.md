@@ -1,5 +1,7 @@
 # LinkedIn Image Infographic
 
+**Inès · Visuals - Infographics** creates the infographics of your [editorial team](../../README.md#your-editorial-team).
+
 [← All skills](../../README.md) · [Français](README.fr.md)
 
 Turn the facts of your post into an infographic that ends on a punchline: comparison, before and after, panels (2 stacked panels, 2×2 grid) or iceberg.

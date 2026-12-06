@@ -1,5 +1,7 @@
 # LinkedIn Topic Finder
 
+**Suzie · Sujets**, le chercheur de sujets de ton [équipe éditoriale](../../README.fr.md#ton-équipe-éditoriale).
+
 [← Tous les skills](../../README.fr.md) · [English](README.md)
 
 Trouve des sujets précis et des angles pour ton public à partir d'une intention, d'un thème, de notes ou de contenus existants. Prépare un post ou plusieurs sujets complémentaires pour une campagne sans inventer de vécu.

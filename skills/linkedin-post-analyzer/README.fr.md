@@ -1,5 +1,7 @@
 # LinkedIn Post Analyzer
 
+**Rachel · Relectrice**, la relectrice de ton [équipe éditoriale](../../README.fr.md#ton-équipe-éditoriale), qui dit si c'est prêt.
+
 [← Tous les skills](../../README.fr.md) · [English](README.md)
 
 Comprends ce qui fonctionne dans un brouillon et l'amélioration la plus utile avec l'analyse BarakaSocial.

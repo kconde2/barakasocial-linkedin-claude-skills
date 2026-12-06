@@ -1,5 +1,7 @@
 # LinkedIn Profile Optimizer
 
+**Prosper · Profile**, the profile advisor of your [editorial team](../../README.md#your-editorial-team).
+
 [← All skills](../../README.md) · [Français](README.fr.md)
 
 Improve your headline, About or banner, separately or together. Approve each element, then apply the changes yourself on LinkedIn.

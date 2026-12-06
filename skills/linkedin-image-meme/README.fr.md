@@ -1,5 +1,7 @@
 # LinkedIn Image Meme
 
+**Mehdi · Visuels - Mèmes** choisit et retouche les mèmes de ton [équipe éditoriale](../../README.fr.md#ton-équipe-éditoriale).
+
 [Catalogue](../../README.fr.md) · [Français](README.fr.md) · [English](README.md)
 
 Aiguilleur des sources de mèmes : demander où chercher (mèmes déjà montés ProgrammerHumor, modèles vides Imgflip, l'une ou les deux) et combien par source, lancer les spécialistes de source, afficher un tableau par source puis monter le mème choisi.

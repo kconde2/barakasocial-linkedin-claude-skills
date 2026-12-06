@@ -1,5 +1,7 @@
 # LinkedIn Image Finder
 
+**Iris · Visuels**, la directrice artistique de ton [équipe éditoriale](../../README.fr.md#ton-équipe-éditoriale).
+
 [Catalogue](../../README.md) · [Français](README.fr.md) · [English](README.md)
 
 Vérifier que le post est prêt, décider s'il lui faut une image et de quel type (mème, infographie, image générée) puis passer la main au bon spécialiste ou proposer des pistes générées et donner le prompt.

@@ -2,9 +2,38 @@
 
 [English](README.md) | **Français**
 
-Trouver des sujets et des accroches, rédiger ou relire un post ou améliorer son profil. Seize skills gratuits qui travaillent avec ta matière et répondent dans ta langue.
+Ton équipe éditoriale LinkedIn, dans Claude, Codex ou Hermes.
 
-[Skills](#skills) · [Installation](#installation) · [Personnalisation](#personnalisation) · [Documentation](#documentation)
+16 skills qui travaillent comme une rédaction : chacun a son rôle, suit ses étapes et passe le relais au suivant.
+
+Chaque skill est un agent spécialisé de l'équipe : ton assistant prend son rôle quand la tâche l'exige.
+
+Trouver des sujets et des accroches, rédiger ou relire un post ou améliorer son profil : les skills sont gratuits, travaillent avec ta matière et répondent dans ta langue.
+
+[Équipe](#ton-équipe-éditoriale) · [Skills](#skills) · [Installation](#installation) · [Personnalisation](#personnalisation) · [Documentation](#documentation)
+
+## Ton équipe éditoriale
+
+Chaque membre de l'équipe est un skill. Son nom technique ne change pas.
+
+| Membre | Rôle | Skill |
+| --- | --- | --- |
+| **Suzie · Sujets** | Le chercheur de sujets | [`linkedin-topic-finder`](skills/linkedin-topic-finder/README.fr.md) |
+| **Rémi · Rédacteur** | Le rédacteur | [`linkedin-post-writer`](skills/linkedin-post-writer/README.fr.md) |
+| **Vincent · Rédacteur - Vente** | Écrit les posts de vente | [`linkedin-post-writer-sales`](skills/linkedin-post-writer-sales/README.fr.md) |
+| **Imane · Rédactrice - Image** | Écrit un post à partir d'une image | [`linkedin-post-writer-from-image`](skills/linkedin-post-writer-from-image/README.fr.md) |
+| **Achille · Accroches** | Le spécialiste des accroches | [`linkedin-hook-generator`](skills/linkedin-hook-generator/README.fr.md) |
+| **Flora · Formules** | La spécialiste des phrases à emporter | [`linkedin-takeaway-line`](skills/linkedin-takeaway-line/README.fr.md) |
+| **Rachel · Relectrice** | La relectrice, qui dit si c'est prêt | [`linkedin-post-analyzer`](skills/linkedin-post-analyzer/README.fr.md) |
+| **Iris · Visuels** | La directrice artistique | [`linkedin-image-finder`](skills/linkedin-image-finder/README.fr.md) |
+| **Mehdi · Visuels - Mèmes** | Choisit et retouche les mèmes | [`linkedin-image-meme`](skills/linkedin-image-meme/README.fr.md) |
+| **Philippe · Visuels - Imgflip** | Cherche des modèles de mèmes sur Imgflip | [`linkedin-image-meme-imgflip`](skills/linkedin-image-meme-imgflip/README.fr.md) |
+| **Hugo · Visuels - ProgrammerHumor** | Cherche des mèmes de développeurs | [`linkedin-image-meme-programmerhumor`](skills/linkedin-image-meme-programmerhumor/README.fr.md) |
+| **Inès · Visuels - Infographies** | Crée les infographies | [`linkedin-image-infographic`](skills/linkedin-image-infographic/README.fr.md) |
+| **Côme · Commentaires** | Le community manager | [`linkedin-comment-writer`](skills/linkedin-comment-writer/README.fr.md) |
+| **Anaïs · Analyste** | L'analyste des résultats | [`linkedin-performance-review`](skills/linkedin-performance-review/README.fr.md) |
+| **Prosper · Profil** | Le conseiller de profil | [`linkedin-profile-optimizer`](skills/linkedin-profile-optimizer/README.fr.md) |
+| **Alice · Accueil** | L'accueil, qui apprend à te connaître | [`linkedin-onboarding`](skills/linkedin-onboarding/README.fr.md) |
 
 ## Skills
 

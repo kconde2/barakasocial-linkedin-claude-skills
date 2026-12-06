@@ -1,5 +1,7 @@
 # LinkedIn Takeaway Line
 
+**Flora · Takeaways**, the takeaway line specialist of your [editorial team](../../README.md#your-editorial-team).
+
 [← All skills](../../README.md) · [Français](README.fr.md)
 
 Check whether your finished post holds a line readers can remember and quote, and add one only if it helps.

@@ -1,5 +1,7 @@
 # LinkedIn Post Writer Sales
 
+**Vincent · Writer - Sales** writes the sales posts of your [editorial team](../../README.md#your-editorial-team).
+
 [← All skills](../../README.md) · [Français](README.fr.md)
 
 Write a post that sells your offer without sounding like an ad: a real story your reader recognizes, the change it led to, true proof, then your offer with its price and link.

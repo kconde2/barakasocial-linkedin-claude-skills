@@ -1,5 +1,7 @@
 # LinkedIn Comment Writer
 
+**Côme · Commentaires**, le community manager de ton [équipe éditoriale](../../README.fr.md#ton-équipe-éditoriale).
+
 [← Tous les skills](../../README.fr.md) · [English](README.md)
 
 Écris le premier commentaire sous ton propre post : ce que le post ne dit pas ou une courte histoire vraie, drôle ou racontée sérieusement. Un seul commentaire prêt à copier, retravaillé jusqu'à ce qu'il te plaise.

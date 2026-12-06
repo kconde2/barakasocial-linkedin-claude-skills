@@ -1,5 +1,7 @@
 # LinkedIn Image Meme ProgrammerHumor
 
+**Hugo · Visuals - ProgrammerHumor** looks for developer memes for your [editorial team](../../README.md#your-editorial-team).
+
 [← All skills](../../README.md) · [Français](README.fr.md)
 
 Find ready-made memes already captioned for developers on ProgrammerHumor, matched to the situation and the punchline of your post, to translate and adapt.

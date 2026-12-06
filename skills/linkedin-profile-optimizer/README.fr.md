@@ -1,5 +1,7 @@
 # LinkedIn Profile Optimizer
 
+**Prosper · Profil**, le conseiller de profil de ton [équipe éditoriale](../../README.fr.md#ton-équipe-éditoriale).
+
 [← Tous les skills](../../README.fr.md) · [English](README.md)
 
 Améliore ton titre, ta description ou ta bannière, séparément ou ensemble. Valide chaque élément puis applique toi-même les changements sur LinkedIn.

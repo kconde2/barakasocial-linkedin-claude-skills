@@ -1,5 +1,7 @@
 # LinkedIn Image Meme Imgflip
 
+**Philippe · Visuels - Imgflip** cherche des modèles de mèmes sur Imgflip pour ton [équipe éditoriale](../../README.fr.md#ton-équipe-éditoriale).
+
 [← Tous les skills](../../README.fr.md) · [English](README.md)
 
 Trouve sur Imgflip des modèles de mèmes vides qui portent le mécanisme de ton post, avec un texte proposé pour chaque case.

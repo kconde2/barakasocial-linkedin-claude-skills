@@ -1,5 +1,7 @@
 # LinkedIn Hook Generator
 
+**Achille · Hooks**, the hook specialist of your [editorial team](../../README.md#your-editorial-team).
+
 [← All skills](../../README.md) · [Français](README.fr.md)
 
 Find an opening that makes readers want to continue, using the facts in your post. It first says whether the post is strong enough, asks how many hooks and which types, then grafts the one you choose onto your post.

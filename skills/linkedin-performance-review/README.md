@@ -1,5 +1,7 @@
 # LinkedIn Performance Review
 
+**Anaïs · Analyst**, the results analyst of your [editorial team](../../README.md#your-editorial-team).
+
 [Catalogue](../../README.md) · [Français](README.fr.md) · [English](README.md)
 
 Compare your best and weakest recent posts, images included, find what made the difference and update your private visual playbook.

@@ -1,5 +1,7 @@
 # LinkedIn Post Writer From Image
 
+**Imane · Rédactrice - Image** écrit un post à partir d'une image dans ton [équipe éditoriale](../../README.fr.md#ton-équipe-éditoriale).
+
 [← Tous les skills](../../README.fr.md) · [English](README.md)
 
 Écris un post à partir d'une image que tu as déjà (mème, capture d'écran, photo, dessin) : l'image reste telle quelle et le texte raconte ce qu'elle ne montre pas.

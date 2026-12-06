@@ -2,9 +2,38 @@
 
 **English** | [Français](README.fr.md)
 
-Find topics and openings, write or review a post, or improve your profile. Sixteen free skills that work from your material and respond in your language.
+Your LinkedIn editorial team, in Claude, Codex or Hermes.
 
-[Skills](#skills) · [Installation](#installation) · [Personalization](#personalization) · [Documentation](#documentation)
+16 skills that work like a newsroom: each one has its role, follows its steps and hands over to the next.
+
+Each skill is a specialist of the team: your assistant takes on its role when the task calls for it.
+
+Find topics and openings, write or review a post, or improve your profile: the skills are free, work from your material and respond in your language.
+
+[Team](#your-editorial-team) · [Skills](#skills) · [Installation](#installation) · [Personalization](#personalization) · [Documentation](#documentation)
+
+## Your editorial team
+
+Each team member is a skill. Its technical name does not change.
+
+| Member | Role | Skill |
+| --- | --- | --- |
+| **Suzie · Topics** | The topic finder | [`linkedin-topic-finder`](skills/linkedin-topic-finder/README.md) |
+| **Rémi · Writer** | The writer | [`linkedin-post-writer`](skills/linkedin-post-writer/README.md) |
+| **Vincent · Writer - Sales** | Writes the sales posts | [`linkedin-post-writer-sales`](skills/linkedin-post-writer-sales/README.md) |
+| **Imane · Writer - Image** | Writes a post from an image | [`linkedin-post-writer-from-image`](skills/linkedin-post-writer-from-image/README.md) |
+| **Achille · Hooks** | The hook specialist | [`linkedin-hook-generator`](skills/linkedin-hook-generator/README.md) |
+| **Flora · Takeaways** | The takeaway line specialist | [`linkedin-takeaway-line`](skills/linkedin-takeaway-line/README.md) |
+| **Rachel · Reviewer** | The reviewer, who says whether it is ready | [`linkedin-post-analyzer`](skills/linkedin-post-analyzer/README.md) |
+| **Iris · Visuals** | The art director | [`linkedin-image-finder`](skills/linkedin-image-finder/README.md) |
+| **Mehdi · Visuals - Memes** | Picks and edits the memes | [`linkedin-image-meme`](skills/linkedin-image-meme/README.md) |
+| **Philippe · Visuals - Imgflip** | Looks for meme templates on Imgflip | [`linkedin-image-meme-imgflip`](skills/linkedin-image-meme-imgflip/README.md) |
+| **Hugo · Visuals - ProgrammerHumor** | Looks for developer memes | [`linkedin-image-meme-programmerhumor`](skills/linkedin-image-meme-programmerhumor/README.md) |
+| **Inès · Visuals - Infographics** | Creates the infographics | [`linkedin-image-infographic`](skills/linkedin-image-infographic/README.md) |
+| **Côme · Comments** | The community manager | [`linkedin-comment-writer`](skills/linkedin-comment-writer/README.md) |
+| **Anaïs · Analyst** | The results analyst | [`linkedin-performance-review`](skills/linkedin-performance-review/README.md) |
+| **Prosper · Profile** | The profile advisor | [`linkedin-profile-optimizer`](skills/linkedin-profile-optimizer/README.md) |
+| **Alice · Welcome** | The welcome desk, who gets to know you | [`linkedin-onboarding`](skills/linkedin-onboarding/README.md) |
 
 ## Skills
 

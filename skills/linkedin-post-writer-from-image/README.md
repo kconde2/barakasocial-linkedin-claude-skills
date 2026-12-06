@@ -1,5 +1,7 @@
 # LinkedIn Post Writer From Image
 
+**Imane · Writer - Image** writes a post from an image in your [editorial team](../../README.md#your-editorial-team).
+
 [← All skills](../../README.md) · [Français](README.fr.md)
 
 Write a post from an image you already have (meme, screenshot, photo, drawing): the image stays as it is and the text tells what the image does not show.

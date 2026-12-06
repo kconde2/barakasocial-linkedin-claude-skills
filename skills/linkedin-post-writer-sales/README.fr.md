@@ -1,5 +1,7 @@
 # LinkedIn Post Writer Sales
 
+**Vincent · Rédacteur - Vente** écrit les posts de vente de ton [équipe éditoriale](../../README.fr.md#ton-équipe-éditoriale).
+
 [← Tous les skills](../../README.fr.md) · [English](README.md)
 
 Écris un post qui vend ton offre sans ressembler à une publicité : une histoire vraie dans laquelle ton lecteur se reconnaît, le changement qu'elle a produit, des preuves vraies puis ton offre avec son prix et son lien.

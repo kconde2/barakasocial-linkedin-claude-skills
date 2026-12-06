@@ -1,5 +1,7 @@
 # LinkedIn Image Meme Imgflip
 
+**Philippe · Visuals - Imgflip** looks for meme templates on Imgflip for your [editorial team](../../README.md#your-editorial-team).
+
 [← All skills](../../README.md) · [Français](README.fr.md)
 
 Find blank meme templates on Imgflip that carry the mechanism of your post, with a proposed caption for each panel.

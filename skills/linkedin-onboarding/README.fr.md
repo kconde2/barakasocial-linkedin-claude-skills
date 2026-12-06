@@ -1,5 +1,7 @@
 # LinkedIn Onboarding
 
+**Alice · Accueil**, l'accueil de ton [équipe éditoriale](../../README.fr.md#ton-équipe-éditoriale), qui apprend à te connaître.
+
 [← Tous les skills](../../README.fr.md) · [English](README.md)
 
 Dis aux skills qui tu es, pour qui tu écris, ce que tu peux prouver et ce que tu vends, une section à la fois. Tu t'arrêtes quand tu veux et tu reprends plus tard.
