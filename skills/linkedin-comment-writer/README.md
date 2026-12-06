@@ -58,7 +58,9 @@ Without a named flow, the skill first asks "What do you want to do?".
 **Rules it follows:**
 
 - One comment, one idea. It extends the post without summarizing it, thanking readers or saying "great post".
-- A story is told only from your true material, in the past tense. Without material: an observation, never an invented anecdote.
+- A story is told only from your true material, as if it were happening now (in French, passé composé or narrative present, never plus-que-parfait or passé simple). Without material: an observation, never an invented anecdote.
+- It makes the reader feel one thing (recognition, a laugh, surprise); a comment that only explains or reassures is flagged flat.
+- The reviewer never asks to change the lines you wrote or validated for style or tone, only for a factual problem.
 - A serious story is never told in a joking tone.
 - The announced link goes in on its own line. No other link, no hashtags, no engagement bait.
 - No invented memory, person, quote, figure or result. Nothing is ever published or scheduled.

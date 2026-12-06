@@ -2,8 +2,9 @@
 """Mechanical checks on a LinkedIn post before it is shown to the author.
 
 Reads the post from a file argument or stdin. Exit 0 when clean, 1 with one
-finding per line otherwise. It checks form only; facts and invented memories
-are the reviewer's job (references/reviewer.md).
+finding per line otherwise. It checks form only (typography, layout, and in
+French the narration tense: plus-que-parfait or passé simple for the action);
+facts and invented memories are the reviewer's job (references/reviewer.md).
 
 Usage: check_post.py [file] [--lang fr|en]
 """
@@ -12,6 +13,74 @@ import sys
 
 CONJ = r"(et|ou|ni|mais|donc|or|car)"
 MAX_LINE = 160        # the author's lines: median about 40 characters, rarely above 160
+
+
+# Tenses (French). The action is told in the passé composé or the narrative present,
+# never in the plus-que-parfait or the passé simple. The imparfait stays free for
+# setting and habits, possession (« j'avais 3 clients ») and « c'était » are not flagged.
+PQP_AUX = r"(?:avais|avait|avions|aviez|avaient)"
+PQP_ADVERBS = (r"(?:déjà|toujours|bien|enfin|aussi|même|tout|encore|souvent|beaucoup|longtemps|"
+               r"vraiment|pourtant|seulement|trop|vite|presque|juste)")
+PARTICIPLE = re.compile(r"^[a-zàâçéèêëîïôûùüœ]+(?:é|és|i|is|u|us|it|its|ert|erts|int|ints)$")
+NOT_PARTICIPLE = {
+    "plus", "peu", "du", "aussi", "ici", "tout", "trois", "depuis", "puis", "lui", "qui", "parmi",
+    "ni", "mais", "jamais", "si", "ainsi", "tort", "droit", "beau", "lieu", "parfois", "autrefois",
+    "souci", "avis", "huit", "nuit", "petit", "bruit", "crédit", "profit", "esprit", "début",
+    "but", "statut", "salut", "institut", "défaut", "fois", "mois", "pis", "ami", "amis",
+}
+PQP = re.compile(rf"\b{PQP_AUX}\s+(?:{PQP_ADVERBS}\s+)?([a-zàâçéèêëîïôûùüœ]+)\b")
+# passé simple: irregular forms that are never present tense, after a subject pronoun
+PS_IRREGULAR = (
+    "fut furent eut eurent fit firent prit prirent mit mirent vint vinrent tint tinrent dut durent "
+    "put purent sut surent dirent répondit répondirent partit partirent sortit sortirent perdit "
+    "perdirent vendit vendirent attendit attendirent entendit entendirent rendit rendirent descendit "
+    "ouvrit ouvrirent offrit offrirent découvrit découvrirent comprit comprirent apprit apprirent "
+    "reprit reprirent devint devinrent revint revinrent obtint obtinrent voulut voulurent reçut "
+    "reçurent connut connurent parut parurent apparut mourut naquit vécut crut conclut "
+    "fus fis pris mis vins eus dus pus sus fûmes fûtes"
+).split()
+PS_PRONOUN = r"(?:j'|(?:je|tu|il|elle|on|nous|vous|ils|elles)\s+)"
+PS_IRREGULAR_RE = re.compile(rf"(?:^|[\s«\"(])({PS_PRONOUN})({'|'.join(PS_IRREGULAR)})\b", re.I)
+# first-group passé simple: « il demanda », « je demandai », « nous demandâmes »
+PS_FIRST_A = re.compile(r"(?:^|[\s«\"(])(il|elle|on)\s+([a-zàâçéèêëîïôûùüœ]{3,}a)\b", re.I)
+PS_FIRST_AI = re.compile(r"(?:^|[\s«\"(])(je\s+|j')([a-zàâçéèêëîïôûùüœ]{2,}ai)\b", re.I)
+PS_FIRST_PLURAL = re.compile(r"(?:^|[\s«\"(])(nous|vous)\s+([a-zàâçéèêëîïôûùüœ]{2,}(?:âmes|âtes|îmes|îtes))\b", re.I)
+PS_ERENT = re.compile(r"\b([a-zàâçéèêëîïôûùüœ]{3,}èrent)\b")
+# present tense of -érer verbs also ends in -èrent: never flag them
+ERER_PRESENT = set(
+    "espèrent désespèrent gèrent digèrent suggèrent exagèrent ingèrent préfèrent considèrent opèrent "
+    "coopèrent génèrent régénèrent accélèrent tolèrent récupèrent réitèrent exaspèrent libèrent "
+    "modèrent délibèrent insèrent réfèrent diffèrent transfèrent confèrent interfèrent persévèrent "
+    "prospèrent altèrent infèrent vénèrent énumèrent tempèrent lacèrent ulcèrent pèrent sèrent "
+    "réverbèrent légifèrent prolifèrent vocifèrent".split()
+)
+NOT_PS_A = {"va", "a", "la", "ça", "déjà", "voilà", "cela", "là", "sa", "ma", "ta"}
+
+
+def tense_findings(n, l):
+    out = []
+    # exact quotations keep their own tenses: check only the narration outside « » and " "
+    l = re.sub(r"«[^»]*»|\"[^\"]*\"|“[^”]*”", " ", l)
+    for m in PQP.finditer(l):
+        word = m.group(1)
+        before = l[max(0, m.start() - 14):m.start()]
+        if re.search(r"\bn['’]\s*$|\bne\s+$", before, re.I):
+            continue  # negated background state: « le devis n'avait pas bougé »
+        if re.search(r"\bs(?:i\s|['’])", before, re.I):
+            continue  # hypothesis: « si j'avais su »
+        if word in NOT_PARTICIPLE or not PARTICIPLE.match(word):
+            continue
+        out.append(f"temps, ligne {n} : plus-que-parfait « {m.group(0).strip()} », raconter l'action au passé composé ou au présent de narration")
+    found = [m.group(0).strip(" «\"(") for m in PS_IRREGULAR_RE.finditer(l)]
+    found += [m.group(0).strip(" «\"(") for m in PS_FIRST_A.finditer(l)
+              if m.group(2).lower() not in NOT_PS_A and not m.group(2).lower().endswith("ra")]
+    found += [m.group(0).strip(" «\"(") for m in PS_FIRST_AI.finditer(l)
+              if not m.group(2).lower().endswith(("rai", "ais"))]
+    found += [m.group(0).strip(" «\"(") for m in PS_FIRST_PLURAL.finditer(l)]
+    found += [m.group(1) for m in PS_ERENT.finditer(l) if m.group(1).lower() not in ERER_PRESENT]
+    for f in found:
+        out.append(f"temps, ligne {n} : passé simple « {f} », raconter l'action au passé composé ou au présent de narration")
+    return out
 
 
 def sentences(line):
@@ -29,6 +98,7 @@ def check(text, lang="fr"):
                 out.append(f"ligne {n} : virgule avant « {m.group(1)} » : « {l.strip()[:80]} »")
             if "\u2019" in l:
                 out.append(f"ligne {n} : apostrophe courbe (’), utiliser l'apostrophe droite")
+            out.extend(tense_findings(n, l))
         if re.search(r"#\w", l):
             out.append(f"ligne {n} : hashtag")
         if not re.search(r"https?://", l):

@@ -32,7 +32,7 @@ This skill runs a fixed workflow enforced by a script. Do not improvise another 
    A follow-up message in the same conversation is still this skill: keep the flow, or start a new one for a new post.
 2. **Record every author message** with `flow.py author "<message>"` as soon as you read it (the request itself included); when routed, also record the author messages the caller already holds that this flow needs. Steps that belong to the author need a quote of their words (`--answer`); the save step only accepts a quote given after the question was asked. This skill has no who/what/when material step: true material comes only from the author's answer to the optional material question, never invented. When the author has not answered yet, ask, end your turn and wait. Never pass your own recommendation as their answer.
 3. **At every step**, run `flow.py done <step>` (or `flow.py skip <step> --reason "..."` and tell the author the reason) and **show the line it prints** at the top of your reply, for example `Étape 5/9 · écriture`. The script refuses a step whose earlier steps are neither done nor skipped.
-4. **Before showing any text**, run `scripts/check_post.py` on it (and `lint_post` when BarakaSocial is connected), then the reviewer contract in [references/reviewer.md](references/reviewer.md); show only after `disposition: show`.
+4. **Before showing any text**, run `scripts/check_post.py` on it (and `lint_post` when BarakaSocial is connected), then the reviewer contract in [references/reviewer.md](references/reviewer.md), passing it the lines the author wrote or explicitly validated in this conversation (it never asks to change them for style or tone, only flags a factual problem); show only after `disposition: show`.
 5. If the script cannot run (no shell), say so in one line before continuing, keep the same steps in the same order and still print the step line yourself.
 
 **Showing text to publish:** show exactly one copyable comment in the final message, after the last tool call. Use the inline card in Hermes desktop and a fenced `text` block when inline cards aren't available. Don't duplicate the card as a code block or put the comment in plain prose.
@@ -73,7 +73,8 @@ A story angle needs true material from the author. Without it, write an observat
 
 - One idea, short (about 1 to 5 short lines), in the author's voice.
 - It does not summarize the post, thank readers, or say "great post".
-- It adds something the post does not show. A story stays a fact told in the past tense, from the author's material.
+- It makes the reader feel one thing (recognition, a laugh, surprise, anger at what stands opposite), from true material; a comment that only explains or reassures is flat. Read the author's private writing playbook for the emotional mechanisms confirmed for this author; borrow mechanics from their validated posts and comments, never wording.
+- It adds something the post does not show. A story stays a fact from the author's material, told as if it were happening now: in French, in the passé composé (the tense built on the present, like the English present perfect) or the narrative present (« J'ai commenté le post d'un prospect. Il a répondu. On a continué en message. »), never the plus-que-parfait or the passé simple; the imparfait only for setting and habits.
 - The announced link goes in, on its own line. No other link by default.
 - No hashtags, no engagement bait ("comment YES").
 - In French: straight apostrophes, no em dash, no comma before et, ou, ni, mais, donc, or, car.

@@ -42,7 +42,7 @@ Fais un post à partir de ce mème. [image]
 | 3. La relier à toi | Le pourquoi dans la fiche, dit ou à deviner : ton métier, une chose vécue ou vue. Ton produit n'est jamais le pourquoi |
 | 4. Trois angles | Trois lectures de la même image, par exemple ce qu'elle montre, ce que diraient les personnes représentées, un hommage à ces personnes |
 | 5. Une question de matière vraie | Facultative, posée avec les angles : ça t'est arrivé ? Un « non » garde le post en observation |
-| 6. Écrire | La fiche puis 3 versions dans des voix différentes, côte à côte et prêtes à copier, avec les faits à confirmer |
+| 6. Écrire | La fiche (avec l'émotion que le lecteur doit ressentir et qui ou quoi se tient en face ; le texte ou l'image peut la porter) puis 3 versions dans des voix différentes, côte à côte et prêtes à copier, avec les faits à confirmer. Une histoire vécue se raconte comme si elle se passait maintenant (passé composé ou présent de narration), une version plate est signalée et le relecteur ne demande jamais de changer pour le style ou le ton les lignes que tu as écrites ou validées |
 | 7. Adapter l'image | La garder telle quelle (un choix valable) ou traduire ses textes, mettre la chute en évidence, recadrer, crédits gardés |
 
 **Exemple (synthétique).** L'image : un mème classique en trois cases où un développeur jure que le déploiement « marche sur ma machine ». Angles proposés : ce qui s'est passé après la capture, ce que répondrait le collègue d'astreinte, un hommage à ceux qu'on réveille la nuit. Question : « Ça t'est arrivé ? » Avec « non, écris-le en observation », le post reste une observation et raconte ce que le mème ne montre pas (l'appel du lendemain matin, le correctif d'une ligne) sans « sur cette image on voit ».

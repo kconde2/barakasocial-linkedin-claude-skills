@@ -42,7 +42,7 @@
     },
     "review": {
       "label": "relecture",
-      "do": "relecture du contrat (references/reviewer.md) par un sous-agent si possible, sinon soi-même avec la même liste ; disposition montrer ou corriger",
+      "do": "relecture du contrat (references/reviewer.md) par un sous-agent si possible, en lui passant les lignes écrites ou validées par l'auteur dans la conversation (jamais à changer pour le style ou le ton, seulement un problème factuel), sinon soi-même avec la même liste ; disposition montrer ou corriger",
       "skippable": false
     },
     "validate": {
@@ -63,7 +63,7 @@
     },
     "banner_review": {
       "label": "relecture du texte de bannière",
-      "do": "relecture du contrat (references/reviewer.md) sur le texte de bannière, par un sous-agent si possible, sinon soi-même ; disposition montrer ou corriger ; sauter seulement si la bannière n'est pas demandée ou n'a aucun texte",
+      "do": "relecture du contrat (references/reviewer.md) sur le texte de bannière, par un sous-agent si possible, en lui passant les lignes écrites ou validées par l'auteur dans la conversation (jamais à changer pour le style ou le ton, seulement un problème factuel), sinon soi-même ; disposition montrer ou corriger ; sauter seulement si la bannière n'est pas demandée ou n'a aucun texte",
       "skippable": true
     },
     "banner": {

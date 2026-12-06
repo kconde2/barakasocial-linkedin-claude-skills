@@ -18,7 +18,7 @@ skills/*/references/profile-schema.md    Schéma du profil privé partagé : sec
 skills/linkedin-image-*/references/panels.md   Découpages en cases, copie identique dans les 5 skills d'image (finder, meme, ses 2 spécialistes de source, infographic)
 skills/*/scripts/flow.json               Workflow verrouillé d'un skill : étapes, modes, boucles (14 skills)
 skills/*/scripts/flow.py                 Garde-fou du workflow, identique octet pour octet dans chaque skill verrouillé
-skills/*/scripts/check_post.py           Contrôles mécaniques d'un post, identique dans les 7 skills qui écrivent du texte (avec references/reviewer.md)
+skills/*/scripts/check_post.py           Contrôles mécaniques d'un post (typographie, mise en forme, temps du récit en français), identique dans les 8 skills qui écrivent du texte (avec references/reviewer.md)
 docs/processus/                          Schémas du processus et atlas (scripts/build_process_atlas.py)
 docs/processus/flows/                    Diagrammes des workflows verrouillés, générés (scripts/build_flow_diagrams.py)
 tests/test_*.py                          Vérifications automatiques (packaging, copies partagées, processus, moteur de flow, diagrammes)

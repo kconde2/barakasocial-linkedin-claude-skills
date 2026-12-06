@@ -20,7 +20,7 @@ skills/*/references/profile-schema.md    Shared private profile schema: sections
 skills/linkedin-image-*/references/panels.md   Shared panel layouts, identical in the 5 image skills (finder, meme, its 2 source specialists, infographic)
 skills/*/scripts/flow.json               Locked workflow of a skill: steps, modes, loops (14 skills)
 skills/*/scripts/flow.py                 Workflow gate, byte-identical in every locked skill
-skills/*/scripts/check_post.py           Mechanical post checks, identical in the 7 skills that write text (with references/reviewer.md)
+skills/*/scripts/check_post.py           Mechanical post checks (typography, layout, French narration tense), identical in the 8 skills that write text (with references/reviewer.md)
 docs/processus/                          Process diagrams and atlas (scripts/build_process_atlas.py)
 docs/processus/flows/                    Locked workflow diagrams, generated (scripts/build_flow_diagrams.py)
 tests/test_*.py                          Automated checks (packaging, shared copies, process, flow engine, diagrams)

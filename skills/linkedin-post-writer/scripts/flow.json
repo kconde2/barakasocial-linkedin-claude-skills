@@ -85,7 +85,7 @@
     },
     "review": {
       "label": "relecture",
-      "do": "relecture du contrat (references/reviewer.md) par un sous-agent si possible, sinon soi-même avec la même liste ; afficher seulement après « disposition: show », sinon corriger et relire",
+      "do": "relecture du contrat (references/reviewer.md) par un sous-agent si possible, en lui passant les lignes écrites ou validées par l'auteur dans la conversation (jamais à changer pour le style ou le ton, seulement un problème factuel), sinon soi-même avec la même liste ; afficher seulement après « disposition: show », sinon corriger et relire",
       "skippable": false
     },
     "choice": {

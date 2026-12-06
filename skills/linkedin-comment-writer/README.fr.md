@@ -58,7 +58,9 @@ Sans parcours précisé, le skill demande d'abord « Que veux-tu faire ? ».
 **Règles suivies :**
 
 - Un commentaire, une idée. Il prolonge le post sans le résumer, sans remercier les lecteurs ni dire « super post ».
-- Une histoire n'est racontée qu'à partir de ta matière vraie, au passé. Sans matière : une observation, jamais une anecdote inventée.
+- Une histoire n'est racontée qu'à partir de ta matière vraie, comme si elle se passait maintenant (passé composé ou présent de narration, jamais plus-que-parfait ni passé simple). Sans matière : une observation, jamais une anecdote inventée.
+- Il fait ressentir une chose au lecteur (se reconnaître, rire, être surpris) : un commentaire qui ne fait qu'expliquer ou rassurer est signalé plat.
+- Le relecteur ne demande jamais de changer pour le style ou le ton les lignes que tu as écrites ou validées, seulement pour un problème factuel.
 - Une histoire sérieuse n'est jamais racontée sur un ton moqueur.
 - Le lien annoncé va sur sa propre ligne. Aucun autre lien, pas de hashtag ni d'appel à commenter.
 - Aucun souvenir, personne, citation, chiffre ni résultat inventé. Rien n'est jamais publié ni programmé.

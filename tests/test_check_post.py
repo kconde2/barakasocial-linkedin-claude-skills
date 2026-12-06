@@ -70,6 +70,45 @@ class CheckPostTest(unittest.TestCase):
     def test_empty_text_is_flagged(self):
         self.assertIn("texte vide", self.findings("   \n"))
 
+    def tense(self, text):
+        return [f for f in self.findings(text) if f.startswith("temps")]
+
+    def test_plus_que_parfait_action_with_avoir_is_flagged(self):
+        for text in ("J'avais commenté le post d'un prospect.", "Il avait répondu le soir.",
+                     "On avait continué en message.", "Ils avaient déjà signé.", "Nous avions pris le train.",
+                     "Elle avait écrit au client.", "Le post que j'avais publié la veille."):
+            with self.subTest(text=text):
+                self.assertTrue(any("plus-que-parfait" in f for f in self.tense(text)), text)
+
+    def test_passe_simple_of_common_verbs_is_flagged(self):
+        for text in ("Il demanda une remise.", "Je signai le contrat.", "Il fut surpris.",
+                     "Elle prit son téléphone.", "Les clients signèrent.", "Nous signâmes vite."):
+            with self.subTest(text=text):
+                self.assertTrue(any("passé simple" in f for f in self.tense(text)), text)
+
+    def test_passe_compose_and_narrative_present_pass(self):
+        story = "J'ai commenté le post d'un prospect.\n\nIl a répondu.\n\nOn a continué en message.\n"
+        self.assertEqual(self.findings(story), [])
+        self.assertEqual(self.findings("Un client m'appelle.\n\nIl demande une remise.\n"), [])
+
+    def test_possession_cetait_and_imparfait_habits_are_not_flagged(self):
+        for text in ("J'avais 3 clients.", "J'avais un client fidèle.", "C'était lundi.",
+                     "Je découvrais leurs posts 3 jours plus tard.", "Il y avait du monde.",
+                     "Le devis n'avait pas bougé.", "Si j'avais su, je serais venu.", "Il avait raison.",
+                     "J'avais peu de temps.", "La réunion avait lieu le lundi.", "Il avait du mal à suivre.",
+                     "Ils avaient accès au fichier.", "Ils espèrent signer.", "Ils gèrent tout.",
+                     "Il dit non.", "Il vit à Lyon.", "Il va signer.", "Il sera là.", "Je serai là.",
+                     "Il m'a dit « j'avais prévenu »."):
+            with self.subTest(text=text):
+                self.assertEqual(self.tense(text), [], text)
+
+    def test_tense_check_is_french_only(self):
+        self.assertEqual(self.findings("J'avais commenté. Il avait répondu.", "en"), [])
+
+    def test_every_copy_of_the_checker_is_identical(self):
+        copies = {(ROOT / "skills" / name / "scripts/check_post.py").read_bytes() for name in WITH_TEXT_CHECK}
+        self.assertEqual(len(copies), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

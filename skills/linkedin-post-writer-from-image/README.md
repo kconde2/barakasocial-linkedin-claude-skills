@@ -42,7 +42,7 @@ Write a post from this meme. [image]
 | 3. Link it to you | The why in the brief, said or implicit: your trade, something you lived or saw. Your product is never the why |
 | 4. Three angles | Three readings of the same image, for example what it shows, what the people in it would say, a tribute to the people it depicts |
 | 5. One question for true material | Optional, asked with the angles: did this happen to you? A "no" keeps the post an observation |
-| 6. Write | The brief, then 3 versions in different voices, side by side and ready to copy, with the facts to confirm |
+| 6. Write | The brief (including the emotion the reader should feel, carried by the text or the image, and who or what stands opposite), then 3 versions in different voices, side by side and ready to copy, with the facts to confirm. A lived story is told as if it were happening now (passé composé or narrative present in French), a flat version is flagged, and the reviewer never asks to change the lines you wrote or validated for style or tone |
 | 7. Adapt the image | Keep it as is (a valid choice) or translate its texts, highlight the punchline, crop, credits kept |
 
 **Example (synthetic).** The image: a classic three-panel meme where a developer swears the deploy "works on my machine". Angles proposed: what happened after the screenshot, what the ops colleague would answer, a tribute to the people who get paged at night. Question: "Did this happen to you?" With "no, write it as an observation", the post stays an observation and tells what the meme leaves out (the call the next morning, the fix that took one line) without "In this image we see".

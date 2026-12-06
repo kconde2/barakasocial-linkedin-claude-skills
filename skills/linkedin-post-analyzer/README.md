@@ -37,7 +37,7 @@ Use linkedin-post-analyzer.
 Analyze this draft without saving anything. Keep the text unchanged and identify the most useful improvement: [paste the post].
 ```
 
-**What you get:** Strengths, the main weakness, suggested changes and the score returned by BarakaSocial. The assistant evaluates the text; BarakaSocial calculates the score. It does not predict reach. Separately, without touching the score, two warnings about the why: no why (not even one to guess), or a why that is your product; and two about who acts: an abstract text where nobody acts, abstract advice given to the reader.
+**What you get:** Strengths, the main weakness, suggested changes and the score returned by BarakaSocial. The assistant evaluates the text; BarakaSocial calculates the score. It does not predict reach. Separately, without touching the score, two warnings about the why: no why (not even one to guess), or a why that is your product; and two about who acts: an abstract text where nobody acts, abstract advice given to the reader. Next to the score, also separate, the emotion: which one the reader feels, how strong and where it comes from (a passage or the image); a post that only explains, lists or reassures is flagged flat, with a direction drawn from your material.
 
 By default, no diagnostic is saved and the text remains unchanged. Explicitly request correction or saving the diagnostic if needed. Without MCP, the skill explains what is missing and stops. It never publishes posts.
 

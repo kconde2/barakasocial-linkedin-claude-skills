@@ -58,7 +58,7 @@ class PostFromImageTest(unittest.TestCase):
     def test_one_optional_question_and_no_invented_memory(self):
         question = section(self.skill, "## 5. One question for true material")
         for needle in ("ONE optional question", "in the same call as the angles", "no, write it as an observation",
-                       "past tense", "Never invent a scene, a quote, a figure or a date"):
+                       "as if it were happening now", "never the plus-que-parfait", "Never invent a scene, a quote, a figure or a date"):
             self.assertIn(needle, question)
         self.assertIn("Never present an invented memory", section(self.skill, "## Boundaries"))
 

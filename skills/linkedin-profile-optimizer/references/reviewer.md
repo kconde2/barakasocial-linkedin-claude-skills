@@ -2,6 +2,8 @@
 
 Fresh eyes on the proposed headline, About and banner text before the author sees them. When the client can run a sub-agent, give it this file, the profile material actually supplied or returned, the selected elements, the stated goal and the proposals; it reads only these, edits nothing and returns the format below. Without a sub-agent, run the same list yourself, honestly, before showing anything.
 
+Always pass the reviewer the lines the author wrote or explicitly validated in this conversation (quoted word for word, not the passages they asked to change). **Those lines are the author's:** never ask to change them for style, tone, rhythm, emotion or tense; flag them only for a factual problem (a wrong figure, an unsourced claim, a contradiction). A `check_post.py` finding on such a line is reported to the author as a note, never rewritten without their yes, and does not alone set `disposition: fix`.
+
 ## Checks, in order
 
 1. **Scope kept.** Only the selected elements are proposed; experience, skills and other sections are used as evidence, not rewritten; wording that already works is kept.
