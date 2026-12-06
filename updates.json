@@ -2,7 +2,7 @@
   "schema_version": 1,
   "skills": {
     "linkedin-topic-finder": {
-      "latest": "0.1.0-preview.25",
+      "latest": "0.1.0-preview.26",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-topic-finder.zip",
@@ -100,11 +100,24 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Carte du processus à jour : enregistrement, puis image attachée au brouillon, puis premier commentaire."
+        },
+        "0.1.0-preview.26": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.26/linkedin-topic-finder.zip",
+          "sha256": "a4cde512d03a2ff71335426971ce2d1655a74009789680a485eaa5da16ccb185",
+          "files": {
+            "SKILL.md": "70f15beeebce8fd3e51dd2d4b37cd93a73418f4f353a0916ad491a04290d8a83",
+            "references/personalization.md": "a7c988a27d8c900030f285594c817d665e0e7f1eacfa042c50cdb46983b30859",
+            "references/process.md": "b84f49c8af3762b1cc6af76d11b5ca4416602f8b4100c26bda67f64d9ba0c6c7",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Carte du processus à jour, Hook Generator verrouillé."
         }
       }
     },
     "linkedin-hook-generator": {
-      "latest": "0.1.0-preview.25",
+      "latest": "0.1.0-preview.26",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-hook-generator.zip",
@@ -204,11 +217,28 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Carte du processus à jour : enregistrement, puis image attachée au brouillon, puis premier commentaire."
+        },
+        "0.1.0-preview.26": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.26/linkedin-hook-generator.zip",
+          "sha256": "e4d00c64941186e5b8cb535fb53a51c2d1a6f80bb51934b29f757c47d06754cb",
+          "files": {
+            "SKILL.md": "4b2d48e8114b9931cc241833425d4ded86733f7535b3c536bf50635427391baa",
+            "references/personalization.md": "a7c988a27d8c900030f285594c817d665e0e7f1eacfa042c50cdb46983b30859",
+            "references/process.md": "b84f49c8af3762b1cc6af76d11b5ca4416602f8b4100c26bda67f64d9ba0c6c7",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/reviewer.md": "e77ce73491135480cf49084fbb3843cd90b1fb9e2ca78132e75b022cfd64806c",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/check_post.py": "9190efe6efb99c37e1bfcf35d5ed355778bdb238d769b48dd6360d8d52928574",
+            "scripts/flow.json": "b3321c1b00277630a5c01a1f6b687ea9232a7ece119c3421b144797b9babf765",
+            "scripts/flow.py": "ac79847d9d35c4dffe7872a2c32884b3a8a3c4c5545dec0f28a6d675221e9383",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Parcours verrouillé étape par étape : dit d'abord si le post est assez fort (sinon propose des angles), demande combien d'accroches et quels types, classe le top 3 avec le risque de promesse non tenue, puis greffe l'accroche choisie sur ton post avant enregistrement, image et premier commentaire."
         }
       }
     },
     "linkedin-post-writer": {
-      "latest": "0.1.0-preview.25",
+      "latest": "0.1.0-preview.26",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-post-writer.zip",
@@ -339,11 +369,30 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Parcours verrouillé étape par étape (« Étape n/N »), tes décisions demandées avec l'outil de question natif, boucles pour revenir au texte, à l'histoire ou à la forme. Mise en forme lisible contrôlée (une phrase par ligne, texte aéré) et relecture avant de te montrer le post. Demande toujours « un post ou des versions ? »."
+        },
+        "0.1.0-preview.26": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.26/linkedin-post-writer.zip",
+          "sha256": "ff5499a55976a4ca04541e34c9be90f151589b4b7197f6b5235d6cbc873c7c17",
+          "files": {
+            "SKILL.md": "32ae36231438d83bcb17127b88a62fed8c6f0253d2b8f07d129fea0c48fa6f00",
+            "references/forms.md": "ade696d6b2378dab31799d019c6c4764ab05959fb67f3ebbbc9114662578bb9f",
+            "references/personalization.md": "a7c988a27d8c900030f285594c817d665e0e7f1eacfa042c50cdb46983b30859",
+            "references/process.md": "b84f49c8af3762b1cc6af76d11b5ca4416602f8b4100c26bda67f64d9ba0c6c7",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/reviewer.md": "d7d6d198b57750d5b568a835378e30ff179841eafa7a02d05a5c07cdc28b1e9a",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "references/voices.md": "2ae6dfd70b9f7c24887ffe8567a4cac5bc8bc3207622895c6d11b6bf9aefa039",
+            "scripts/check_post.py": "9190efe6efb99c37e1bfcf35d5ed355778bdb238d769b48dd6360d8d52928574",
+            "scripts/flow.json": "daf607128bac6c88b6efecc273228a127261c3b71af57ca5acb8175d48a6f50c",
+            "scripts/flow.py": "ac79847d9d35c4dffe7872a2c32884b3a8a3c4c5545dec0f28a6d675221e9383",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Nouvelle forme à tester : l'histoire avec révélation tardive. La question de l'enregistrement est posée seule, avant celle de l'image."
         }
       }
     },
     "linkedin-post-analyzer": {
-      "latest": "0.1.0-preview.25",
+      "latest": "0.1.0-preview.26",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-post-analyzer.zip",
@@ -458,11 +507,28 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Parcours verrouillé étape par étape. Après l'enregistrement du brouillon : image puis premier commentaire, ou arrêt. Rend toujours la main au skill qui l'a appelé."
+        },
+        "0.1.0-preview.26": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.26/linkedin-post-analyzer.zip",
+          "sha256": "7dba768eb778e77f21483cbddb142064a02415c903cb34222c3f56ad4e276742",
+          "files": {
+            "SKILL.md": "31ecda32459aa1aa0b9d2e711c06560bf0eba7ea3a66af93ab418fc30b6f51ca",
+            "references/personalization.md": "a7c988a27d8c900030f285594c817d665e0e7f1eacfa042c50cdb46983b30859",
+            "references/process.md": "b84f49c8af3762b1cc6af76d11b5ca4416602f8b4100c26bda67f64d9ba0c6c7",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/reviewer.md": "772a5bafd17c4f635366c0d5390cbb72b1b27ce01a131846a647dcf274ddecff",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/check_post.py": "9190efe6efb99c37e1bfcf35d5ed355778bdb238d769b48dd6360d8d52928574",
+            "scripts/flow.json": "413d27833a662c87ce9cceff7528612b9543cfcdbbcb806347abb9ed29210d1b",
+            "scripts/flow.py": "ac79847d9d35c4dffe7872a2c32884b3a8a3c4c5545dec0f28a6d675221e9383",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Juge la promesse de l'ouverture : la question laissée ouverte, ce que chaque bloc apporte et où le post y répond."
         }
       }
     },
     "linkedin-profile-optimizer": {
-      "latest": "0.1.0-preview.25",
+      "latest": "0.1.0-preview.26",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-profile-optimizer.zip",
@@ -554,6 +620,23 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Parcours verrouillé étape par étape, étape suivante toujours demandée avec l'outil de question natif."
+        },
+        "0.1.0-preview.26": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.26/linkedin-profile-optimizer.zip",
+          "sha256": "c72799f91431bfc2f339f888090b2834e9ee5d60263843fa8f4df992271a85e1",
+          "files": {
+            "SKILL.md": "31c0a2a070bc15fc01248d786bf0b9bddf3fc1e2b24e07edf5732b2c46ec3786",
+            "references/personalization.md": "a7c988a27d8c900030f285594c817d665e0e7f1eacfa042c50cdb46983b30859",
+            "references/process.md": "b84f49c8af3762b1cc6af76d11b5ca4416602f8b4100c26bda67f64d9ba0c6c7",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/reviewer.md": "01e92bd885ce2e366ad9d70cec3d3aa76657e5859725088354a3d18a1a504b38",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/check_post.py": "9190efe6efb99c37e1bfcf35d5ed355778bdb238d769b48dd6360d8d52928574",
+            "scripts/flow.json": "1f2588dc5d4367345f6768e6d210b7da0984037f9d666596b5f015c19b7dc2a0",
+            "scripts/flow.py": "ac79847d9d35c4dffe7872a2c32884b3a8a3c4c5545dec0f28a6d675221e9383",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Carte du processus à jour, Hook Generator verrouillé."
         }
       }
     }

@@ -119,9 +119,25 @@
             "scripts/skill_updates.py": "d994f9b92a752db860b2bc9f510592bfa43aeb8c004d3b50dd2f66c571590c7a"
           },
           "notes": "Parcours verrouillé étape par étape. Rend toujours la main au skill qui l'a appelé, même si tu t'arrêtes ou changes de type d'image. L'image s'attache au brouillon déjà enregistré."
+        },
+        "0.1.0-preview.26": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.26/linkedin-image-finder.zip",
+          "sha256": "906ed857452fec42188324ae37b0ec32434b44ee6040154c96feba1eb0bb5042",
+          "files": {
+            "SKILL.md": "e556431c5ef61d67871e9ab4242d98ae5fec09cf0470c21671d308d86adccf4f",
+            "references/panels.md": "27747a73340844dfcb71e7cc751ef27e0b4e1004d0c1ec915415749612eefcab",
+            "references/playbook.md": "7f1015259f7319cef02a5b597d05c8285a7e4cedb741e8b83225ba4d19f3e967",
+            "references/process.md": "b84f49c8af3762b1cc6af76d11b5ca4416602f8b4100c26bda67f64d9ba0c6c7",
+            "references/styles.md": "3872dd75eaa308861720c56573f940ad5abd449504582850f11ab05f9c6e51b8",
+            "references/updates.md": "df555becdba45ad2e71da48e24bab495d11a8f9c5cdeed35ae64ce3fc00dd15d",
+            "scripts/flow.json": "95bf52eb3fcc7312d7754a074c5a75048dc97866fa0973c4f0fb5f44731d317e",
+            "scripts/flow.py": "ac79847d9d35c4dffe7872a2c32884b3a8a3c4c5545dec0f28a6d675221e9383",
+            "scripts/skill_updates.py": "d994f9b92a752db860b2bc9f510592bfa43aeb8c004d3b50dd2f66c571590c7a"
+          },
+          "notes": "Nettoie seulement les fichiers temporaires de la recherche si tu annules, sans toucher à l'image déjà attachée ni au post."
         }
       },
-      "latest": "0.1.0-preview.25"
+      "latest": "0.1.0-preview.26"
     },
     "linkedin-meme-finder": {
       "releases": {

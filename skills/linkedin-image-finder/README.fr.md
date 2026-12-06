@@ -16,7 +16,7 @@ If linkedin-meme-finder is installed, delete that old folder after installing li
 Compare existing installations before replacing them. Preserve personal preferences.
 ```
 
-[ZIP preview.25](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.25/linkedin-image-finder.zip)
+[ZIP preview.26](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.26/linkedin-image-finder.zip)
 
 Image Finder confie chaque type d'image à son spécialiste : [Image Meme](../linkedin-image-meme/README.fr.md) pour les mèmes (ex-Meme Finder : supprime l'ancien dossier `linkedin-meme-finder` après l'avoir installé) et [Image Infographic](../linkedin-image-infographic/README.fr.md) pour les infographies. Pour un mème, les sources sont demandées dans le même appel que le type, en bloc à choix multiple : ProgrammerHumor (mèmes déjà montés pour les développeurs, conseillé, en premier) et Imgflip (modèles vides), sans option « les deux » à part. Le nombre de propositions vaut pour chaque source cochée. Image Meme lance ensuite [Image Meme ProgrammerHumor](../linkedin-image-meme-programmerhumor/README.fr.md) et [Image Meme Imgflip](../linkedin-image-meme-imgflip/README.fr.md). [Performance Review](../linkedin-performance-review/README.fr.md) construit le playbook privé que ce skill lit.
 
