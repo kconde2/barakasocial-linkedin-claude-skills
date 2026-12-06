@@ -11,7 +11,7 @@ Fresh eyes on the versions before the author sees them. When the client can run 
 5. **Who acts and tense.** A real person acts; a past event is told in the past; no abstract advice to the reader.
 6. **Mechanics.** `scripts/check_post.py` returned OK for every text.
 
-7. **Sales beats.** Each version holds the 5 beats in order (human story in tension, why, turn, true proof, offer with its price and link); every figure, price and link comes from the author or the profile; the facts to confirm are listed.
+7. **Sales beats.** Each version holds the 5 beats in order (human story in tension, why, turn, true proof, agreed offer and link). Check the same scope on both sides of any measured before/after; extra steps with no baseline stay outside the comparison. Check that the transition into the offer does not credit the product with an unconfirmed role or causal effect. Verify figures and commercial details against the recorded sources. A price explicitly omitted by the author is not a defect; flag only required details still missing.
 
 - **Layout.** A new line after each sentence (two short linked sentences at most on one line), a blank line between most sentences or ideas, as the author writes; no dense block of several sentences on one line.
 
