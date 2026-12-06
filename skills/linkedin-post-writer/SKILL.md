@@ -100,6 +100,8 @@ Before writing a new post or rewriting a weak one, state the story in one senten
 
 ## Choose the form
 
+Offer a story with a late reveal as a form to test when the supplied material already contains a concrete result or human consequence worth saving for the ending. A short teaser can make the opening's question precise, with or without parentheses; parentheses are optional, not part of the form. If there is no distinct payoff, give the result upfront rather than manufacturing suspense.
+
 The form is how the story is told; it serves the story, never the reverse. Show 3 to 5 forms from [the form catalogue](references/forms.md) that fit the recommended story, then say in one line which one you would use and why. Make what carries the story visible: time becomes timestamps, an exchange becomes lines of dialogue, a number becomes a calculation.
 
 Read the author's private writing playbook if available (`~/.config/barakasocial/writing-playbook.md` by default, or the path the user chose; never package or publish it). Prefer forms and topics it marks as confirmed by the author's results, and mention its warnings when the post runs into one (for example a topic that consistently underperforms for this author). Treat hypotheses as hints, not rules. Now and then, about one post in five, suggest a form marked "to test" so new forms can prove themselves. A missing playbook is normal: use the catalogue alone.

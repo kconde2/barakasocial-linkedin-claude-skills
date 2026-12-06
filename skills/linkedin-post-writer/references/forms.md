@@ -29,6 +29,7 @@ The author's private writing playbook says which forms are confirmed by their ow
 | **The chat transcript** | A Slack or WhatsApp exchange copied as is, with times |
 | **The everyday document** | A ticket, meeting notes or a quote that tells the story in its own format |
 | **The ranking** | From worst to best, each line a small story |
+| **The story with a late reveal** | Open on a concrete event that raises a specific question. Build toward the answer in chronological steps: each block adds an action, a change or evidence of its scale. Use a short teaser only if it sharpens the question; parentheses are optional. End on the documented result or human consequence that answers it; cut a closing moral that only explains what the ending already shows. If there is no distinct payoff, give the result upfront instead. |
 
 ## Adding or promoting a form
 
