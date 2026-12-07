@@ -157,6 +157,15 @@ Le modèle du client produit l'évaluation éditoriale. BarakaSocial calcule le 
 
 Plusieurs relecteurs peuvent contribuer uniquement sur demande explicite et si le client le permet. Ils examinent le même texte avec des périmètres complémentaires puis l'agent principal rassemble leurs observations réelles en une évaluation. Il n'invente pas de relecteurs, ne moyenne pas des scores imaginaires et ne relance pas des boucles de notation. Le skill ne crée, ne modifie, ne programme et ne publie aucun post. Enregistrer un diagnostic n'enregistre pas un post.
 
+## Comparer un brouillon à tes meilleurs posts
+
+[linkedin-post-benchmark](../skills/linkedin-post-benchmark/README.fr.md) répond à une question : ce brouillon, comparé à mes meilleurs posts du même type, il en est où ? Donne un postId BarakaSocial ou colle le texte. Il nomme la famille du brouillon (sujet, forme, ouverture, qui parle), le pose à côté de 3 à 5 de tes posts publiés de la même famille avec leurs impressions réelles et leur date, puis vérifie les ingrédients confirmés par ton playbook d'écriture (✅ présent, ❌ absent, ⚠️ partiel, avec la ligne citée). Il finit sur un verdict en une phrase et une seule correction prioritaire : d'abord la plus petite sans nouveau fait. Si la correction demande un fait que tu n'as pas écrit, il te pose la question au lieu d'inventer. Une statistique reste une observation, jamais une cause. Rien n'est prédit. Il n'écrit rien dans ton compte : Post Writer applique la correction et met à jour le post seulement après ton oui.
+
+```text
+Utilise linkedin-post-benchmark sur le post [postId].
+Comparé à mes meilleurs posts du même type, il en est où ?
+```
+
 ## Améliorer un profil LinkedIn
 
 [LinkedIn Profile Optimizer](../skills/linkedin-profile-optimizer/README.fr.md) travaille avec du texte ou des captures fournis sans compte obligatoire. Si tu demandes le profil enregistré dans BarakaSocial, il peut utiliser `get_linkedin_profile` et indique la date de récupération lorsqu'elle est disponible. Cette copie peut contenir des changements locaux. Ce n'est pas une lecture en direct de LinkedIn.

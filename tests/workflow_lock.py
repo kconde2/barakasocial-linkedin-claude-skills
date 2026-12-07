@@ -17,6 +17,7 @@ LOCKED = (
     "linkedin-onboarding",
     "linkedin-performance-review",
     "linkedin-post-analyzer",
+    "linkedin-post-benchmark",
     "linkedin-post-writer",
     "linkedin-post-writer-from-image",
     "linkedin-post-writer-sales",

@@ -4,7 +4,7 @@
 
 Your LinkedIn editorial team, in Claude, Codex or Hermes.
 
-17 skills that work like a newsroom: each one has its role, follows its steps and hands over to the next.
+18 skills that work like a newsroom: each one has its role, follows its steps and hands over to the next.
 
 Each skill is a specialist of the team: your assistant takes on its role when the task calls for it.
 
@@ -26,6 +26,7 @@ Each team member is a skill. Its technical name does not change.
 | **Achille · Hooks** | The hook specialist | [`linkedin-hook-generator`](skills/linkedin-hook-generator/README.md) |
 | **Flora · Takeaways** | The takeaway line specialist | [`linkedin-takeaway-line`](skills/linkedin-takeaway-line/README.md) |
 | **Rachel · Reviewer** | The reviewer, who says whether it is ready | [`linkedin-post-analyzer`](skills/linkedin-post-analyzer/README.md) |
+| **Bastien · Benchmark** | The benchmarker, who puts your draft next to your best posts | [`linkedin-post-benchmark`](skills/linkedin-post-benchmark/README.md) |
 | **Iris · Visuals** | The art director | [`linkedin-image-finder`](skills/linkedin-image-finder/README.md) |
 | **Mehdi · Visuals - Memes** | Picks and edits the memes | [`linkedin-image-meme`](skills/linkedin-image-meme/README.md) |
 | **Philippe · Visuals - Imgflip** | Looks for meme templates on Imgflip | [`linkedin-image-meme-imgflip`](skills/linkedin-image-meme-imgflip/README.md) |
@@ -52,6 +53,7 @@ Open a skill's page for its description, installation instructions and usage exa
 | Write the first comment under my own post | [Comment Writer](skills/linkedin-comment-writer/README.md) | [Install](skills/linkedin-comment-writer/README.md#install) | Not required |
 | Add a line readers remember to a finished post | [Takeaway Line](skills/linkedin-takeaway-line/README.md) | [Install](skills/linkedin-takeaway-line/README.md#install) | Not required |
 | Understand what to improve in a draft | [Post Analyzer](skills/linkedin-post-analyzer/README.md) | [Install](skills/linkedin-post-analyzer/README.md#install) | Required, with the MCP connector |
+| Know where my draft stands against my best posts of the same type | [Post Benchmark](skills/linkedin-post-benchmark/README.md) | [Install](skills/linkedin-post-benchmark/README.md#install) | Recommended, with the MCP connector |
 | Improve my LinkedIn profile | [Profile Optimizer](skills/linkedin-profile-optimizer/README.md) | [Install](skills/linkedin-profile-optimizer/README.md#install) | Optional |
 | Find a visual for my post | [Image Finder](skills/linkedin-image-finder/README.md) | [Install](skills/linkedin-image-finder/README.md#install) | Not required |
 | Find and prepare a meme | [Image Meme](skills/linkedin-image-meme/README.md) | [Install](skills/linkedin-image-meme/README.md#install) | Not required |
@@ -86,7 +88,7 @@ Tell the assistant your audience, tone and preferences. It asks only for what is
 
 ## Locked workflows
 
-16 skills follow a fixed workflow: the steps of each mode, their order, the steps that belong to you and the loops you can ask for are written in the skill's `scripts/flow.json`. The skill's `scripts/flow.py` acts as a gate: it refuses a step while the earlier ones are neither done nor skipped with a reason, needs your own words for your choices and a yes given after the question for saving or attaching, and prints the line "Étape n/N" that the assistant shows at each step. Topic Finder is not locked. See [every workflow as a diagram](docs/processus/flows/README.md).
+17 skills follow a fixed workflow: the steps of each mode, their order, the steps that belong to you and the loops you can ask for are written in the skill's `scripts/flow.json`. The skill's `scripts/flow.py` acts as a gate: it refuses a step while the earlier ones are neither done nor skipped with a reason, needs your own words for your choices and a yes given after the question for saving or attaching, and prints the line "Étape n/N" that the assistant shows at each step. Topic Finder is not locked. See [every workflow as a diagram](docs/processus/flows/README.md).
 
 ## Documentation
 

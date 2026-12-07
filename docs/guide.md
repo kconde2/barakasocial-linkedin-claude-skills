@@ -164,6 +164,15 @@ The model in the user's client produces the editorial evaluation. BarakaSocial c
 
 Several reviewers may contribute only when explicitly requested and supported by the client. They inspect the same text with complementary scopes, and the main agent combines their actual findings into one evaluation. It does not invent reviewers, average imaginary scores, or run repeated scoring loops. The skill never creates, edits, schedules, or publishes a post. Saving a diagnostic does not save a post.
 
+## Compare a draft with your best posts
+
+[linkedin-post-benchmark](../skills/linkedin-post-benchmark/README.md) answers one question: this draft, compared with my best posts of the same type, where does it stand? Give a BarakaSocial postId or paste the text. It names the draft's family (topic, form, opening, who speaks), puts it next to 3 to 5 of your published posts of the same family with their real impressions and date, then checks the ingredients your writing playbook confirms (✅ present, ❌ absent, ⚠️ partial, with the quoted line). It ends on a one-sentence verdict and one priority fix: first the smallest one that needs no new fact. When the fix needs a fact you have not written, it asks you instead of inventing. A statistic stays an observation, never a cause, and nothing is predicted. It writes nothing to your account: Post Writer applies the fix and updates the post only after your yes.
+
+```text
+Use linkedin-post-benchmark on post [postId].
+Compared with my best posts of the same type, where does it stand?
+```
+
 ## Improve a LinkedIn profile
 
 [LinkedIn Profile Optimizer](../skills/linkedin-profile-optimizer/README.md) works from supplied text or screenshots without an account. When you request the stored BarakaSocial profile, it can use `get_linkedin_profile` and reports the retrieval date when available. That copy may include local changes and is not a live LinkedIn read.

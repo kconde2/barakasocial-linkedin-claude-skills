@@ -27,7 +27,7 @@ class OnboardingTest(unittest.TestCase):
 
     def test_ships_identical_shared_references(self):
         self.assertIn(NAME, SCHEMA_SKILLS)
-        self.assertEqual(len(SCHEMA_SKILLS), 11)
+        self.assertEqual(len(SCHEMA_SKILLS), 12)
         for name in SCHEMA_SKILLS:
             for ref in ("profile-schema.md", "personalization.md", "process.md"):
                 with self.subTest(skill=name, ref=ref):

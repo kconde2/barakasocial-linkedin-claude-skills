@@ -4,7 +4,7 @@
 
 Ton équipe éditoriale LinkedIn, dans Claude, Codex ou Hermes.
 
-17 skills qui travaillent comme une rédaction : chacun a son rôle, suit ses étapes et passe le relais au suivant.
+18 skills qui travaillent comme une rédaction : chacun a son rôle, suit ses étapes et passe le relais au suivant.
 
 Chaque skill est un agent spécialisé de l'équipe : ton assistant prend son rôle quand la tâche l'exige.
 
@@ -26,6 +26,7 @@ Chaque membre de l'équipe est un skill. Son nom technique ne change pas.
 | **Achille · Accroches** | Le spécialiste des accroches | [`linkedin-hook-generator`](skills/linkedin-hook-generator/README.fr.md) |
 | **Flora · Formules** | La spécialiste des phrases à emporter | [`linkedin-takeaway-line`](skills/linkedin-takeaway-line/README.fr.md) |
 | **Rachel · Relectrice** | La relectrice, qui dit si c'est prêt | [`linkedin-post-analyzer`](skills/linkedin-post-analyzer/README.fr.md) |
+| **Bastien · Comparateur** | Le comparateur, qui met ton brouillon face à tes meilleurs posts | [`linkedin-post-benchmark`](skills/linkedin-post-benchmark/README.fr.md) |
 | **Iris · Visuels** | La directrice artistique | [`linkedin-image-finder`](skills/linkedin-image-finder/README.fr.md) |
 | **Mehdi · Visuels - Mèmes** | Choisit et retouche les mèmes | [`linkedin-image-meme`](skills/linkedin-image-meme/README.fr.md) |
 | **Philippe · Visuels - Imgflip** | Cherche des modèles de mèmes sur Imgflip | [`linkedin-image-meme-imgflip`](skills/linkedin-image-meme-imgflip/README.fr.md) |
@@ -52,6 +53,7 @@ Ouvre la fiche d'un skill pour retrouver sa description, son installation et un 
 | Écrire le premier commentaire sous mon propre post | [Comment Writer](skills/linkedin-comment-writer/README.fr.md) | [Installer](skills/linkedin-comment-writer/README.fr.md#install) | Pas nécessaire |
 | Ajouter à un post terminé une phrase que le lecteur retient | [Takeaway Line](skills/linkedin-takeaway-line/README.fr.md) | [Installer](skills/linkedin-takeaway-line/README.fr.md#install) | Pas nécessaire |
 | Comprendre quoi améliorer dans un brouillon | [Post Analyzer](skills/linkedin-post-analyzer/README.fr.md) | [Installer](skills/linkedin-post-analyzer/README.fr.md#install) | Nécessaire, avec le connecteur MCP |
+| Savoir où en est mon brouillon face à mes meilleurs posts du même type | [Post Benchmark](skills/linkedin-post-benchmark/README.fr.md) | [Installer](skills/linkedin-post-benchmark/README.fr.md#install) | Conseillé, avec le connecteur MCP |
 | Améliorer mon profil LinkedIn | [Profile Optimizer](skills/linkedin-profile-optimizer/README.fr.md) | [Installer](skills/linkedin-profile-optimizer/README.fr.md#install) | Facultatif |
 | Trouver un visuel pour mon post | [Image Finder](skills/linkedin-image-finder/README.fr.md) | [Installer](skills/linkedin-image-finder/README.fr.md#install) | Pas nécessaire |
 | Trouver et monter un mème | [Image Meme](skills/linkedin-image-meme/README.fr.md) | [Installer](skills/linkedin-image-meme/README.fr.md#install) | Pas nécessaire |
@@ -86,7 +88,7 @@ Indique ton public, ton ton et tes préférences. L'assistant demande seulement 
 
 ## Workflows verrouillés
 
-16 skills suivent un workflow fixe : les étapes de chaque mode, leur ordre, les étapes qui te reviennent et les boucles que tu peux demander sont écrites dans le `scripts/flow.json` du skill. Le `scripts/flow.py` du skill sert de garde-fou : il refuse une étape tant que les précédentes ne sont pas faites ou sautées avec une raison, exige tes propres mots pour tes choix et un oui donné après la question pour enregistrer ou associer une image, puis affiche la ligne « Étape n/N » que l'assistant montre à chaque étape. Topic Finder n'est pas verrouillé. Voir [tous les workflows en diagramme](docs/processus/flows/README.md).
+17 skills suivent un workflow fixe : les étapes de chaque mode, leur ordre, les étapes qui te reviennent et les boucles que tu peux demander sont écrites dans le `scripts/flow.json` du skill. Le `scripts/flow.py` du skill sert de garde-fou : il refuse une étape tant que les précédentes ne sont pas faites ou sautées avec une raison, exige tes propres mots pour tes choix et un oui donné après la question pour enregistrer ou associer une image, puis affiche la ligne « Étape n/N » que l'assistant montre à chaque étape. Topic Finder n'est pas verrouillé. Voir [tous les workflows en diagramme](docs/processus/flows/README.md).
 
 ## Documentation
 

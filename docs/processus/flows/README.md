@@ -1,6 +1,6 @@
 # Workflows verrouillés
 
-16 skills suivent un workflow fixe, décrit dans leur `scripts/flow.json` et imposé par leur `scripts/flow.py` : l'agent démarre un mode, valide chaque étape dans l'ordre, cite les mots de l'auteur aux étapes qui lui reviennent et ne revient en arrière que par une boucle déclarée. Ces pages sont générées par `scripts/build_flow_diagrams.py` ; `tests/test_flow_diagrams.py` échoue si un diagramme ne correspond plus au code.
+17 skills suivent un workflow fixe, décrit dans leur `scripts/flow.json` et imposé par leur `scripts/flow.py` : l'agent démarre un mode, valide chaque étape dans l'ordre, cite les mots de l'auteur aux étapes qui lui reviennent et ne revient en arrière que par une boucle déclarée. Ces pages sont générées par `scripts/build_flow_diagrams.py` ; `tests/test_flow_diagrams.py` échoue si un diagramme ne correspond plus au code.
 
 Topic Finder n'est pas verrouillé.
 
@@ -36,6 +36,8 @@ Légende : `[[ double bordure ]]` étape obligatoire (ne peut pas être sautée)
 | [linkedin-post-analyzer](linkedin-post-analyzer.md) | `read` | lire un diagnostic existant | 7 |
 | [linkedin-post-analyzer](linkedin-post-analyzer.md) | `routed` | analyse appelée par un autre skill (retour à l'appelant) | 9 |
 | [linkedin-post-analyzer](linkedin-post-analyzer.md) | `routed_correct` | analyse et corrections appelées par un autre skill (retour à l'appelant) | 12 |
+| [linkedin-post-benchmark](linkedin-post-benchmark.md) | `direct` | brouillon comparé à mes meilleurs posts | 7 |
+| [linkedin-post-benchmark](linkedin-post-benchmark.md) | `routed` | comparaison appelée par un autre skill (retour à l'appelant) | 7 |
 | [linkedin-post-writer](linkedin-post-writer.md) | `verdict` | verdict sur un post écrit | 6 |
 | [linkedin-post-writer](linkedin-post-writer.md) | `fix` | correction ciblée | 7 |
 | [linkedin-post-writer](linkedin-post-writer.md) | `refine` | affinage du texte de l'auteur | 9 |
