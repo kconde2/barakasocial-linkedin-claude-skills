@@ -110,6 +110,7 @@
    ],
    "not_reached": [
     "choice",
+    "unlock",
     "brief",
     "next"
    ],

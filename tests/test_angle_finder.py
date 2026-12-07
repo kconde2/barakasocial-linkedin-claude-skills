@@ -1,7 +1,9 @@
 """linkedin-angle-finder: distinct angles from given material, author's criteria, choice asked, writer wiring, shared copies, outside catalogues."""
 import json
+import os
 from pathlib import Path
 import re
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -18,9 +20,15 @@ WRITER = ROOT / "skills/linkedin-post-writer"
 MASTER = WRITER / "references"
 DOC = ROOT / "docs/processus/11-trouver-un-angle.md"
 SHARED = ("process.md", "profile-schema.md", "personalization.md")
+OWN = ("leviers.md",)
+LEVER_FAMILIES = ("## Émotion forte", "## Curiosité", "## Surprise", "## Pertinence", "## Valeur", "## Preuve",
+                  "## Identité", "## Conflit / opinion")
 STEPS = ("## 1. Read the material", "## 2. Find the angles", "## 3. Sort the angles",
-         "## 4. Show the table and let the author choose", "## 5. Author position (when needed)", "## 6. Angle brief")
-EMOTIONS = ("laughter", "recognition", "pride", "anger", "compassion", "curiosity", "surprise")
+         "## 4. Show the table and let the author choose", "## 5. Unlock the angle (when needed)",
+         "## 6. Author position (when needed)", "## 7. Angle brief")
+EMOTIONS = ("laughter", "recognition", "pride", "anger", "compassion", "curiosity", "surprise", "nostalgia",
+            "fear or worry", "hope or inspiration", "indignation", "relief", "FOMO", "shame or embarrassment",
+            "empathy", "admiration", "jealousy or envy", "frustration", "excitement")
 # No product of the maintainer other than BarakaSocial, no post id, no personal figure from a private profile.
 PRIVATE = (re.compile(r"Baraka(?!Social)[A-Z]\w+"), re.compile(r"\b\d{5,}\b"), re.compile(r"\bTJM\b"),
            re.compile(r"\bKaba\b"), re.compile(r"\bUlrik\b"), re.compile(r"\bSanna\b"))
@@ -63,6 +71,39 @@ class AngleFinderSkillTest(unittest.TestCase):
         self.assertIn("must arise from a fact in the material", angles)
         self.assertIn("Never manufacture outrage, an enemy or a false consensus", angles)
 
+    def test_levers_catalogue_turns_the_material(self):
+        angles = section(self.skill, "## 2. Find the angles")
+        for needle in ("[the levers catalogue](references/leviers.md)", "is not an angle",
+                       "The warnings of the author's playbook override the catalogue"):
+            self.assertIn(needle, angles)
+        levers = (SKILL / "references/leviers.md").read_text(encoding="utf-8")
+        positions = [levers.index(family) for family in LEVER_FAMILIES]
+        self.assertEqual(positions, sorted(positions))
+        for needle in ("FOMO (peur de rater quelque chose)", "parcours problème → tentative → résultat",
+                       "« Je ne suis pas d'accord avec… »", "« nous » plutôt que « vous »",
+                       "Les avertissements du playbook de l'auteur l'emportent sur ce catalogue.",
+                       "n'est pas un angle"):
+            self.assertIn(needle, levers)
+
+    def test_two_lists_possible_and_to_unlock(self):
+        angles = section(self.skill, "## 2. Find the angles")
+        for needle in ("**Possible angles**", "**Angles to unlock**", "exact question to ask the author",
+                       "An angle to unlock is never written while its fact is missing",
+                       "joins the possible angles", "what a third party felt or thought"):
+            self.assertIn(needle, angles)
+        sort = section(self.skill, "## 3. Sort the angles")
+        for needle in ('"stronger with: <fact>"', "Show at most 3 angles to unlock", "5 to 6 possible angles"):
+            self.assertIn(needle, sort)
+        show = section(self.skill, "## 4. Show the table and let the author choose")
+        self.assertIn("| Angle to unlock | What the post would really be about | Target emotion | "
+                      "Missing fact (exact question to the author) | "
+                      "Where the fact would come from (author or external source) |", show)
+        self.assertIn('the angles to unlock (each marked "to unlock")', show)
+        unlock = section(self.skill, "## 5. Unlock the angle (when needed)")
+        for needle in ("end the turn and wait", "`--answer`", "becomes a possible angle", "`back choice`",
+                       "Never write the angle on a guessed fact"):
+            self.assertIn(needle, unlock)
+
     def test_one_second_rule_separates_understood_and_resolved(self):
         angles = section(self.skill, "## 2. Find the angles")
         for needle in ("*Understood immediately*", "*Resolved immediately*", "no ambiguous wording",
@@ -73,7 +114,7 @@ class AngleFinderSkillTest(unittest.TestCase):
         angles = section(self.skill, "## 2. Find the angles")
         self.assertIn("**to validate**", angles)
         self.assertIn("never write it as the author's view until the author confirms it", angles)
-        self.assertIn("Without a yes", section(self.skill, "## 5. Author position (when needed)"))
+        self.assertIn("Without a yes", section(self.skill, "## 6. Author position (when needed)"))
 
     def test_provenance_and_gaps(self):
         read = section(self.skill, "## 1. Read the material")
@@ -83,7 +124,7 @@ class AngleFinderSkillTest(unittest.TestCase):
 
     def test_five_to_six_angles_in_a_table_with_the_columns(self):
         sort = section(self.skill, "## 3. Sort the angles")
-        self.assertIn("Default to 5 to 6 angles", sort)
+        self.assertIn("Default to 5 to 6 possible angles", sort)
         self.assertIn("fewer when the material honestly supports fewer", sort)
         show = section(self.skill, "## 4. Show the table and let the author choose")
         self.assertIn("| Angle | What the post is really about | Target emotion (from which fact) | "
@@ -98,7 +139,7 @@ class AngleFinderSkillTest(unittest.TestCase):
             self.assertIn(needle, show)
 
     def test_brief_carries_every_decision(self):
-        brief = section(self.skill, "## 6. Angle brief")
+        brief = section(self.skill, "## 7. Angle brief")
         for needle in ("**Material** with provenance", "**Chosen angle**", "**Target emotion**", "**Open question**",
                        "**Reader action**", "**Author position**", "**Gaps**"):
             self.assertIn(needle, brief)
@@ -128,6 +169,18 @@ class AngleFinderFlowTest(unittest.TestCase):
         self.assertTrue(spec["steps"]["choice"]["author"])
         self.assertFalse(spec["steps"]["choice"]["skippable"])
         self.assertTrue(spec["steps"]["position"]["skippable"])
+        for mode in spec["modes"].values():
+            self.assertEqual(mode["steps"].index("choice") + 1, mode["steps"].index("unlock"))
+            self.assertLess(mode["steps"].index("unlock"), mode["steps"].index("brief"))
+            self.assertEqual(mode["loops"]["unlock"], ["choice"])
+        unlock = spec["steps"]["unlock"]
+        self.assertTrue(unlock["author"] and unlock["consent"] and unlock["autoskip"] and unlock["skippable"])
+        for step in ("angles", "sort", "choice"):
+            self.assertIn("angles à débloquer", spec["steps"][step]["do"])
+        for needle in ("angles possibles", "question exacte", "d'où viendrait le fait"):
+            self.assertIn(needle, spec["steps"]["choice"]["do"])
+        self.assertIn("plus fort avec : <fait>", spec["steps"]["sort"]["do"])
+        self.assertIn("references/leviers.md", spec["steps"]["angles"]["do"])
 
     def test_writer_finds_the_angle_before_the_story(self):
         spec = flow(WRITER)
@@ -142,6 +195,61 @@ class AngleFinderFlowTest(unittest.TestCase):
             self.assertIn(needle, rule["do"])
         self.assertIn("l'angle choisi", spec["steps"]["story"]["do"])
         self.assertIn("angle", spec["modes"]["full"]["loops"]["story"])
+
+
+class AngleFinderUnlockPathTest(unittest.TestCase):
+    """The real flow.py of the skill, on a temporary state folder: an angle to unlock needs a fresh answer."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+
+    def run_flow(self, *args):
+        env = dict(os.environ, BARAKASOCIAL_FLOW_DIR=self.tmp.name, PYTHONDONTWRITEBYTECODE="1")
+        return subprocess.run([sys.executable, str(SKILL / "scripts/flow.py"), *args, "--id", "test-unlock"],
+                              capture_output=True, text=True, env=env)
+
+    def ok(self, *args):
+        result = self.run_flow(*args)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        return result.stdout
+
+    def refused(self, *args):
+        result = self.run_flow(*args)
+        self.assertNotEqual(result.returncode, 0, result.stdout)
+        self.assertIn("GATE", result.stderr)
+
+    def reach_choice(self, mode="direct"):
+        self.ok("start", mode)
+        self.ok("author", "Voici mon actu, trouve les angles")
+        for step in ("read", "angles", "sort"):
+            self.ok("done", step)
+        self.ok("author", "angle à débloquer 2")
+        self.ok("done", "choice", "--answer", "angle à débloquer 2")
+
+    def test_unlock_needs_a_fresh_answer_before_the_brief(self):
+        self.reach_choice()
+        self.refused("done", "brief")
+        self.refused("done", "unlock")
+        self.refused("done", "unlock", "--answer", "angle à débloquer 2")
+        self.ok("author", "Oui, je l'ai vécu en mars avec un client qui a refusé la facture")
+        self.ok("done", "unlock", "--answer", "je l'ai vécu en mars avec un client qui a refusé la facture")
+        self.ok("skip", "position", "--reason", "angle sans prise de position")
+        self.ok("done", "brief")
+        self.ok("author", "go")
+        self.assertIn("terminé", self.ok("done", "next", "--answer", "go"))
+
+    def test_no_fact_goes_back_to_the_choice(self):
+        self.reach_choice("routed")
+        self.ok("author", "Je n'ai pas cette scène, prends un autre angle")
+        self.ok("back", "choice", "--answer", "prends un autre angle")
+        self.refused("done", "unlock")
+        self.ok("author", "angle 1")
+        self.ok("done", "choice", "--answer", "angle 1")
+        self.ok("skip", "unlock", "--reason", "angle possible choisi")
+        self.ok("skip", "position", "--reason", "angle sans prise de position")
+        self.ok("done", "brief")
+        self.assertIn("terminé", self.ok("done", "handback"))
 
 
 class WriterWiringTest(unittest.TestCase):
@@ -185,7 +293,7 @@ class AngleFinderPackagingTest(unittest.TestCase):
             second = package_skill(NAME, Path(folder) / "b.zip")
             self.assertEqual(first.read_bytes(), second.read_bytes())
             with zipfile.ZipFile(first) as bundle:
-                self.assertEqual(bundle.namelist(), archive_names(NAME, ["SKILL.md"] + [f"references/{ref}" for ref in SHARED]))
+                self.assertEqual(bundle.namelist(), archive_names(NAME, ["SKILL.md"] + [f"references/{ref}" for ref in SHARED + OWN]))
 
     def test_stays_out_of_catalogues_until_published(self):
         for catalogue in ("updates.json", "image-updates.json", "public-skills.json"):

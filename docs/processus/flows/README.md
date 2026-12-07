@@ -8,8 +8,8 @@ Légende : `[[ double bordure ]]` étape obligatoire (ne peut pas être sautée)
 
 | Skill | Mode | Libellé | Étapes |
 | --- | --- | --- | --- |
-| [linkedin-angle-finder](linkedin-angle-finder.md) | `direct` | angles d'une matière | 7 |
-| [linkedin-angle-finder](linkedin-angle-finder.md) | `routed` | angles appelés par un autre skill (retour à l'appelant) | 7 |
+| [linkedin-angle-finder](linkedin-angle-finder.md) | `direct` | angles d'une matière | 8 |
+| [linkedin-angle-finder](linkedin-angle-finder.md) | `routed` | angles appelés par un autre skill (retour à l'appelant) | 8 |
 | [linkedin-comment-writer](linkedin-comment-writer.md) | `first` | premier commentaire | 9 |
 | [linkedin-comment-writer](linkedin-comment-writer.md) | `routed` | premier commentaire (appelé par un autre skill) | 10 |
 | [linkedin-comment-writer](linkedin-comment-writer.md) | `second` | deuxième commentaire | 6 |

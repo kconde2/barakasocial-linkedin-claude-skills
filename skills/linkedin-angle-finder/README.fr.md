@@ -4,7 +4,7 @@
 
 [← Tous les skills](../../README.fr.md) · [English](README.md)
 
-Tu as déjà la matière (une actu, des notes, une histoire, un brouillon, un sujet choisi). Angle Finder la tourne dans tous les sens et te montre les 5 à 6 posts vraiment différents qu'elle contient, avant que quoi que ce soit soit écrit.
+Tu as déjà la matière (une actu, des notes, une histoire, un brouillon, un sujet choisi). Angle Finder la tourne dans tous les sens et te montre les 5 à 6 posts vraiment différents qu'elle contient, avant que quoi que ce soit soit écrit. Il te montre aussi jusqu'à 3 angles forts à débloquer : il ne leur manque qu'un fait, qu'il te demande.
 
 **Prérequis :** ta matière. Aucun compte BarakaSocial nécessaire. Fonctionne au mieux avec un profil rempli par [Onboarding](../linkedin-onboarding/README.fr.md) (qui je suis, cible, tes positions). [Post Writer](../linkedin-post-writer/README.fr.md) l'appelle de lui-même pour un nouveau post sans angle choisi : installe les deux.
 
@@ -25,7 +25,7 @@ compare son origine et son contenu avant de le remplacer.
 Conserve mes préférences personnelles et ma configuration MCP.
 ```
 
-**Dans Claude avec import ZIP :** télécharge le [ZIP preview.27](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.27/linkedin-angle-finder.zip) une fois cette version publiée puis importe l'archive complète dans la gestion des skills. Elle contient `SKILL.md` avec trois références (processus, profil, personnalisation) et son script de workflow. Cette preview n'a pas de vérification automatique des mises à jour : mets-la à jour à la main.
+**Dans Claude avec import ZIP :** télécharge le [ZIP preview.27](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.27/linkedin-angle-finder.zip) une fois cette version publiée puis importe l'archive complète dans la gestion des skills. Elle contient `SKILL.md` avec quatre références (processus, profil, personnalisation, leviers) et son script de workflow. Cette preview n'a pas de vérification automatique des mises à jour : mets-la à jour à la main.
 
 <a id="use"></a>
 ## Utiliser le skill
@@ -37,18 +37,20 @@ Voici ma matière : [actu avec sa source, notes ou histoire]. Trouve les angles 
 
 **Ce qu'est un angle.** Ce dont parle vraiment le post : la discussion qu'il ouvre et la chute sur laquelle il finit. Deux angles sont différents seulement si le post ouvrirait une autre discussion et finirait sur une autre chute. Raconter le même point en blague, en dialogue ou en chronologie n'est pas un autre angle : c'est la forme et la voix, choisies ensuite par Post Writer.
 
-**Ce que tu obtiens :** un tableau compact, une ligne par angle :
+**Ce que tu obtiens :** deux tableaux. D'abord les angles possibles, que ta matière soutient, une ligne par angle :
 
 | Colonne | Ce qu'elle dit |
 | --- | --- |
 | Angle | Son nom court |
 | De quoi parle vraiment le post | Une phrase |
-| Émotion visée | Rire, reconnaissance, fierté, colère, compassion, curiosité ou surprise ; avec le fait de ta matière dont elle vient |
+| Émotion visée | Rire, reconnaissance, fierté, colère, compassion, curiosité, surprise ou une autre émotion forte du [catalogue de leviers](references/leviers.md) ; avec le fait de ta matière dont elle vient |
 | Question ouverte | Ce que le lecteur comprend tout de suite mais ne voit résolu qu'à la chute (ce qui le fait lire jusqu'au bout) |
 | Action du lecteur | Partager, commenter ou contredire ; avec ce que pourrait dire le commentaire |
-| Risque ou fait manquant | Par exemple ta propre scène vécue ou ta position sur le débat |
+| Risque ou fait manquant | Par exemple ta propre scène vécue ou ta position sur le débat ; `plus fort avec : <fait>` quand un fait en plus le renforcerait |
 
-Puis un angle recommandé avec sa raison en une ligne. Tu choisis avec les boutons de question natifs de ton client : un angle, d'autres angles, ton propre angle ou arrêter. Choisir n'est pas demander d'écrire.
+Dessous, les angles à débloquer (3 au maximum) : forts mais il manque un fait précis. Pour chacun : l'angle, de quoi parlerait vraiment le post, l'émotion visée, le fait manquant posé comme une question exacte et d'où il viendrait (toi ou une source externe). Un angle à débloquer n'est jamais écrit tant que le fait manque. Un angle dont le fait ne peut venir de personne (ce qu'un tiers a ressenti ou pensé) n'est pas affiché. Un angle à débloquer qui ouvre la même discussion qu'un angle possible n'est pas ajouté : il devient la mention « plus fort avec » de cet angle.
+
+Puis un angle recommandé avec sa raison en une ligne. Tu choisis avec les boutons de question natifs de ton client : un angle possible, un angle à débloquer, d'autres angles, ton propre angle ou arrêter. Si tu choisis un angle à débloquer, il te pose la question du fait manquant, attend ta réponse puis continue : l'angle devient alors un angle possible. Choisir n'est pas demander d'écrire.
 
 **Exemple (synthétique).** Actu : une comptable d'un petit cabinet passe à 4 jours payés 5 ; son patron dit qu'une part des gains de l'IA doit revenir aux salariés. Six angles distincts : ce que facture un freelance quand l'IA le fait livrer plus vite ; pourquoi seuls 5 salariés sur 20 profitent du temps libéré ; le salarié mieux loti que le freelance ; le freelance qui n'attend personne (moins de jours si chaque jour vaut plus) ; le temps qu'on remplit dès qu'on le gagne ; à valider : le gain appartient au client.
 
@@ -59,7 +61,8 @@ Puis un angle recommandé avec sa raison en une ligne. Tu choisis avec les bouto
 - Une prise de position que tu n'as pas confirmée est marquée « à valider » et n'est jamais écrite comme ton avis.
 - Compris en 1 seconde n'est pas résolu en 1 seconde : aucune formule ambiguë (« au même prix » peut vouloir dire le prix par jour ou le total) et la question ouverte reste ouverte jusqu'à la chute. Les deux ne se prouvent que sur le texte écrit : l'angle les rend possibles.
 - Moins de 5 angles quand ta matière en soutient honnêtement moins, jamais de remplissage.
-- Ton playbook d'écriture privé (`~/.config/barakasocial/writing-playbook.md`) est lu sans être modifié, pour préférer les mécanismes qui marchent pour toi.
+- Ta matière passe dans chaque famille du [catalogue de leviers](references/leviers.md) (émotion forte, curiosité, surprise, pertinence, valeur, preuve, identité, conflit ou opinion). Un levier qui raconte seulement le même point autrement n'est pas un angle.
+- Ton playbook d'écriture privé (`~/.config/barakasocial/writing-playbook.md`) est lu sans être modifié, pour préférer les mécanismes qui marchent pour toi. Ses avertissements l'emportent sur le catalogue de leviers.
 - Rien n'est écrit, enregistré, programmé ni publié.
 
 **Étape suivante :** appelé par Post Writer, il rend l'angle choisi et Post Writer continue avec l'histoire et la forme. Utilisé directement, il propose d'écrire cet angle avec Post Writer (ou Post Writer Sales pour un angle de vente), de choisir un autre angle ou de trouver d'autres sujets avec Topic Finder, la recommandée en premier puis attend ton choix.

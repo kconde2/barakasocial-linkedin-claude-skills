@@ -1,6 +1,6 @@
 ---
 name: linkedin-angle-finder
-description: Turn material the author already has (news, notes, a story, a draft, a chosen topic) in every direction and propose 5 to 6 genuinely different angles, each opening its own discussion, with its target emotion, the open question that holds reading and the reader action it invites; recommend one and let the author choose. Use when material exists and the author wants angles before writing. Not for finding what to talk about (linkedin-topic-finder) nor for writing the post (linkedin-post-writer).
+description: Turn material the author already has (news, notes, a story, a draft, a chosen topic) in every direction and propose 5 to 6 genuinely different angles (plus up to 3 strong angles to unlock with one missing fact), each opening its own discussion, with its target emotion, the open question that holds reading and the reader action it invites; recommend one and let the author choose. Use when material exists and the author wants angles before writing. Not for finding what to talk about (linkedin-topic-finder) nor for writing the post (linkedin-post-writer).
 metadata:
   version: "0.1.0-preview.27"
   author: BarakaSocial
@@ -17,17 +17,17 @@ Distinct from linkedin-topic-finder, which finds what to talk about from an inte
 This skill runs a fixed workflow enforced by a script. Do not improvise another one.
 
 1. **Start the flow**: `python3 <skill-dir>/scripts/flow.py start <mode>` (`<skill-dir>` is this file's folder; the flow id defaults to this skill's folder name, so a caller's flow is kept). Modes:
-   - `direct` (default): read the material, angles, sort, choice, author position, angle brief, next step.
+   - `direct` (default): read the material, angles (two lists: possible angles and angles to unlock), sort, choice, unlock the chosen angle (when needed), author position, angle brief, next step.
    - `routed`: called by linkedin-post-writer (or another writer) before the story; the same steps, ending with `handback`: return the angle brief to the caller, which continues at its story and form steps. No next-step question here.
    A follow-up message in the same conversation is still this skill: keep the flow, or start a new one for new material.
-2. **Record every author message** with `flow.py author "<message>"` as soon as you read it (the request itself included); when routed, also record the author messages the caller already holds that this flow needs, and every documented source you use with `flow.py source "<excerpt (reference)>"`. Steps that belong to the author (choice, position, next) need a quote of their words (`--answer`). When the author has not answered yet, ask, end your turn and wait. Never pass your own recommendation as their answer. If you explicitly offered a short reply such as "go" as a choice, record and pass it verbatim; record the resulting choice in `--note`.
+2. **Record every author message** with `flow.py author "<message>"` as soon as you read it (the request itself included); when routed, also record the author messages the caller already holds that this flow needs, and every documented source you use with `flow.py source "<excerpt (reference)>"`. Steps that belong to the author (choice, unlock, position, next) need a quote of their words (`--answer`). When the author has not answered yet, ask, end your turn and wait. Never pass your own recommendation as their answer. If you explicitly offered a short reply such as "go" as a choice, record and pass it verbatim; record the resulting choice in `--note`.
 3. **At every step**, run `flow.py done <step>` (or `flow.py skip <step> --reason "..."` and tell the author the reason) using the step ID from `scripts/flow.json`, and **show the line it prints** at the top of your reply, for example `Étape 4/7 · choix de l'angle`. The script refuses a step whose earlier steps are neither done nor skipped.
 4. **Thin material stops the flow**: if the material holds no fact, scene, figure or line someone said, say so, ask for the central missing fact or suggest linkedin-topic-finder, and run `flow.py stop --reason` when the author drops it (when routed, hand that back to the caller first).
 5. If the script cannot run (no shell), say so in one line before continuing, keep the same steps in the same order and still print the step line yourself.
 
-**Loops** (only those declared in flow.json): `flow.py back <step> --answer "<the author's words>"` resets that step and every later one. At `choice`, `back angles` for "other angles" or "my own angle" (the author's angle is then sorted and shown with the others). At `position`, `brief` or `next`, `back choice` to pick another angle.
+**Loops** (only those declared in flow.json): `flow.py back <step> --answer "<the author's words>"` resets that step and every later one. At `choice`, `back angles` for "other angles" or "my own angle" (the author's angle is then sorted and shown with the others). At `unlock`, `position`, `brief` or `next`, `back choice` to pick another angle.
 
-**Display rule.** Whatever the author must read (the angle table, the brief) goes in the final message of the turn, after the last tool call, followed by one line inviting a reply ("Regardez, puis dites go ou donnez votre choix"); in Hermes desktop, text written before a question card is folded away. The native question card (`clarify` in Hermes, `AskUserQuestion` in Claude Code, `request_user_input` in Codex when permitted) then opens the next turn, unless the author already answered in their reply. Use the native card directly only when nothing has to be read right before it. One question block per independent decision.
+**Display rule.** Whatever the author must read (the two angle tables, the brief) goes in the final message of the turn, after the last tool call, followed by one line inviting a reply ("Regardez, puis dites go ou donnez votre choix"); in Hermes desktop, text written before a question card is folded away. The native question card (`clarify` in Hermes, `AskUserQuestion` in Claude Code, `request_user_input` in Codex when permitted) then opens the next turn, unless the author already answered in their reply. Use the native card directly only when nothing has to be read right before it. One question block per independent decision.
 
 The sections below describe how to do each step.
 
@@ -48,13 +48,20 @@ Note the central missing fact when there is one (often the author's own lived sc
 
 ## 2. Find the angles
 
-Turn the material in every direction: who wins, who loses, who is left out, what it costs, what the reader would do in this situation, what everyone refills or repeats, the opposite reading, the figure nobody computes. Then keep only angles that are genuinely different.
+Turn the material in every direction: who wins, who loses, who is left out, what it costs, what the reader would do in this situation, what everyone refills or repeats, the opposite reading, the figure nobody computes. Then pass the material through each family of [the levers catalogue](references/leviers.md) (strong emotion, curiosity, surprise, relevance, value, proof, identity, conflict or opinion) to find angles that are genuinely different. A lever that only gives another way to tell the same point is not an angle. The warnings of the author's playbook override the catalogue. Then keep only angles that are genuinely different.
+
+**Two lists.** Sort every angle into one of two lists:
+
+- **Possible angles**: the material supports them. The author can choose them and have them written.
+- **Angles to unlock**: strong, but one precise fact is missing (often the author's lived scene or their position). The missing fact is written as the exact question to ask the author, with where it would come from (the author or an external source).
+
+An angle to unlock is never written while its fact is missing. Once the author supplies the fact, the angle joins the possible angles and can be chosen. Show no angle whose missing fact nobody can supply (what a third party felt or thought).
 
 **Distinct means a different discussion.** Two angles are distinct only if the post would open a different discussion and end on a different punchline. Different ways to tell the same point (form, voice, a joke, a timeline, a dialogue) are not angles: they belong to the writer's form and voice steps.
 
 **Example (synthetic).** News: an accountant at a small firm moves to a 4-day week on full pay; the boss says part of the AI gains should go back to the workers. Distinct angles: (1) the billing dilemma: what does a freelancer invoice when AI makes them deliver faster? (2) only 5 out of 20: why only some employees get the freed time; (3) the employee is better off than the freelancer here; (4) the freelancer waits for nobody: work fewer days if each day is worth more (the day-rate calculation); (5) we refill the time we just saved (tickets, meetings); (6) contrarian, to validate: the gain belongs to the client. Telling angle 1 as a dialogue or as a joke is the same angle.
 
-**Emotion from facts.** Each angle targets one emotion from this list: laughter, recognition, pride, anger, compassion, curiosity, surprise. It must arise from a fact in the material (a scene, a figure, a line someone said, a loss), never invented. Never manufacture outrage, an enemy or a false consensus.
+**Emotion from facts.** Each angle targets one emotion from this list: laughter, recognition, pride, anger, compassion, curiosity, surprise, nostalgia, fear or worry, hope or inspiration, indignation, relief, FOMO (fear of missing out), shame or embarrassment, empathy, admiration, jealousy or envy, frustration, excitement. It must arise from a fact in the material (a scene, a figure, a line someone said, a loss), never invented. Never manufacture outrage, an enemy or a false consensus.
 
 **Understood in 1 second, resolved later.** Separate two things. *Understood immediately*: the reader gets who does what and what it changes on first reading, with no re-reading and no ambiguous wording (for example "at the same price" can mean the day rate or the total). *Resolved immediately*: the open question must stay open until the payoff, which is what holds reading (dwell time). A good angle allows both. These two criteria are only proven on the written text; the angle only makes them possible.
 
@@ -72,25 +79,36 @@ Before showing anything, check every angle against these rules and fix or drop t
 4. The open question is understood on first reading and is not answered by the opening itself.
 5. Stance angles without the author's confirmed position are marked to validate.
 6. The central missing fact, if any, is shown in the risk column.
+7. An angle to unlock that opens the same discussion as a possible angle is not added: note "stronger with: <fact>" on the possible angle's row instead.
+8. An angle to unlock whose missing fact nobody can supply (what a third party felt or thought) is dropped.
 
-Default to 5 to 6 angles. Show fewer when the material honestly supports fewer, and say why. Never pad the list with the same point told differently.
+Default to 5 to 6 possible angles. Show fewer when the material honestly supports fewer, and say why. Never pad the list with the same point told differently. Show at most 3 angles to unlock, none when there is no strong one.
 
 ## 4. Show the table and let the author choose
 
-Show one compact table, one row per angle:
+Show the possible angles in one compact table, one row per angle:
 
 | Angle | What the post is really about | Target emotion (from which fact) | Open question that holds reading | Reader action and likely comment | Risk or missing fact |
 | --- | --- | --- | --- | --- | --- |
 
+Under it, show the angles to unlock in a second table, at most 3 rows:
+
+| Angle to unlock | What the post would really be about | Target emotion | Missing fact (exact question to the author) | Where the fact would come from (author or external source) |
+| --- | --- | --- | --- | --- |
+
 "What the post is really about" fits in one sentence. Under the table, recommend one angle with its reason in one line: prefer the angle carrying the author's own real position and the mechanisms the writing playbook confirms for this author. When the author's text or idea already combines several angles, name the main angle and which others serve as contrast or proof.
 
-End the turn on the table with "Regardez, puis dites go ou donnez votre choix". In the next turn (unless the author already chose in their reply), ask with the native question tool actually available and permitted (`AskUserQuestion` in Claude Code; `request_user_input_async` or `request_user_input` in Codex when permitted; `clarify` in Hermes; otherwise one short numbered question in chat): the recommended angle first, the other angles, "other angles", "my own angle", "stop". Silence, a preselected option or an asynchronous tool returning is not a choice. Selection is not permission to draft.
+End the turn on the table with "Regardez, puis dites go ou donnez votre choix". In the next turn (unless the author already chose in their reply), ask with the native question tool actually available and permitted (`AskUserQuestion` in Claude Code; `request_user_input_async` or `request_user_input` in Codex when permitted; `clarify` in Hermes; otherwise one short numbered question in chat): the recommended angle first, the other possible angles, the angles to unlock (each marked "to unlock"), "other angles", "my own angle", "stop". Silence, a preselected option or an asynchronous tool returning is not a choice. Selection is not permission to draft. When the author's reply already supplies the missing fact of an angle to unlock, that angle joins the possible angles.
 
-## 5. Author position (when needed)
+## 5. Unlock the angle (when needed)
+
+When the chosen angle is an angle to unlock, ask its exact missing-fact question in one question, end the turn and wait. Record the reply and validate the step quoting it (`--answer`): the fact keeps its provenance (author experience, author position or sourced fact) and the angle becomes a possible angle. If the author cannot supply the fact or the reply does not hold the angle, say so and offer another angle (`back choice`). Never write the angle on a guessed fact. Skip this step with its reason when the chosen angle is a possible angle or the author already gave the fact (quote it).
+
+## 6. Author position (when needed)
 
 When the chosen angle is a stance marked to validate, ask one question: does the author hold this position, and in their words, why? Without a yes, offer to switch to another angle or to keep the angle as an open question rather than the author's view. Skip this step with its reason when the chosen angle needs no stance or the position is already quoted.
 
-## 6. Angle brief
+## 7. Angle brief
 
 Write a short brief for the writer, one line each:
 
@@ -100,7 +118,7 @@ Write a short brief for the writer, one line each:
 - **Open question** that holds reading, and the payoff that answers it.
 - **Reader action**: share, comment or oppose, and the comment it might bring.
 - **Author position**: quoted, or "none needed", or "to validate".
-- **Gaps**: the missing facts the writer must ask for, never invent.
+- **Gaps**: the missing facts the writer must ask for, never invent; for an unlocked angle, the fact the author supplied, quoted.
 
 ## Boundaries
 
