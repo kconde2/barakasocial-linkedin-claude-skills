@@ -58,7 +58,7 @@ By default, the skill compares three hooks in a compact table: the opening, the 
 
 ## Step by step: the "Étape n/N" line
 
-Most skills (all except Hook Generator and Topic Finder) follow a fixed workflow. At each step the assistant shows a line such as `Étape 3/7 · choix` so you know where you are. At the steps that belong to you (a choice, saving, attaching an image, the next step), it asks its question and waits for your answer: it does not choose for you, and an earlier "yes" does not count for a later question. To go back (other stories, another version, change the text before saving), just say so: the assistant returns to that step and redoes the following ones. The [diagrams of every workflow](processus/flows/README.md) show the steps of each mode.
+Most skills (all except Topic Finder) follow a fixed workflow. At each step the assistant shows a line such as `Étape 3/7 · choix` so you know where you are. At the steps that belong to you (a choice, saving, attaching an image, the next step), it asks its question and waits for your answer: it does not choose for you, and an earlier "yes" does not count for a later question. To go back (other stories, another version, change the text before saving), just say so: the assistant returns to that step and redoes the following ones. The [diagrams of every workflow](processus/flows/README.md) show the steps of each mode.
 
 ## How it works
 
@@ -87,6 +87,15 @@ Suggest 3 concrete topics with angles and supporting material. Do not write yet.
 It separates the author's goal, reader benefit, and desired response. Topics can come from experience, attributed observations, questions, resources, or authorized research. Illustrations stay labeled as such. Missing substance becomes a research need instead of an invented fact.
 
 For a campaign, ask for complementary subjects around your offer and audience. No fixed post count or funnel sequence is required. Choosing a topic does not start writing. Ask to write the selected topic: the writer reuses the brief without repeating discovery. Without the writer installed, the assistant can draft from the same brief when requested.
+
+## Find the angles in your material
+
+When you already have material (a news item, notes, a story, a draft, a chosen topic), [linkedin-angle-finder](../skills/linkedin-angle-finder/README.md) turns it in every direction and proposes 5 to 6 genuinely different angles: each opens its own discussion and ends on its own punchline. Telling the same point as a joke or a dialogue is not another angle, that is the writer's form and voice. Each angle comes with the emotion it targets (drawn from a fact in your material), the open question that keeps the reader reading, the action it invites (share, comment, disagree) and its risk or missing fact. A stance you have not confirmed is marked "to validate". It recommends one, you choose, and it hands an angle brief to Post Writer. Post Writer calls it by itself for a new post without a chosen angle.
+
+```text
+Use linkedin-angle-finder. Here is a news item: [article or summary with its source].
+Find the different angles before I write anything.
+```
 
 ## Write a complete post
 

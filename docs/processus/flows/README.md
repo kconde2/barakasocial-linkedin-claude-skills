@@ -1,13 +1,15 @@
 # Workflows verrouillés
 
-15 skills suivent un workflow fixe, décrit dans leur `scripts/flow.json` et imposé par leur `scripts/flow.py` : l'agent démarre un mode, valide chaque étape dans l'ordre, cite les mots de l'auteur aux étapes qui lui reviennent et ne revient en arrière que par une boucle déclarée. Ces pages sont générées par `scripts/build_flow_diagrams.py` ; `tests/test_flow_diagrams.py` échoue si un diagramme ne correspond plus au code.
+16 skills suivent un workflow fixe, décrit dans leur `scripts/flow.json` et imposé par leur `scripts/flow.py` : l'agent démarre un mode, valide chaque étape dans l'ordre, cite les mots de l'auteur aux étapes qui lui reviennent et ne revient en arrière que par une boucle déclarée. Ces pages sont générées par `scripts/build_flow_diagrams.py` ; `tests/test_flow_diagrams.py` échoue si un diagramme ne correspond plus au code.
 
-Hook Generator et Topic Finder ne sont pas verrouillés.
+Topic Finder n'est pas verrouillé.
 
 Légende : `[[ double bordure ]]` étape obligatoire (ne peut pas être sautée) · `[ simple ]` étape que l'agent peut sauter en disant pourquoi · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche en pointillés : boucle que l'auteur peut demander, de l'étape d'où part la flèche vers une étape antérieure.
 
 | Skill | Mode | Libellé | Étapes |
 | --- | --- | --- | --- |
+| [linkedin-angle-finder](linkedin-angle-finder.md) | `direct` | angles d'une matière | 7 |
+| [linkedin-angle-finder](linkedin-angle-finder.md) | `routed` | angles appelés par un autre skill (retour à l'appelant) | 7 |
 | [linkedin-comment-writer](linkedin-comment-writer.md) | `first` | premier commentaire | 9 |
 | [linkedin-comment-writer](linkedin-comment-writer.md) | `routed` | premier commentaire (appelé par un autre skill) | 10 |
 | [linkedin-comment-writer](linkedin-comment-writer.md) | `second` | deuxième commentaire | 6 |
@@ -37,7 +39,7 @@ Légende : `[[ double bordure ]]` étape obligatoire (ne peut pas être sautée)
 | [linkedin-post-writer](linkedin-post-writer.md) | `verdict` | verdict sur un post écrit | 6 |
 | [linkedin-post-writer](linkedin-post-writer.md) | `fix` | correction ciblée | 7 |
 | [linkedin-post-writer](linkedin-post-writer.md) | `refine` | affinage du texte de l'auteur | 9 |
-| [linkedin-post-writer](linkedin-post-writer.md) | `full` | parcours complet | 16 |
+| [linkedin-post-writer](linkedin-post-writer.md) | `full` | parcours complet | 17 |
 | [linkedin-post-writer-from-image](linkedin-post-writer-from-image.md) | `full` | post à partir d'une image | 18 |
 | [linkedin-post-writer-sales](linkedin-post-writer-sales.md) | `full` | post de vente | 17 |
 | [linkedin-post-writer-sales](linkedin-post-writer-sales.md) | `verdict` | verdict sur un post de vente écrit | 6 |

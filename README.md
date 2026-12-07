@@ -4,7 +4,7 @@
 
 Your LinkedIn editorial team, in Claude, Codex or Hermes.
 
-16 skills that work like a newsroom: each one has its role, follows its steps and hands over to the next.
+17 skills that work like a newsroom: each one has its role, follows its steps and hands over to the next.
 
 Each skill is a specialist of the team: your assistant takes on its role when the task calls for it.
 
@@ -19,6 +19,7 @@ Each team member is a skill. Its technical name does not change.
 | Member | Role | Skill |
 | --- | --- | --- |
 | **Suzie · Topics** | The topic finder | [`linkedin-topic-finder`](skills/linkedin-topic-finder/README.md) |
+| **Margot · Angles** | The angle finder, who turns your material in every direction | [`linkedin-angle-finder`](skills/linkedin-angle-finder/README.md) |
 | **Rémi · Writer** | The writer | [`linkedin-post-writer`](skills/linkedin-post-writer/README.md) |
 | **Vincent · Writer - Sales** | Writes the sales posts | [`linkedin-post-writer-sales`](skills/linkedin-post-writer-sales/README.md) |
 | **Imane · Writer - Image** | Writes a post from an image | [`linkedin-post-writer-from-image`](skills/linkedin-post-writer-from-image/README.md) |
@@ -43,6 +44,7 @@ Open a skill's page for its description, installation instructions and usage exa
 | --- | --- | --- | --- |
 | Tell the skills who I am, my target, my proof and my offer, one section at a time | [Onboarding](skills/linkedin-onboarding/README.md) | [Install](skills/linkedin-onboarding/README.md#install) | Not required |
 | Find topics or prepare a campaign | [Topic Finder](skills/linkedin-topic-finder/README.md) | [Install](skills/linkedin-topic-finder/README.md#install) | Not required |
+| Find the different angles hidden in my material (news, notes, a story) before writing | [Angle Finder](skills/linkedin-angle-finder/README.md) | [Install](skills/linkedin-angle-finder/README.md#install) | Not required |
 | Find a better opening | [Hook Generator](skills/linkedin-hook-generator/README.md) | [Install](skills/linkedin-hook-generator/README.md#install) | Not required |
 | Turn notes into a complete post | [Post Writer](skills/linkedin-post-writer/README.md) | [Install](skills/linkedin-post-writer/README.md#install) | Not required |
 | Sell my offer in a post: a real story, the change, proof, then price and link | [Post Writer Sales](skills/linkedin-post-writer-sales/README.md) | [Install](skills/linkedin-post-writer-sales/README.md#install) | Not required |
@@ -60,7 +62,7 @@ Open a skill's page for its description, installation instructions and usage exa
 
 The analyzer uses BarakaSocial's current criteria and score calculation. A score does not predict reach. None of these skills publishes posts.
 
-Post Writer is the entry point for writing: it sends sales and opportunity posts to Post Writer Sales (5 beats: a real human story in tension, why, transformation, true proof, the offer with its price and link), sends posts built on an image you already have to Post Writer From Image (the text tells what the image does not show) and writes the others itself.
+Post Writer is the entry point for writing. For a new post without a chosen angle, it first asks Angle Finder for 5 to 6 genuinely different angles (each opens its own discussion), you pick one, then it finds the story and the form. It sends sales and opportunity posts to Post Writer Sales (5 beats: a real human story in tension, why, transformation, true proof, the offer with its price and link), sends posts built on an image you already have to Post Writer From Image (the text tells what the image does not show) and writes the others itself.
 
 Image skills share the `linkedin-image-*` prefix: Image Finder decides whether a post needs an image and which type, then routes memes to Image Meme and infographics to Image Infographic. **Meme Finder is now called Image Meme** (`linkedin-image-meme`): install it, then delete the old `linkedin-meme-finder` folder.
 
@@ -84,7 +86,7 @@ Tell the assistant your audience, tone and preferences. It asks only for what is
 
 ## Locked workflows
 
-14 skills follow a fixed workflow: the steps of each mode, their order, the steps that belong to you and the loops you can ask for are written in the skill's `scripts/flow.json`. The skill's `scripts/flow.py` acts as a gate: it refuses a step while the earlier ones are neither done nor skipped with a reason, needs your own words for your choices and a yes given after the question for saving or attaching, and prints the line "Étape n/N" that the assistant shows at each step. Hook Generator and Topic Finder are not locked. See [every workflow as a diagram](docs/processus/flows/README.md).
+16 skills follow a fixed workflow: the steps of each mode, their order, the steps that belong to you and the loops you can ask for are written in the skill's `scripts/flow.json`. The skill's `scripts/flow.py` acts as a gate: it refuses a step while the earlier ones are neither done nor skipped with a reason, needs your own words for your choices and a yes given after the question for saving or attaching, and prints the line "Étape n/N" that the assistant shows at each step. Topic Finder is not locked. See [every workflow as a diagram](docs/processus/flows/README.md).
 
 ## Documentation
 

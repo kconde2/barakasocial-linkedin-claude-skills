@@ -4,7 +4,7 @@
 
 Ton équipe éditoriale LinkedIn, dans Claude, Codex ou Hermes.
 
-16 skills qui travaillent comme une rédaction : chacun a son rôle, suit ses étapes et passe le relais au suivant.
+17 skills qui travaillent comme une rédaction : chacun a son rôle, suit ses étapes et passe le relais au suivant.
 
 Chaque skill est un agent spécialisé de l'équipe : ton assistant prend son rôle quand la tâche l'exige.
 
@@ -19,6 +19,7 @@ Chaque membre de l'équipe est un skill. Son nom technique ne change pas.
 | Membre | Rôle | Skill |
 | --- | --- | --- |
 | **Suzie · Sujets** | La chercheuse de sujets | [`linkedin-topic-finder`](skills/linkedin-topic-finder/README.fr.md) |
+| **Margot · Angles** | La chercheuse d'angles, qui tourne ta matière dans tous les sens | [`linkedin-angle-finder`](skills/linkedin-angle-finder/README.fr.md) |
 | **Rémi · Rédacteur** | Le rédacteur | [`linkedin-post-writer`](skills/linkedin-post-writer/README.fr.md) |
 | **Vincent · Rédacteur - Vente** | Écrit les posts de vente | [`linkedin-post-writer-sales`](skills/linkedin-post-writer-sales/README.fr.md) |
 | **Imane · Rédactrice - Image** | Écrit un post à partir d'une image | [`linkedin-post-writer-from-image`](skills/linkedin-post-writer-from-image/README.fr.md) |
@@ -43,6 +44,7 @@ Ouvre la fiche d'un skill pour retrouver sa description, son installation et un 
 | --- | --- | --- | --- |
 | Dire aux skills qui je suis, ma cible, mes preuves et mon offre, une section à la fois | [Onboarding](skills/linkedin-onboarding/README.fr.md) | [Installer](skills/linkedin-onboarding/README.fr.md#install) | Pas nécessaire |
 | Trouver des sujets ou préparer une campagne | [Topic Finder](skills/linkedin-topic-finder/README.fr.md) | [Installer](skills/linkedin-topic-finder/README.fr.md#install) | Pas nécessaire |
+| Trouver les différents angles cachés dans ma matière (actu, notes, histoire) avant d'écrire | [Angle Finder](skills/linkedin-angle-finder/README.fr.md) | [Installer](skills/linkedin-angle-finder/README.fr.md#install) | Pas nécessaire |
 | Trouver une meilleure ouverture | [Hook Generator](skills/linkedin-hook-generator/README.fr.md) | [Installer](skills/linkedin-hook-generator/README.fr.md#install) | Pas nécessaire |
 | Transformer mes notes en post complet | [Post Writer](skills/linkedin-post-writer/README.fr.md) | [Installer](skills/linkedin-post-writer/README.fr.md#install) | Pas nécessaire |
 | Vendre mon offre dans un post : une histoire vraie, le changement, la preuve puis le prix et le lien | [Post Writer Sales](skills/linkedin-post-writer-sales/README.fr.md) | [Installer](skills/linkedin-post-writer-sales/README.fr.md#install) | Pas nécessaire |
@@ -60,7 +62,7 @@ Ouvre la fiche d'un skill pour retrouver sa description, son installation et un 
 
 L'analyse utilise les critères actuels et le calcul du score de BarakaSocial. Une note ne prédit pas la portée. Aucun de ces skills ne publie de post.
 
-Post Writer est le point d'entrée de l'écriture : il confie les posts de vente et d'opportunité à Post Writer Sales (5 temps : une histoire humaine vraie en tension, le pourquoi, la transformation, des preuves vraies, l'offre avec son prix et son lien), confie les posts construits sur une image que tu as déjà à Post Writer From Image (le texte raconte ce que l'image ne montre pas) et écrit les autres lui-même.
+Post Writer est le point d'entrée de l'écriture. Pour un nouveau post sans angle choisi, il demande d'abord à Angle Finder 5 à 6 angles vraiment différents (chacun ouvre sa propre discussion), tu en choisis un, puis il trouve l'histoire et la forme. Il confie les posts de vente et d'opportunité à Post Writer Sales (5 temps : une histoire humaine vraie en tension, le pourquoi, la transformation, des preuves vraies, l'offre avec son prix et son lien), confie les posts construits sur une image que tu as déjà à Post Writer From Image (le texte raconte ce que l'image ne montre pas) et écrit les autres lui-même.
 
 Les skills d'image partagent le préfixe `linkedin-image-*` : Image Finder décide si un post a besoin d'une image et de quel type puis confie les mèmes à Image Meme et les infographies à Image Infographic. **Meme Finder s'appelle désormais Image Meme** (`linkedin-image-meme`) : installe-le puis supprime l'ancien dossier `linkedin-meme-finder`.
 
@@ -84,7 +86,7 @@ Indique ton public, ton ton et tes préférences. L'assistant demande seulement 
 
 ## Workflows verrouillés
 
-14 skills suivent un workflow fixe : les étapes de chaque mode, leur ordre, les étapes qui te reviennent et les boucles que tu peux demander sont écrites dans le `scripts/flow.json` du skill. Le `scripts/flow.py` du skill sert de garde-fou : il refuse une étape tant que les précédentes ne sont pas faites ou sautées avec une raison, exige tes propres mots pour tes choix et un oui donné après la question pour enregistrer ou associer une image, puis affiche la ligne « Étape n/N » que l'assistant montre à chaque étape. Hook Generator et Topic Finder ne sont pas verrouillés. Voir [tous les workflows en diagramme](docs/processus/flows/README.md).
+16 skills suivent un workflow fixe : les étapes de chaque mode, leur ordre, les étapes qui te reviennent et les boucles que tu peux demander sont écrites dans le `scripts/flow.json` du skill. Le `scripts/flow.py` du skill sert de garde-fou : il refuse une étape tant que les précédentes ne sont pas faites ou sautées avec une raison, exige tes propres mots pour tes choix et un oui donné après la question pour enregistrer ou associer une image, puis affiche la ligne « Étape n/N » que l'assistant montre à chaque étape. Topic Finder n'est pas verrouillé. Voir [tous les workflows en diagramme](docs/processus/flows/README.md).
 
 ## Documentation
 

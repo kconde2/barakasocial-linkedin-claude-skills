@@ -6,6 +6,7 @@ references/reviewer.md. test_flow_diagrams.py checks these lists against the fil
 """
 
 LOCKED = (
+    "linkedin-angle-finder",
     "linkedin-comment-writer",
     "linkedin-hook-generator",
     "linkedin-image-finder",

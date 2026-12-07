@@ -50,9 +50,15 @@
       "skippable": false,
       "material": true
     },
+    "angle": {
+      "label": "angle",
+      "do": "nouveau post sans angle choisi : trouver l'angle avant l'histoire avec linkedin-angle-finder en mode routed (../linkedin-angle-finder/SKILL.md d'abord, flow.py start routed dans son dossier), en lui passant la matière avec sa provenance et les choix déjà faits ; il propose 5 à 6 angles vraiment différents (chacun ouvre une autre discussion et finit sur une autre chute ; raconter le même point autrement n'est pas un angle), l'auteur choisit et il rend la fiche de l'angle ici ; enregistrer aussi ici le message de l'auteur (flow.py author) et valider en citant son choix (--answer) ; skill absent : le dire, proposer de l'installer ou proposer ici 5 à 6 angles distincts avec les mêmes critères (de quoi parle vraiment le post, émotion visée tirée d'un fait, question ouverte comprise tout de suite mais pas résolue avant la chute, action du lecteur, risque ou fait manquant ; prise de position sans position réelle de l'auteur marquée « à valider »), en tableau, la recommandée en premier ; finir le tour sur le tableau avec « Regardez, puis dites go ou donnez votre choix » puis, au tour suivant (sauf si l'auteur a déjà répondu), une carte avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis ; sinon une question courte numérotée) ; angle déjà choisi par l'auteur (dans sa demande ou une fiche de sujet qu'il a choisie) ou histoire déjà choisie : sauter en citant ses mots",
+      "skippable": true,
+      "author": true
+    },
     "story": {
       "label": "histoire",
-      "do": "énoncer chaque histoire en une phrase (qui, dans quelle situation, ce qui bascule) ; proposer 2 ou 3 histoires que la matière soutient, la recommandée en premier ; sorties : en choisir une, d'autres histoires, mon idée, arrêter ; avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis ; sinon une question courte numérotée) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant (sauf si l'auteur a déjà répondu) ; attendre le choix (cité avec --answer) ; « choisis pour moi » seulement si l'auteur le dit (citer cette demande) ; histoire déjà choisie par l'auteur : sauter en citant ses mots",
+      "do": "énoncer en une phrase l'histoire qui porte l'angle choisi (qui, dans quelle situation, ce qui bascule) ; proposer 1 à 3 histoires que la matière soutient pour cet angle, la recommandée en premier, jamais le même point raconté autrement (c'est la forme et la voix) ; sorties : en choisir une, d'autres histoires, retour à l'angle (flow.py back angle), mon idée, arrêter ; avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis ; sinon une question courte numérotée) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant (sauf si l'auteur a déjà répondu) ; attendre le choix (cité avec --answer) ; « choisis pour moi » seulement si l'auteur le dit (citer cette demande) ; histoire déjà choisie par l'auteur : sauter en citant ses mots",
       "skippable": true,
       "author": true
     },
@@ -70,7 +76,7 @@
     },
     "brief": {
       "label": "fiche",
-      "do": "afficher, une ligne chacun : pourquoi (dit ou implicite), qui parle (posture fondée sur des faits vrais), à qui, objectif et levier, pourquoi maintenant seulement s'il existe (fait daté, sourcé ou fourni, jamais demandé)",
+      "do": "afficher, une ligne chacun : angle choisi (de quoi parle vraiment le post) et question ouverte qui tient la lecture jusqu'à la chute, pourquoi (dit ou implicite), qui parle (posture fondée sur des faits vrais), à qui, objectif et levier, pourquoi maintenant seulement s'il existe (fait daté, sourcé ou fourni, jamais demandé)",
       "skippable": false
     },
     "versions": {
@@ -213,6 +219,7 @@
         "why",
         "sources",
         "material",
+        "angle",
         "story",
         "form",
         "count",
@@ -230,12 +237,17 @@
         "material": [
           "sources"
         ],
+        "story": [
+          "angle"
+        ],
         "form": [
-          "story"
+          "story",
+          "angle"
         ],
         "count": [
           "form",
-          "story"
+          "story",
+          "angle"
         ],
         "choice": [
           "versions",
@@ -243,6 +255,7 @@
           "count",
           "form",
           "story",
+          "angle",
           "material",
           "sources"
         ],
@@ -265,7 +278,8 @@
           "choice",
           "versions",
           "form",
-          "story"
+          "story",
+          "angle"
         ]
       }
     }

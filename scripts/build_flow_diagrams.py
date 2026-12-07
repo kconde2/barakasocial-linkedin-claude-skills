@@ -154,7 +154,7 @@ def index(all_flows):
         "Ces pages sont générées par `scripts/build_flow_diagrams.py` ; `tests/test_flow_diagrams.py` "
         "échoue si un diagramme ne correspond plus au code.",
         "",
-        "Hook Generator et Topic Finder ne sont pas verrouillés.",
+        "Topic Finder n'est pas verrouillé.",
         "",
         LEGEND,
         "",

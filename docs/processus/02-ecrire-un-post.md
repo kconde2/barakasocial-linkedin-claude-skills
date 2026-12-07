@@ -1,13 +1,18 @@
 # Écrire un post
 
-Skills : Post Writer (aiguilleur, histoire, forme, écriture), Post Writer Sales (posts de vente), Post Writer From Image (post à partir d'une image), Hook Generator (accroche), Takeaway Line (phrase à emporter, facultatif), Post Analyzer (verdict). Lit le playbook d'écriture.
+Skills : Post Writer (aiguilleur, histoire, forme, écriture), Angle Finder (angle, avant l'histoire), Post Writer Sales (posts de vente), Post Writer From Image (post à partir d'une image), Hook Generator (accroche), Takeaway Line (phrase à emporter, facultatif), Post Analyzer (verdict). Lit le playbook d'écriture.
 
 ```mermaid
 flowchart TD
     A([Matière ou post faible]) --> TY{"Type de post ?<br/>objectif, offre, demande"}
     TY -- "vente ou opportunité" --> SAL(["Post de vente<br/>Post Writer Sales, avec tout le contexte"])
     TY -- "à partir d'une image<br/>que l'auteur a déjà" --> PIM(["Post depuis une image<br/>Post Writer From Image, avec tout le contexte"])
-    TY -- "autre post" --> H["Histoire<br/>2 ou 3 en une phrase"]
+    TY -- "autre post" --> ANQ{"Angle déjà choisi ?"}
+    ANQ -- "oui : citer l'auteur" --> H
+    ANQ -- non --> ANG["Angle (Angle Finder, mode routé)<br/>5 à 6 angles vraiment différents<br/>émotion · question ouverte · action du lecteur"]
+    ANG --> CA{Choix}
+    CA -- "un angle" --> H["Histoire de l'angle choisi<br/>1 à 3 en une phrase"]
+    CA -- "d'autres / mon angle" --> ANG
     PF([Post déjà écrit]) --> VR["Verdict en tableau<br/>faits · scène inventée · qui parle<br/>quelqu'un en face · chute · phrase à emporter<br/>lien ou promo · taux du playbook"]
     VR -. "post de vente : proposer<br/>les critères de Post Writer Sales" .-> SAL
     VR --> CVR{Choix}
@@ -17,6 +22,7 @@ flowchart TD
     H --> CH{Choix}
     CH -- "une histoire" --> F["Forme<br/>3 à 5 du catalogue<br/>priorité aux formes confirmées"]
     CH -- "d'autres / mon idée" --> H
+    CH -- "retour à l'angle" --> ANG
     F --> CF{Choix}
     CF -- "une forme" --> Q["Pourquoi lui : scène vue ou vécu, dit ou à deviner<br/>(noté dans la fiche, 1 question facultative, jamais le produit)<br/>un fait au passé puis la leçon au présent<br/>une vraie personne agit, pas de conseil abstrait<br/>qui parle · à qui · pourquoi maintenant si actu"]
     CF -- "d'autres / retour" --> F
@@ -39,11 +45,14 @@ flowchart TD
     NEXT -- enregistrer --> SAVE(["Brouillon BarakaSocial<br/>avec accord"])
     NEXT -- "arrêter ici" --> STOP([Fin])
     click IMG href "#03-trouver-une-image"
+    click ANG href "#11-trouver-un-angle"
     click SAL href "#08-post-de-vente"
     click PIM href "#09-post-depuis-une-image"
 ```
 
 - Aiguillage : avant l'histoire d'un nouveau post, Post Writer détermine le type de post. Vente ou opportunité (objectif opportunités, offre dans le brief, demande explicite) : Post Writer Sales avec la matière, le brief et les choix déjà faits. Post à partir d'une image que l'auteur fournit (mème, capture, photo) : Post Writer From Image, avec la même transmission. Si le spécialiste n'est pas installé, Post Writer le dit et propose de l'installer. La table de routage accueillera d'autres spécialistes (histoire, opinion, calcul).
+- Angle : pour un nouveau post sans angle choisi, Post Writer appelle Angle Finder en mode routé. Un angle ouvre une autre discussion et finit sur une autre chute ; raconter le même point autrement (forme, voix, blague) n'est pas un angle. L'auteur choisit, Angle Finder rend la fiche de l'angle et Post Writer énonce l'histoire de cet angle. Absent : Post Writer le dit, propose de l'installer ou propose lui-même 5 à 6 angles avec les mêmes critères. Angle ou histoire déjà choisis par l'auteur : étape sautée en citant ses mots.
+- Compris en 1 seconde : la relecture vérifie que chaque bloc se comprend à la première lecture (qui fait quoi et ce que ça change, sans formule ambiguë) et que la question ouverte reste ouverte jusqu'à la chute.
 - Catalogue des formes : `skills/linkedin-post-writer/references/forms.md`. Catalogue des voix : `references/voices.md`.
 - Phrase à emporter : Post Writer signale seulement son absence. Takeaway Line ajoute ou remplace une ligne sans réécrire le post et peut conclure qu'elle n'est pas utile ou que le sujet est trop faible.
 - Post déjà écrit : Post Writer ne réécrit rien sans accord. Il commence par le verdict en tableau puis propose le parcours complet ou une correction ciblée si le post est faible, les étapes suivantes s'il est prêt.

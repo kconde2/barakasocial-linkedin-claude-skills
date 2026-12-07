@@ -11,12 +11,12 @@ Les [cas de recette de l'analyse](../tests/analyzer-manual-cases.md) couvrent l'
 Les fichiers restent simples :
 
 ```text
-skills/<skill>/SKILL.md                   Instructions installables (16 skills)
+skills/<skill>/SKILL.md                   Instructions installables (17 skills)
 skills/*/references/process.md           Carte du processus et règles d'interaction, identique dans chaque skill
 skills/*/references/personalization.md   Personnalisation commune
-skills/*/references/profile-schema.md    Schéma du profil privé partagé : sections, objectifs et sections exigées, avancement de l'onboarding (identique dans les 10 skills qui lisent le profil)
+skills/*/references/profile-schema.md    Schéma du profil privé partagé : sections, objectifs et sections exigées, avancement de l'onboarding (identique dans les 11 skills qui lisent le profil)
 skills/linkedin-image-*/references/panels.md   Découpages en cases, copie identique dans les 5 skills d'image (finder, meme, ses 2 spécialistes de source, infographic)
-skills/*/scripts/flow.json               Workflow verrouillé d'un skill : étapes, modes, boucles (14 skills)
+skills/*/scripts/flow.json               Workflow verrouillé d'un skill : étapes, modes, boucles (16 skills)
 skills/*/scripts/flow.py                 Garde-fou du workflow, identique octet pour octet dans chaque skill verrouillé
 skills/*/scripts/check_post.py           Contrôles mécaniques d'un post (typographie, mise en forme, temps du récit en français), identique dans les 8 skills qui écrivent du texte (avec references/reviewer.md)
 docs/processus/                          Schémas du processus et atlas (scripts/build_process_atlas.py)
@@ -34,6 +34,7 @@ Pour vérifier le packaging et reconstruire le ZIP avec Python 3 :
 ```sh
 python3 -m unittest discover -s tests -p 'test_*.py'
 python3 scripts/package_skill.py linkedin-topic-finder
+python3 scripts/package_skill.py linkedin-angle-finder
 python3 scripts/package_skill.py linkedin-hook-generator
 python3 scripts/package_skill.py linkedin-post-writer
 python3 scripts/package_skill.py linkedin-post-writer-sales

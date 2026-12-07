@@ -8,11 +8,14 @@ Shared by every `linkedin-*` skill (identical copy in each). It tells each skill
 Onboarding (step 0: profile by sections, resumable, any time)
    │
    v
-Topic ──> Write ──> Verdict ──> Save to BarakaSocial ──> Image (attached to the draft) ──> First comment ──> Published by the author ──> Review
-           ^          │ weak                                                                      │
-           └──────────┘                                                                           │
-           ^                                                                                      │
-           └───────────── playbooks updated by the review (writing and visual) ───────────────────┘
+Topic ──> Angle ──> Write ──> Verdict ──> Save to BarakaSocial ──> Image (attached to the draft) ──> First comment ──> Published by the author ──> Review
+                     ^          │ weak                                                                      │
+                     └──────────┘                                                                           │
+                     ^                                                                                      │
+                     └───────────── playbooks updated by the review (writing and visual) ───────────────────┘
+
+Angle = linkedin-angle-finder, between Topic and Write (direct, or routed by linkedin-post-writer for a new post without a chosen angle):
+   material already there (news, notes, story, draft, topic) ──> 5 to 6 distinct angles (each opens its own discussion) ──> the author picks one
 
 Write = linkedin-post-writer, which routes by post type:
    sales or opportunity ──> linkedin-post-writer-sales (5 beats: human story, why, transformation, proof, offer)
@@ -36,6 +39,7 @@ Profile (separate track, any time)
 | --- | --- | --- |
 | Onboarding (step 0) | linkedin-onboarding | Profile sections filled and validated by the author (who I am, target, proof, offer, references), resumable |
 | Topic | linkedin-topic-finder | A chosen topic and angle with its brief |
+| Angle | linkedin-angle-finder (direct, or routed from linkedin-post-writer before the story) | A chosen angle with its brief: material with provenance, target emotion, open question, reader action, author position, gaps |
 | Write | linkedin-post-writer (entry point and router), then linkedin-post-writer-sales for sales and opportunity posts or linkedin-post-writer-from-image for a post built on an image the author has (Post Writer writes the opening itself); linkedin-takeaway-line (optional, routed) | A finished post |
 | Verdict | linkedin-post-analyzer (official score), or the quick verdict of linkedin-post-writer or step 0 of linkedin-image-finder | Ready, or one targeted fix |
 | Image | linkedin-image-finder, then linkedin-image-meme (which runs linkedin-image-meme-programmerhumor and linkedin-image-meme-imgflip), linkedin-image-infographic or a generated image | A checked image, or a reasoned "no image" |
@@ -52,8 +56,9 @@ A post already written enters at Verdict (linkedin-post-writer's "finished post 
 | Skill | Usually comes from | Possible next steps (recommended first, adapt to the result) |
 | --- | --- | --- |
 | linkedin-onboarding | First use, or a skill that found a needed profile section missing (just in time) | Just in time: no question, resume the calling skill's task where it stopped. Full mode: another missing section (the one the author's objective needs first); find a topic (linkedin-topic-finder); write a post (linkedin-post-writer); stop |
-| linkedin-topic-finder | Nothing, a theme, notes, a review | Write the chosen topic (linkedin-post-writer; an opportunities topic goes to linkedin-post-writer-sales); more topics; stop |
-| linkedin-post-writer | A topic, notes, an image, a weak post, a verdict | Sales or opportunity post: route to linkedin-post-writer-sales, which asks the next step. Post from an image: route to linkedin-post-writer-from-image, which asks the next step. Before saving: takeaway line (linkedin-takeaway-line, routed) when flagged, official analysis (linkedin-post-analyzer, routed). Then always: save as draft, then image or stop (linkedin-image-finder, routed, with the draft id), then first comment (linkedin-comment-writer). Post weak: targeted fix or full rework, then verdict |
+| linkedin-topic-finder | Nothing, a theme, notes, a review | Write the chosen topic (linkedin-post-writer; an opportunities topic goes to linkedin-post-writer-sales); find other angles on the chosen topic's material (linkedin-angle-finder); more topics; stop |
+| linkedin-angle-finder | Material the author already has (news, notes, a story, a draft, a chosen topic), linkedin-post-writer (routed, before the story), linkedin-topic-finder | Routed: hand the chosen angle and its brief back to linkedin-post-writer, which continues at the story and form. Direct: write this angle (linkedin-post-writer, passing the brief; a sales or opportunity angle goes to linkedin-post-writer-sales); choose another angle; find other topics (linkedin-topic-finder); stop |
+| linkedin-post-writer | A topic, notes, an image, a weak post, a verdict, a chosen angle (linkedin-angle-finder) | New post without a chosen angle: angle first (linkedin-angle-finder, routed), then story and form. Sales or opportunity post: route to linkedin-post-writer-sales, which asks the next step. Post from an image: route to linkedin-post-writer-from-image, which asks the next step. Before saving: takeaway line (linkedin-takeaway-line, routed) when flagged, official analysis (linkedin-post-analyzer, routed). Then always: save as draft, then image or stop (linkedin-image-finder, routed, with the draft id), then first comment (linkedin-comment-writer). Post weak: targeted fix or full rework, then verdict |
 | linkedin-post-writer-sales | linkedin-post-writer (routed), an opportunities topic, a direct request | Save as draft, then image or stop (linkedin-image-finder, routed, with the draft id), then: official analysis (linkedin-post-analyzer); first comment (linkedin-comment-writer); next sales post of the series (one at a time, another human story and proof); stop |
 | linkedin-post-writer-from-image | linkedin-post-writer (routed), a direct request with an image | Before saving: official analysis (linkedin-post-analyzer, routed); takeaway line (linkedin-takeaway-line, routed) when the ending lacks one; image edit (linkedin-image-meme, edit mode). Then save the post as draft with its image, attach after the preview, then first comment (linkedin-comment-writer); stop |
 | linkedin-hook-generator | A finished post | Being redesigned: not called by Post Writer. Graft the chosen hook or rewrite the post from it (linkedin-post-writer); stop |

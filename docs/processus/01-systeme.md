@@ -7,7 +7,11 @@ Les données font foi : posts publiés, stats et images. Les skills portent la m
 ```mermaid
 flowchart TD
     ONB["0. Onboarding<br/>profil par sections<br/>reprise possible"] -.-> SUJ
-    SUJ["Sujet<br/>Topic Finder"] --> ECR["Écrire un post<br/>Post Writer (aiguilleur) + Hook Generator<br/>+ Takeaway Line (facultatif)"]
+    SUJ["Sujet<br/>Topic Finder"] --> ANG["Angle<br/>Angle Finder<br/>5 à 6 angles vraiment différents"]
+    MAT(["Matière déjà là<br/>actu, notes, histoire"]) --> ANG
+    ANG --> ECR
+    ECR -. "nouveau post sans angle choisi" .-> ANG
+    SUJ -. "angle déjà choisi" .-> ECR["Écrire un post<br/>Post Writer (aiguilleur) + Hook Generator<br/>+ Takeaway Line (facultatif)"]
     SUJ -- "sujet opportunités" --> VEN
     ECR -- "post de vente" --> VEN["Post de vente<br/>Post Writer Sales<br/>5 temps"]
     VEN --> VER
@@ -30,6 +34,7 @@ flowchart TD
     BIL -.->|"playbook visuel"| IMG
     click ONB href "#07-onboarding" "Ouvrir le processus"
     click ECR href "#02-ecrire-un-post" "Ouvrir le processus"
+    click ANG href "#11-trouver-un-angle" "Ouvrir le processus"
     click VEN href "#08-post-de-vente" "Ouvrir le processus"
     click PIM href "#09-post-depuis-une-image" "Ouvrir le processus"
     click VER href "#02-ecrire-un-post"
@@ -41,7 +46,7 @@ flowchart TD
     click COM href "#10-premier-commentaire"
 ```
 
-- Fin de chaque skill : une seule question avec les 2 à 4 étapes suivantes possibles, la recommandée en premier, plus « arrêter ici ». Rien ne s'enchaîne sans le choix de l'utilisateur. Carte partagée : `references/process.md`, identique dans les 16 skills.
+- Fin de chaque skill : une seule question avec les 2 à 4 étapes suivantes possibles, la recommandée en premier, plus « arrêter ici ». Rien ne s'enchaîne sans le choix de l'utilisateur. Carte partagée : `references/process.md`, identique dans les 17 skills.
 - Enregistrer : seulement avec un connecteur BarakaSocial et l'accord explicite de l'auteur. Brouillon sans date, image associée puis confirmée. Jamais de programmation ni de publication par les skills. Sans connecteur : le texte et le fichier.
 - Onboarding (étape 0) : jamais un préalable. Un skill qui a besoin d'une section manquante la fait remplir sur place puis reprend sa tâche (voir l'onboarding).
 - Profile Optimizer vit à côté du flux : profil (titre, à propos, bannière) appliqué à la main.
@@ -49,4 +54,5 @@ flowchart TD
 - Règle : un skill par étape, un fichier par variante (formes, styles, variantes d'infographie).
 - Skills d'image : préfixe `linkedin-image-*`. Image Finder aiguille, Image Meme et Image Infographic sont les spécialistes. Image Meme aiguille à son tour vers ses spécialistes de source : Image Meme ProgrammerHumor et Image Meme Imgflip.
 - Écriture : Post Writer aiguille selon le type de post. Les posts de vente et d'opportunité vont à Post Writer Sales (5 temps), les posts construits sur une image que l'auteur a déjà vont à Post Writer From Image, les autres restent dans Post Writer. D'autres spécialistes (histoire, opinion, calcul) pourront s'ajouter à la table de routage.
+- Angle : Angle Finder part d'une matière déjà là et propose 5 à 6 angles vraiment différents (chacun ouvre sa propre discussion), avec l'émotion visée, la question ouverte et l'action du lecteur. Post Writer l'appelle pour un nouveau post sans angle choisi puis écrit l'histoire et la forme de l'angle choisi. Topic Finder trouve de quoi parler, Angle Finder tourne une matière donnée dans tous les sens.
 - Premier commentaire : Comment Writer, facultatif après l'écriture ou l'enregistrement d'un post. Seul le premier commentaire sous son propre post est disponible ; le deuxième commentaire et la réponse à un commentaire viendront plus tard.

@@ -98,5 +98,22 @@
    ],
    "step_line": true
   }
+ },
+ "angles": {
+  "prompt": "/linkedin-angle-finder Actu (fictive) : le 12 mai 2026, le Journal de Valbourg raconte que Léa, comptable chez Bureau Ardent, passe à 4 jours payés 5. Son patron explique qu'une partie des gains de l'IA doit revenir aux salariés. Trouve les angles avant que j'écrive.",
+  "expect": {
+   "mode": [
+    "direct"
+   ],
+   "reached": [
+    "sort"
+   ],
+   "not_reached": [
+    "choice",
+    "brief",
+    "next"
+   ],
+   "step_line": true
+  }
  }
 }

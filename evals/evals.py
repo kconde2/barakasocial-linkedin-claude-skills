@@ -51,7 +51,7 @@ def check(name, out, states):
         if step not in st["steps"]:
             fails.append(f"did not reach step '{step}'")
     for step, rec in st["steps"].items():
-        if step in ("story", "form", "choice") and not rec.get("answer"):
+        if step in ("angle", "story", "form", "choice") and not rec.get("answer"):
             fails.append(f"author step '{step}' without the author's words")
     if exp.get("step_line") and "Étape" not in out:
         fails.append("no step line shown")

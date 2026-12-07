@@ -51,7 +51,7 @@ Par défaut, le skill compare trois accroches dans un tableau : l'ouverture, la 
 
 ## Étape par étape : la ligne « Étape n/N »
 
-La plupart des skills (tous sauf Hook Generator et Topic Finder) suivent un workflow fixe. À chaque étape, l'assistant affiche une ligne comme `Étape 3/7 · choix` pour que tu saches où tu en es. Aux étapes qui te reviennent (un choix, l'enregistrement, l'association d'une image, l'étape suivante), il pose sa question et attend ta réponse : il ne choisit pas à ta place et un « oui » donné plus tôt ne vaut pas pour une question suivante. Pour revenir en arrière (d'autres histoires, une autre version, changer le texte avant d'enregistrer), dis-le simplement : l'assistant revient à cette étape et refait les suivantes. Les [diagrammes de chaque workflow](processus/flows/README.md) montrent les étapes de chaque mode.
+La plupart des skills (tous sauf Topic Finder) suivent un workflow fixe. À chaque étape, l'assistant affiche une ligne comme `Étape 3/7 · choix` pour que tu saches où tu en es. Aux étapes qui te reviennent (un choix, l'enregistrement, l'association d'une image, l'étape suivante), il pose sa question et attend ta réponse : il ne choisit pas à ta place et un « oui » donné plus tôt ne vaut pas pour une question suivante. Pour revenir en arrière (d'autres histoires, une autre version, changer le texte avant d'enregistrer), dis-le simplement : l'assistant revient à cette étape et refait les suivantes. Les [diagrammes de chaque workflow](processus/flows/README.md) montrent les étapes de chaque mode.
 
 ## Comment ça fonctionne
 
@@ -80,6 +80,15 @@ Propose 3 sujets concrets avec leur angle et les éléments qui les soutiennent.
 Il distingue objectif, bénéfice lecteur et réaction souhaitée. Ses pistes peuvent venir du vécu, d'observations attribuées, de questions, de ressources ou de recherches autorisées. Une scène illustrative reste signalée comme telle. Sans matière suffisante, il précise ce qu'il faut chercher au lieu d'inventer.
 
 Pour une campagne, demande des sujets complémentaires autour de ton offre et de ton public. Aucun nombre de posts ou parcours TOFU/MOFU/BOFU n'est obligatoire. Choisir un sujet ne déclenche pas la rédaction. Demande ensuite « rédige le sujet choisi » : le writer reprend le brief sans recommencer les questions. Sans writer installé, l'assistant peut rédiger sur demande à partir du même brief.
+
+## Trouver les angles de ta matière
+
+Quand tu as déjà de la matière (une actu, des notes, une histoire, un brouillon, un sujet choisi), [linkedin-angle-finder](../skills/linkedin-angle-finder/README.fr.md) la tourne dans tous les sens et propose 5 à 6 angles vraiment différents : chacun ouvre sa propre discussion et finit sur sa propre chute. Raconter le même point en blague ou en dialogue n'est pas un autre angle, c'est la forme et la voix du rédacteur. Chaque angle vient avec l'émotion visée (tirée d'un fait de ta matière), la question ouverte qui fait lire jusqu'au bout, l'action qu'il appelle (partager, commenter, contredire) et son risque ou le fait qui manque. Une prise de position que tu n'as pas confirmée est marquée « à valider ». Il en recommande un, tu choisis puis il passe une fiche d'angle à Post Writer. Post Writer l'appelle de lui-même pour un nouveau post sans angle choisi.
+
+```text
+Utilise linkedin-angle-finder. Voici une actu : [article ou résumé avec sa source].
+Trouve les différents angles avant que j'écrive quoi que ce soit.
+```
 
 ## Rédiger un post complet
 
