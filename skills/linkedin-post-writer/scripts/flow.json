@@ -81,7 +81,7 @@
     },
     "versions": {
       "label": "écriture",
-      "do": "écrire le nombre choisi (un post ou N versions chacune dans une voix différente de references/voices.md, de préférence celles du playbook) dans l'histoire et la forme choisies ; écrire l'ouverture soi-même à partir de la matière (scène, contraste, conséquence, opinion ou question déjà soutenus), une ouverture distincte par version, corps et chute adaptés ; garder une ouverture déjà choisie par l'auteur et signaler un fait manquant qu'elle promet au lieu de l'inventer ; jamais une version déjà refusée",
+      "do": "écrire le nombre choisi (un post ou N versions chacune dans une voix différente de references/voices.md, de préférence celles du playbook) dans l'histoire et la forme choisies ; écrire l'ouverture soi-même à partir de la matière (scène, contraste, conséquence, opinion ou question déjà soutenus), une ouverture distincte par version, corps et chute adaptés ; garder une ouverture déjà choisie par l'auteur et signaler un fait manquant qu'elle promet au lieu de l'inventer ; jamais une version déjà refusée ; écrire contre la grille du lecteur de la fiche : émotion portée par une personne, un chiffre précis ou une phrase dite (un groupe nommé en général reste abstrait), question ouverte gardée jusqu'à la chute (pas de réponse dès la 2e ligne), action du lecteur visée construite dans le contenu (quelqu'un à qui l'envoyer, un vrai arbitrage à commenter, une position contestable)",
       "skippable": false
     },
     "check": {
@@ -91,12 +91,12 @@
     },
     "review": {
       "label": "relecture",
-      "do": "relecture du contrat (references/reviewer.md) par un sous-agent si possible, en lui passant les lignes écrites ou validées par l'auteur dans la conversation (jamais à changer pour le style ou le ton, seulement un problème factuel), sinon soi-même avec la même liste ; afficher seulement après « disposition: show », sinon corriger et relire",
+      "do": "relecture du contrat (references/reviewer.md) par un sous-agent si possible, en lui passant les lignes écrites ou validées par l'auteur dans la conversation (jamais à changer pour le style ou le ton, seulement un problème factuel), sinon soi-même avec la même liste ; afficher seulement après « disposition: show », sinon corriger et relire ; la relecture rend la grille du lecteur (émotion, compris en 1 seconde, lecture qui dure, partage, commentaire, avis contraire : ✅, ⚠️ ou ❌ par version) ; un ❌ obligatoire (émotion, 1 seconde, lecture qui dure, actions visées par la fiche) impose de corriger",
       "skippable": false
     },
     "choice": {
       "label": "choix",
-      "do": "afficher le post ou les versions (grille Copier via ::preview dans Hermes, blocs de code ailleurs ; libellé hors du bloc : numéro, voix, ce qu'elle change), finir le tour sur ce contenu avec « Regardez, puis dites go ou donnez votre choix » ; au tour suivant, une carte avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis ; sinon une question courte numérotée) : en choisir une (ou valider le post unique), combiner, modifier une version, d'autres versions dans d'autres voix, retour à l'histoire ou à la forme, arrêter ; ne pas choisir veut dire qu'aucune ne va ; jamais reproposer une version refusée ; citer le choix (--answer) ; d'autres voix, combiner ou modifier : flow.py back versions ; retour : flow.py back story ou form",
+      "do": "afficher le post ou les versions (grille Copier via ::preview dans Hermes, blocs de code ailleurs ; libellé hors du bloc : numéro, voix, ce qu'elle change ; sous les versions, la grille du lecteur rendue par la relecture, une ligne par version), finir le tour sur ce contenu avec « Regardez, puis dites go ou donnez votre choix » ; au tour suivant, une carte avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis ; sinon une question courte numérotée) : en choisir une (ou valider le post unique), combiner, modifier une version, d'autres versions dans d'autres voix, retour à l'histoire ou à la forme, arrêter ; ne pas choisir veut dire qu'aucune ne va ; jamais reproposer une version refusée ; citer le choix (--answer) ; d'autres voix, combiner ou modifier : flow.py back versions ; retour : flow.py back story ou form",
       "skippable": false,
       "author": true
     },

@@ -3,7 +3,8 @@
 
 Reads the post from a file argument or stdin. Exit 0 when clean, 1 with one
 finding per line otherwise. It checks form only (typography, layout, and in
-French the narration tense: plus-que-parfait or passé simple for the action);
+French the narration tense: plus-que-parfait or passé simple for the action, and
+a story told in the imparfait);
 facts and invented memories are the reviewer's job (references/reviewer.md).
 
 Usage: check_post.py [file] [--lang fr|en]
@@ -56,6 +57,31 @@ ERER_PRESENT = set(
 )
 NOT_PS_A = {"va", "a", "la", "ça", "déjà", "voilà", "cela", "là", "sa", "ma", "ta"}
 
+# A story told in the imparfait: the imparfait is for the setting and habits, so one or
+# two verbs pass; from IMPARFAIT_MAX distinct verbs the actions are told in it. Être and
+# avoir (setting, possession) and the conditional (-rait) are never counted.
+IMPARFAIT_MAX = 3
+IMPARFAIT_RE = re.compile(r"\b([a-zàâçéèêëîïôûùüœ]{2,}(?:ait|aient))\b", re.I)
+NOT_IMPARFAIT = set(
+    "était étaient avait avaient fait parfait imparfait satisfait insatisfait trait lait souhait attrait "
+    "portrait extrait retrait abstrait distrait bienfait méfait forfait refait défait contrefait "
+    "plait déplait surfait stait".split()
+)
+
+
+def imparfait_findings(text):
+    narration = re.sub(r"«[^»]*»|\"[^\"]*\"|“[^”]*”", " ", text)
+    verbs = []
+    for m in IMPARFAIT_RE.finditer(narration):
+        w = m.group(1).lower()
+        if w in NOT_IMPARFAIT or w.endswith(("rait", "raient")) or w in verbs:
+            continue
+        verbs.append(w)
+    if len(verbs) < IMPARFAIT_MAX:
+        return []
+    return [f"temps : {len(verbs)} verbes à l'imparfait ({', '.join(verbs[:5])}), raconter les actions au "
+            "présent de narration ou au passé composé ; l'imparfait seulement pour le décor et les habitudes"]
+
 
 def tense_findings(n, l):
     out = []
@@ -107,6 +133,8 @@ def check(text, lang="fr"):
                 out.append(f"mise en forme, ligne {n} : {k} phrases sur une même ligne, passer à la ligne après chaque phrase (deux phrases courtes liées au plus) : « {l.strip()[:80]} »")
             elif len(l.strip()) > MAX_LINE:
                 out.append(f"mise en forme, ligne {n} : ligne de {len(l.strip())} caractères, la couper : « {l.strip()[:80]} »")
+    if lang == "fr":
+        out.extend(imparfait_findings(text))
     if re.search(r"(lien|link)[^\n]{0,20}(en |in the )?comment", text, re.I) and re.search(r"https?://", text):
         out.append("lien annoncé en commentaire mais une URL est dans le post")
     if not text.strip():
