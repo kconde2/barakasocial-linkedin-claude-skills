@@ -25,7 +25,7 @@ compare son origine et son contenu avant de le remplacer.
 Conserve mes préférences personnelles et ma configuration MCP.
 ```
 
-**Dans Claude avec import ZIP :** télécharge le [ZIP preview.26](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.26/linkedin-image-infographic.zip) puis importe l'archive complète dans la gestion des skills. Cette preview n'a pas de vérification automatique des mises à jour : mets-la à jour à la main.
+**Dans Claude avec import ZIP :** télécharge le [ZIP preview.27](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.27/linkedin-image-infographic.zip) puis importe l'archive complète dans la gestion des skills. Cette preview n'a pas de vérification automatique des mises à jour : mets-la à jour à la main.
 
 Fonctionne seul ou via [Image Finder](../linkedin-image-finder/README.fr.md) qui décide si ton post a besoin d'une image et de quel type. Installe les deux pour le parcours complet.
 

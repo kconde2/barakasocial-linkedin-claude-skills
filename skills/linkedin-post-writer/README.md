@@ -25,7 +25,7 @@ compare its origin and contents before replacing it.
 Preserve my personal preferences and MCP configuration.
 ```
 
-**In Claude with ZIP import:** download the [preview.26 ZIP](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.26/linkedin-post-writer.zip) and upload the complete archive through skill management. It contains `SKILL.md`, its references (including the forms and voices catalogues) and the update helper. [Installation options](../../docs/guide.md).
+**In Claude with ZIP import:** download the [preview.27 ZIP](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.27/linkedin-post-writer.zip) and upload the complete archive through skill management. It contains `SKILL.md`, its references (including the forms and voices catalogues) and the update helper. [Installation options](../../docs/guide.md).
 
 [Installation options and updates](../../docs/guide.md)
 

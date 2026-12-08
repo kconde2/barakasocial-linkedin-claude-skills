@@ -1,53 +1,59 @@
 {
   "schema_version": 1,
   "skills": {
+    "linkedin-angle-finder": {
+      "version": "0.1.0-preview.27"
+    },
     "linkedin-comment-writer": {
-      "version": "0.1.0-preview.26"
+      "version": "0.1.0-preview.27"
     },
     "linkedin-hook-generator": {
-      "version": "0.1.0-preview.26"
+      "version": "0.1.0-preview.27"
     },
     "linkedin-image-finder": {
-      "version": "0.1.0-preview.26"
+      "version": "0.1.0-preview.27"
     },
     "linkedin-image-infographic": {
-      "version": "0.1.0-preview.26"
+      "version": "0.1.0-preview.27"
     },
     "linkedin-image-meme": {
-      "version": "0.1.0-preview.26"
+      "version": "0.1.0-preview.27"
     },
     "linkedin-image-meme-imgflip": {
-      "version": "0.1.0-preview.26"
+      "version": "0.1.0-preview.27"
     },
     "linkedin-image-meme-programmerhumor": {
-      "version": "0.1.0-preview.26"
+      "version": "0.1.0-preview.27"
     },
     "linkedin-onboarding": {
-      "version": "0.1.0-preview.26"
+      "version": "0.1.0-preview.27"
     },
     "linkedin-performance-review": {
-      "version": "0.1.0-preview.26"
+      "version": "0.1.0-preview.27"
     },
     "linkedin-post-analyzer": {
-      "version": "0.1.0-preview.26"
+      "version": "0.1.0-preview.27"
+    },
+    "linkedin-post-compare-top": {
+      "version": "0.1.0-preview.27"
     },
     "linkedin-post-writer": {
-      "version": "0.1.0-preview.26"
+      "version": "0.1.0-preview.27"
     },
     "linkedin-post-writer-from-image": {
-      "version": "0.1.0-preview.26"
+      "version": "0.1.0-preview.27"
     },
     "linkedin-post-writer-sales": {
-      "version": "0.1.0-preview.26"
+      "version": "0.1.0-preview.27"
     },
     "linkedin-profile-optimizer": {
-      "version": "0.1.0-preview.26"
+      "version": "0.1.0-preview.27"
     },
     "linkedin-takeaway-line": {
-      "version": "0.1.0-preview.26"
+      "version": "0.1.0-preview.27"
     },
     "linkedin-topic-finder": {
-      "version": "0.1.0-preview.26"
+      "version": "0.1.0-preview.27"
     }
   }
 }

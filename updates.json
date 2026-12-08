@@ -2,7 +2,7 @@
   "schema_version": 1,
   "skills": {
     "linkedin-topic-finder": {
-      "latest": "0.1.0-preview.26",
+      "latest": "0.1.0-preview.27",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-topic-finder.zip",
@@ -113,11 +113,24 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Carte du processus à jour, Hook Generator verrouillé."
+        },
+        "0.1.0-preview.27": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.27/linkedin-topic-finder.zip",
+          "sha256": "5a5e5992b0f23b9538441631a87dee32656a603dcbcea08ed504348be2e1b8ee",
+          "files": {
+            "SKILL.md": "f38ebcba46282dac00db1cb1b4baa264f833e0c249a4093b39d3836b7e3ed401",
+            "references/personalization.md": "a7c988a27d8c900030f285594c817d665e0e7f1eacfa042c50cdb46983b30859",
+            "references/process.md": "fc9eab6a1b2ef75c4ca9a3130937d5bb013dae214ca3709fbc6d340d33f3361b",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Les questions dans Codex passent par la question asynchrone quand elle est disponible ; une réponse qui revient seule ne vaut pas choix."
         }
       }
     },
     "linkedin-hook-generator": {
-      "latest": "0.1.0-preview.26",
+      "latest": "0.1.0-preview.27",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-hook-generator.zip",
@@ -234,11 +247,28 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Parcours verrouillé étape par étape : dit d'abord si le post est assez fort (sinon propose des angles), demande combien d'accroches et quels types, classe le top 3 avec le risque de promesse non tenue, puis greffe l'accroche choisie sur ton post avant enregistrement, image et premier commentaire."
+        },
+        "0.1.0-preview.27": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.27/linkedin-hook-generator.zip",
+          "sha256": "3d4214cbbccc22fb4fb4aaee7f31dc4410614e739ba04ae73a3bc984d7a2e45a",
+          "files": {
+            "SKILL.md": "2486d23a25451c74f5c0f722e989d5bf32bf984fafa05d7621f1161c86ca4ded",
+            "references/personalization.md": "a7c988a27d8c900030f285594c817d665e0e7f1eacfa042c50cdb46983b30859",
+            "references/process.md": "fc9eab6a1b2ef75c4ca9a3130937d5bb013dae214ca3709fbc6d340d33f3361b",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/reviewer.md": "fc333c25c07d689844e3fc7c6cdde5433690800c8fbb6c3266ec2843f4f06a21",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/check_post.py": "8d8a221568ab2ef7ad37feeb820a355148ba543ba45a9218473c87a227b4fa4c",
+            "scripts/flow.json": "4898991e0cd004ba3cefadfc6d2e22e44433ba1d8ec7239d709d602882ac0cd4",
+            "scripts/flow.py": "ac79847d9d35c4dffe7872a2c32884b3a8a3c4c5545dec0f28a6d675221e9383",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Nouveau type à tester, la promesse chiffrée, et deux contrôles sur chaque accroche : qui se reconnaît et ce qu'on gagne à lire la suite."
         }
       }
     },
     "linkedin-post-writer": {
-      "latest": "0.1.0-preview.26",
+      "latest": "0.1.0-preview.27",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-post-writer.zip",
@@ -388,11 +418,30 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Nouvelle forme à tester : l'histoire avec révélation tardive. La question de l'enregistrement est posée seule, avant celle de l'image."
+        },
+        "0.1.0-preview.27": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.27/linkedin-post-writer.zip",
+          "sha256": "b1e5a3fe7d4c98fc71c6275ace0890a8cc4f51e7d7992ded618c5d8cf668ac4f",
+          "files": {
+            "SKILL.md": "c18d956f336efcffc475666b69f67e55ca3bddd353f7668e693f2e27e7568688",
+            "references/forms.md": "ade696d6b2378dab31799d019c6c4764ab05959fb67f3ebbbc9114662578bb9f",
+            "references/personalization.md": "a7c988a27d8c900030f285594c817d665e0e7f1eacfa042c50cdb46983b30859",
+            "references/process.md": "fc9eab6a1b2ef75c4ca9a3130937d5bb013dae214ca3709fbc6d340d33f3361b",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/reviewer.md": "e1f40d7f1f8115f0e50c9e410f40c616ccc2ca225aec4a94cbc121aa8c6b91b7",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "references/voices.md": "2ae6dfd70b9f7c24887ffe8567a4cac5bc8bc3207622895c6d11b6bf9aefa039",
+            "scripts/check_post.py": "8d8a221568ab2ef7ad37feeb820a355148ba543ba45a9218473c87a227b4fa4c",
+            "scripts/flow.json": "b2fc7846ba4e4e6ffe0d300829bc9b441095c9fa1409e13fdea5afae6b92a498",
+            "scripts/flow.py": "ac79847d9d35c4dffe7872a2c32884b3a8a3c4c5545dec0f28a6d675221e9383",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Cherche l'angle avant l'histoire (avec Angle Finder), écrit et relit avec la grille du lecteur, raconte l'action au passé composé ou au présent de narration et met l'émotion au centre de la fiche."
         }
       }
     },
     "linkedin-post-analyzer": {
-      "latest": "0.1.0-preview.26",
+      "latest": "0.1.0-preview.27",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-post-analyzer.zip",
@@ -524,11 +573,28 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Juge la promesse de l'ouverture : la question laissée ouverte, ce que chaque bloc apporte et où le post y répond."
+        },
+        "0.1.0-preview.27": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.27/linkedin-post-analyzer.zip",
+          "sha256": "84d4a3bb5320664d2f6a9e500691ae91066091ba0a956a1b83983017643a61ce",
+          "files": {
+            "SKILL.md": "70c1c4a470aacd35cb1061a41843038afb5aa2a1784fb52a6ab3acaa8a661ebf",
+            "references/personalization.md": "a7c988a27d8c900030f285594c817d665e0e7f1eacfa042c50cdb46983b30859",
+            "references/process.md": "fc9eab6a1b2ef75c4ca9a3130937d5bb013dae214ca3709fbc6d340d33f3361b",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/reviewer.md": "6a68011113f4b2cbb76c2dab744050c78652e56d36cc01e17363617ffd03a87a",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/check_post.py": "8d8a221568ab2ef7ad37feeb820a355148ba543ba45a9218473c87a227b4fa4c",
+            "scripts/flow.json": "67d2eafb36924eeda6aeea3b2896944625e5a68d1686a7ec2b608455e49212f1",
+            "scripts/flow.py": "ac79847d9d35c4dffe7872a2c32884b3a8a3c4c5545dec0f28a6d675221e9383",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "L'émotion visée et son fait sont au centre de l'analyse. Les questions dans Codex passent par la question asynchrone quand elle est disponible."
         }
       }
     },
     "linkedin-profile-optimizer": {
-      "latest": "0.1.0-preview.26",
+      "latest": "0.1.0-preview.27",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-profile-optimizer.zip",
@@ -637,6 +703,23 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Carte du processus à jour, Hook Generator verrouillé."
+        },
+        "0.1.0-preview.27": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.27/linkedin-profile-optimizer.zip",
+          "sha256": "46a9c16c265012de1bf4f2385732b3ce26b51104f6f65501dddf062fd55a9583",
+          "files": {
+            "SKILL.md": "69a9a555912862b6ac4bfa4e72e691b2e3f06f552b831f8e82a8638099b6b506",
+            "references/personalization.md": "a7c988a27d8c900030f285594c817d665e0e7f1eacfa042c50cdb46983b30859",
+            "references/process.md": "fc9eab6a1b2ef75c4ca9a3130937d5bb013dae214ca3709fbc6d340d33f3361b",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/reviewer.md": "f5b6782c27cb3d0ef4786ef46ab4524f0eb024026a070c72c8d9f3d4f2bfedfb",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/check_post.py": "8d8a221568ab2ef7ad37feeb820a355148ba543ba45a9218473c87a227b4fa4c",
+            "scripts/flow.json": "60a3364f508b685fde3f3f1ef380a30ecef7be08122572cddefddd6c9b4b26bc",
+            "scripts/flow.py": "ac79847d9d35c4dffe7872a2c32884b3a8a3c4c5545dec0f28a6d675221e9383",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Les questions de la bannière nomment l'outil de question de chaque client, la question asynchrone de Codex comprise."
         }
       }
     }

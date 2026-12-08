@@ -295,8 +295,10 @@ class AngleFinderPackagingTest(unittest.TestCase):
             with zipfile.ZipFile(first) as bundle:
                 self.assertEqual(bundle.namelist(), archive_names(NAME, ["SKILL.md"] + [f"references/{ref}" for ref in SHARED + OWN]))
 
-    def test_stays_out_of_catalogues_until_published(self):
-        for catalogue in ("updates.json", "image-updates.json", "public-skills.json"):
+    def test_published_in_public_manifest_only(self):
+        # Published since 0.1.0-preview.27: listed in the public manifest, never in the update catalogues.
+        self.assertIn(NAME, (ROOT / "public-skills.json").read_text(encoding="utf-8"))
+        for catalogue in ("updates.json", "image-updates.json"):
             self.assertNotIn(NAME, (ROOT / catalogue).read_text(encoding="utf-8"))
 
     def test_no_private_data_and_no_em_dash(self):
