@@ -54,6 +54,12 @@ RELEASE_NOTES = {
     ("linkedin-image-finder", "0.1.0-preview.26"): "Nettoie seulement les fichiers temporaires de la recherche si tu annules, sans toucher à l'image déjà attachée ni au post.",
     ("linkedin-profile-optimizer", "0.1.0-preview.26"): "Carte du processus à jour, Hook Generator verrouillé.",
     ("linkedin-topic-finder", "0.1.0-preview.26"): "Carte du processus à jour, Hook Generator verrouillé.",
+    ("linkedin-post-writer", "0.1.0-preview.27"): "Cherche l'angle avant l'histoire (avec Angle Finder), écrit et relit avec la grille du lecteur, raconte l'action au passé composé ou au présent de narration et met l'émotion au centre de la fiche.",
+    ("linkedin-post-analyzer", "0.1.0-preview.27"): "L'émotion visée et son fait sont au centre de l'analyse. Les questions dans Codex passent par la question asynchrone quand elle est disponible.",
+    ("linkedin-hook-generator", "0.1.0-preview.27"): "Nouveau type à tester, la promesse chiffrée, et deux contrôles sur chaque accroche : qui se reconnaît et ce qu'on gagne à lire la suite.",
+    ("linkedin-topic-finder", "0.1.0-preview.27"): "Les questions dans Codex passent par la question asynchrone quand elle est disponible ; une réponse qui revient seule ne vaut pas choix.",
+    ("linkedin-profile-optimizer", "0.1.0-preview.27"): "Les questions de la bannière nomment l'outil de question de chaque client, la question asynchrone de Codex comprise.",
+    ("linkedin-image-finder", "0.1.0-preview.27"): "Les questions dans Codex passent par la question asynchrone quand elle est disponible, à chaque étape du parcours.",
 }
 
 
