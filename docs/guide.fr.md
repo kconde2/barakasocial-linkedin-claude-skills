@@ -166,6 +166,23 @@ Utilise linkedin-post-benchmark sur le post [postId].
 Comparé à mes meilleurs posts du même type, il en est où ?
 ```
 
+## Trouver la phrase à emporter
+
+[linkedin-takeaway-line](../skills/linkedin-takeaway-line/README.fr.md) vérifie si ton post fini contient une phrase que le lecteur peut retenir et citer hors contexte. Il donne un verdict honnête. Si c'est utile, il propose quelques phrases construites seulement avec la matière du post, avec l'endroit où les insérer. Il peut conclure que ton post en a déjà une. Rien n'est enregistré sans ton accord.
+
+```text
+Utilise linkedin-takeaway-line sur ce post. Est-ce qu'il a une phrase à emporter ?
+[colle le post]
+```
+
+## Comprendre ce qui marche dans tes posts
+
+[linkedin-performance-review](../skills/linkedin-performance-review/README.fr.md) nécessite le MCP BarakaSocial. Il compare tes meilleurs posts et tes posts les plus faibles (sujets, formes, ouvertures, habitudes, images) pour trouver ce qui fait vraiment la différence. Une statistique reste une observation, jamais une cause. Il propose ensuite des mises à jour de ton playbook privé d'écriture et de visuels, appliquées seulement après ton accord.
+
+```text
+Utilise linkedin-performance-review. Compare mes meilleurs et mes plus faibles posts, puis dis-moi ce qui fait la différence.
+```
+
 ## Améliorer un profil LinkedIn
 
 [LinkedIn Profile Optimizer](../skills/linkedin-profile-optimizer/README.fr.md) travaille avec du texte ou des captures fournis sans compte obligatoire. Si tu demandes le profil enregistré dans BarakaSocial, il peut utiliser `get_linkedin_profile` et indique la date de récupération lorsqu'elle est disponible. Cette copie peut contenir des changements locaux. Ce n'est pas une lecture en direct de LinkedIn.

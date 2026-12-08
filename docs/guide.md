@@ -173,6 +173,23 @@ Use linkedin-post-benchmark on post [postId].
 Compared with my best posts of the same type, where does it stand?
 ```
 
+## Find the takeaway line
+
+[linkedin-takeaway-line](../skills/linkedin-takeaway-line/README.md) checks whether your finished post holds a line the reader can remember and quote out of context. It gives an honest verdict. When useful, it proposes a few lines built only from the post's material, with where to insert them. It can conclude that your post already has one. Nothing is saved without your agreement.
+
+```text
+Use linkedin-takeaway-line on this post. Does it have a takeaway line?
+[paste the post]
+```
+
+## Understand what works in your posts
+
+[linkedin-performance-review](../skills/linkedin-performance-review/README.md) requires the BarakaSocial MCP. It compares your best and weakest posts (topics, forms, openings, habits, images) to find what actually makes the difference. A statistic stays an observation, never a cause. It then proposes updates to your private writing and visual playbooks, applied only after your agreement.
+
+```text
+Use linkedin-performance-review. Compare my best and weakest posts, then tell me what makes the difference.
+```
+
 ## Improve a LinkedIn profile
 
 [LinkedIn Profile Optimizer](../skills/linkedin-profile-optimizer/README.md) works from supplied text or screenshots without an account. When you request the stored BarakaSocial profile, it can use `get_linkedin_profile` and reports the retrieval date when available. That copy may include local changes and is not a live LinkedIn read.

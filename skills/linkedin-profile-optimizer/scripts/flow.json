@@ -53,7 +53,7 @@
     },
     "banner_copy": {
       "label": "texte de bannière",
-      "do": "reprendre le texte approuvé ou fourni ; s'il manque, proposer un texte de bannière vrai, cohérent avec la direction choisie, sans slogan qui promet un résultat non prouvé ; demander seulement le message, les éléments visuels requis ou les préférences essentiels qui manquent (outil de question natif, 3 questions courtes au plus) ; sauter si la bannière n'est pas demandée ou n'aura aucun texte",
+      "do": "reprendre le texte approuvé ou fourni ; s'il manque, proposer un texte de bannière vrai, cohérent avec la direction choisie, sans slogan qui promet un résultat non prouvé ; demander seulement le message, les éléments visuels requis ou les préférences essentiels qui manquent (outil de question natif : clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input_async dans Codex quand il est disponible, sinon request_user_input quand il est permis ; 3 questions courtes au plus) ; sauter si la bannière n'est pas demandée ou n'aura aucun texte",
       "skippable": true
     },
     "banner_check": {
