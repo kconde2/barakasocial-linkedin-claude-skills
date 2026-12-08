@@ -24,7 +24,7 @@ This skill runs a fixed workflow enforced by a script. Do not improvise another 
 
 **Loops** (only those declared in flow.json): `flow.py back <step> --answer "<the author's words>"` resets that step and every later one, so check and review run again before anything is shown. Declared: at `choice`, `back candidates` (modify one, other candidates); at `save`, `image` or `next`, `back choice` or `back candidates` (the author changes the line; a saved draft is then updated after a fresh yes).
 
-**Display rule.** Whatever the author must read (posts, versions, lines, tables, reports, previews) goes in the final message of the turn, after the last tool call, and the turn ends on that content with a one-line invitation ("Regardez, puis dites go ou donnez votre choix"): in Hermes desktop, text written before a question card is folded away. The native question card (`clarify` in Hermes, `AskUserQuestion` in Claude Code, `request_user_input_async` in Codex when available, otherwise `request_user_input` when permitted) then comes at the start of the next turn. Use the native card directly only when nothing has to be read right before it. One question block per independent decision.
+**Display rule.** Whatever the author must read (posts, versions, lines, tables, reports, previews) goes in the final message of the turn, after the last tool call, and the turn ends on that content with a one-line invitation ("Regardez, puis dites go ou donnez votre choix"): in Hermes desktop, text written before a question card is folded away. The native question card (`clarify` in Hermes, `AskUserQuestion` in Claude Code, `request_user_input` in Codex when listed, otherwise `request_user_input_async` with the question repeated in the final message) then comes at the start of the next turn. Use the native card directly only when nothing has to be read right before it. One question block per independent decision.
 
 The sections below describe how to do each step.
 
@@ -76,7 +76,7 @@ Keep the author's voice, language and conventions (in French: straight apostroph
 
 ## 4. Let the user choose
 
-Ask with the native question tool actually available and permitted (`AskUserQuestion` in Claude Code; `request_user_input_async` or `request_user_input_async` in Codex when available, otherwise `request_user_input` when permitted; `clarify` in Hermes; otherwise one short numbered question in chat). Options: pick one (recommended first), modify one, other candidates, none. An asynchronous tool returning, a preselected option or silence is not a choice. Never re-propose a rejected line.
+Ask with the native question tool actually available and permitted (`AskUserQuestion` in Claude Code; `request_user_input` in Codex when listed, otherwise `request_user_input_async` with the question and numbered options repeated in the final message; `clarify` in Hermes; otherwise one short numbered question in chat). Options: pick one (recommended first), modify one, other candidates, none. An asynchronous tool returning, a preselected option or silence is not a choice. Never re-propose a rejected line.
 
 Never rewrite the whole post. Only add or replace one line (two if the user explicitly asks). If the post needs more than that, say so and point to linkedin-post-writer.
 

@@ -39,7 +39,7 @@ This skill runs a fixed workflow enforced by a script. Do not improvise another 
 
 **Loops** ("Adjust" or "Another angle" at "Do you like it?", or a change asked at the save question): run `flow.py back <step> --answer "<the author's words>"` (`write` to adjust, `angle`, `follow` or `ctype` for another angle). It resets that step and every later one, so check and review run again before the comment is shown again. Only the loops declared in flow.json are allowed.
 
-**Display rule.** Whatever the author must read (a post, versions, a comment, tables, previews) ends the turn: put it in the final message, after the last tool call, followed by one line inviting a reply ("Regardez, puis dites go ou donnez votre choix"); in Hermes desktop, text written before a question card is folded away. The native question card (`clarify`, `AskUserQuestion`, `request_user_input_async` or `request_user_input`) then opens the next turn, unless the author already answered in their reply. Use the native card directly only when nothing has to be read right before it. One question block per independent decision. Exception kept on purpose: "Do you like it?" is that one-line invitation, asked in plain chat under the comment, never as a card that would hide it.
+**Display rule.** Whatever the author must read (a post, versions, a comment, tables, previews) ends the turn: put it in the final message, after the last tool call, followed by one line inviting a reply ("Regardez, puis dites go ou donnez votre choix"); in Hermes desktop, text written before a question card is folded away. The native question card (`clarify`, `AskUserQuestion`, `request_user_input` or `request_user_input_async`) then opens the next turn, unless the author already answered in their reply. Use the native card directly only when nothing has to be read right before it. One question block per independent decision. Exception kept on purpose: "Do you like it?" is that one-line invitation, asked in plain chat under the comment, never as a card that would hide it.
 
 The sections below describe how to do each step.
 
@@ -59,7 +59,7 @@ Note in one line: the post's idea, what it leaves out (backstage, nuance, what h
 
 ### 2. One question
 
-Ask in one native question call (Hermes `clarify`, Claude Code `AskUserQuestion`, Codex `request_user_input_async` when available, otherwise `request_user_input` when allowed; otherwise one short numbered question in chat):
+Ask in one native question call (Hermes `clarify`, Claude Code `AskUserQuestion`, Codex `request_user_input` when listed, otherwise `request_user_input_async` with the question repeated in the final message; otherwise one short numbered question in chat):
 
 - **Angle**, recommended first:
   1. **What the post does not say**: backstage, a nuance, what happened next. Default: it extends the post without repeating it.

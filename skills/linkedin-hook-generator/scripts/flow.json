@@ -12,14 +12,14 @@
     },
     "weak": {
       "label": "post faible",
-      "do": "post faible seulement : le dire clairement, sans écrire d'accroches et proposer 2 ou 3 angles plus forts tirés de la matière du post (jamais inventés) ; demander avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input_async dans Codex quand il est disponible, sinon request_user_input quand il est permis) : partir d'un angle (recommandé d'abord), retravailler le post (linkedin-post-writer : flow.py stop --reason puis le lancer avec le post), s'arrêter là (flow.py stop --reason) ; citer la réponse (--answer) ; post fort : flow.py skip weak --reason « post assez fort » et le dire",
+      "do": "post faible seulement : le dire clairement, sans écrire d'accroches et proposer 2 ou 3 angles plus forts tirés de la matière du post (jamais inventés) ; demander avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message) : partir d'un angle (recommandé d'abord), retravailler le post (linkedin-post-writer : flow.py stop --reason puis le lancer avec le post), s'arrêter là (flow.py stop --reason) ; citer la réponse (--answer) ; post fort : flow.py skip weak --reason « post assez fort » et le dire",
       "skippable": true,
       "author": true,
       "autoskip": true
     },
     "settings": {
       "label": "réglages",
-      "do": "toujours demander, sauf si la demande le dit déjà (la citer) : une seule carte avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input_async dans Codex quand il est disponible, sinon request_user_input quand il est permis) avec un bloc par décision : combien d'accroches (3, 5 ou 10) ; types mélangés (recommandé) ou un type précis (scène vécue, contre-pied, défaillance, curiosité, enjeu, chiffre, promesse chiffrée à tester) ; citer la réponse (--answer)",
+      "do": "toujours demander, sauf si la demande le dit déjà (la citer) : une seule carte avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message) avec un bloc par décision : combien d'accroches (3, 5 ou 10) ; types mélangés (recommandé) ou un type précis (scène vécue, contre-pied, défaillance, curiosité, enjeu, chiffre, promesse chiffrée à tester) ; citer la réponse (--answer)",
       "skippable": false,
       "author": true
     },
@@ -40,13 +40,13 @@
     },
     "choice": {
       "label": "choix",
-      "do": "afficher dans le message final du tour un tableau (accroche, type, pourquoi lire la suite, risque de promesse non tenue), le top 3 d'abord et une recommandation en une phrase ; l'accroche actuelle peut être une option, étiquetée ; chaque accroche aussi dans un bloc de code copiable ; finir sur « Regardez, puis dites go ou donnez votre choix » ; au tour suivant (sauf si l'auteur a déjà choisi), demander avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input_async dans Codex quand il est disponible, sinon request_user_input quand il est permis) : une accroche (recommandée d'abord), d'autres, un autre type, aucune ; citer avec --answer ; « d'autres » : flow.py back generate ; « un autre type » ou un autre nombre : flow.py back settings ; « aucune » : flow.py stop --reason",
+      "do": "afficher dans le message final du tour un tableau (accroche, type, pourquoi lire la suite, risque de promesse non tenue), le top 3 d'abord et une recommandation en une phrase ; l'accroche actuelle peut être une option, étiquetée ; chaque accroche aussi dans un bloc de code copiable ; finir sur « Regardez, puis dites go ou donnez votre choix » ; au tour suivant (sauf si l'auteur a déjà choisi), demander avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message) : une accroche (recommandée d'abord), d'autres, un autre type, aucune ; citer avec --answer ; « d'autres » : flow.py back generate ; « un autre type » ou un autre nombre : flow.py back settings ; « aucune » : flow.py stop --reason",
       "skippable": false,
       "author": true
     },
     "use": {
       "label": "utilisation",
-      "do": "demander avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input_async dans Codex quand il est disponible, sinon request_user_input quand il est permis) comment utiliser l'accroche choisie : remplacer seulement le début du post (recommandé quand un post fini est là), réécrire le post depuis cette accroche (linkedin-post-writer en mode refine : flow.py stop --reason puis le lancer avec le post et l'accroche), juste la copier (flow.py stop --reason « copie seule ») ; sans post fini, seulement copier ou écrire le post (linkedin-post-writer) ; citer la réponse (--answer) ; changer d'accroche : flow.py back choice",
+      "do": "demander avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message) comment utiliser l'accroche choisie : remplacer seulement le début du post (recommandé quand un post fini est là), réécrire le post depuis cette accroche (linkedin-post-writer en mode refine : flow.py stop --reason puis le lancer avec le post et l'accroche), juste la copier (flow.py stop --reason « copie seule ») ; sans post fini, seulement copier ou écrire le post (linkedin-post-writer) ; citer la réponse (--answer) ; changer d'accroche : flow.py back choice",
       "skippable": false,
       "author": true
     },
@@ -57,13 +57,13 @@
     },
     "graft_ok": {
       "label": "validation",
-      "do": "au tour suivant, demander avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input_async dans Codex quand il est disponible, sinon request_user_input quand il est permis) : il me va (recommandé), ajuster (flow.py back graft), une autre accroche (flow.py back choice) ; citer la réponse (--answer)",
+      "do": "au tour suivant, demander avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message) : il me va (recommandé), ajuster (flow.py back graft), une autre accroche (flow.py back choice) ; citer la réponse (--answer)",
       "skippable": false,
       "author": true
     },
     "save": {
       "label": "enregistrement",
-      "do": "connecteur BarakaSocial disponible : demander avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input_async dans Codex quand il est disponible, sinon request_user_input quand il est permis) d'enregistrer ce post exact en brouillon sans date (un brouillon existant, venu de l'id lu au départ, est mis à jour plutôt que dupliqué) ; enregistrer seulement après un oui donné depuis la question (cité avec --answer) ; rapporter l'id ; refus : sauter en citant l'auteur ; sans connecteur : sauter sans citation, donner le post en bloc copiable et dire que rien n'est enregistré ; jamais publier ni programmer",
+      "do": "connecteur BarakaSocial disponible : demander avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message) d'enregistrer ce post exact en brouillon sans date (un brouillon existant, venu de l'id lu au départ, est mis à jour plutôt que dupliqué) ; enregistrer seulement après un oui donné depuis la question (cité avec --answer) ; rapporter l'id ; refus : sauter en citant l'auteur ; sans connecteur : sauter sans citation, donner le post en bloc copiable et dire que rien n'est enregistré ; jamais publier ni programmer",
       "skippable": true,
       "author": true,
       "consent": true,
@@ -71,7 +71,7 @@
     },
     "image": {
       "label": "image",
-      "do": "toujours après l'enregistrement (ou son refus) : demander en une carte avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input_async dans Codex quand il est disponible, sinon request_user_input quand il est permis) : trouver une image (linkedin-image-finder en mode routed, flow.py start routed dans son dossier, avec le post et l'id du brouillon pour associer l'image à ce brouillon sans en créer un second ; association seulement après un oui frais sur l'aperçu), pas d'image, s'arrêter là ; citer la réponse donnée depuis cette question (--answer) ; sauter sans citation seulement quand aucun brouillon n'a été enregistré, avec la raison « post non enregistré » ; Image Finder rend la main ici, puis l'étape suite ; « s'arrêter là » : done en citant puis flow.py stop --reason",
+      "do": "toujours après l'enregistrement (ou son refus) : demander en une carte avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message) : trouver une image (linkedin-image-finder en mode routed, flow.py start routed dans son dossier, avec le post et l'id du brouillon pour associer l'image à ce brouillon sans en créer un second ; association seulement après un oui frais sur l'aperçu), pas d'image, s'arrêter là ; citer la réponse donnée depuis cette question (--answer) ; sauter sans citation seulement quand aucun brouillon n'a été enregistré, avec la raison « post non enregistré » ; Image Finder rend la main ici, puis l'étape suite ; « s'arrêter là » : done en citant puis flow.py stop --reason",
       "skippable": true,
       "author": true,
       "consent": true,
@@ -79,7 +79,7 @@
     },
     "next": {
       "label": "suite",
-      "do": "une question avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input_async dans Codex quand il est disponible, sinon request_user_input quand il est permis), 2 à 4 suites, la recommandée en premier, plus « s'arrêter là » : premier commentaire (linkedin-comment-writer en mode routed, avec le post et l'id du brouillon) si le post est enregistré (recommandé alors), analyse officielle (linkedin-post-analyzer en mode routed), d'autres accroches ; citer le choix (--answer) ; un skill appelé en mode routed rend la main ici : ne pas valider cette étape avant son retour, puis reposer la question avec les suites restantes ; « s'arrêter là » : done en citant le choix ; changer l'accroche : flow.py back choice ou graft sans valider cette étape, puis nouvel enregistrement (mise à jour du brouillon) avec un oui frais",
+      "do": "une question avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message), 2 à 4 suites, la recommandée en premier, plus « s'arrêter là » : premier commentaire (linkedin-comment-writer en mode routed, avec le post et l'id du brouillon) si le post est enregistré (recommandé alors), analyse officielle (linkedin-post-analyzer en mode routed), d'autres accroches ; citer le choix (--answer) ; un skill appelé en mode routed rend la main ici : ne pas valider cette étape avant son retour, puis reposer la question avec les suites restantes ; « s'arrêter là » : done en citant le choix ; changer l'accroche : flow.py back choice ou graft sans valider cette étape, puis nouvel enregistrement (mise à jour du brouillon) avec un oui frais",
       "skippable": false,
       "author": true
     }

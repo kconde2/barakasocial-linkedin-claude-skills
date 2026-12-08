@@ -26,7 +26,7 @@ This skill runs a fixed workflow enforced by a script. Do not improvise another 
 
 **Loops** (only those declared in flow.json): `flow.py back <step> --answer "<the author's words>"` resets that step and every later one. Declared: at `write` ("modify"), `back questions` (change answers) or `back preview` (fix the table), in both modes; at `next` (full mode), `back choose` (another section). The next-step choice is an author step (quote it); loop from `next` without marking it done.
 
-**Display rule.** Whatever the author must read (posts, versions, lines, tables, reports, previews) goes in the final message of the turn, after the last tool call, and the turn ends on that content with a one-line invitation ("Regardez, puis dites go ou donnez votre choix"): in Hermes desktop, text written before a question card is folded away. The native question card (`clarify` in Hermes, `AskUserQuestion` in Claude Code, `request_user_input_async` in Codex when available, otherwise `request_user_input` when permitted) then comes at the start of the next turn. Use the native card directly only when nothing has to be read right before it. One question block per independent decision.
+**Display rule.** Whatever the author must read (posts, versions, lines, tables, reports, previews) goes in the final message of the turn, after the last tool call, and the turn ends on that content with a one-line invitation ("Regardez, puis dites go ou donnez votre choix"): in Hermes desktop, text written before a question card is folded away. The native question card (`clarify` in Hermes, `AskUserQuestion` in Claude Code, `request_user_input` in Codex when listed, otherwise `request_user_input_async` with the question repeated in the final message) then comes at the start of the next turn. Use the native card directly only when nothing has to be read right before it. One question block per independent decision.
 
 The sections below describe how to do each step.
 
@@ -70,7 +70,7 @@ Every pre-filled answer is a proposal marked `inferred` with its source (for exa
 
 ## 3. Ask at most 3 questions
 
-Before the questions, say in one line why the section matters (which skills use it, what it changes). Ask with the native question tool actually available and permitted (`AskUserQuestion` in Claude Code; `request_user_input_async` or `request_user_input_async` in Codex when available, otherwise `request_user_input` when permitted; `clarify` in Hermes; otherwise numbered questions in one chat message). One block per question, each with its own choices (pre-filled proposals first, marked as inferred), free text always accepted. Skip a question already answered by the profile and validated.
+Before the questions, say in one line why the section matters (which skills use it, what it changes). Ask with the native question tool actually available and permitted (`AskUserQuestion` in Claude Code; `request_user_input` in Codex when listed, otherwise `request_user_input_async` with the question and numbered options repeated in the final message; `clarify` in Hermes; otherwise numbered questions in one chat message). One block per question, each with its own choices (pre-filled proposals first, marked as inferred), free text always accepted. Skip a question already answered by the profile and validated.
 
 | Section | Question 1 | Question 2 | Question 3 |
 | --- | --- | --- | --- |

@@ -95,7 +95,7 @@ When the current work needs a section that is missing or partial:
 
 At the end of each run, including after a targeted fix:
 
-1. Propose the 2 to 4 relevant next steps from the table above in ONE question, with the native question tool actually available and permitted (`AskUserQuestion` in Claude Code; `request_user_input_async` or `request_user_input_async` in Codex when available, otherwise `request_user_input` when permitted; `clarify` in Hermes; another client's exposed choice tool), otherwise one short numbered question in chat. Put the recommended step first, add "stop here", and allow a free-text answer when the tool supports it.
+1. Propose the 2 to 4 relevant next steps from the table above in ONE question, with the native question tool actually available and permitted (`AskUserQuestion` in Claude Code; `request_user_input` in Codex when listed, otherwise `request_user_input_async` with the question and numbered options repeated in the final message; `clarify` in Hermes; another client's exposed choice tool), otherwise one short numbered question in chat. Put the recommended step first, add "stop here", and allow a free-text answer when the tool supports it.
 2. Never start a next step without the user's choice. Silence, a preselected option or an asynchronous tool returning is not a choice.
 3. When the user picks a step, load the matching skill (sibling path `../<skill>/SKILL.md` first, otherwise the host's skill catalogue) and follow it, passing the post, the choices already made (story, form, voice, hook, image type, layout) and the image, so it does not ask again. Loading instructions does not require a subagent.
 4. If that skill is not installed, say so plainly and offer to install it or pick another step. Never claim to have run a skill you did not load.
@@ -122,7 +122,7 @@ To compare several versions, show them side by side when the client can render a
 | Client | Native question tool | Several decisions at once |
 |---|---|---|
 | Claude Code | `AskUserQuestion` | Up to 4 question blocks per call, 2 to 4 options each, plus a free-text "Other" |
-| Codex | `request_user_input_async` when available and permitted, otherwise `request_user_input` (only in modes that allow it, mainly Plan mode) | Several questions in one call |
+| Codex | `request_user_input` when listed (it blocks until the answer; Plan mode, or Default mode when enabled: do not assume it is missing because the session is in Default mode), otherwise `request_user_input_async` (non-blocking: its card can vanish when the turn ends, so repeat the question and numbered options in the final message) | Several questions in one call |
 | Hermes | `clarify` | Up to 5 question blocks per call, recommended option first, free-text "Other" row added automatically |
 | Other clients | Their exposed native choice tool, if any | Follow its schema |
 
