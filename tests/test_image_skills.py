@@ -11,7 +11,7 @@ from package_skill import package_skill
 import skill_updates as legacy
 from workflow_lock import archive_names
 
-VERSIONS={'linkedin-image-finder':'0.1.0-preview.27','linkedin-image-meme':'0.1.0-preview.27','linkedin-image-infographic':'0.1.0-preview.27'}
+VERSIONS={'linkedin-image-finder':'0.1.0-preview.28','linkedin-image-meme':'0.1.0-preview.28','linkedin-image-infographic':'0.1.0-preview.28'}
 FILES={
     'linkedin-image-finder':{'SKILL.md','references/updates.md','references/styles.md','references/playbook.md','references/panels.md','references/process.md','scripts/skill_updates.py'},
     'linkedin-image-meme':{'SKILL.md','references/panels.md','references/process.md'},

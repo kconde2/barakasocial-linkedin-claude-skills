@@ -3,7 +3,7 @@ name: linkedin-image-finder
 description: >-
   Decide whether a LinkedIn post is ready and needs an image, propose visual directions in different styles informed by the author's own results, then let the user pick the image type and route it: memes to linkedin-image-meme, infographics to linkedin-image-infographic, generated images (fake photo, panels, scene, fake screen) handled here with a final prompt generated when the agent can or handed over.
 metadata:
-  version: "0.1.0-preview.27"
+  version: "0.1.0-preview.28"
   author: BarakaSocial
 ---
 

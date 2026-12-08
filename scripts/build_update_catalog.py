@@ -60,6 +60,12 @@ RELEASE_NOTES = {
     ("linkedin-topic-finder", "0.1.0-preview.27"): "Les questions dans Codex passent par la question asynchrone quand elle est disponible ; une réponse qui revient seule ne vaut pas choix.",
     ("linkedin-profile-optimizer", "0.1.0-preview.27"): "Les questions de la bannière nomment l'outil de question de chaque client, la question asynchrone de Codex comprise.",
     ("linkedin-image-finder", "0.1.0-preview.27"): "Les questions dans Codex passent par la question asynchrone quand elle est disponible, à chaque étape du parcours.",
+    ("linkedin-hook-generator", "0.1.0-preview.28"): "Dans Codex, les questions passent d'abord par request_user_input, qui attend ta réponse ; la question asynchrone ne sert plus qu'en repli, avec la question recopiée dans le dernier message pour ne jamais la perdre.",
+    ("linkedin-post-analyzer", "0.1.0-preview.28"): "Dans Codex, les questions passent d'abord par request_user_input, qui attend ta réponse ; la question asynchrone ne sert plus qu'en repli, avec la question recopiée dans le dernier message pour ne jamais la perdre.",
+    ("linkedin-post-writer", "0.1.0-preview.28"): "Dans Codex, les questions passent d'abord par request_user_input, qui attend ta réponse ; la question asynchrone ne sert plus qu'en repli, avec la question recopiée dans le dernier message pour ne jamais la perdre.",
+    ("linkedin-profile-optimizer", "0.1.0-preview.28"): "Dans Codex, les questions passent d'abord par request_user_input, qui attend ta réponse ; la question asynchrone ne sert plus qu'en repli, avec la question recopiée dans le dernier message pour ne jamais la perdre.",
+    ("linkedin-topic-finder", "0.1.0-preview.28"): "Dans Codex, les questions passent d'abord par request_user_input, qui attend ta réponse ; la question asynchrone ne sert plus qu'en repli, avec la question recopiée dans le dernier message pour ne jamais la perdre.",
+    ("linkedin-image-finder", "0.1.0-preview.28"): "Dans Codex, les questions passent d'abord par request_user_input, qui attend ta réponse ; la question asynchrone ne sert plus qu'en repli, avec la question recopiée dans le dernier message pour ne jamais la perdre.",
 }
 
 
