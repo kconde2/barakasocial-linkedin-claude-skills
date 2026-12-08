@@ -151,9 +151,25 @@
             "scripts/skill_updates.py": "d994f9b92a752db860b2bc9f510592bfa43aeb8c004d3b50dd2f66c571590c7a"
           },
           "notes": "Les questions dans Codex passent par la question asynchrone quand elle est disponible, à chaque étape du parcours."
+        },
+        "0.1.0-preview.28": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.28/linkedin-image-finder.zip",
+          "sha256": "5852ec21a831f6a66e28322290b672a959f0f6f345d2c3f484a0726cf7aac32b",
+          "files": {
+            "SKILL.md": "02c401c223510a85abe7f59b6a7685adf3e1cfe732c8d23d01f1f752a2e70c4e",
+            "references/panels.md": "27747a73340844dfcb71e7cc751ef27e0b4e1004d0c1ec915415749612eefcab",
+            "references/playbook.md": "7f1015259f7319cef02a5b597d05c8285a7e4cedb741e8b83225ba4d19f3e967",
+            "references/process.md": "27b029c88eda70c2ab13cd5c5b191e2e435714918449eb1e676a758e6389073f",
+            "references/styles.md": "3872dd75eaa308861720c56573f940ad5abd449504582850f11ab05f9c6e51b8",
+            "references/updates.md": "df555becdba45ad2e71da48e24bab495d11a8f9c5cdeed35ae64ce3fc00dd15d",
+            "scripts/flow.json": "d3d2eca3bc44e763d2ac5fa3a338ee36219d9a92d9aa326c0bcb3cddea963559",
+            "scripts/flow.py": "ac79847d9d35c4dffe7872a2c32884b3a8a3c4c5545dec0f28a6d675221e9383",
+            "scripts/skill_updates.py": "d994f9b92a752db860b2bc9f510592bfa43aeb8c004d3b50dd2f66c571590c7a"
+          },
+          "notes": "Dans Codex, les questions passent d'abord par request_user_input, qui attend ta réponse ; la question asynchrone ne sert plus qu'en repli, avec la question recopiée dans le dernier message pour ne jamais la perdre."
         }
       },
-      "latest": "0.1.0-preview.27"
+      "latest": "0.1.0-preview.28"
     },
     "linkedin-meme-finder": {
       "releases": {

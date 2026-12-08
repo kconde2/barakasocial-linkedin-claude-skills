@@ -24,13 +24,13 @@ The source path is `skills/linkedin-hook-generator/SKILL.md`. After installation
 
 ## Install in Claude
 
-Each ZIP includes `SKILL.md` with three shared references and the update helper. All five skills are on preview.27. Download the skill you want:
+Each ZIP includes `SKILL.md` with three shared references and the update helper. All five skills are on preview.28. Download the skill you want:
 
-- [linkedin-topic-finder](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.27/linkedin-topic-finder.zip)
-- [linkedin-hook-generator](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.27/linkedin-hook-generator.zip)
-- [linkedin-post-writer](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.27/linkedin-post-writer.zip)
-- [linkedin-post-analyzer](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.27/linkedin-post-analyzer.zip)
-- [linkedin-profile-optimizer](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.27/linkedin-profile-optimizer.zip)
+- [linkedin-topic-finder](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.28/linkedin-topic-finder.zip)
+- [linkedin-hook-generator](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.28/linkedin-hook-generator.zip)
+- [linkedin-post-writer](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.28/linkedin-post-writer.zip)
+- [linkedin-post-analyzer](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.28/linkedin-post-analyzer.zip)
+- [linkedin-profile-optimizer](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.28/linkedin-profile-optimizer.zip)
 
 To build a ZIP from source, see the [contribution guide](contributing.md).
 
@@ -99,7 +99,7 @@ Find the different angles before I write anything.
 
 ## Write a complete post
 
-Download the [linkedin-post-writer preview.27 ZIP](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.27/linkedin-post-writer.zip) to try it.
+Download the [linkedin-post-writer preview.28 ZIP](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.28/linkedin-post-writer.zip) to try it.
 
 ```text
 Use linkedin-post-writer. Write one post for freelance designers.
@@ -150,7 +150,7 @@ Use linkedin-image-finder for this post. I want a meme, ProgrammerHumor and Imgf
 
 ## Analyze a post
 
-`linkedin-post-analyzer` requires the BarakaSocial MCP. Without the required tools or access, it explains what is missing and stops instead of inventing an official score. Download the [linkedin-post-analyzer preview.27 ZIP](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.27/linkedin-post-analyzer.zip) to try it.
+`linkedin-post-analyzer` requires the BarakaSocial MCP. Without the required tools or access, it explains what is missing and stops instead of inventing an official score. Download the [linkedin-post-analyzer preview.28 ZIP](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.28/linkedin-post-analyzer.zip) to try it.
 
 ```text
 Use linkedin-post-analyzer. Analyze this draft without saving anything.

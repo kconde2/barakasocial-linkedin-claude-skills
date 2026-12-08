@@ -2,7 +2,7 @@
   "schema_version": 1,
   "skills": {
     "linkedin-topic-finder": {
-      "latest": "0.1.0-preview.27",
+      "latest": "0.1.0-preview.28",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-topic-finder.zip",
@@ -126,11 +126,24 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Les questions dans Codex passent par la question asynchrone quand elle est disponible ; une réponse qui revient seule ne vaut pas choix."
+        },
+        "0.1.0-preview.28": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.28/linkedin-topic-finder.zip",
+          "sha256": "f8e956fd81524324c702af6e1ef650d0ecf23f27cec2d47917067c27ede61870",
+          "files": {
+            "SKILL.md": "c11a4f3bb0aecc5bcec17c6677183a7681da97bf268e0454477c629c38b3a986",
+            "references/personalization.md": "eec670f293e1e1b8b8e2c800aa359a3ab847805abe6e1a056e215a8f8b6e1b7f",
+            "references/process.md": "27b029c88eda70c2ab13cd5c5b191e2e435714918449eb1e676a758e6389073f",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Dans Codex, les questions passent d'abord par request_user_input, qui attend ta réponse ; la question asynchrone ne sert plus qu'en repli, avec la question recopiée dans le dernier message pour ne jamais la perdre."
         }
       }
     },
     "linkedin-hook-generator": {
-      "latest": "0.1.0-preview.27",
+      "latest": "0.1.0-preview.28",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-hook-generator.zip",
@@ -264,11 +277,28 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Nouveau type à tester, la promesse chiffrée, et deux contrôles sur chaque accroche : qui se reconnaît et ce qu'on gagne à lire la suite."
+        },
+        "0.1.0-preview.28": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.28/linkedin-hook-generator.zip",
+          "sha256": "e3c2cbe72d64e539c36304f919648677628cd9d618787508012bfe286c746074",
+          "files": {
+            "SKILL.md": "ac29a792b5b238058b191afa64978ac6719d8cbbc57741146560c8b66a8ba58f",
+            "references/personalization.md": "eec670f293e1e1b8b8e2c800aa359a3ab847805abe6e1a056e215a8f8b6e1b7f",
+            "references/process.md": "27b029c88eda70c2ab13cd5c5b191e2e435714918449eb1e676a758e6389073f",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/reviewer.md": "fc333c25c07d689844e3fc7c6cdde5433690800c8fbb6c3266ec2843f4f06a21",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/check_post.py": "8d8a221568ab2ef7ad37feeb820a355148ba543ba45a9218473c87a227b4fa4c",
+            "scripts/flow.json": "d462b0babb082084b4ad70355b718fbe969eb8b248dc718f569c2f5c2d131506",
+            "scripts/flow.py": "ac79847d9d35c4dffe7872a2c32884b3a8a3c4c5545dec0f28a6d675221e9383",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Dans Codex, les questions passent d'abord par request_user_input, qui attend ta réponse ; la question asynchrone ne sert plus qu'en repli, avec la question recopiée dans le dernier message pour ne jamais la perdre."
         }
       }
     },
     "linkedin-post-writer": {
-      "latest": "0.1.0-preview.27",
+      "latest": "0.1.0-preview.28",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-post-writer.zip",
@@ -437,11 +467,30 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Cherche l'angle avant l'histoire (avec Angle Finder), écrit et relit avec la grille du lecteur, raconte l'action au passé composé ou au présent de narration et met l'émotion au centre de la fiche."
+        },
+        "0.1.0-preview.28": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.28/linkedin-post-writer.zip",
+          "sha256": "7d407ba3d31802178bebcb93030c4dcdafd1944ccc62485bced8029c2cb9bc37",
+          "files": {
+            "SKILL.md": "c0922148e5777cc6078700121ded87fd50b8acc5f2f1f86189885b222eca8fe5",
+            "references/forms.md": "ade696d6b2378dab31799d019c6c4764ab05959fb67f3ebbbc9114662578bb9f",
+            "references/personalization.md": "eec670f293e1e1b8b8e2c800aa359a3ab847805abe6e1a056e215a8f8b6e1b7f",
+            "references/process.md": "27b029c88eda70c2ab13cd5c5b191e2e435714918449eb1e676a758e6389073f",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/reviewer.md": "e1f40d7f1f8115f0e50c9e410f40c616ccc2ca225aec4a94cbc121aa8c6b91b7",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "references/voices.md": "2ae6dfd70b9f7c24887ffe8567a4cac5bc8bc3207622895c6d11b6bf9aefa039",
+            "scripts/check_post.py": "8d8a221568ab2ef7ad37feeb820a355148ba543ba45a9218473c87a227b4fa4c",
+            "scripts/flow.json": "f41af084ed8206f8a4dcf6ed8aae465a55241a30d85603077a33ff8897ae059a",
+            "scripts/flow.py": "ac79847d9d35c4dffe7872a2c32884b3a8a3c4c5545dec0f28a6d675221e9383",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Dans Codex, les questions passent d'abord par request_user_input, qui attend ta réponse ; la question asynchrone ne sert plus qu'en repli, avec la question recopiée dans le dernier message pour ne jamais la perdre."
         }
       }
     },
     "linkedin-post-analyzer": {
-      "latest": "0.1.0-preview.27",
+      "latest": "0.1.0-preview.28",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-post-analyzer.zip",
@@ -590,11 +639,28 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "L'émotion visée et son fait sont au centre de l'analyse. Les questions dans Codex passent par la question asynchrone quand elle est disponible."
+        },
+        "0.1.0-preview.28": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.28/linkedin-post-analyzer.zip",
+          "sha256": "a7d030044c4c3ca7732c0b48a856097c0c6bf0bb6e005d6470ef15e7d654376d",
+          "files": {
+            "SKILL.md": "29dd88fae9f8562562dbd36561c7c06f8d8ef7f781ce41c119a3f95ecba92481",
+            "references/personalization.md": "eec670f293e1e1b8b8e2c800aa359a3ab847805abe6e1a056e215a8f8b6e1b7f",
+            "references/process.md": "27b029c88eda70c2ab13cd5c5b191e2e435714918449eb1e676a758e6389073f",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/reviewer.md": "6a68011113f4b2cbb76c2dab744050c78652e56d36cc01e17363617ffd03a87a",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/check_post.py": "8d8a221568ab2ef7ad37feeb820a355148ba543ba45a9218473c87a227b4fa4c",
+            "scripts/flow.json": "dc0c23230d91292b0247a07dc6cd0e16fff20b2c918851200528d8bd403a5ea9",
+            "scripts/flow.py": "ac79847d9d35c4dffe7872a2c32884b3a8a3c4c5545dec0f28a6d675221e9383",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Dans Codex, les questions passent d'abord par request_user_input, qui attend ta réponse ; la question asynchrone ne sert plus qu'en repli, avec la question recopiée dans le dernier message pour ne jamais la perdre."
         }
       }
     },
     "linkedin-profile-optimizer": {
-      "latest": "0.1.0-preview.27",
+      "latest": "0.1.0-preview.28",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-profile-optimizer.zip",
@@ -720,6 +786,23 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Les questions de la bannière nomment l'outil de question de chaque client, la question asynchrone de Codex comprise."
+        },
+        "0.1.0-preview.28": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.28/linkedin-profile-optimizer.zip",
+          "sha256": "f4e6be93f497df213d6a0f8f94a80e4e42bfad84f827534bfb8c956db4c4a9fc",
+          "files": {
+            "SKILL.md": "d256c60ec11c7041d058c2ea6e7c2197c28dcb0d8edeebe6e27671fb8d9649a0",
+            "references/personalization.md": "eec670f293e1e1b8b8e2c800aa359a3ab847805abe6e1a056e215a8f8b6e1b7f",
+            "references/process.md": "27b029c88eda70c2ab13cd5c5b191e2e435714918449eb1e676a758e6389073f",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/reviewer.md": "f5b6782c27cb3d0ef4786ef46ab4524f0eb024026a070c72c8d9f3d4f2bfedfb",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/check_post.py": "8d8a221568ab2ef7ad37feeb820a355148ba543ba45a9218473c87a227b4fa4c",
+            "scripts/flow.json": "3d650424f13eff8318e9a92b83b125517ee8acb126e4dcd84d5c84e5c434003b",
+            "scripts/flow.py": "ac79847d9d35c4dffe7872a2c32884b3a8a3c4c5545dec0f28a6d675221e9383",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Dans Codex, les questions passent d'abord par request_user_input, qui attend ta réponse ; la question asynchrone ne sert plus qu'en repli, avec la question recopiée dans le dernier message pour ne jamais la perdre."
         }
       }
     }

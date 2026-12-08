@@ -25,7 +25,7 @@ compare its origin and contents before replacing it.
 Preserve my personal preferences and MCP configuration.
 ```
 
-**In Claude with ZIP import:** download the [preview.27 ZIP](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.27/linkedin-hook-generator.zip) and upload the complete archive through skill management. It contains `SKILL.md`, its references, the update helper and the workflow gate. [Installation options](../../docs/guide.md).
+**In Claude with ZIP import:** download the [preview.28 ZIP](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.28/linkedin-hook-generator.zip) and upload the complete archive through skill management. It contains `SKILL.md`, its references, the update helper and the workflow gate. [Installation options](../../docs/guide.md).
 
 [Installation options and updates](../../docs/guide.md)
 
