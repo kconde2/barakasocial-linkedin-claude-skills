@@ -2,19 +2,19 @@
   "steps": {
     "status": {
       "label": "état",
-      "do": "lire le profil choisi (~/.config/barakasocial/editorial-profile.json par défaut ; fichier absent normal) ; malformé ou d'un autre auteur : le dire, ne rien écraser, demander s'il faut continuer avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis) et attendre ; refus : flow.py stop --reason ; vérifier chaque section sur ses champs (onboarding.sections et minimum du schéma) ; tableau court dans le message final : section, statut (faite, partielle avec ce qui manque, passée, pas commencée), skills qui l'utilisent ; finir sur « Regardez, puis dites go ou donnez votre choix » quand une question suit",
+      "do": "lire le profil choisi (~/.config/barakasocial/editorial-profile.json par défaut ; fichier absent normal) ; malformé ou d'un autre auteur : le dire, ne rien écraser, demander s'il faut continuer avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input_async dans Codex quand il est disponible, sinon request_user_input quand il est permis) et attendre ; refus : flow.py stop --reason ; vérifier chaque section sur ses champs (onboarding.sections et minimum du schéma) ; tableau court dans le message final : section, statut (faite, partielle avec ce qui manque, passée, pas commencée), skills qui l'utilisent ; finir sur « Regardez, puis dites go ou donnez votre choix » quand une question suit",
       "skippable": false
     },
     "objectives": {
       "label": "objectifs",
-      "do": "si editorial.objectives est vide : demander les objectifs (être découvert, créer la confiance, démontrer l'expertise, générer des opportunités ; plusieurs choix, texte libre) en une question avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis) ; si un contenu à lire précède (tableau d'état), finir le tour sur le contenu et poser la carte au tour suivant ; attendre et citer avec --answer ; objectifs déjà renseignés : sauter sans citation avec cette raison",
+      "do": "si editorial.objectives est vide : demander les objectifs (être découvert, créer la confiance, démontrer l'expertise, générer des opportunités ; plusieurs choix, texte libre) en une question avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input_async dans Codex quand il est disponible, sinon request_user_input quand il est permis) ; si un contenu à lire précède (tableau d'état), finir le tour sur le contenu et poser la carte au tour suivant ; attendre et citer avec --answer ; objectifs déjà renseignés : sauter sans citation avec cette raison",
       "skippable": true,
       "author": true,
       "autoskip": true
     },
     "choose": {
       "label": "section",
-      "do": "proposer les sections à remplir en une question, la recommandée en premier (première section manquante ou partielle exigée par l'objectif principal, ordre who_i_am, target, proof, offer, references ; une section passée seulement si l'auteur la demande ou si l'objectif l'exige), plus « s'arrêter là » ; outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis) ; si un contenu à lire précède, finir le tour sur le contenu et poser la carte au tour suivant ; attendre le choix (cité avec --answer) ; « s'arrêter là » : flow.py stop --reason",
+      "do": "proposer les sections à remplir en une question, la recommandée en premier (première section manquante ou partielle exigée par l'objectif principal, ordre who_i_am, target, proof, offer, references ; une section passée seulement si l'auteur la demande ou si l'objectif l'exige), plus « s'arrêter là » ; outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input_async dans Codex quand il est disponible, sinon request_user_input quand il est permis) ; si un contenu à lire précède, finir le tour sur le contenu et poser la carte au tour suivant ; attendre le choix (cité avec --answer) ; « s'arrêter là » : flow.py stop --reason",
       "skippable": false,
       "author": true
     },
@@ -25,7 +25,7 @@
     },
     "consent_read": {
       "label": "accord de lecture",
-      "do": "seulement si un connecteur BarakaSocial autorisé est là et que la section gagnerait au profil LinkedIn ou aux posts publiés : demander l'accord pour lire (outils de lecture seuls) avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis), carte directe si rien n'est à lire avant ; attendre un oui donné depuis la question (cité avec --answer) ; refus : sauter en citant l'auteur ; pas de connecteur ou lecture inutile : sauter sans citation avec la raison",
+      "do": "seulement si un connecteur BarakaSocial autorisé est là et que la section gagnerait au profil LinkedIn ou aux posts publiés : demander l'accord pour lire (outils de lecture seuls) avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input_async dans Codex quand il est disponible, sinon request_user_input quand il est permis), carte directe si rien n'est à lire avant ; attendre un oui donné depuis la question (cité avec --answer) ; refus : sauter en citant l'auteur ; pas de connecteur ou lecture inutile : sauter sans citation avec la raison",
       "skippable": true,
       "author": true,
       "consent": true,
@@ -38,7 +38,7 @@
     },
     "questions": {
       "label": "questions",
-      "do": "la raison de la section en une ligne dans l'intitulé de la carte, puis 3 questions au plus (tableau du SKILL), un bloc par question, propositions pré-remplies (inferred) en premier, texte libre accepté ; sauter une question déjà validée dans le profil ; outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis), sinon questions numérotées dans un seul message ; finir le tour et attendre les réponses (citées avec --answer) ; preuve sans source : demander d'où elle vient ou la mettre dans missing ; « passer » : la section sera enregistrée skipped (aperçu puis accord)",
+      "do": "la raison de la section en une ligne dans l'intitulé de la carte, puis 3 questions au plus (tableau du SKILL), un bloc par question, propositions pré-remplies (inferred) en premier, texte libre accepté ; sauter une question déjà validée dans le profil ; outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input_async dans Codex quand il est disponible, sinon request_user_input quand il est permis), sinon questions numérotées dans un seul message ; finir le tour et attendre les réponses (citées avec --answer) ; preuve sans source : demander d'où elle vient ou la mettre dans missing ; « passer » : la section sera enregistrée skipped (aperçu puis accord)",
       "skippable": false,
       "author": true
     },
@@ -61,7 +61,7 @@
     },
     "next": {
       "label": "suite",
-      "do": "une question, la recommandée en premier, plus « s'arrêter là » : autre section manquante (celle que l'objectif exige d'abord), trouver un sujet (linkedin-topic-finder), écrire un post (linkedin-post-writer) ; outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est permis) ; si un contenu à lire précède, finir le tour sur le contenu et poser la carte au tour suivant ; citer le choix (--answer) ; une autre section : flow.py back choose sans valider cette étape ; autre skill ou « s'arrêter là » : done en citant le choix, puis charger le skill choisi",
+      "do": "une question, la recommandée en premier, plus « s'arrêter là » : autre section manquante (celle que l'objectif exige d'abord), trouver un sujet (linkedin-topic-finder), écrire un post (linkedin-post-writer) ; outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input_async dans Codex quand il est disponible, sinon request_user_input quand il est permis) ; si un contenu à lire précède, finir le tour sur le contenu et poser la carte au tour suivant ; citer le choix (--answer) ; une autre section : flow.py back choose sans valider cette étape ; autre skill ou « s'arrêter là » : done en citant le choix, puis charger le skill choisi",
       "skippable": false,
       "author": true
     },

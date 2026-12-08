@@ -27,7 +27,7 @@ This skill runs a fixed workflow enforced by a script. Do not improvise another 
 
 **Loops** (only those declared in flow.json): `flow.py back <step> --answer "<the author's words>"` resets that step and every later one. At `next`, `back verdict` when the author gives the missing fact (the fix is then rebuilt with it), `back read` for a revised version of the draft.
 
-**Display rule.** Whatever the author must read (the two tables, the verdict, the corrected version) goes in the final message of the turn, after the last tool call, followed by one line inviting a reply ("Regardez, puis dites go ou donnez votre choix"); in Hermes desktop, text written before a question card is folded away. The native question card (`clarify` in Hermes, `AskUserQuestion` in Claude Code, `request_user_input` in Codex when permitted) then opens the next turn, unless the author already answered in their reply. One question block per independent decision.
+**Display rule.** Whatever the author must read (the two tables, the verdict, the corrected version) goes in the final message of the turn, after the last tool call, followed by one line inviting a reply ("Regardez, puis dites go ou donnez votre choix"); in Hermes desktop, text written before a question card is folded away. The native question card (`clarify` in Hermes, `AskUserQuestion` in Claude Code, `request_user_input_async` in Codex when available, otherwise `request_user_input` when permitted) then opens the next turn, unless the author already answered in their reply. One question block per independent decision.
 
 The sections below describe how to do each step.
 
@@ -104,7 +104,7 @@ This skill never writes to the account: it does not save, update, schedule or pu
 
 ## Next step
 
-Follow [the shared process](references/process.md). Routed: hand the tables, the verdict and the priority fix back to the caller, no question here. Direct: in the next turn, ask with the native question tool actually available and permitted (`AskUserQuestion` in Claude Code; `request_user_input_async` or `request_user_input` in Codex when permitted; `clarify` in Hermes; otherwise one short numbered question in chat), recommended first, plus "stop here":
+Follow [the shared process](references/process.md). Routed: hand the tables, the verdict and the priority fix back to the caller, no question here. Direct: in the next turn, ask with the native question tool actually available and permitted (`AskUserQuestion` in Claude Code; `request_user_input_async` or `request_user_input_async` in Codex when available, otherwise `request_user_input` when permitted; `clarify` in Hermes; otherwise one short numbered question in chat), recommended first, plus "stop here":
 
 - **Apply the fix**: load linkedin-post-writer in its `fix` mode (or `refine` for the author's own text), passing the post, the chosen fix and the postId. The post is updated in BarakaSocial only by Post Writer, after an explicit yes given after its save question.
 - **Give the missing fact** (when the fix needs one): record the answer, then `flow.py back verdict --answer "<the author's words>"` and rebuild the fix with it.

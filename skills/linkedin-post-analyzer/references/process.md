@@ -95,7 +95,7 @@ When the current work needs a section that is missing or partial:
 
 At the end of each run, including after a targeted fix:
 
-1. Propose the 2 to 4 relevant next steps from the table above in ONE question, with the native question tool actually available and permitted (`AskUserQuestion` in Claude Code; `request_user_input_async` or `request_user_input` in Codex when permitted; `clarify` in Hermes; another client's exposed choice tool), otherwise one short numbered question in chat. Put the recommended step first, add "stop here", and allow a free-text answer when the tool supports it.
+1. Propose the 2 to 4 relevant next steps from the table above in ONE question, with the native question tool actually available and permitted (`AskUserQuestion` in Claude Code; `request_user_input_async` or `request_user_input_async` in Codex when available, otherwise `request_user_input` when permitted; `clarify` in Hermes; another client's exposed choice tool), otherwise one short numbered question in chat. Put the recommended step first, add "stop here", and allow a free-text answer when the tool supports it.
 2. Never start a next step without the user's choice. Silence, a preselected option or an asynchronous tool returning is not a choice.
 3. When the user picks a step, load the matching skill (sibling path `../<skill>/SKILL.md` first, otherwise the host's skill catalogue) and follow it, passing the post, the choices already made (story, form, voice, hook, image type, layout) and the image, so it does not ask again. Loading instructions does not require a subagent.
 4. If that skill is not installed, say so plainly and offer to install it or pick another step. Never claim to have run a skill you did not load.
