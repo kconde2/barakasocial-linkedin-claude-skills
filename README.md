@@ -19,14 +19,14 @@ Each team member is a skill. Its technical name does not change.
 | Member | Role | Skill |
 | --- | --- | --- |
 | **Suzie · Topics** | The topic finder | [`linkedin-topic-finder`](skills/linkedin-topic-finder/README.md) |
-| **Margot · Angles** | The angle finder, who turns your material in every direction | [`linkedin-angle-finder`](skills/linkedin-angle-finder/README.md) |
+| **Angèle · Angles** | The angle finder, who turns your material in every direction | [`linkedin-angle-finder`](skills/linkedin-angle-finder/README.md) |
 | **Rémi · Writer** | The writer | [`linkedin-post-writer`](skills/linkedin-post-writer/README.md) |
 | **Vincent · Writer - Sales** | Writes the sales posts | [`linkedin-post-writer-sales`](skills/linkedin-post-writer-sales/README.md) |
 | **Imane · Writer - Image** | Writes a post from an image | [`linkedin-post-writer-from-image`](skills/linkedin-post-writer-from-image/README.md) |
 | **Achille · Hooks** | The hook specialist | [`linkedin-hook-generator`](skills/linkedin-hook-generator/README.md) |
 | **Flora · Takeaways** | The takeaway line specialist | [`linkedin-takeaway-line`](skills/linkedin-takeaway-line/README.md) |
 | **Rachel · Reviewer** | The reviewer, who says whether it is ready | [`linkedin-post-analyzer`](skills/linkedin-post-analyzer/README.md) |
-| **Bastien · Comparer** | The comparer, who puts your draft next to your best posts | [`linkedin-post-compare-top`](skills/linkedin-post-compare-top/README.md) |
+| **Corentin · Comparer** | The comparer, who puts your draft next to your best posts | [`linkedin-post-compare-top`](skills/linkedin-post-compare-top/README.md) |
 | **Iris · Visuals** | The art director | [`linkedin-image-finder`](skills/linkedin-image-finder/README.md) |
 | **Mehdi · Visuals - Memes** | Picks and edits the memes | [`linkedin-image-meme`](skills/linkedin-image-meme/README.md) |
 | **Philippe · Visuals - Imgflip** | Looks for meme templates on Imgflip | [`linkedin-image-meme-imgflip`](skills/linkedin-image-meme-imgflip/README.md) |

@@ -19,6 +19,15 @@
 - A skill that needs a missing section of the shared profile (`references/profile-schema.md`) offers to fill that section only, in the same chat, with linkedin-onboarding in its just-in-time mode (3 questions at most, pre-filled answers marked inferred, written after explicit agreement), then resumes its task where it stopped; or it continues without and says what will be weaker. The full onboarding is never a prerequisite. Edit `profile-schema.md` once and copy it to every skill that ships it.
 - When adding or changing a skill, update `references/process.md` (its row in the next-steps table), the process diagrams in `docs/processus/` (then rebuild the atlas with `scripts/build_process_atlas.py`) and both READMEs.
 
+## Editorial team names
+
+- Every skill has a team name: "First name · Role" (README, public page). A sub-specialist uses "First name · Parent role - Specialty".
+- The first name evokes the role, by its sound or its meaning (Suzie · Sujets, Rémi · Rédacteur, Iris · Visuels).
+- One name per skill, no two names alike, women and men balanced.
+- Role words agree with the first name (Rédactrice, Relectrice).
+- A new skill gets its name in the same commit that adds it: in both repository READMEs (team table), at the top of its own READMEs, and in the public page PR.
+- The technical name (slug) never changes once published.
+
 ## Distribution
 
 - Keep AGENTS.md and repository README pages outside installed ZIPs.

@@ -1,6 +1,6 @@
 # LinkedIn Post Compare Top
 
-**Bastien · Comparer**, the comparer of your [editorial team](../../README.md#your-editorial-team), who puts your draft next to your best posts.
+**Corentin · Comparer**, the comparer of your [editorial team](../../README.md#your-editorial-team), who puts your draft next to your best posts.
 
 [← All skills](../../README.md) · [Français](README.fr.md)
 

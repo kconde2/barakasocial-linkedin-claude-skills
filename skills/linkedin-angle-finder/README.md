@@ -1,6 +1,6 @@
 # LinkedIn Angle Finder
 
-**Margot · Angles**, the angle finder of your [editorial team](../../README.md#your-editorial-team).
+**Angèle · Angles**, the angle finder of your [editorial team](../../README.md#your-editorial-team).
 
 [← All skills](../../README.md) · [Français](README.fr.md)
 

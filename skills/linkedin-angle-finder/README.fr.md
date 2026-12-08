@@ -1,6 +1,6 @@
 # LinkedIn Angle Finder
 
-**Margot · Angles**, la chercheuse d'angles de ton [équipe éditoriale](../../README.fr.md#ton-équipe-éditoriale).
+**Angèle · Angles**, la chercheuse d'angles de ton [équipe éditoriale](../../README.fr.md#ton-équipe-éditoriale).
 
 [← Tous les skills](../../README.fr.md) · [English](README.md)
 

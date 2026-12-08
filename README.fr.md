@@ -19,14 +19,14 @@ Chaque membre de l'équipe est un skill. Son nom technique ne change pas.
 | Membre | Rôle | Skill |
 | --- | --- | --- |
 | **Suzie · Sujets** | La chercheuse de sujets | [`linkedin-topic-finder`](skills/linkedin-topic-finder/README.fr.md) |
-| **Margot · Angles** | La chercheuse d'angles, qui tourne ta matière dans tous les sens | [`linkedin-angle-finder`](skills/linkedin-angle-finder/README.fr.md) |
+| **Angèle · Angles** | La chercheuse d'angles, qui tourne ta matière dans tous les sens | [`linkedin-angle-finder`](skills/linkedin-angle-finder/README.fr.md) |
 | **Rémi · Rédacteur** | Le rédacteur | [`linkedin-post-writer`](skills/linkedin-post-writer/README.fr.md) |
 | **Vincent · Rédacteur - Vente** | Écrit les posts de vente | [`linkedin-post-writer-sales`](skills/linkedin-post-writer-sales/README.fr.md) |
 | **Imane · Rédactrice - Image** | Écrit un post à partir d'une image | [`linkedin-post-writer-from-image`](skills/linkedin-post-writer-from-image/README.fr.md) |
 | **Achille · Accroches** | Le spécialiste des accroches | [`linkedin-hook-generator`](skills/linkedin-hook-generator/README.fr.md) |
 | **Flora · Formules** | La spécialiste des phrases à emporter | [`linkedin-takeaway-line`](skills/linkedin-takeaway-line/README.fr.md) |
 | **Rachel · Relectrice** | La relectrice, qui dit si c'est prêt | [`linkedin-post-analyzer`](skills/linkedin-post-analyzer/README.fr.md) |
-| **Bastien · Comparateur** | Le comparateur, qui met ton brouillon face à tes meilleurs posts | [`linkedin-post-compare-top`](skills/linkedin-post-compare-top/README.fr.md) |
+| **Corentin · Comparateur** | Le comparateur, qui met ton brouillon face à tes meilleurs posts | [`linkedin-post-compare-top`](skills/linkedin-post-compare-top/README.fr.md) |
 | **Iris · Visuels** | La directrice artistique | [`linkedin-image-finder`](skills/linkedin-image-finder/README.fr.md) |
 | **Mehdi · Visuels - Mèmes** | Choisit et retouche les mèmes | [`linkedin-image-meme`](skills/linkedin-image-meme/README.fr.md) |
 | **Philippe · Visuels - Imgflip** | Cherche des modèles de mèmes sur Imgflip | [`linkedin-image-meme-imgflip`](skills/linkedin-image-meme-imgflip/README.fr.md) |

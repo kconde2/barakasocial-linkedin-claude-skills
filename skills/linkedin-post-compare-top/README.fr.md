@@ -1,6 +1,6 @@
 # LinkedIn Post Compare Top
 
-**Bastien · Comparateur**, le comparateur de ton [équipe éditoriale](../../README.fr.md#ton-équipe-éditoriale), qui met ton brouillon face à tes meilleurs posts.
+**Corentin · Comparateur**, le comparateur de ton [équipe éditoriale](../../README.fr.md#ton-équipe-éditoriale), qui met ton brouillon face à tes meilleurs posts.
 
 [← Tous les skills](../../README.fr.md) · [English](README.md)
 
