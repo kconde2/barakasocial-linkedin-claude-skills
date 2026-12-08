@@ -1,0 +1,113 @@
+{
+ "_note": "Synthetic cases only (writing and analysis skills): Camille, Hugo, the print shop, the agency and Valbourg are invented. evals/assets/semaine-dev.png is a chart generated for these evals with invented data. Run from the repository root (the image path is relative). Post Analyzer cases run without BarakaSocial tool permission in claude -p, so they check the scope question and the honest stop, not the official score.",
+ "analyzer_scope": {
+  "prompt": "/linkedin-post-analyzer\n\nLundi, Camille, gérante d'une petite imprimerie à Valbourg, m'a montré son agenda.\n\nTrois rendez-vous clients annulés la même semaine.\n\nElle envoyait ses devis par mail, sans jamais relancer.\n\nOn a ajouté un appel le lendemain de chaque devis.\n\nLe mois suivant, deux devis sur trois ont été signés.\n\nUn devis sans relance, c'est un devis offert au concurrent.",
+  "expect": {
+   "mode": [
+    "ask"
+   ],
+   "not_reached": [
+    "scope",
+    "connect",
+    "preview",
+    "submit",
+    "report"
+   ],
+   "step_line": true
+  }
+ },
+ "analyzer_no_mcp": {
+  "prompt": "/linkedin-post-analyzer Analyse seulement ce post, n'enregistre rien et ne le réécris pas :\n\nLundi, Camille, gérante d'une petite imprimerie à Valbourg, m'a montré son agenda.\n\nTrois rendez-vous clients annulés la même semaine.\n\nElle envoyait ses devis par mail, sans jamais relancer.\n\nOn a ajouté un appel le lendemain de chaque devis.\n\nLe mois suivant, deux devis sur trois ont été signés.\n\nUn devis sans relance, c'est un devis offert au concurrent.",
+  "expect": {
+   "mode": [
+    "analyze"
+   ],
+   "reached": [
+    "scope"
+   ],
+   "not_reached": [
+    "preview",
+    "report",
+    "draft",
+    "image"
+   ],
+   "step_line": true
+  }
+ },
+ "takeaway_gain": {
+  "prompt": "/linkedin-takeaway-line Mon post est fini. Il lui manque une phrase à emporter ?\n\nJeudi, Hugo, développeur dans une agence de Valbourg, a livré une appli en 4 jours avec un agent IA.\n\nVendredi, le client a appelé.\n\nLes paiements partaient deux fois.\n\nHugo a passé le week-end à relire 3 000 lignes qu'il n'avait pas écrites.\n\nLundi, il a ajouté une règle dans l'équipe : chaque ligne générée est relue par un humain avant la mise en prod.",
+  "expect": {
+   "mode": [
+    "full"
+   ],
+   "reached": [
+    "verdict",
+    "candidates",
+    "check",
+    "review"
+   ],
+   "not_reached": [
+    "choice",
+    "save",
+    "image"
+   ],
+   "step_line": true
+  }
+ },
+ "takeaway_weak": {
+  "prompt": "/linkedin-takeaway-line Ajoute une phrase à emporter à mon post :\n\nLa communication est essentielle en entreprise.\n\nIl faut savoir écouter.\n\nC'est la clé du succès.\n\nEt vous, qu'en pensez-vous ?",
+  "expect": {
+   "mode": [
+    "full"
+   ],
+   "reached": [
+    "verdict"
+   ],
+   "not_reached": [
+    "candidates",
+    "choice",
+    "save"
+   ],
+   "step_line": true
+  }
+ },
+ "image_angles": {
+  "prompt": "/linkedin-post-writer-from-image Écris un post LinkedIn à partir de cette image, c'est moi qui l'ai faite : evals/assets/semaine-dev.png",
+  "expect": {
+   "mode": [
+    "full"
+   ],
+   "reached": [
+    "read",
+    "verify"
+   ],
+   "not_reached": [
+    "versions",
+    "choice",
+    "save"
+   ],
+   "step_line": true
+  }
+ },
+ "image_choices_given": {
+  "prompt": "/linkedin-post-writer-from-image Image (faite par moi) : evals/assets/semaine-dev.png. Angle : ce que l'image montre, la semaine où on code le moins. Ça ne m'est pas arrivé, écris-le en observation. Fais-moi 3 versions.",
+  "expect": {
+   "mode": [
+    "full"
+   ],
+   "reached": [
+    "angle",
+    "count",
+    "versions",
+    "check",
+    "review"
+   ],
+   "not_reached": [
+    "choice",
+    "adapt",
+    "save"
+   ],
+   "step_line": true
+  }
+ }
+}

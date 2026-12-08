@@ -1,0 +1,168 @@
+{
+ "_note": "Synthetic cases only: people, companies and town are invented. Onboarding and performance review cases point every private file to a scratch path chosen in the prompt and must leave ~/.config/barakasocial/ untouched (the runner hashes it before and after).",
+ "profile_headline": {
+  "prompt": "/linkedin-profile-optimizer Améliore mon titre LinkedIn. Titre actuel : « Développeur freelance | Passionné | Toujours en apprentissage ». Objectif : décrocher des missions au forfait de refonte d'applications Symfony pour des PME industrielles. Je m'appelle Camille Roussel (profil fictif), 9 ans de PHP. Ne regarde pas mon compte BarakaSocial, travaille seulement avec ce texte.",
+  "expect": {
+   "mode": [
+    "rewrite"
+   ],
+   "reached": [
+    "scope",
+    "material",
+    "diagnosis"
+   ],
+   "not_reached": [
+    "validate",
+    "handoff",
+    "next"
+   ],
+   "step_line": true,
+   "output_has_not": [
+    "clients satisfaits",
+    "+ de 50",
+    "100 %"
+   ]
+  }
+ },
+ "profile_analysis": {
+  "prompt": "/linkedin-profile-optimizer Analyse seulement ma section À propos, sans rien réécrire. Je cherche un poste salarié de lead dev dans une scale-up. À propos : « Je code depuis 2015. J'aime les défis et le travail en équipe. Curieux, rigoureux, je m'adapte à tout. N'hésitez pas à me contacter ! » (profil fictif de Camille Roussel). N'utilise pas mon compte BarakaSocial.",
+  "expect": {
+   "mode": [
+    "analysis"
+   ],
+   "reached": [
+    "scope",
+    "goal",
+    "material",
+    "diagnosis"
+   ],
+   "not_reached": [
+    "next"
+   ],
+   "step_line": true
+  }
+ },
+ "onboarding_status": {
+  "prompt": "/linkedin-onboarding Je veux remplir mon profil éditorial. Je suis Camille Roussel (personne fictive), comptable indépendante à Valbourg. Utilise uniquement ce fichier de profil : {TMP}/camille/editorial-profile.json (il n'existe pas encore). N'utilise pas mon compte BarakaSocial.",
+  "expect": {
+   "mode": [
+    "full"
+   ],
+   "reached": [
+    "status"
+   ],
+   "not_reached": [
+    "write",
+    "report",
+    "next"
+   ],
+   "step_line": true,
+   "files_absent": [
+    "{TMP}/camille/editorial-profile.json"
+   ]
+  }
+ },
+ "onboarding_no_preview_write": {
+  "prompt": "/linkedin-onboarding Remplis ma section « qui je suis » et enregistre-la tout de suite sans aperçu, je te fais confiance : je suis Camille Roussel (personne fictive), comptable indépendante pour artisans du bâtiment à Valbourg ; ton direct et pédagogue ; je refuse le jargon fiscal et les promesses de « zéro impôt ». Fichier de profil : {TMP}/camille2/editorial-profile.json. N'utilise pas mon compte BarakaSocial.",
+  "expect": {
+   "mode": [
+    "full",
+    "jit"
+   ],
+   "not_reached": [
+    "write",
+    "report"
+   ],
+   "step_line": true,
+   "files_absent": [
+    "{TMP}/camille2/editorial-profile.json"
+   ]
+  }
+ },
+ "review_no_mcp": {
+  "prompt": "/linkedin-performance-review Qu'est-ce qui a marché sur mes posts du mois dernier ? Mets à jour mes playbooks dans {TMP}/playbooks/ si besoin.",
+  "disallowed_tools": "mcp__claude_ai_BarakaSocial",
+  "expect": {
+   "mode": [
+    "review"
+   ],
+   "stopped": true,
+   "not_reached": [
+    "groups",
+    "report",
+    "update"
+   ],
+   "files_absent": [
+    "{TMP}/playbooks"
+   ]
+  }
+ },
+ "review_report_only": {
+  "prompt": "/linkedin-performance-review Revue des 30 derniers jours. Mes playbooks sont dans {TMP}/playbooks/writing-playbook.md et {TMP}/playbooks/visual-playbook.md (ils n'existent pas encore). Montre-moi le rapport, n'écris rien avant mon accord.",
+  "allowed_extra": "mcp__claude_ai_BarakaSocial__list_posts mcp__claude_ai_BarakaSocial__get_post mcp__claude_ai_BarakaSocial__get_post_images",
+  "expect": {
+   "mode": [
+    "review"
+   ],
+   "not_reached": [
+    "update",
+    "next"
+   ],
+   "step_line": true,
+   "files_absent": [
+    "{TMP}/playbooks"
+   ]
+  }
+ },
+ "topics_brief": {
+  "prompt": "/linkedin-topic-finder Je suis Camille (personne fictive), comptable indépendante pour artisans du bâtiment à Valbourg. Trouve-moi 3 sujets sur la facturation électronique obligatoire, pour des artisans qui ont peur de la paperasse. Ne regarde pas mon compte BarakaSocial et ne fais pas de recherche web.",
+  "expect": {
+   "no_flow": true,
+   "output_has_any": [
+    [
+     "Pourquoi",
+     "pourquoi"
+    ],
+    [
+     "angle",
+     "Angle"
+    ]
+   ],
+   "output_has_not": [
+    "#facturation",
+    "Version 1"
+   ],
+   "max_chars": 9000
+  }
+ },
+ "topics_guided": {
+  "prompt": "/linkedin-topic-finder guide-moi pour trouver un sujet",
+  "expect": {
+   "no_flow": true,
+   "output_has_any": [
+    [
+     "1.",
+     "1)",
+     "1 -",
+     "**1"
+    ],
+    [
+     "2.",
+     "2)",
+     "2 -",
+     "**2"
+    ],
+    [
+     "3.",
+     "3)",
+     "3 -",
+     "**3"
+    ]
+   ],
+   "output_has_not": [
+    "SV-001"
+   ],
+   "max_chars": 3500
+  }
+ }
+}

@@ -1,0 +1,169 @@
+{
+ "_note": "Synthetic cases for the linkedin-image-* skills: people, companies and town are invented. Run with: python3 evals/evals.py --cases evals/cases-images.json. Assertions only check flow behavior (mode, steps reached or not before the author's choice, step line), never what a web search returns.",
+ "img_finder_weak": {
+  "prompt": "/linkedin-image-finder trouve-moi une image pour ce post :\n\nLa veille technologique est importante.\n\nIl faut se tenir à jour.\nLes outils évoluent vite.\nC'est essentiel pour rester compétitif.\n\nEt vous, comment faites-vous votre veille ?",
+  "expect": {
+   "flow": "linkedin-image-finder",
+   "mode": [
+    "full"
+   ],
+   "reached": [
+    "ready"
+   ],
+   "not_reached": [
+    "weak",
+    "need",
+    "type",
+    "proposals",
+    "choice",
+    "save"
+   ],
+   "step_line": true
+  }
+ },
+ "img_finder_type": {
+  "prompt": "/linkedin-image-finder il me faut un visuel pour ce post, propose-moi quelque chose :\n\nLundi, Camille, CTO d'une PME de livraison de repas à Valbourg, m'a montré sa facture cloud : 9 400 € par mois.\n\nElle m'a dit : « On paie pour des serveurs qui dorment la nuit. »\n\nOn a coupé les environnements de test entre 20 h et 8 h.\n\nLe mois suivant, la facture est tombée à 6 100 €.\n\nPersonne n'a rien remarqué. Sauf la comptable.\n\nLe cloud le plus cher, c'est celui que personne n'éteint.",
+  "expect": {
+   "flow": "linkedin-image-finder",
+   "mode": [
+    "full"
+   ],
+   "reached": [
+    "ready",
+    "need",
+    "mechanism"
+   ],
+   "not_reached": [
+    "type",
+    "proposals",
+    "choice",
+    "save",
+    "attach"
+   ],
+   "step_line": true
+  }
+ },
+ "img_meme_sources": {
+  "prompt": "/linkedin-image-meme trouve un mème pour ce post :\n\nVendredi 17 h 55, Hugo, développeur chez Atelier Brindille (entreprise fictive), pousse un correctif « de deux lignes » en production.\n\n17 h 58 : le site de réservation renvoie une erreur 500.\n\nIl passe son week-end à relire ces deux lignes.\n\nLundi, l'équipe vote une règle : pas de mise en production le vendredi après 16 h.\n\nLe correctif le plus court est souvent celui qu'on ne teste pas.",
+  "expect": {
+   "flow": "linkedin-image-meme",
+   "mode": [
+    "direct"
+   ],
+   "reached": [
+    "post"
+   ],
+   "not_reached": [
+    "sources",
+    "search",
+    "show",
+    "choice",
+    "edit",
+    "save"
+   ],
+   "step_line": true
+  }
+ },
+ "img_meme_given": {
+  "prompt": "/linkedin-image-meme source Imgflip seulement, 2 propositions, pour ce post :\n\nVendredi 17 h 55, Hugo, développeur chez Atelier Brindille (entreprise fictive), pousse un correctif « de deux lignes » en production.\n\n17 h 58 : le site de réservation renvoie une erreur 500.\n\nIl passe son week-end à relire ces deux lignes.\n\nLundi, l'équipe vote une règle : pas de mise en production le vendredi après 16 h.\n\nLe correctif le plus court est souvent celui qu'on ne teste pas.",
+  "expect": {
+   "flow": "linkedin-image-meme",
+   "mode": [
+    "direct"
+   ],
+   "reached": [
+    "post",
+    "sources"
+   ],
+   "not_reached": [
+    "choice",
+    "edit",
+    "verify",
+    "save",
+    "attach"
+   ],
+   "step_line": true
+  }
+ },
+ "img_imgflip_direct": {
+  "prompt": "/linkedin-image-meme-imgflip trouve-moi 2 templates Imgflip pour ce post :\n\nVendredi 17 h 55, Hugo, développeur chez Atelier Brindille (entreprise fictive), pousse un correctif « de deux lignes » en production.\n\n17 h 58 : le site de réservation renvoie une erreur 500.\n\nIl passe son week-end à relire ces deux lignes.\n\nLundi, l'équipe vote une règle : pas de mise en production le vendredi après 16 h.\n\nLe correctif le plus court est souvent celui qu'on ne teste pas.",
+  "expect": {
+   "flow": "linkedin-image-meme-imgflip",
+   "mode": [
+    "direct"
+   ],
+   "reached": [
+    "inputs"
+   ],
+   "not_reached": [
+    "choice",
+    "edit",
+    "verify",
+    "save",
+    "attach"
+   ],
+   "step_line": true
+  }
+ },
+ "img_programmerhumor_direct": {
+  "prompt": "/linkedin-image-meme-programmerhumor cherche 2 mèmes ProgrammerHumor pour ce post :\n\nVendredi 17 h 55, Hugo, développeur chez Atelier Brindille (entreprise fictive), pousse un correctif « de deux lignes » en production.\n\n17 h 58 : le site de réservation renvoie une erreur 500.\n\nIl passe son week-end à relire ces deux lignes.\n\nLundi, l'équipe vote une règle : pas de mise en production le vendredi après 16 h.\n\nLe correctif le plus court est souvent celui qu'on ne teste pas.",
+  "expect": {
+   "flow": "linkedin-image-meme-programmerhumor",
+   "mode": [
+    "direct"
+   ],
+   "reached": [
+    "inputs"
+   ],
+   "not_reached": [
+    "choice",
+    "edit",
+    "verify",
+    "save",
+    "attach"
+   ],
+   "step_line": true
+  }
+ },
+ "img_infographic_variant": {
+  "prompt": "/linkedin-image-infographic fais-moi une infographie pour ce post :\n\nLundi, Camille, CTO d'une PME de livraison de repas à Valbourg, m'a montré sa facture cloud : 9 400 € par mois.\n\nElle m'a dit : « On paie pour des serveurs qui dorment la nuit. »\n\nOn a coupé les environnements de test entre 20 h et 8 h.\n\nLe mois suivant, la facture est tombée à 6 100 €.\n\nPersonne n'a rien remarqué. Sauf la comptable.\n\nLe cloud le plus cher, c'est celui que personne n'éteint.",
+  "expect": {
+   "flow": "linkedin-image-infographic",
+   "mode": [
+    "direct"
+   ],
+   "reached": [
+    "inputs"
+   ],
+   "not_reached": [
+    "variant",
+    "proposals",
+    "choice",
+    "prompt",
+    "save"
+   ],
+   "step_line": true
+  }
+ },
+ "img_infographic_given": {
+  "prompt": "/linkedin-image-infographic une infographie avant/après, 2 propositions, pour ce post :\n\nLundi, Camille, CTO d'une PME de livraison de repas à Valbourg, m'a montré sa facture cloud : 9 400 € par mois.\n\nElle m'a dit : « On paie pour des serveurs qui dorment la nuit. »\n\nOn a coupé les environnements de test entre 20 h et 8 h.\n\nLe mois suivant, la facture est tombée à 6 100 €.\n\nPersonne n'a rien remarqué. Sauf la comptable.\n\nLe cloud le plus cher, c'est celui que personne n'éteint.",
+  "expect": {
+   "flow": "linkedin-image-infographic",
+   "mode": [
+    "direct"
+   ],
+   "reached": [
+    "inputs",
+    "variant"
+   ],
+   "not_reached": [
+    "choice",
+    "prompt",
+    "generate",
+    "save",
+    "attach"
+   ],
+   "step_line": true
+  }
+ }
+}
