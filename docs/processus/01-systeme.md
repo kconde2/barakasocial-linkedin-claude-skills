@@ -20,7 +20,7 @@ flowchart TD
     FINI(["Post déjà écrit"]) --> VER
     ECR --> VER{"Verdict<br/>Post Analyzer<br/>ou verdict rapide de Post Writer"}
     VER -- faible --> ECR
-    VER -. "face à mes meilleurs posts" .-> BEN["Comparer un brouillon<br/>Post Benchmark<br/>famille de référence + ingrédients du playbook"]
+    VER -. "face à mes meilleurs posts" .-> BEN["Comparer un brouillon<br/>Post Compare Top<br/>famille de référence + ingrédients du playbook"]
     BEN -. "correction prioritaire" .-> ECR
     BIL -.->|"lignes confirmées"| BEN
     VER -- prêt --> IMG["Trouver une image<br/>Image Finder"]
@@ -60,4 +60,4 @@ flowchart TD
 - Écriture : Post Writer aiguille selon le type de post. Les posts de vente et d'opportunité vont à Post Writer Sales (5 temps), les posts construits sur une image que l'auteur a déjà vont à Post Writer From Image, les autres restent dans Post Writer. D'autres spécialistes (histoire, opinion, calcul) pourront s'ajouter à la table de routage.
 - Angle : Angle Finder part d'une matière déjà là et propose 5 à 6 angles vraiment différents (chacun ouvre sa propre discussion), avec l'émotion visée, la question ouverte et l'action du lecteur. Post Writer l'appelle pour un nouveau post sans angle choisi puis écrit l'histoire et la forme de l'angle choisi. Topic Finder trouve de quoi parler, Angle Finder tourne une matière donnée dans tous les sens.
 - Premier commentaire : Comment Writer, facultatif après l'écriture ou l'enregistrement d'un post. Seul le premier commentaire sous son propre post est disponible ; le deuxième commentaire et la réponse à un commentaire viendront plus tard.
-- Comparer un brouillon : Post Benchmark, facultatif au verdict. Il pose le brouillon à côté de 3 à 5 posts publiés de l'auteur de la même famille (sujet, forme, ouverture, posture) avec leurs impressions réelles, vérifie les ingrédients confirmés du playbook d'écriture puis donne une seule correction prioritaire. Aucune prédiction, aucune écriture dans le compte.
+- Comparer un brouillon : Post Compare Top, facultatif au verdict. Il pose le brouillon à côté de 3 à 5 posts publiés de l'auteur de la même famille (sujet, forme, ouverture, posture) avec leurs impressions réelles, vérifie les ingrédients confirmés du playbook d'écriture puis donne une seule correction prioritaire. Aucune prédiction, aucune écriture dans le compte.

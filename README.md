@@ -26,7 +26,7 @@ Each team member is a skill. Its technical name does not change.
 | **Achille · Hooks** | The hook specialist | [`linkedin-hook-generator`](skills/linkedin-hook-generator/README.md) |
 | **Flora · Takeaways** | The takeaway line specialist | [`linkedin-takeaway-line`](skills/linkedin-takeaway-line/README.md) |
 | **Rachel · Reviewer** | The reviewer, who says whether it is ready | [`linkedin-post-analyzer`](skills/linkedin-post-analyzer/README.md) |
-| **Bastien · Benchmark** | The benchmarker, who puts your draft next to your best posts | [`linkedin-post-benchmark`](skills/linkedin-post-benchmark/README.md) |
+| **Bastien · Comparer** | The comparer, who puts your draft next to your best posts | [`linkedin-post-compare-top`](skills/linkedin-post-compare-top/README.md) |
 | **Iris · Visuals** | The art director | [`linkedin-image-finder`](skills/linkedin-image-finder/README.md) |
 | **Mehdi · Visuals - Memes** | Picks and edits the memes | [`linkedin-image-meme`](skills/linkedin-image-meme/README.md) |
 | **Philippe · Visuals - Imgflip** | Looks for meme templates on Imgflip | [`linkedin-image-meme-imgflip`](skills/linkedin-image-meme-imgflip/README.md) |
@@ -53,7 +53,7 @@ Open a skill's page for its description, installation instructions and usage exa
 | Write the first comment under my own post | [Comment Writer](skills/linkedin-comment-writer/README.md) | [Install](skills/linkedin-comment-writer/README.md#install) | Not required |
 | Add a line readers remember to a finished post | [Takeaway Line](skills/linkedin-takeaway-line/README.md) | [Install](skills/linkedin-takeaway-line/README.md#install) | Not required |
 | Understand what to improve in a draft | [Post Analyzer](skills/linkedin-post-analyzer/README.md) | [Install](skills/linkedin-post-analyzer/README.md#install) | Required, with the MCP connector |
-| Know where my draft stands against my best posts of the same type | [Post Benchmark](skills/linkedin-post-benchmark/README.md) | [Install](skills/linkedin-post-benchmark/README.md#install) | Recommended, with the MCP connector |
+| Know where my draft stands against my best posts of the same type | [Post Compare Top](skills/linkedin-post-compare-top/README.md) | [Install](skills/linkedin-post-compare-top/README.md#install) | Recommended, with the MCP connector |
 | Improve my LinkedIn profile | [Profile Optimizer](skills/linkedin-profile-optimizer/README.md) | [Install](skills/linkedin-profile-optimizer/README.md#install) | Optional |
 | Find a visual for my post | [Image Finder](skills/linkedin-image-finder/README.md) | [Install](skills/linkedin-image-finder/README.md#install) | Not required |
 | Find and prepare a meme | [Image Meme](skills/linkedin-image-meme/README.md) | [Install](skills/linkedin-image-meme/README.md#install) | Not required |

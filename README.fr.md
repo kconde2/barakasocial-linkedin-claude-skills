@@ -26,7 +26,7 @@ Chaque membre de l'équipe est un skill. Son nom technique ne change pas.
 | **Achille · Accroches** | Le spécialiste des accroches | [`linkedin-hook-generator`](skills/linkedin-hook-generator/README.fr.md) |
 | **Flora · Formules** | La spécialiste des phrases à emporter | [`linkedin-takeaway-line`](skills/linkedin-takeaway-line/README.fr.md) |
 | **Rachel · Relectrice** | La relectrice, qui dit si c'est prêt | [`linkedin-post-analyzer`](skills/linkedin-post-analyzer/README.fr.md) |
-| **Bastien · Comparateur** | Le comparateur, qui met ton brouillon face à tes meilleurs posts | [`linkedin-post-benchmark`](skills/linkedin-post-benchmark/README.fr.md) |
+| **Bastien · Comparateur** | Le comparateur, qui met ton brouillon face à tes meilleurs posts | [`linkedin-post-compare-top`](skills/linkedin-post-compare-top/README.fr.md) |
 | **Iris · Visuels** | La directrice artistique | [`linkedin-image-finder`](skills/linkedin-image-finder/README.fr.md) |
 | **Mehdi · Visuels - Mèmes** | Choisit et retouche les mèmes | [`linkedin-image-meme`](skills/linkedin-image-meme/README.fr.md) |
 | **Philippe · Visuels - Imgflip** | Cherche des modèles de mèmes sur Imgflip | [`linkedin-image-meme-imgflip`](skills/linkedin-image-meme-imgflip/README.fr.md) |
@@ -53,7 +53,7 @@ Ouvre la fiche d'un skill pour retrouver sa description, son installation et un 
 | Écrire le premier commentaire sous mon propre post | [Comment Writer](skills/linkedin-comment-writer/README.fr.md) | [Installer](skills/linkedin-comment-writer/README.fr.md#install) | Pas nécessaire |
 | Ajouter à un post terminé une phrase que le lecteur retient | [Takeaway Line](skills/linkedin-takeaway-line/README.fr.md) | [Installer](skills/linkedin-takeaway-line/README.fr.md#install) | Pas nécessaire |
 | Comprendre quoi améliorer dans un brouillon | [Post Analyzer](skills/linkedin-post-analyzer/README.fr.md) | [Installer](skills/linkedin-post-analyzer/README.fr.md#install) | Nécessaire, avec le connecteur MCP |
-| Savoir où en est mon brouillon face à mes meilleurs posts du même type | [Post Benchmark](skills/linkedin-post-benchmark/README.fr.md) | [Installer](skills/linkedin-post-benchmark/README.fr.md#install) | Conseillé, avec le connecteur MCP |
+| Savoir où en est mon brouillon face à mes meilleurs posts du même type | [Post Compare Top](skills/linkedin-post-compare-top/README.fr.md) | [Installer](skills/linkedin-post-compare-top/README.fr.md#install) | Conseillé, avec le connecteur MCP |
 | Améliorer mon profil LinkedIn | [Profile Optimizer](skills/linkedin-profile-optimizer/README.fr.md) | [Installer](skills/linkedin-profile-optimizer/README.fr.md#install) | Facultatif |
 | Trouver un visuel pour mon post | [Image Finder](skills/linkedin-image-finder/README.fr.md) | [Installer](skills/linkedin-image-finder/README.fr.md#install) | Pas nécessaire |
 | Trouver et monter un mème | [Image Meme](skills/linkedin-image-meme/README.fr.md) | [Installer](skills/linkedin-image-meme/README.fr.md#install) | Pas nécessaire |

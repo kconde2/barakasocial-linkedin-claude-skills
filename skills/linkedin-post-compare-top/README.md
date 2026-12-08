@@ -1,10 +1,10 @@
-# LinkedIn Post Benchmark
+# LinkedIn Post Compare Top
 
-**Bastien · Benchmark**, the benchmarker of your [editorial team](../../README.md#your-editorial-team), who puts your draft next to your best posts.
+**Bastien · Comparer**, the comparer of your [editorial team](../../README.md#your-editorial-team), who puts your draft next to your best posts.
 
 [← All skills](../../README.md) · [Français](README.fr.md)
 
-One question: this draft, compared with my best posts of the same type, where does it stand? Post Benchmark finds your draft's family (topic, form, opening, who speaks), puts it next to 3 to 5 of your published posts of the same family with their real impressions, checks the ingredients your playbook confirms, then gives one priority fix.
+One question: this draft, compared with my best posts of the same type, where does it stand? Post Compare Top finds your draft's family (topic, form, opening, who speaks), puts it next to 3 to 5 of your published posts of the same family with their real impressions, checks the ingredients your playbook confirms, then gives one priority fix.
 
 **Requires:** a BarakaSocial account and its MCP connector to read your draft and your published posts. Without a connector, paste your draft and your reference posts with their impressions. Works best with a writing playbook built by [Performance Review](../linkedin-performance-review/README.md).
 
@@ -16,22 +16,22 @@ One question: this draft, compared with my best posts of the same type, where do
 **In Claude Code or Codex**, copy this request into a conversation:
 
 ```text
-Install linkedin-post-benchmark in my personal skills for this client.
+Install linkedin-post-compare-top in my personal skills for this client.
 Repository: https://github.com/kconde2/barakasocial-linkedin-claude-skills
-Folder: skills/linkedin-post-benchmark
+Folder: skills/linkedin-post-compare-top
 Use the repository version and copy SKILL.md with the entire references/ and scripts/ folders.
 Read the instructions before installing. If this skill already exists,
 compare its origin and contents before replacing it.
 Preserve my personal preferences and MCP configuration.
 ```
 
-**In Claude with ZIP import:** download the [preview.27 ZIP](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.27/linkedin-post-benchmark.zip) once this version is published, then import the complete archive into skill management. It contains `SKILL.md` with three references (process, profile, personalization) and its workflow script. This preview has no automatic update check: update it by hand.
+**In Claude with ZIP import:** download the [preview.27 ZIP](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.27/linkedin-post-compare-top.zip) once this version is published, then import the complete archive into skill management. It contains `SKILL.md` with three references (process, profile, personalization) and its workflow script. This preview has no automatic update check: update it by hand.
 
 <a id="use"></a>
 ## Use the skill
 
 ```text
-Use linkedin-post-benchmark on post [postId].
+Use linkedin-post-compare-top on post [postId].
 Compared with my best posts of the same type, where does it stand?
 ```
 
@@ -77,13 +77,13 @@ Then a one-sentence verdict and one priority fix. It looks first for the smalles
 ### A saved draft
 
 ```text
-Use linkedin-post-benchmark on post [postId].
+Use linkedin-post-compare-top on post [postId].
 ```
 
 ### A pasted text
 
 ```text
-Use linkedin-post-benchmark.
+Use linkedin-post-compare-top.
 Here is my draft: [text]. Compare it with my best posts of the same type.
 ```
 

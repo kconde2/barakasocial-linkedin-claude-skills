@@ -36,8 +36,8 @@ Légende : `[[ double bordure ]]` étape obligatoire (ne peut pas être sautée)
 | [linkedin-post-analyzer](linkedin-post-analyzer.md) | `read` | lire un diagnostic existant | 7 |
 | [linkedin-post-analyzer](linkedin-post-analyzer.md) | `routed` | analyse appelée par un autre skill (retour à l'appelant) | 9 |
 | [linkedin-post-analyzer](linkedin-post-analyzer.md) | `routed_correct` | analyse et corrections appelées par un autre skill (retour à l'appelant) | 12 |
-| [linkedin-post-benchmark](linkedin-post-benchmark.md) | `direct` | brouillon comparé à mes meilleurs posts | 7 |
-| [linkedin-post-benchmark](linkedin-post-benchmark.md) | `routed` | comparaison appelée par un autre skill (retour à l'appelant) | 7 |
+| [linkedin-post-compare-top](linkedin-post-compare-top.md) | `direct` | brouillon comparé à mes meilleurs posts | 7 |
+| [linkedin-post-compare-top](linkedin-post-compare-top.md) | `routed` | comparaison appelée par un autre skill (retour à l'appelant) | 7 |
 | [linkedin-post-writer](linkedin-post-writer.md) | `verdict` | verdict sur un post écrit | 6 |
 | [linkedin-post-writer](linkedin-post-writer.md) | `fix` | correction ciblée | 7 |
 | [linkedin-post-writer](linkedin-post-writer.md) | `refine` | affinage du texte de l'auteur | 9 |

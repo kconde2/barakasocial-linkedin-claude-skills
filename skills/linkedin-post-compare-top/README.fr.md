@@ -1,10 +1,10 @@
-# LinkedIn Post Benchmark
+# LinkedIn Post Compare Top
 
 **Bastien · Comparateur**, le comparateur de ton [équipe éditoriale](../../README.fr.md#ton-équipe-éditoriale), qui met ton brouillon face à tes meilleurs posts.
 
 [← Tous les skills](../../README.fr.md) · [English](README.md)
 
-Une seule question : ce brouillon, comparé à mes meilleurs posts du même type, il en est où ? Post Benchmark trouve la famille de ton brouillon (sujet, forme, ouverture, qui parle), le pose à côté de 3 à 5 de tes posts publiés de la même famille avec leurs impressions réelles, vérifie les ingrédients confirmés par ton playbook puis donne une seule correction prioritaire.
+Une seule question : ce brouillon, comparé à mes meilleurs posts du même type, il en est où ? Post Compare Top trouve la famille de ton brouillon (sujet, forme, ouverture, qui parle), le pose à côté de 3 à 5 de tes posts publiés de la même famille avec leurs impressions réelles, vérifie les ingrédients confirmés par ton playbook puis donne une seule correction prioritaire.
 
 **Prérequis :** un compte BarakaSocial et son connecteur MCP pour lire ton brouillon et tes posts publiés. Sans connecteur, colle ton brouillon et tes posts de référence avec leurs impressions. Fonctionne au mieux avec un playbook d'écriture construit par [Performance Review](../linkedin-performance-review/README.fr.md).
 
@@ -16,22 +16,22 @@ Une seule question : ce brouillon, comparé à mes meilleurs posts du même type
 **Dans Claude Code ou Codex**, copie cette demande dans une conversation :
 
 ```text
-Installe linkedin-post-benchmark dans mes skills personnels pour ce client.
+Installe linkedin-post-compare-top dans mes skills personnels pour ce client.
 Dépôt : https://github.com/kconde2/barakasocial-linkedin-claude-skills
-Dossier : skills/linkedin-post-benchmark
+Dossier : skills/linkedin-post-compare-top
 Utilise la version du dépôt et copie SKILL.md avec tous les dossiers references/ et scripts/.
 Lis les instructions avant l'installation. Si ce skill existe déjà,
 compare son origine et son contenu avant de le remplacer.
 Conserve mes préférences personnelles et ma configuration MCP.
 ```
 
-**Dans Claude avec import ZIP :** télécharge le [ZIP preview.27](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.27/linkedin-post-benchmark.zip) une fois cette version publiée puis importe l'archive complète dans la gestion des skills. Elle contient `SKILL.md` avec trois références (processus, profil, personnalisation) et son script de workflow. Cette preview n'a pas de vérification automatique des mises à jour : mets-la à jour à la main.
+**Dans Claude avec import ZIP :** télécharge le [ZIP preview.27](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.27/linkedin-post-compare-top.zip) une fois cette version publiée puis importe l'archive complète dans la gestion des skills. Elle contient `SKILL.md` avec trois références (processus, profil, personnalisation) et son script de workflow. Cette preview n'a pas de vérification automatique des mises à jour : mets-la à jour à la main.
 
 <a id="use"></a>
 ## Utiliser le skill
 
 ```text
-Utilise linkedin-post-benchmark sur le post [postId].
+Utilise linkedin-post-compare-top sur le post [postId].
 Comparé à mes meilleurs posts du même type, il en est où ?
 ```
 
@@ -77,13 +77,13 @@ Puis un verdict en une phrase et une seule correction prioritaire. Il cherche d'
 ### Un brouillon enregistré
 
 ```text
-Utilise linkedin-post-benchmark sur le post [postId].
+Utilise linkedin-post-compare-top sur le post [postId].
 ```
 
 ### Un texte collé
 
 ```text
-Utilise linkedin-post-benchmark.
+Utilise linkedin-post-compare-top.
 Voici mon brouillon : [texte]. Compare-le à mes meilleurs posts du même type.
 ```
 

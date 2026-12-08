@@ -1,4 +1,4 @@
-"""linkedin-post-benchmark: a draft against the author's best posts of the same family, one priority fix, no prediction."""
+"""linkedin-post-compare-top: a draft against the author's best posts of the same family, one priority fix, no prediction."""
 import json
 import os
 from pathlib import Path
@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from package_skill import package_skill
 from workflow_lock import archive_names
 
-NAME = "linkedin-post-benchmark"
+NAME = "linkedin-post-compare-top"
 SKILL = ROOT / "skills" / NAME
 MASTER = ROOT / "skills/linkedin-post-writer/references"
 DOC = ROOT / "docs/processus/12-comparer-un-brouillon.md"
@@ -34,7 +34,7 @@ def flow():
     return json.loads((SKILL / "scripts/flow.json").read_text(encoding="utf-8"))
 
 
-class PostBenchmarkSkillTest(unittest.TestCase):
+class PostCompareTopSkillTest(unittest.TestCase):
     def setUp(self):
         self.skill = (SKILL / "SKILL.md").read_text(encoding="utf-8")
 
@@ -103,7 +103,7 @@ class PostBenchmarkSkillTest(unittest.TestCase):
         self.assertIn("predicts no reach", boundaries)
 
 
-class PostBenchmarkFlowTest(unittest.TestCase):
+class PostCompareTopFlowTest(unittest.TestCase):
     def test_direct_and_routed_modes(self):
         spec = flow()
         self.assertEqual(set(spec["modes"]), {"direct", "routed"})
@@ -130,7 +130,7 @@ class PostBenchmarkFlowTest(unittest.TestCase):
                          (ROOT / "skills/linkedin-post-writer/scripts/flow.py").read_bytes())
 
 
-class PostBenchmarkRealFlowTest(unittest.TestCase):
+class PostCompareTopRealFlowTest(unittest.TestCase):
     """The real flow.py of the skill, on a temporary state folder (never ~/.cache/barakasocial/flow)."""
 
     def setUp(self):
@@ -181,15 +181,15 @@ class PostBenchmarkRealFlowTest(unittest.TestCase):
         self.assertIn("terminé", self.ok("done", "handback"))
 
 
-class PostBenchmarkPackagingTest(unittest.TestCase):
+class PostCompareTopPackagingTest(unittest.TestCase):
     def test_shared_references_are_identical_copies(self):
         for ref in SHARED:
             with self.subTest(reference=ref):
                 self.assertEqual((SKILL / "references" / ref).read_bytes(), (MASTER / ref).read_bytes())
         process = (MASTER / "process.md").read_text(encoding="utf-8")
         self.assertIn(f"| {NAME} |", process)
-        self.assertIn("Benchmark = linkedin-post-benchmark", process)
-        self.assertIn("compare with the author's best posts of the same family (linkedin-post-benchmark)", process)
+        self.assertIn("Compare top = linkedin-post-compare-top", process)
+        self.assertIn("compare with the author's best posts of the same family (linkedin-post-compare-top)", process)
 
     def test_archive_reproducible_without_update_helper(self):
         # Published helpers reject unknown names in updates.json: this preview ships without one.
@@ -220,7 +220,7 @@ class PostBenchmarkPackagingTest(unittest.TestCase):
         for readme in ("README.md", "README.fr.md"):
             self.assertIn(f"skills/{NAME}/{readme}", (ROOT / readme).read_text(encoding="utf-8"))
             self.assertRegex((SKILL / readme).read_text(encoding="utf-8"),
-                             r"releases/download/v0\.1\.0-preview\.(2[7-9]|[3-9][0-9])/linkedin-post-benchmark\.zip")
+                             r"releases/download/v0\.1\.0-preview\.(2[7-9]|[3-9][0-9])/linkedin-post-compare-top\.zip")
         for doc in ("01-systeme.md", "02-ecrire-un-post.md"):
             self.assertIn("#12-comparer-un-brouillon", (ROOT / "docs/processus" / doc).read_text(encoding="utf-8"))
         self.assertIn("```mermaid", DOC.read_text(encoding="utf-8"))

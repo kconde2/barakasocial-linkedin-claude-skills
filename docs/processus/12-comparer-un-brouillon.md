@@ -1,6 +1,6 @@
 # Comparer un brouillon
 
-Skill : Post Benchmark. Répond à une question : ce brouillon, comparé à mes meilleurs posts du même type, il en est où ? Part d'un postId BarakaSocial ou d'un texte collé. Directement ou appelé par un autre skill (mode routé). Lit le post nommé, les posts publiés de l'auteur avec leurs statistiques et le playbook d'écriture en lecture seule. N'écrit rien dans le compte.
+Skill : Post Compare Top. Répond à une question : ce brouillon, comparé à mes meilleurs posts du même type, il en est où ? Part d'un postId BarakaSocial ou d'un texte collé. Directement ou appelé par un autre skill (mode routé). Lit le post nommé, les posts publiés de l'auteur avec leurs statistiques et le playbook d'écriture en lecture seule. N'écrit rien dans le compte.
 
 ```mermaid
 flowchart TD

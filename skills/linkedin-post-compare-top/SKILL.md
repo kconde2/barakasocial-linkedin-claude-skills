@@ -1,12 +1,12 @@
 ---
-name: linkedin-post-benchmark
+name: linkedin-post-compare-top
 description: Compare a LinkedIn draft (a BarakaSocial postId or a pasted text) with the author's own best published posts of the same family (topic, form, opening, posture), using their real impressions and the confirmed lines of the author's private writing playbook. Shows the reference posts and the ingredients of the best posts present or missing in this draft, then gives a one-sentence verdict and one priority fix, never a reach prediction. Read-only on the account. Use when the author asks "where does this draft stand against my best posts?". Not for the official score (linkedin-post-analyzer) nor for building the playbook (linkedin-performance-review).
 metadata:
   version: "0.1.0-preview.27"
   author: BarakaSocial
 ---
 
-# LinkedIn Post Benchmark
+# LinkedIn Post Compare Top
 
 One question: this draft, compared with the author's best posts of the same type, where does it stand? This skill reads the draft, finds its family, puts it next to 3 to 5 of the author's published posts of that family with their real impressions, checks the ingredients the author's playbook confirms, then names one priority fix. Respond in the user's language.
 

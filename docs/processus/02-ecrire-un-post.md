@@ -1,6 +1,6 @@
 # Écrire un post
 
-Skills : Post Writer (aiguilleur, histoire, forme, écriture), Angle Finder (angle, avant l'histoire), Post Writer Sales (posts de vente), Post Writer From Image (post à partir d'une image), Hook Generator (accroche), Takeaway Line (phrase à emporter, facultatif), Post Analyzer (verdict), Post Benchmark (brouillon comparé aux meilleurs posts de l'auteur, facultatif). Lit le playbook d'écriture.
+Skills : Post Writer (aiguilleur, histoire, forme, écriture), Angle Finder (angle, avant l'histoire), Post Writer Sales (posts de vente), Post Writer From Image (post à partir d'une image), Hook Generator (accroche), Takeaway Line (phrase à emporter, facultatif), Post Analyzer (verdict), Post Compare Top (brouillon comparé aux meilleurs posts de l'auteur, facultatif). Lit le playbook d'écriture.
 
 ```mermaid
 flowchart TD
@@ -16,7 +16,7 @@ flowchart TD
     PF([Post déjà écrit]) --> VR["Verdict en tableau<br/>faits · scène inventée · qui parle<br/>quelqu'un en face · chute · phrase à emporter<br/>lien ou promo · taux du playbook"]
     VR -. "post de vente : proposer<br/>les critères de Post Writer Sales" .-> SAL
     VR --> CVR{Choix}
-    CVR -. "comparer à mes meilleurs posts" .-> BEN(["Post Benchmark<br/>famille de référence · ingrédients<br/>une correction prioritaire"])
+    CVR -. "comparer à mes meilleurs posts" .-> BEN(["Post Compare Top<br/>famille de référence · ingrédients<br/>une correction prioritaire"])
     BEN -. "appliquer la correction" .-> FIX
     CVR -- "faible : parcours complet" --> H
     CVR -- "faible : correction ciblée" --> FIX
@@ -60,4 +60,4 @@ flowchart TD
 - Phrase à emporter : Post Writer signale seulement son absence. Takeaway Line ajoute ou remplace une ligne sans réécrire le post et peut conclure qu'elle n'est pas utile ou que le sujet est trop faible.
 - Post déjà écrit : Post Writer ne réécrit rien sans accord. Il commence par le verdict en tableau puis propose le parcours complet ou une correction ciblée si le post est faible, les étapes suivantes s'il est prêt.
 - Alertes du playbook : sujet LinkedIn ou ses outils, promo, lien dans le texte.
-- Comparer à ses meilleurs posts : après le verdict, Post Benchmark (facultatif) pose le brouillon à côté des posts publiés de l'auteur de la même famille et des ingrédients confirmés du playbook. Sa correction prioritaire revient à Post Writer en correction ciblée ou en affinage.
+- Comparer à ses meilleurs posts : après le verdict, Post Compare Top (facultatif) pose le brouillon à côté des posts publiés de l'auteur de la même famille et des ingrédients confirmés du playbook. Sa correction prioritaire revient à Post Writer en correction ciblée ou en affinage.

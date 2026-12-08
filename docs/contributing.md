@@ -44,7 +44,7 @@ python3 scripts/package_skill.py linkedin-post-writer-from-image
 python3 scripts/package_skill.py linkedin-comment-writer
 python3 scripts/package_skill.py linkedin-takeaway-line
 python3 scripts/package_skill.py linkedin-post-analyzer
-python3 scripts/package_skill.py linkedin-post-benchmark
+python3 scripts/package_skill.py linkedin-post-compare-top
 python3 scripts/package_skill.py linkedin-profile-optimizer
 python3 scripts/package_skill.py linkedin-performance-review
 python3 scripts/package_skill.py linkedin-image-finder

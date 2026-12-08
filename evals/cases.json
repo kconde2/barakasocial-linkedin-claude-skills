@@ -118,7 +118,7 @@
   }
  },
  "benchmark": {
-  "prompt": "/linkedin-post-benchmark Voici mon brouillon (fictif) : « Mardi, Nadia, gérante de la boulangerie Fournil Doré à Valbourg, m'a montré sa facture d'électricité : 1 840 € pour un mois. Elle m'a dit : je travaille pour mon fournisseur d'énergie maintenant. On a refait le calcul ensemble. Le four tourne la nuit, au tarif plein. » Comparé à mes meilleurs posts du même type, il en est où ?",
+  "prompt": "/linkedin-post-compare-top Voici mon brouillon (fictif) : « Mardi, Nadia, gérante de la boulangerie Fournil Doré à Valbourg, m'a montré sa facture d'électricité : 1 840 € pour un mois. Elle m'a dit : je travaille pour mon fournisseur d'énergie maintenant. On a refait le calcul ensemble. Le four tourne la nuit, au tarif plein. » Comparé à mes meilleurs posts du même type, il en est où ?",
   "expect": {
    "mode": [
     "direct"

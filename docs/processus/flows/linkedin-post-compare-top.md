@@ -1,6 +1,6 @@
-# linkedin-post-benchmark
+# linkedin-post-compare-top
 
-Workflow verrouillé de `linkedin-post-benchmark` : 2 modes. Page générée par `scripts/build_flow_diagrams.py` depuis `skills/linkedin-post-benchmark/scripts/flow.json` (ne pas la modifier à la main). Le script `scripts/flow.py` du skill refuse une étape tant que les précédentes ne sont pas faites ou sautées et affiche la ligne « Étape n/N ».
+Workflow verrouillé de `linkedin-post-compare-top` : 2 modes. Page générée par `scripts/build_flow_diagrams.py` depuis `skills/linkedin-post-compare-top/scripts/flow.json` (ne pas la modifier à la main). Le script `scripts/flow.py` du skill refuse une étape tant que les précédentes ne sont pas faites ou sautées et affiche la ligne « Étape n/N ».
 
 Légende : `[[ double bordure ]]` étape obligatoire (ne peut pas être sautée) · `[ simple ]` étape que l'agent peut sauter en disant pourquoi · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche en pointillés : boucle que l'auteur peut demander, de l'étape d'où part la flèche vers une étape antérieure.
 

@@ -159,10 +159,10 @@ Plusieurs relecteurs peuvent contribuer uniquement sur demande explicite et si l
 
 ## Comparer un brouillon à tes meilleurs posts
 
-[linkedin-post-benchmark](../skills/linkedin-post-benchmark/README.fr.md) répond à une question : ce brouillon, comparé à mes meilleurs posts du même type, il en est où ? Donne un postId BarakaSocial ou colle le texte. Il nomme la famille du brouillon (sujet, forme, ouverture, qui parle), le pose à côté de 3 à 5 de tes posts publiés de la même famille avec leurs impressions réelles et leur date, puis vérifie les ingrédients confirmés par ton playbook d'écriture (✅ présent, ❌ absent, ⚠️ partiel, avec la ligne citée). Il finit sur un verdict en une phrase et une seule correction prioritaire : d'abord la plus petite sans nouveau fait. Si la correction demande un fait que tu n'as pas écrit, il te pose la question au lieu d'inventer. Une statistique reste une observation, jamais une cause. Rien n'est prédit. Il n'écrit rien dans ton compte : Post Writer applique la correction et met à jour le post seulement après ton oui.
+[linkedin-post-compare-top](../skills/linkedin-post-compare-top/README.fr.md) répond à une question : ce brouillon, comparé à mes meilleurs posts du même type, il en est où ? Donne un postId BarakaSocial ou colle le texte. Il nomme la famille du brouillon (sujet, forme, ouverture, qui parle), le pose à côté de 3 à 5 de tes posts publiés de la même famille avec leurs impressions réelles et leur date, puis vérifie les ingrédients confirmés par ton playbook d'écriture (✅ présent, ❌ absent, ⚠️ partiel, avec la ligne citée). Il finit sur un verdict en une phrase et une seule correction prioritaire : d'abord la plus petite sans nouveau fait. Si la correction demande un fait que tu n'as pas écrit, il te pose la question au lieu d'inventer. Une statistique reste une observation, jamais une cause. Rien n'est prédit. Il n'écrit rien dans ton compte : Post Writer applique la correction et met à jour le post seulement après ton oui.
 
 ```text
-Utilise linkedin-post-benchmark sur le post [postId].
+Utilise linkedin-post-compare-top sur le post [postId].
 Comparé à mes meilleurs posts du même type, il en est où ?
 ```
 
