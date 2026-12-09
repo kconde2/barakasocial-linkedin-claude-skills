@@ -64,7 +64,7 @@ The [Topic Finder cases](../tests/topic-finder-manual-cases.md) cover responses,
 
 ## Change a locked workflow
 
-A locked skill's steps, their order, which ones belong to the author (`author`), need a fresh yes (`consent`), may be skipped (`skippable`, `autoskip`) or need real material (`material`), and the loops of each mode live in its `scripts/flow.json`. `scripts/flow.py` is the same engine in every locked skill: never edit one copy alone.
+A locked skill's steps, their order, which ones belong to the author (`author`), need a fresh yes (`consent`), may be skipped (`skippable`, `autoskip`) or need real material (`material`), the loops of each mode and the declared next steps of its last author step (`choices`: `handoff` to another skill with `handoff_mode` and `returns`, `loop` to an earlier step, or `stop`; offered with `flow.py offer`, picked with `flow.py done <step> --choice`) live in its `scripts/flow.json`. `scripts/flow.py` is the same engine in every locked skill: never edit one copy alone.
 
 1. Edit `skills/<skill>/scripts/flow.json` (and the `## Workflow lock` section of its SKILL.md when the modes, steps or loops it names change). A loop goes back to an earlier step of the same mode.
 2. Regenerate the diagrams, then the atlas:
@@ -85,7 +85,8 @@ Every skill follows the same interaction rules, written in [AGENTS.md](../AGENTS
 - **One question block per decision**: several independent decisions go in one call, never merged into combined options.
 - **Visual options in a table in the chat** before asking: thumbnail or mock-up, exact text of each panel, the punchline panel.
 - **Missing profile section, just in time**: a skill that needs a missing section of the shared profile offers to fill it right there in the chat with linkedin-onboarding (that section only, 3 questions at most, written after agreement), then resumes its task where it stopped; or it continues without and says what will be weaker. The full onboarding is never a prerequisite.
-- **Next step at the end of each run**: 2 to 4 steps of the shared process, recommended first, plus "stop here".
+- **Next step at the end of each run**: 2 to 4 steps of the shared process written at the end of the final message, recommended first, plus "stop here". A number or the user's words is the pick; "go" opens the native question card with exactly those steps. No action outside the listed steps.
+- **Where the work stands**: every step line printed by `flow.py` carries the trail of the mode (✓ done, – skipped, ● current, ○ to do), shown at the top of each reply.
 - **Changing or adding a skill**: update `references/process.md` in one skill folder, copy it to all the others (the tests check the copies are identical), update the process diagrams in `docs/processus/`, rebuild the atlas with `python3 scripts/build_process_atlas.py` and update both READMEs.
 - **Naming of specialists**: a router's specialist takes the router's name plus its specialty. Image Finder routes to `linkedin-image-meme` and `linkedin-image-infographic`, and Image Meme routes its sources to `linkedin-image-meme-programmerhumor` and `linkedin-image-meme-imgflip`; Post Writer routes to `linkedin-post-writer-<specialty>` (`linkedin-post-writer-sales` and `linkedin-post-writer-from-image` today; later `-story`, `-opinion`, `-calcul`). The router keeps an extensible routing table, passes the material and every choice already made, looks for the sibling `../<specialist>/SKILL.md` first and, when the specialist is missing, says so and offers to install it.
 
