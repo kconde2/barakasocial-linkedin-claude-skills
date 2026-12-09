@@ -25,7 +25,7 @@ compare its origin and contents before replacing it.
 Preserve my personal preferences and MCP configuration.
 ```
 
-**In Claude with ZIP import:** download the [preview.29 ZIP](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.29/linkedin-post-compare-top.zip) once this version is published, then import the complete archive into skill management. It contains `SKILL.md` with three references (process, profile, personalization) and its workflow script. This preview has no automatic update check: update it by hand.
+**In Claude with ZIP import:** download the [preview.30 ZIP](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.30/linkedin-post-compare-top.zip) once this version is published, then import the complete archive into skill management. It contains `SKILL.md` with three references (process, profile, personalization) and its workflow script. This preview has no automatic update check: update it by hand.
 
 <a id="use"></a>
 ## Use the skill

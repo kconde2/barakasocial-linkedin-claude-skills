@@ -183,9 +183,26 @@
             "scripts/skill_updates.py": "d994f9b92a752db860b2bc9f510592bfa43aeb8c004d3b50dd2f66c571590c7a"
           },
           "notes": "Chaque réponse montre le fil des étapes (faites, sautées, en cours, à venir), et la fin du parcours écrit en clair les suites possibles avant de poser la question ; « go » ouvre la carte de choix, il ne choisit jamais à ta place."
+        },
+        "0.1.0-preview.30": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.30/linkedin-image-finder.zip",
+          "sha256": "8d229f19b9e428ad83f1dffbfda646a05e328f040bd884903438867d8f144d8e",
+          "files": {
+            "SKILL.md": "1c31cdf16867e30e5e72ca7af4da6a92d3cb0b420dc99f648c3ea07c9a788fbf",
+            "references/flow-map.md": "6570b99f0c2e9759c66dffbef793796ee11cb65a07e190557e11ff21b1cc401e",
+            "references/panels.md": "27747a73340844dfcb71e7cc751ef27e0b4e1004d0c1ec915415749612eefcab",
+            "references/playbook.md": "7f1015259f7319cef02a5b597d05c8285a7e4cedb741e8b83225ba4d19f3e967",
+            "references/process.md": "b55e6daf39f1cb2fb0cafd666d68ae4277292560aee928b26a2f023d00420b1b",
+            "references/styles.md": "3872dd75eaa308861720c56573f940ad5abd449504582850f11ab05f9c6e51b8",
+            "references/updates.md": "df555becdba45ad2e71da48e24bab495d11a8f9c5cdeed35ae64ce3fc00dd15d",
+            "scripts/flow.json": "d3d2eca3bc44e763d2ac5fa3a338ee36219d9a92d9aa326c0bcb3cddea963559",
+            "scripts/flow.py": "fe33f7a6bc62f3f1c5ea0c2908251553c400268755d823ed900583a0505ea3da",
+            "scripts/skill_updates.py": "d994f9b92a752db860b2bc9f510592bfa43aeb8c004d3b50dd2f66c571590c7a"
+          },
+          "notes": "Chaque skill embarque sa carte (references/flow-map.md) : ses étapes, ses boucles, ses suites et sa place parmi les autres skills, en diagramme d'états, pour que l'agent sache où il en est et ce qui peut venir après."
         }
       },
-      "latest": "0.1.0-preview.29"
+      "latest": "0.1.0-preview.30"
     },
     "linkedin-meme-finder": {
       "releases": {

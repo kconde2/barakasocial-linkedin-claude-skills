@@ -156,7 +156,7 @@
       }
     },
     "linkedin-hook-generator": {
-      "latest": "0.1.0-preview.29",
+      "latest": "0.1.0-preview.30",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-hook-generator.zip",
@@ -324,11 +324,29 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Chaque réponse montre le fil des étapes (faites, sautées, en cours, à venir), et la fin du parcours écrit en clair les suites possibles avant de poser la question ; « go » ouvre la carte de choix, il ne choisit jamais à ta place."
+        },
+        "0.1.0-preview.30": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.30/linkedin-hook-generator.zip",
+          "sha256": "3d7927d349c2873a9cc268b2801e7dec56c9ac0d7ebedc1e661c5149b45e7dc0",
+          "files": {
+            "SKILL.md": "31ec2b2cf65a7fc1d9b7fdc4fe275e8897b63ac02f0a2c09dc93545bc03403a8",
+            "references/flow-map.md": "fc393a0609e3dd1dfdd5a5ce03fc24807781ee10f7ae55fdc5e4ae44e49e8da1",
+            "references/personalization.md": "eec670f293e1e1b8b8e2c800aa359a3ab847805abe6e1a056e215a8f8b6e1b7f",
+            "references/process.md": "b55e6daf39f1cb2fb0cafd666d68ae4277292560aee928b26a2f023d00420b1b",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/reviewer.md": "fc333c25c07d689844e3fc7c6cdde5433690800c8fbb6c3266ec2843f4f06a21",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/check_post.py": "8d8a221568ab2ef7ad37feeb820a355148ba543ba45a9218473c87a227b4fa4c",
+            "scripts/flow.json": "d462b0babb082084b4ad70355b718fbe969eb8b248dc718f569c2f5c2d131506",
+            "scripts/flow.py": "fe33f7a6bc62f3f1c5ea0c2908251553c400268755d823ed900583a0505ea3da",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Chaque skill embarque sa carte (references/flow-map.md) : ses étapes, ses boucles, ses suites et sa place parmi les autres skills, en diagramme d'états, pour que l'agent sache où il en est et ce qui peut venir après."
         }
       }
     },
     "linkedin-post-writer": {
-      "latest": "0.1.0-preview.29",
+      "latest": "0.1.0-preview.30",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-post-writer.zip",
@@ -535,11 +553,31 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Chaque réponse montre le fil des étapes (faites, sautées, en cours, à venir), et la fin du parcours écrit en clair les suites possibles avant de poser la question ; « go » ouvre la carte de choix, il ne choisit jamais à ta place."
+        },
+        "0.1.0-preview.30": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.30/linkedin-post-writer.zip",
+          "sha256": "77764c5067c28ffe03ca79261229f365447ac946dd5ac59c2c874431a1f7d4e6",
+          "files": {
+            "SKILL.md": "21af3fcc40d12443e7d2956319683f50a53db998180017e58cb4ae06dcaca17b",
+            "references/flow-map.md": "993742de4edf3eb5c27be8d26820bb351de8ba7e51685af625b49c80aacb816b",
+            "references/forms.md": "ade696d6b2378dab31799d019c6c4764ab05959fb67f3ebbbc9114662578bb9f",
+            "references/personalization.md": "eec670f293e1e1b8b8e2c800aa359a3ab847805abe6e1a056e215a8f8b6e1b7f",
+            "references/process.md": "b55e6daf39f1cb2fb0cafd666d68ae4277292560aee928b26a2f023d00420b1b",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/reviewer.md": "e1f40d7f1f8115f0e50c9e410f40c616ccc2ca225aec4a94cbc121aa8c6b91b7",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "references/voices.md": "2ae6dfd70b9f7c24887ffe8567a4cac5bc8bc3207622895c6d11b6bf9aefa039",
+            "scripts/check_post.py": "8d8a221568ab2ef7ad37feeb820a355148ba543ba45a9218473c87a227b4fa4c",
+            "scripts/flow.json": "f41af084ed8206f8a4dcf6ed8aae465a55241a30d85603077a33ff8897ae059a",
+            "scripts/flow.py": "fe33f7a6bc62f3f1c5ea0c2908251553c400268755d823ed900583a0505ea3da",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Chaque skill embarque sa carte (references/flow-map.md) : ses étapes, ses boucles, ses suites et sa place parmi les autres skills, en diagramme d'états, pour que l'agent sache où il en est et ce qui peut venir après."
         }
       }
     },
     "linkedin-post-analyzer": {
-      "latest": "0.1.0-preview.29",
+      "latest": "0.1.0-preview.30",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-post-analyzer.zip",
@@ -722,11 +760,29 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Chaque réponse montre le fil des étapes (faites, sautées, en cours, à venir), et la fin du parcours écrit en clair les suites possibles avant de poser la question ; « go » ouvre la carte de choix, il ne choisit jamais à ta place."
+        },
+        "0.1.0-preview.30": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.30/linkedin-post-analyzer.zip",
+          "sha256": "ee912db29673c8d36027a179c75459939b8a05707da0e6c6665a8f414ef4f0b5",
+          "files": {
+            "SKILL.md": "459ab54d5764b2508d6a20a2cac509eee3b387651f365c8b1468296cf102b66c",
+            "references/flow-map.md": "7f04a135f4f58152cc25da03f667b5ddfa3044db73e0ca29b7084c9194f2909e",
+            "references/personalization.md": "eec670f293e1e1b8b8e2c800aa359a3ab847805abe6e1a056e215a8f8b6e1b7f",
+            "references/process.md": "b55e6daf39f1cb2fb0cafd666d68ae4277292560aee928b26a2f023d00420b1b",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/reviewer.md": "6a68011113f4b2cbb76c2dab744050c78652e56d36cc01e17363617ffd03a87a",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/check_post.py": "8d8a221568ab2ef7ad37feeb820a355148ba543ba45a9218473c87a227b4fa4c",
+            "scripts/flow.json": "dc0c23230d91292b0247a07dc6cd0e16fff20b2c918851200528d8bd403a5ea9",
+            "scripts/flow.py": "fe33f7a6bc62f3f1c5ea0c2908251553c400268755d823ed900583a0505ea3da",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Chaque skill embarque sa carte (references/flow-map.md) : ses étapes, ses boucles, ses suites et sa place parmi les autres skills, en diagramme d'états, pour que l'agent sache où il en est et ce qui peut venir après."
         }
       }
     },
     "linkedin-profile-optimizer": {
-      "latest": "0.1.0-preview.29",
+      "latest": "0.1.0-preview.30",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-profile-optimizer.zip",
@@ -886,6 +942,24 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Chaque réponse montre le fil des étapes (faites, sautées, en cours, à venir), et la fin du parcours écrit en clair les suites possibles avant de poser la question ; « go » ouvre la carte de choix, il ne choisit jamais à ta place."
+        },
+        "0.1.0-preview.30": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.30/linkedin-profile-optimizer.zip",
+          "sha256": "3ef71ca0f4a1e5ae1ba700cdd7b7bd204907557e2a9a0642e16d31812c7642a3",
+          "files": {
+            "SKILL.md": "73ee97cb789c77e302ad03561d85a67cb87af8d9fd9bc30fd37266173a1cbb6f",
+            "references/flow-map.md": "33b55dd73f67ae5aa923f394df82c2878c8cf88c7320536758d672fec218e6a6",
+            "references/personalization.md": "eec670f293e1e1b8b8e2c800aa359a3ab847805abe6e1a056e215a8f8b6e1b7f",
+            "references/process.md": "b55e6daf39f1cb2fb0cafd666d68ae4277292560aee928b26a2f023d00420b1b",
+            "references/profile-schema.md": "3650b176c168b28e0ec9676ac3a3445ecb45be9ca1486f26b9938da62b9dae29",
+            "references/reviewer.md": "f5b6782c27cb3d0ef4786ef46ab4524f0eb024026a070c72c8d9f3d4f2bfedfb",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/check_post.py": "8d8a221568ab2ef7ad37feeb820a355148ba543ba45a9218473c87a227b4fa4c",
+            "scripts/flow.json": "3d650424f13eff8318e9a92b83b125517ee8acb126e4dcd84d5c84e5c434003b",
+            "scripts/flow.py": "fe33f7a6bc62f3f1c5ea0c2908251553c400268755d823ed900583a0505ea3da",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Chaque skill embarque sa carte (references/flow-map.md) : ses étapes, ses boucles, ses suites et sa place parmi les autres skills, en diagramme d'états, pour que l'agent sache où il en est et ce qui peut venir après."
         }
       }
     }
