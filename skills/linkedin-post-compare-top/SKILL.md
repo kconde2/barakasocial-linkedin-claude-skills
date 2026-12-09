@@ -2,7 +2,7 @@
 name: linkedin-post-compare-top
 description: Compare a LinkedIn draft (a BarakaSocial postId or a pasted text) with the author's own best published posts of the same family (topic, form, opening, posture), using their real impressions and the confirmed lines of the author's private writing playbook. Shows the reference posts and the ingredients of the best posts present or missing in this draft, then gives a one-sentence verdict and one priority fix, never a reach prediction. Read-only on the account. Use when the author asks "where does this draft stand against my best posts?". Not for the official score (linkedin-post-analyzer) nor for building the playbook (linkedin-performance-review).
 metadata:
-  version: "0.1.0-preview.28"
+  version: "0.1.0-preview.29"
   author: BarakaSocial
 ---
 
@@ -21,13 +21,13 @@ This skill runs a fixed workflow enforced by a script. Do not improvise another 
    - `routed`: called by another skill (for example linkedin-post-writer or linkedin-post-analyzer) on a finished draft; the same steps, ending with `handback`: return the tables, the verdict and the priority fix to the caller, which asks its own next step. No next-step question here.
    A follow-up message in the same conversation is still this skill: keep the flow, or start a new one for another draft.
 2. **Record every author message** with `flow.py author "<message>"` as soon as you read it (the request itself included); when routed, also record the author messages the caller already holds that this flow needs. The `next` step belongs to the author and needs a quote of their words (`--answer`). When the author has not answered yet, ask, end your turn and wait. Never pass your own recommendation as their answer. If you explicitly offered a short reply such as "go" as a choice, record and pass it verbatim; record the resulting choice in `--note`.
-3. **At every step**, run `flow.py done <step>` (or `flow.py skip <step> --reason "..."` and tell the author the reason) using the step ID from `scripts/flow.json`, and **show the line it prints** at the top of your reply, for example `Étape 3/7 · références`. The script refuses a step whose earlier steps are neither done nor skipped.
+3. **At every step**, run `flow.py done <step>` (or `flow.py skip <step> --reason "..."` and tell the author the reason) using the step ID from `scripts/flow.json`, and **show the line it prints** at the top of your reply: the step and the trail of the whole flow, for example `Étape 6/7 · verdict ✓ (✓ post › ✓ famille › ✓ références › – playbook › ✓ tableaux › ✓ verdict › ● suite)`. When several steps are validated in one turn, show the line of the last one: its trail says what was done and what is left. The script refuses a step whose earlier steps are neither done nor skipped.
 4. **Nothing to compare stops the flow**: no reference post and no playbook means no benchmark. Say so, offer linkedin-post-analyzer or linkedin-performance-review, and run `flow.py stop --reason` (when routed, hand that back to the caller first).
 5. If the script cannot run (no shell), say so in one line before continuing, keep the same steps in the same order and still print the step line yourself.
 
 **Loops** (only those declared in flow.json): `flow.py back <step> --answer "<the author's words>"` resets that step and every later one. At `next`, `back verdict` when the author gives the missing fact (the fix is then rebuilt with it), `back read` for a revised version of the draft.
 
-**Display rule.** Whatever the author must read (the two tables, the verdict, the corrected version) goes in the final message of the turn, after the last tool call, followed by one line inviting a reply ("Regardez, puis dites go ou donnez votre choix"); in Hermes desktop, text written before a question card is folded away. The native question card (`clarify` in Hermes, `AskUserQuestion` in Claude Code, `request_user_input` in Codex when listed, otherwise `request_user_input_async` with the question repeated in the final message) then opens the next turn, unless the author already answered in their reply. One question block per independent decision.
+**Display rule.** Whatever the author must read (the two tables, the verdict, the corrected version) goes in the final message of the turn, after the last tool call. It ends with the line printed by `flow.py offer`: the possible next steps, numbered, recommended first, then "Regardez, puis dites go ou donnez votre choix". The author always sees the choices before answering; in Hermes desktop, text written before a question card is folded away. A number or the author's own words is their pick. "go" (or a reply that picks nothing) means "I have read, show me the choices": the native question card (`clarify` in Hermes, `AskUserQuestion` in Claude Code, `request_user_input` in Codex when listed, otherwise `request_user_input_async` with the question repeated in the final message) then opens the next turn with exactly the offered choices, recommended first. "go" is never a pick; the script refuses it as one. One question block per independent decision.
 
 The sections below describe how to do each step.
 
@@ -96,7 +96,7 @@ Show the corrected version in a code block only when it invents nothing: every w
 
 When the real fix needs a fact the draft does not hold (a lived scene, a line someone said, a figure), do not write it: ask the exact question to the author instead ("What did the client say when ...?"). Never invent a fact, a figure, a line or a scene. Mark every inference as such.
 
-End the turn on the tables, the verdict and the fix with "Regardez, puis dites go ou donnez votre choix".
+Then run `flow.py offer <choice> ...` with the next steps that make sense here, recommended first (`fact` first when the fix waits for a fact from the author, otherwise `apply`; `stop` is always added last), and end the turn on the tables, the verdict, the fix and the line it prints ("Suite possible : 1. ... (recommandé) · 2. ... Regardez, puis dites go ou donnez votre choix").
 
 ## Boundaries
 
@@ -104,11 +104,11 @@ This skill never writes to the account: it does not save, update, schedule or pu
 
 ## Next step
 
-Follow [the shared process](references/process.md). Routed: hand the tables, the verdict and the priority fix back to the caller, no question here. Direct: in the next turn, ask with the native question tool actually available and permitted (`AskUserQuestion` in Claude Code; `request_user_input` in Codex when listed, otherwise `request_user_input_async` with the question and numbered options repeated in the final message; `clarify` in Hermes; otherwise one short numbered question in chat), recommended first, plus "stop here":
+Follow [the shared process](references/process.md). Routed: hand the tables, the verdict and the priority fix back to the caller, no question here. Direct: the choices are the ones declared in `scripts/flow.json` and offered with `flow.py offer`; record the author's pick with `flow.py done next --choice <id or number> --answer "<their words>"`. When they said "go" or picked nothing, ask in the next turn with the native question tool actually available and permitted (`AskUserQuestion` in Claude Code; `request_user_input` in Codex when listed, otherwise `request_user_input_async` with the question and numbered options repeated in the final message; `clarify` in Hermes; otherwise one short numbered question in chat), with exactly the offered choices, recommended first:
 
-- **Apply the fix**: load linkedin-post-writer in its `fix` mode (or `refine` for the author's own text), passing the post, the chosen fix and the postId. The post is updated in BarakaSocial only by Post Writer, after an explicit yes given after its save question.
-- **Give the missing fact** (when the fix needs one): record the answer, then `flow.py back verdict --answer "<the author's words>"` and rebuild the fix with it.
-- **Official analysis**: linkedin-post-analyzer in its routed mode, which hands back here.
-- **Stop here**.
+- **Apply the fix** (`apply`): load linkedin-post-writer in its `fix` mode (or `refine` for the author's own text), passing the post, the chosen fix and the postId. The post is updated in BarakaSocial only by Post Writer, after an explicit yes given after its save question. This holds even when the author says "update it" or "go, save it": that is the choice `apply`, never a direct write from this skill.
+- **Give the missing fact** (`fact`, when the fix needs one): the script goes back to the verdict; rebuild the fix with the author's answer.
+- **Official analysis** (`analyze`): linkedin-post-analyzer in its routed mode, which hands back here; `next` stays open, then offer the remaining choices again.
+- **Stop here** (`stop`).
 
-Look for the sibling path `../<skill>/SKILL.md` first; if the skill is missing, say so and offer to install it. A called skill in routed mode hands back here: do not validate `next` before it returns, then ask again with the remaining options.
+No other action is offered here: not save, schedule, update or publish (the script refuses an undeclared choice). Look for the sibling path `../<skill>/SKILL.md` first (the script prints it); if the skill is missing, say so and offer to install it.

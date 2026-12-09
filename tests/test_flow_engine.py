@@ -170,6 +170,18 @@ class FlowEngineTest(unittest.TestCase):
         self.gate("done", "only", "--id", "linkedin-test-a", skill=self.skill_b, contains="belongs to another skill")
         self.gate("status", "--id", "linkedin-test-missing", contains="no flow")
 
+    def test_done_and_skip_lines_carry_the_trail_of_the_mode(self):
+        self.ok("start", "full")
+        self.assertIn("Étape 1/7 · intro ✓ (✓ intro › ● option › ○ choix", self.ok("done", "intro"))
+        self.assertIn("(✓ intro › – option › ● choix › ○ matière", self.ok("skip", "opt", "--reason", "pas utile"))
+
+    def test_steps_without_declared_choices_keep_the_quote_rule(self):
+        self.reach_draft()
+        self.ok("done", "draft")
+        self.gate("offer", "apply", contains="declares no choices")
+        self.ok("author", "oui")
+        self.ok("done", "save", "--answer", "oui")
+
     def test_stopped_flow_refuses_steps(self):
         self.ok("start", "full")
         self.gate("stop", contains="needs --reason")

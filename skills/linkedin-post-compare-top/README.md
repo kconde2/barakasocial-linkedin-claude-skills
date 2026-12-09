@@ -69,7 +69,9 @@ Then a one-sentence verdict and one priority fix. It looks first for the smalles
 - When your scheduled draft goes out within 48 hours, it says so first.
 - Nothing is written to your account.
 
-**Next step:** apply the fix with Post Writer (which updates the post only after your yes), give the missing fact, run the official analysis with Post Analyzer, or stop, recommended first, then it waits for your choice.
+**Next step:** the end of the message lists the possible next steps, numbered, recommended first: apply the fix with Post Writer (which updates the post only after your yes), give the missing fact, run the official analysis with Post Analyzer, or stop. Answer with a number or your own words; "go" opens the choice card. No other action is accepted: this skill never saves or schedules anything itself.
+
+**Where you are:** every answer starts with the step line followed by the trail of the flow (✓ done, – skipped, ● current, ○ to do).
 
 <a id="examples"></a>
 ## Copyable requests

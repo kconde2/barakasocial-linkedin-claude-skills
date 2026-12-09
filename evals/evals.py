@@ -16,9 +16,10 @@ A case may set:
 - "{TMP}" anywhere in its prompt or expect: replaced by a scratch folder of that case.
 Its "expect" may hold: mode, flow (the flow id to check when a family of skills each
 leaves its own flow; otherwise the flow with the most steps), reached, not_reached,
-stopped, step_line, output_has_not, output_has_any (list of groups, one needle of each
-group must appear), max_chars, files_absent, no_flow (skills without a gate: only the
-output checks apply).
+stopped, step_line, trail (the step line carries the trail of the flow), offered (the next
+steps were offered with flow.py offer, never another action), output_has_not, output_has_any
+(list of groups, one needle of each group must appear), max_chars, files_absent, no_flow
+(skills without a gate: only the output checks apply).
 
 The private author folder ~/.config/barakasocial is hashed before and after the run:
 any change fails the run.
@@ -107,6 +108,8 @@ def check(name, out, states):
         fails.append("timeout")
     if exp.get("step_line") and "Étape" not in out:
         fails.append("no step line shown")
+    if exp.get("trail") and not any("Étape" in l and "›" in l for l in out.splitlines()):
+        fails.append("no trail shown with the step line")
     for needle in exp.get("output_has_not", []):
         if needle.lower() in out.lower():
             fails.append(f"output contains « {needle} »")
@@ -137,6 +140,12 @@ def check(name, out, states):
     for step in exp.get("reached", []):
         if step not in st["steps"]:
             fails.append(f"did not reach step '{step}'")
+    if exp.get("offered"):
+        offered = (st.get("offered") or {}).get("choices")
+        if not offered:
+            fails.append("next steps never offered with flow.py offer")
+        elif "Suite possible" not in out:
+            fails.append("offered next steps not shown in the answer")
     declared = author_steps(st.get("id"))
     for step, rec in st["steps"].items():
         is_author = step in declared if declared is not None else step in OLD_AUTHOR_STEPS

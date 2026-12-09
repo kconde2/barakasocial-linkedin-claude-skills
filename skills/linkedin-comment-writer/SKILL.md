@@ -2,7 +2,7 @@
 name: linkedin-comment-writer
 description: Write a LinkedIn comment on the author's own post: the first comment (default), a second comment, or a reply to someone's comment. Writes one comment in a copyable block, then loops on the author's feedback until they like it. Never invents a memory; saves the comment to BarakaSocial only with explicit agreement.
 metadata:
-  version: "0.1.0-preview.28"
+  version: "0.1.0-preview.29"
   author: BarakaSocial
 ---
 

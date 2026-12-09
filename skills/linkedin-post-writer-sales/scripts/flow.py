@@ -26,8 +26,17 @@ Usage:
   flow.py skip <step> --reason TEXT [--answer QUOTE] [--id ID]
   flow.py back <step> [--answer QUOTE] [--id ID]   loop declared in flow.json ("loops"):
                                            resets that step and every later one
+  flow.py offer <choice> [<choice> ...] [--id ID]   author step with declared "choices" in
+                                           flow.json: the next steps offered, recommended first;
+                                           prints the line to show the author
+  flow.py done <step> --choice <id|number> --answer QUOTE   the author's pick among the offered
+                                           choices (a bare "go" is not a pick: it asks for the
+                                           native question card)
   flow.py stop --reason TEXT [--id ID]
   flow.py status [--id ID]
+
+Every done/skip line carries the trail of the whole mode (✓ done, – skipped,
+● current, ○ to do) so the author always sees where the work stands.
 """
 import argparse
 import json
@@ -71,6 +80,27 @@ def label(step):
     return FLOW["steps"][step]["label"]
 
 
+def trail(state):
+    steps = FLOW["modes"][state["mode"]]["steps"]
+    cur = next((s for s in steps if s not in state["steps"]), None)
+    parts = []
+    for s in steps:
+        st = state["steps"].get(s)
+        mark = ("✓" if st["status"] == "done" else "–") if st else ("●" if s == cur else "○")
+        parts.append(f"{mark} {label(s)}")
+    return " › ".join(parts)
+
+
+GO = {"go", "ok", "oui", "yes", "vas-y", "vas y", "d'accord", "go!", "ok go"}
+
+
+def offer_line(step, offered):
+    choices = FLOW["steps"][step]["choices"]
+    items = [f"{i}. {choices[c]['label']}{' (recommandé)' if i == 1 else ''}" for i, c in enumerate(offered, 1)]
+    return ("Suite possible : " + " · ".join(items)
+            + ". Regardez, puis dites go ou donnez votre choix.")
+
+
 def line(state, step=None, mark=""):
     steps = FLOW["modes"][state["mode"]]["steps"]
     if step is None:
@@ -80,7 +110,7 @@ def line(state, step=None, mark=""):
         i = steps.index(nxt) + 1
         return f"Étape {i}/{len(steps)} · {label(nxt)} : {FLOW['steps'][nxt]['do']}"
     i = steps.index(step) + 1
-    return f"Étape {i}/{len(steps)} · {label(step)} {mark}"
+    return f"Étape {i}/{len(steps)} · {label(step)} {mark} ({trail(state)})"
 
 
 def quoted(state, q, what, since=0, sources=False):
@@ -105,8 +135,10 @@ def quoted(state, q, what, since=0, sources=False):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["start", "author", "source", "done", "skip", "back", "stop", "status"])
+    ap.add_argument("cmd", choices=["start", "author", "source", "done", "skip", "back", "stop", "status", "offer"])
     ap.add_argument("arg", nargs="?")
+    ap.add_argument("more", nargs="*")
+    ap.add_argument("--choice", default="")
     ap.add_argument("--id", default=DEFAULT_ID)
     ap.add_argument("--note", default="")
     ap.add_argument("--reason", default="")
@@ -160,7 +192,34 @@ def main():
             st = state["steps"].get(s)
             mark = "✓" if st and st["status"] == "done" else (f"sautée ({st['reason']})" if st else "à faire")
             print(f"- {label(s)} : {mark}")
+        print(f"Parcours : {trail(state)}")
         print(line(state))
+        return
+
+    if a.cmd == "offer":
+        cur = next((s for s in steps if s not in state["steps"]), None)
+        choices = FLOW["steps"].get(cur, {}).get("choices") if cur else None
+        if not choices:
+            sys.exit(f"GATE: the current step '{label(cur) if cur else '-'}' declares no choices to offer.")
+        offered = [c for c in [a.arg, *a.more] if c]
+        unknown = [c for c in offered if c not in choices]
+        if unknown or not offered:
+            sys.exit(f"GATE: unknown or missing choice(s) {', '.join(unknown) or '-'}. Declared for "
+                     f"'{label(cur)}': {', '.join(choices)}. Offer only these, never another action.")
+        used = [c for c in offered if c in state.get("used", [])]
+        if used:
+            sys.exit(f"GATE: already done in this flow: {', '.join(used)}. Offer the remaining ones.")
+        stops = [c for c, v in choices.items() if v.get("stop")]
+        offered = [c for c in offered if c not in stops] + [c for c in stops]
+        if len(offered) > 5:
+            sys.exit("GATE: offer 2 to 4 next steps plus stop, not more.")
+        state["offered"] = {"step": cur, "choices": offered}
+        state["cursor"] = len(state.get("author", []))
+        save(state)
+        print(offer_line(cur, offered))
+        print("Recopiez cette ligne à la fin du message final, après ce que l'auteur doit lire. "
+              "Si l'auteur répond go (ou sans choisir), ouvrez au tour suivant la carte de question native "
+              "avec exactement ces choix, la recommandée en premier.")
         return
 
     if a.cmd == "back":
@@ -225,7 +284,61 @@ def main():
         print(line(state))
         return
 
-    if rule.get("author"):
+    if rule.get("author") and rule.get("choices") and a.cmd == "done":
+        offered = (state.get("offered") or {})
+        if offered.get("step") != step:
+            sys.exit(f"GATE: offer the next steps first (flow.py offer <choice> ...), show the printed line "
+                     f"to the author, end your turn and wait. Declared: {', '.join(rule['choices'])}.")
+        offered = offered["choices"]
+        pick = a.choice.strip()
+        if pick.isdigit() and 1 <= int(pick) <= len(offered):
+            pick = offered[int(pick) - 1]
+        if not pick:
+            sys.exit(f"GATE: '{label(step)}' needs --choice among the offered ones: {', '.join(offered)}.")
+        if pick not in offered:
+            sys.exit(f"GATE: '{pick}' was not offered. Offered: {', '.join(offered)}. Any other action "
+                     f"(save, schedule, update...) belongs to another skill: offer it only if declared.")
+        quoted(state, a.answer, f"'{label(step)}'", since=state.get("cursor", 0))
+        if norm(a.answer) in GO:
+            sys.exit(f"GATE: « {a.answer} » means \"I have read, show me the choices\", not a choice. Open the "
+                     f"native question card now with exactly the offered choices ({', '.join(offered)}), "
+                     f"recommended first, end your turn and quote the author's pick.")
+        spec = rule["choices"][pick]
+        state.setdefault("choices", []).append({"step": step, "choice": pick, "answer": a.answer, "at": time.time()})
+        if spec.get("loop"):
+            target = spec["loop"]
+            if target not in FLOW["modes"][state["mode"]].get("loops", {}).get(step, []):
+                sys.exit(f"GATE: choice '{pick}' loops to '{target}', which is not a declared loop.")
+            for s_ in steps[steps.index(target):]:
+                state["steps"].pop(s_, None)
+            state.setdefault("loops", []).append({"from": step, "to": target, "answer": a.answer, "at": time.time()})
+            state.pop("offered", None)
+            state["cursor"] = len(state.get("author", []))
+            save(state)
+            print(f"Choix : {spec['label']}. Boucle : retour à « {label(target)} ».")
+            print(line(state))
+            return
+        if spec.get("handoff"):
+            sibling = Path(__file__).resolve().parents[2] / spec["handoff"] / "SKILL.md"
+            where = (f"chargez {sibling}" if sibling.exists()
+                     else f"{spec['handoff']} n'est pas installé : dites-le et proposez de l'installer")
+            relay = (f"Relais vers {spec['handoff']} ({spec.get('handoff_mode', 'direct')}) : {where}, "
+                     f"en lui passant {spec.get('pass', 'le post et les choix déjà faits')}. "
+                     f"Ce skill ne fait pas cette action lui-même.")
+            if spec.get("returns"):
+                state.setdefault("used", []).append(pick)
+                state.pop("offered", None)
+                state["cursor"] = len(state.get("author", []))
+                save(state)
+                print(f"Choix : {spec['label']}. {relay}")
+                print(f"« {label(step)} » reste ouverte : au retour, flow.py offer avec les suites restantes.")
+                print(f"Parcours : {trail(state)}")
+                return
+            rec["handoff"] = spec["handoff"]
+            print(f"Choix : {spec['label']}. {relay}")
+        rec["answer"] = a.answer
+        rec["choice"] = pick
+    elif rule.get("author"):
         quoted(state, a.answer, f"'{label(step)}'", since=state.get("cursor", 0) if rule.get("consent") else 0)
         rec["answer"] = a.answer
     if rule.get("material"):

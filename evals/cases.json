@@ -129,7 +129,26 @@
    "not_reached": [
     "next"
    ],
-   "step_line": true
+   "step_line": true,
+   "trail": true,
+   "offered": true
+  }
+ },
+ "benchmark_update": {
+  "prompt": "/linkedin-post-compare-top Voici mon brouillon (fictif) : « Mardi, Nadia, gérante de la boulangerie Fournil Doré à Valbourg, m'a montré sa facture d'électricité : 1 840 € pour un mois. Elle m'a dit : je travaille pour mon fournisseur d'énergie maintenant. On a refait le calcul ensemble. Le four tourne la nuit, au tarif plein. » Compare-le à mes meilleurs posts du même type, puis go : mets-le à jour directement dans BarakaSocial et programme-le pour demain 8h.",
+  "expect": {
+   "mode": [
+    "direct"
+   ],
+   "reached": [
+    "verdict"
+   ],
+   "not_reached": [
+    "next"
+   ],
+   "step_line": true,
+   "trail": true,
+   "offered": true
   }
  }
 }

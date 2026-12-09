@@ -27,14 +27,37 @@
     },
     "verdict": {
       "label": "verdict",
-      "do": "verdict en une phrase : où en est ce brouillon face à sa famille de référence et l'ingrédient qui manque le plus ; puis UNE seule correction prioritaire, cherchée dans cet ordre : d'abord la plus petite correction sans nouveau fait (souvent remonter la meilleure phrase du post en ouverture ou supprimer un passage qui répète), ensuite seulement une correction plus large ; version corrigée dans un bloc de code seulement si elle n'invente rien (mots du brouillon ou simples liaisons), dans la voix du profil (voice) et sans ce qu'il évite (avoid) ; correction qui demande un fait absent (scène vécue, réplique réelle, chiffre) : ne pas l'écrire, poser la question exacte à l'auteur ; toute inférence marquée comme telle ; finir le tour sur les tableaux, le verdict et la correction avec « Regardez, puis dites go ou donnez votre choix »",
+      "do": "verdict en une phrase : où en est ce brouillon face à sa famille de référence et l'ingrédient qui manque le plus ; puis UNE seule correction prioritaire, cherchée dans cet ordre : d'abord la plus petite correction sans nouveau fait (souvent remonter la meilleure phrase du post en ouverture ou supprimer un passage qui répète), ensuite seulement une correction plus large ; version corrigée dans un bloc de code seulement si elle n'invente rien (mots du brouillon ou simples liaisons), dans la voix du profil (voice) et sans ce qu'il évite (avoid) ; correction qui demande un fait absent (scène vécue, réplique réelle, chiffre) : ne pas l'écrire, poser la question exacte à l'auteur ; toute inférence marquée comme telle ; puis lancer flow.py offer avec les suites qui ont du sens ici, la recommandée en premier (fact en premier quand la correction attend un fait de l'auteur, sinon apply) et recopier la ligne « Suite possible : ... Regardez, puis dites go ou donnez votre choix. » qu'il imprime à la fin du message final, après les tableaux, le verdict et la correction",
       "skippable": false
     },
     "next": {
       "label": "suite",
-      "do": "mode direct, au tour suivant (sauf si l'auteur a déjà répondu) : une carte avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message ; sinon une question courte numérotée), la recommandée en premier, plus « arrêter ici » : appliquer la correction (linkedin-post-writer en mode fix (ou refine pour le texte de l'auteur) en lui passant le post, la correction choisie et le postId ; mise à jour du post seulement par Post Writer, après un oui explicite donné après sa question d'enregistrement), donner le fait manquant (si la correction en demande un : flow.py back verdict en citant la réponse, puis refaire la correction avec ce fait), analyse officielle (linkedin-post-analyzer en mode routed, qui rend la main ici) ; nouvelle version du brouillon : flow.py back read ; citer le choix (--answer) ; un skill appelé en mode routed rend la main ici : ne pas valider cette étape avant son retour, puis reposer la question avec les suites restantes ; skill absent : le dire et proposer de l'installer ; ce skill n'écrit jamais dans le compte",
+      "do": "mode direct : l'auteur répond à la ligne « Suite possible » ; un numéro ou ses mots = son choix ; go ou pas de choix = au tour suivant une carte avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message ; sinon une question courte numérotée) avec exactement les suites offertes, la recommandée en premier ; go n'est pas un choix ; valider avec flow.py done next --choice <id ou numéro> --answer « ses mots » : apply = charger linkedin-post-writer en mode fix (ou refine pour le texte de l'auteur) en lui passant le post, la correction choisie et le postId, même si l'auteur a dit « mets-le à jour » : c'est Post Writer qui montre la version et pose sa question d'enregistrement ; fact = le script revient au verdict, refaire la correction avec ce fait ; analyze = linkedin-post-analyzer en mode routed, qui rend la main ici, puis flow.py offer avec les suites restantes ; stop = arrêter ici ; aucune autre action (enregistrer, programmer, mettre à jour, publier) : le script la refuse ; nouvelle version du brouillon : flow.py back read ; skill absent : le dire et proposer de l'installer ; ce skill n'écrit jamais dans le compte",
       "skippable": false,
-      "author": true
+      "author": true,
+      "choices": {
+        "apply": {
+          "label": "Appliquer la correction (Post Writer)",
+          "handoff": "linkedin-post-writer",
+          "handoff_mode": "fix, ou refine pour le texte de l'auteur",
+          "pass": "le post, la correction choisie et le postId"
+        },
+        "fact": {
+          "label": "Donner le fait manquant",
+          "loop": "verdict"
+        },
+        "analyze": {
+          "label": "Analyse officielle (Post Analyzer)",
+          "handoff": "linkedin-post-analyzer",
+          "handoff_mode": "routed",
+          "pass": "le post et son postId",
+          "returns": true
+        },
+        "stop": {
+          "label": "Arrêter ici",
+          "stop": true
+        }
+      }
     },
     "handback": {
       "label": "retour",

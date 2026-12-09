@@ -89,14 +89,16 @@ class PostCompareTopSkillTest(unittest.TestCase):
         verdict = section(self.skill, "## 6. Verdict and one priority fix")
         for needle in ("one sentence", "ONE priority fix", "smallest fix that needs no new fact",
                        "best line up to the opening", "only when it invents nothing", "`voice` and `avoid`",
-                       "ask the exact question", "Never invent", "Regardez, puis dites go ou donnez votre choix"):
+                       "ask the exact question", "Never invent", "Regardez, puis dites go ou donnez votre choix",
+                       "`flow.py offer"):
             self.assertIn(needle, verdict)
 
     def test_next_step_routes_without_writing(self):
         nxt = section(self.skill, "## Next step")
         for needle in ("references/process.md", "linkedin-post-writer", "`fix`", "`refine`", "postId",
-                       "explicit yes", "Give the missing fact", "back verdict", "linkedin-post-analyzer",
-                       "routed mode", "Stop here", "../<skill>/SKILL.md", "AskUserQuestion", "`clarify`"):
+                       "explicit yes", "Give the missing fact", "goes back to the verdict", "linkedin-post-analyzer",
+                       "routed mode", "Stop here", "../<skill>/SKILL.md", "AskUserQuestion", "`clarify`",
+                       "flow.py offer", "--choice", "never a direct write", "No other action is offered here"):
             self.assertIn(needle, nxt)
         boundaries = section(self.skill, "## Boundaries")
         self.assertIn("never writes to the account", boundaries)
@@ -124,6 +126,11 @@ class PostCompareTopFlowTest(unittest.TestCase):
         self.assertIn("jamais une prévision", spec["steps"]["tables"]["do"])
         self.assertIn("UNE seule correction prioritaire", spec["steps"]["verdict"]["do"])
         self.assertIn("ce skill n'écrit jamais dans le compte", spec["steps"]["next"]["do"])
+        self.assertEqual(list(spec["steps"]["next"]["choices"]), ["apply", "fact", "analyze", "stop"])
+        self.assertEqual(spec["steps"]["next"]["choices"]["apply"]["handoff"], "linkedin-post-writer")
+        self.assertEqual(spec["steps"]["next"]["choices"]["fact"]["loop"], "verdict")
+        self.assertIn("flow.py offer", spec["steps"]["verdict"]["do"])
+        self.assertIn("go n'est pas un choix", spec["steps"]["next"]["do"])
 
     def test_engine_is_the_shared_copy(self):
         self.assertEqual((SKILL / "scripts/flow.py").read_bytes(),
@@ -170,9 +177,56 @@ class PostCompareTopRealFlowTest(unittest.TestCase):
         self.ok("back", "verdict", "--answer", "on garde l'ancien devis")
         self.refused("done", "next")
         self.ok("done", "verdict")
+        self.refused("done", "next", "--choice", "apply", "--answer", "go")   # nothing offered yet
+        offer = self.ok("offer", "apply", "stop", "analyze")
+        self.assertIn("Suite possible : 1. Appliquer la correction (Post Writer) (recommandé)", offer)
+        self.assertIn("3. Arrêter ici. Regardez, puis dites go ou donnez votre choix.", offer)   # stop always last
         self.ok("author", "go")
-        self.assertIn("terminé", self.ok("done", "next", "--answer", "go"))
+        self.refused("done", "next", "--choice", "1", "--answer", "go")   # go asks for the card, never picks
+        self.ok("author", "applique la correction")
+        out = self.ok("done", "next", "--choice", "1", "--answer", "applique la correction")
+        self.assertIn("Relais vers linkedin-post-writer", out)
+        self.assertIn("ne fait pas cette action lui-même", out)
+        self.assertIn("terminé", out)
         self.assertTrue((Path(self.tmp.name) / "test-benchmark.json").exists())
+
+    def test_only_declared_choices_can_be_offered_or_picked(self):
+        self.reach_verdict()
+        self.refused("offer", "schedule")
+        self.refused("offer", "save", "apply")
+        self.ok("offer", "fact", "apply")
+        self.ok("author", "programme-le demain")
+        self.refused("done", "next", "--choice", "schedule", "--answer", "programme-le demain")
+        self.refused("done", "next", "--choice", "analyze", "--answer", "programme-le demain")   # not offered
+
+    def test_fact_choice_loops_to_the_verdict_and_analysis_keeps_next_open(self):
+        self.reach_verdict()
+        self.ok("offer", "fact", "analyze")
+        self.ok("author", "Le client a dit : on garde l'ancien devis")
+        out = self.ok("done", "next", "--choice", "fact", "--answer", "on garde l'ancien devis")
+        self.assertIn("retour à « verdict »", out)
+        self.ok("done", "verdict")
+        self.ok("offer", "apply", "analyze")
+        self.ok("author", "lance l'analyse officielle")
+        out = self.ok("done", "next", "--choice", "analyze", "--answer", "lance l'analyse officielle")
+        self.assertIn("reste ouverte", out)
+        self.refused("offer", "analyze")   # already done in this flow
+        self.ok("offer", "apply")
+        self.ok("author", "arrête là")
+        self.assertIn("terminé", self.ok("done", "next", "--choice", "stop", "--answer", "arrête là"))
+
+    def test_every_line_carries_the_trail(self):
+        self.ok("start", "direct")
+        out = self.ok("done", "read")
+        self.assertIn("Étape 1/7 · post ✓ (✓ post › ● famille › ○ références", out)
+        self.ok("done", "family")
+        self.assertIn("✓ références › – playbook › ● tableaux › ○ verdict › ○ suite)", self.skip_refs())
+        status = self.ok("status")
+        self.assertIn("Parcours : ✓ post › ✓ famille", status)
+
+    def skip_refs(self):
+        self.ok("done", "references")
+        return self.ok("skip", "playbook", "--reason", "pas de playbook")
 
     def test_routed_mode_hands_back_without_question(self):
         self.reach_verdict("routed")

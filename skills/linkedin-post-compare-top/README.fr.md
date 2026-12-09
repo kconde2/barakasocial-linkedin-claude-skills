@@ -69,7 +69,9 @@ Puis un verdict en une phrase et une seule correction prioritaire. Il cherche d'
 - Ton brouillon programmé part dans les 48 heures : il te le signale en tête.
 - Rien n'est écrit dans ton compte.
 
-**Étape suivante :** appliquer la correction avec Post Writer (qui met à jour le post seulement après ton oui), donner le fait manquant, lancer l'analyse officielle avec Post Analyzer ou arrêter, la recommandée en premier puis attend ton choix.
+**Étape suivante :** la fin du message écrit les suites possibles, numérotées, la recommandée en premier : appliquer la correction avec Post Writer (qui met à jour le post seulement après ton oui), donner le fait manquant, lancer l'analyse officielle avec Post Analyzer ou arrêter. Réponds par un numéro ou tes mots ; « go » ouvre la carte de choix. Aucune autre action n'est acceptée : ce skill n'enregistre ni ne programme rien lui-même.
+
+**Où tu en es :** chaque réponse commence par la ligne d'étape suivie du fil du parcours (✓ fait, – sauté, ● en cours, ○ à venir).
 
 <a id="examples"></a>
 ## Demandes à copier

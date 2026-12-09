@@ -2,7 +2,7 @@
 name: linkedin-image-meme-imgflip
 description: Find blank meme templates on Imgflip that carry a LinkedIn post's mechanism, inspect each template, propose a caption per panel from the post's beats, rank by panel layout and return a proposal table. Search specialist of linkedin-image-meme, which asks the source, shows the tables and captions the chosen template. Use through linkedin-image-meme or directly when the user asks for Imgflip templates.
 metadata:
-  version: "0.1.0-preview.28"
+  version: "0.1.0-preview.29"
   author: BarakaSocial
 ---
 

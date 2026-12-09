@@ -15,7 +15,7 @@ builder = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(builder)
 
 FLOWS_DIR = ROOT / "docs/processus/flows"
-STEP_KEYS = {"label", "do", "skippable", "author", "consent", "material", "autoskip"}
+STEP_KEYS = {"label", "do", "skippable", "author", "consent", "material", "autoskip", "choices"}
 
 
 def skills_with(relative):
@@ -91,6 +91,20 @@ class FlowDefinitionTest(unittest.TestCase):
                     self.assertTrue(rule["label"].strip() and rule["do"].strip(), step)
                     if rule.get("consent") or rule.get("autoskip"):
                         self.assertTrue(rule.get("author"), f"{step}: consent and autoskip apply to author steps")
+                    for cid, choice in rule.get("choices", {}).items():
+                        self.assertTrue(rule.get("author"), f"{step}: choices belong to author steps")
+                        self.assertRegex(cid, r"^[a-z][a-z0-9_]*$")
+                        self.assertLessEqual(set(choice), {"label", "handoff", "handoff_mode", "pass", "returns",
+                                                           "loop", "stop"}, f"{step}.{cid}")
+                        self.assertTrue(choice["label"].strip(), f"{step}.{cid}")
+                        if choice.get("handoff"):
+                            self.assertTrue((ROOT / "skills" / choice["handoff"] / "SKILL.md").exists(),
+                                            f"{step}.{cid}: handoff to an unknown skill")
+                        if choice.get("loop"):
+                            for mode, spec in flow["modes"].items():
+                                if step in spec["steps"]:
+                                    self.assertIn(choice["loop"], spec.get("loops", {}).get(step, []),
+                                                  f"{mode}: choice {cid} loops outside the declared loops")
                 self.assertTrue(flow["modes"])
                 for mode, spec in flow["modes"].items():
                     steps = spec["steps"]

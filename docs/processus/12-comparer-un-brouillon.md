@@ -14,7 +14,7 @@ flowchart TD
     RIEN -- non --> TB["5. Deux tableaux<br/>famille de référence : post · impressions · date · ouverture<br/>ingrédients : taux du playbook · ✅ ❌ ⚠️ · ligne citée"]
     TB --> VD["6. Verdict en une phrase<br/>une seule correction prioritaire<br/>d'abord la plus petite sans nouveau fait<br/>fait absent : la question exacte à l'auteur"]
     VD -- "mode routé" --> BACK(["Retour à l'appelant"])
-    VD -- "mode direct" --> NX{"Suite ?<br/>outil de question natif<br/>au tour suivant"}
+    VD -- "mode direct" --> NX{"Suite ?<br/>suites écrites en fin de message<br/>go : carte de question native au tour suivant"}
     NX -- "appliquer la correction" --> W(["Post Writer<br/>correction ciblée ou affinage<br/>mise à jour après un oui"])
     NX -- "donner le fait manquant" --> VD
     NX -- "nouvelle version" --> R

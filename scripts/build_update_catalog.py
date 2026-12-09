@@ -66,6 +66,12 @@ RELEASE_NOTES = {
     ("linkedin-profile-optimizer", "0.1.0-preview.28"): "Dans Codex, les questions passent d'abord par request_user_input, qui attend ta réponse ; la question asynchrone ne sert plus qu'en repli, avec la question recopiée dans le dernier message pour ne jamais la perdre.",
     ("linkedin-topic-finder", "0.1.0-preview.28"): "Dans Codex, les questions passent d'abord par request_user_input, qui attend ta réponse ; la question asynchrone ne sert plus qu'en repli, avec la question recopiée dans le dernier message pour ne jamais la perdre.",
     ("linkedin-image-finder", "0.1.0-preview.28"): "Dans Codex, les questions passent d'abord par request_user_input, qui attend ta réponse ; la question asynchrone ne sert plus qu'en repli, avec la question recopiée dans le dernier message pour ne jamais la perdre.",
+    ("linkedin-hook-generator", "0.1.0-preview.29"): "Chaque réponse montre le fil des étapes (faites, sautées, en cours, à venir), et la fin du parcours écrit en clair les suites possibles avant de poser la question ; « go » ouvre la carte de choix, il ne choisit jamais à ta place.",
+    ("linkedin-post-analyzer", "0.1.0-preview.29"): "Chaque réponse montre le fil des étapes (faites, sautées, en cours, à venir), et la fin du parcours écrit en clair les suites possibles avant de poser la question ; « go » ouvre la carte de choix, il ne choisit jamais à ta place.",
+    ("linkedin-post-writer", "0.1.0-preview.29"): "Chaque réponse montre le fil des étapes (faites, sautées, en cours, à venir), et la fin du parcours écrit en clair les suites possibles avant de poser la question ; « go » ouvre la carte de choix, il ne choisit jamais à ta place.",
+    ("linkedin-profile-optimizer", "0.1.0-preview.29"): "Chaque réponse montre le fil des étapes (faites, sautées, en cours, à venir), et la fin du parcours écrit en clair les suites possibles avant de poser la question ; « go » ouvre la carte de choix, il ne choisit jamais à ta place.",
+    ("linkedin-topic-finder", "0.1.0-preview.29"): "Chaque réponse montre le fil des étapes (faites, sautées, en cours, à venir), et la fin du parcours écrit en clair les suites possibles avant de poser la question ; « go » ouvre la carte de choix, il ne choisit jamais à ta place.",
+    ("linkedin-image-finder", "0.1.0-preview.29"): "Chaque réponse montre le fil des étapes (faites, sautées, en cours, à venir), et la fin du parcours écrit en clair les suites possibles avant de poser la question ; « go » ouvre la carte de choix, il ne choisit jamais à ta place.",
 }
 
 
