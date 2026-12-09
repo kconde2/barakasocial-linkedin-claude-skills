@@ -5,7 +5,7 @@ Generated from `scripts/flow.json` and the shared `references/process.md` (do no
 ## Where this skill sits
 
 Next steps of the other skills that lead here: none.
-Next steps from here: `linkedin-topic-finder` (Trouver un sujet pour ce positionnement (Topic Finder)), `linkedin-post-writer` (Écrire un post (Post Writer)).
+Next steps from here: `linkedin-topic-finder` (Trouver un sujet pour ce positionnement (Topic Finder)), `linkedin-post-writer` (Écrire un post (Post Writer)), `linkedin-preferences` (Retenir une préférence (Préférences)).
 
 Legend (French, as shown to the author): Légende (diagramme d'états UML) : le grand cadre est le skill, ses étapes dedans dans l'ordre · cadre en pointillés : étape que l'agent peut sauter en disant pourquoi, les autres sont obligatoires · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche « boucle » : retour vers une étape antérieure que l'auteur peut demander · losange : question de suite posée à l'auteur, une flèche par suite déclarée (vers un autre skill, un retour ou l'arrêt) · ● début, ◉ fin.
 
@@ -64,6 +64,9 @@ stateDiagram-v2
     suite --> k_post_writer : Écrire un post (Post Writer)
     suite --> skill : Un autre élément du profil (retour à 1. éléments)
     suite --> skill : Réécrire un élément du profil (nouveau parcours rewrite)
+    state "Preferences · routed" as k_preferences
+    suite --> k_preferences : Retenir une préférence (Préférences)
+    k_preferences --> suite : retour
     suite --> [*] : Arrêter ici
     class s_goal,s_positioning,s_banner_copy,s_banner_check,s_banner_review,s_banner,s_banner_ok optional
 ```
@@ -74,6 +77,7 @@ Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py do
 - `write` · Écrire un post (Post Writer) : passe la main à `linkedin-post-writer`
 - `element` · Un autre élément du profil : retour à l'étape `scope`
 - `rewrite` · Réécrire un élément du profil : nouveau parcours en mode `rewrite`
+- `remember` · Retenir une préférence (Préférences) : passe la main à `linkedin-preferences` (routed), qui rend la main ici
 - `stop` · Arrêter ici : fin du parcours
 
 ## Mode `banner` · bannière seule (9 steps)
@@ -113,6 +117,9 @@ stateDiagram-v2
     state "Post Writer" as k_post_writer
     suite --> k_post_writer : Écrire un post (Post Writer)
     suite --> skill : Réécrire un élément du profil (nouveau parcours rewrite)
+    state "Preferences · routed" as k_preferences
+    suite --> k_preferences : Retenir une préférence (Préférences)
+    k_preferences --> suite : retour
     suite --> [*] : Arrêter ici
     class s_goal,s_banner_copy,s_banner_check,s_banner_review,s_banner,s_banner_ok optional
 ```
@@ -122,6 +129,7 @@ Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py do
 - `topic` · Trouver un sujet pour ce positionnement (Topic Finder) : passe la main à `linkedin-topic-finder`
 - `write` · Écrire un post (Post Writer) : passe la main à `linkedin-post-writer`
 - `rewrite` · Réécrire un élément du profil : nouveau parcours en mode `rewrite`
+- `remember` · Retenir une préférence (Préférences) : passe la main à `linkedin-preferences` (routed), qui rend la main ici
 - `stop` · Arrêter ici : fin du parcours
 
 ## Mode `analysis` · analyse seule (5 steps)
@@ -153,6 +161,9 @@ stateDiagram-v2
     suite --> k_post_writer : Écrire un post (Post Writer)
     suite --> skill : Un autre élément du profil (retour à 1. éléments)
     suite --> skill : Réécrire un élément du profil (nouveau parcours rewrite)
+    state "Preferences · routed" as k_preferences
+    suite --> k_preferences : Retenir une préférence (Préférences)
+    k_preferences --> suite : retour
     suite --> [*] : Arrêter ici
     class s_goal optional
 ```
@@ -163,4 +174,5 @@ Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py do
 - `write` · Écrire un post (Post Writer) : passe la main à `linkedin-post-writer`
 - `element` · Un autre élément du profil : retour à l'étape `scope`
 - `rewrite` · Réécrire un élément du profil : nouveau parcours en mode `rewrite`
+- `remember` · Retenir une préférence (Préférences) : passe la main à `linkedin-preferences` (routed), qui rend la main ici
 - `stop` · Arrêter ici : fin du parcours

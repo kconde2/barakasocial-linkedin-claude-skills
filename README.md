@@ -4,7 +4,7 @@
 
 Your LinkedIn editorial team, in Claude, Codex or Hermes.
 
-18 skills that work like a newsroom: each one has its role, follows its steps and hands over to the next.
+19 skills that work like a newsroom: each one has its role, follows its steps and hands over to the next.
 
 Each skill is a specialist of the team: your assistant takes on its role when the task calls for it.
 
@@ -36,6 +36,7 @@ Each team member is a skill. Its technical name does not change.
 | **Anaïs · Analyst** | The results analyst | [`linkedin-performance-review`](skills/linkedin-performance-review/README.md) |
 | **Prosper · Profile** | The profile advisor | [`linkedin-profile-optimizer`](skills/linkedin-profile-optimizer/README.md) |
 | **Alice · Welcome** | The welcome desk, who gets to know you | [`linkedin-onboarding`](skills/linkedin-onboarding/README.md) |
+| **Précilia · Preferences** | The keeper of your preferences, who remembers what you validated | [`linkedin-preferences`](skills/linkedin-preferences/README.md) |
 
 ## Skills
 
@@ -61,6 +62,7 @@ Open a skill's page for its description, installation instructions and usage exa
 | Find blank meme templates on Imgflip | [Image Meme Imgflip](skills/linkedin-image-meme-imgflip/README.md) | [Install](skills/linkedin-image-meme-imgflip/README.md#install) | Not required |
 | Turn my post's facts into an infographic | [Image Infographic](skills/linkedin-image-infographic/README.md) | [Install](skills/linkedin-image-infographic/README.md#install) | Not required |
 | See what worked in my recent posts | [Performance Review](skills/linkedin-performance-review/README.md) | [Install](skills/linkedin-performance-review/README.md#install) | Required, with the MCP connector |
+| Have the skills remember my writing preferences (quotes, wording, layout), only once I validate them | [Preferences](skills/linkedin-preferences/README.md) | [Install](skills/linkedin-preferences/README.md#install) | Not needed |
 
 The analyzer uses BarakaSocial's current criteria and score calculation. A score does not predict reach. None of these skills publishes posts.
 
@@ -88,7 +90,7 @@ Tell the assistant your audience, tone and preferences. It asks only for what is
 
 ## Locked workflows
 
-17 skills follow a fixed workflow: the steps of each mode, their order, the steps that belong to you and the loops you can ask for are written in the skill's `scripts/flow.json`. The skill's `scripts/flow.py` acts as a gate: it refuses a step while the earlier ones are neither done nor skipped with a reason, needs your own words for your choices and a yes given after the question for saving or attaching, and prints the line "Étape n/N" that the assistant shows at each step. Topic Finder is not locked. See [every workflow as a diagram](docs/processus/flows/README.md): a system map by stage, then one state diagram per skill. Each locked skill also ships its own map in `references/flow-map.md`, so the assistant can check where it is and what can come next.
+18 skills follow a fixed workflow: the steps of each mode, their order, the steps that belong to you and the loops you can ask for are written in the skill's `scripts/flow.json`. The skill's `scripts/flow.py` acts as a gate: it refuses a step while the earlier ones are neither done nor skipped with a reason, needs your own words for your choices and a yes given after the question for saving or attaching, and prints the line "Étape n/N" that the assistant shows at each step. Topic Finder is not locked. See [every workflow as a diagram](docs/processus/flows/README.md): a system map by stage, then one state diagram per skill. Each locked skill also ships its own map in `references/flow-map.md`, so the assistant can check where it is and what can come next.
 
 ## Documentation
 

@@ -2,7 +2,7 @@
 name: linkedin-post-compare-top
 description: Compare a LinkedIn draft (a BarakaSocial postId or a pasted text) with the author's own best published posts of the same family (topic, form, opening, posture), using their real impressions and the confirmed lines of the author's private writing playbook. Shows the reference posts and the ingredients of the best posts present or missing in this draft, then gives a one-sentence verdict and one priority fix, never a reach prediction. Read-only on the account. Use when the author asks "where does this draft stand against my best posts?". Not for the official score (linkedin-post-analyzer) nor for building the playbook (linkedin-performance-review).
 metadata:
-  version: "0.1.0-preview.31"
+  version: "0.1.0-preview.32"
   author: BarakaSocial
 ---
 
@@ -35,7 +35,7 @@ The sections below describe how to do each step.
 
 ## Personalization
 
-Read [shared personalization](references/personalization.md) and [the shared profile schema](references/profile-schema.md). From the shared profile (`~/.config/barakasocial/editorial-profile.json` or the path the user chose), use only `voice` and `avoid`, to keep a corrected version in the author's voice. Configuration is optional. Everything specific to the author comes from their playbook and their own posts, never from this skill.
+Read [shared personalization](references/personalization.md) and [the shared profile schema](references/profile-schema.md). From the shared profile (`~/.config/barakasocial/editorial-profile.json` or the path the user chose), use only `voice`, `avoid` and the `preferences` in the `posts` or `all` scope, to keep a corrected version in the author's voice. Configuration is optional. Everything specific to the author comes from their playbook and their own posts, never from this skill.
 
 ## Account reading
 
@@ -94,7 +94,7 @@ Then ONE priority fix, searched in this order:
 1. The smallest fix that needs no new fact: often moving the post's best line up to the opening, or cutting a passage that repeats what a scene already shows.
 2. Only then a fix that changes more.
 
-Show the corrected version in a code block only when it invents nothing: every word comes from the draft or is a plain connective. Respect the profile's `voice` and `avoid`. Follow [the shared rules for showing a post](references/process.md#showing-a-post).
+Show the corrected version in a code block only when it invents nothing: every word comes from the draft or is a plain connective. Respect the profile's `voice`, `avoid` and `preferences`. Follow [the shared rules for showing a post](references/process.md#showing-a-post).
 
 When the real fix needs a fact the draft does not hold (a lived scene, a line someone said, a figure), do not write it: ask the exact question to the author instead ("What did the client say when ...?"). Never invent a fact, a figure, a line or a scene. Mark every inference as such.
 

@@ -195,6 +195,15 @@ Utilise linkedin-profile-optimizer. Relis mon titre et ma section Infos pour des
 Tu choisis le titre, la description, la bannière ou plusieurs éléments. Les expériences servent de preuves sans être réécrites. Tu valides les éléments proposés puis reçois un tableau récapitulatif et des textes à copier. Un outil d'image disponible peut générer ou retoucher la bannière demandée ; sinon, le résultat est un brief clairement identifié. Les éléments non consultés ne sont pas évalués. Tu appliques toi-même les changements sur LinkedIn. Aucun score officiel ni enregistrement dans le compte.
 
 <a id="personnaliser-les-3-skills"></a>
+## Retenir tes préférences d'écriture
+
+[linkedin-preferences](../skills/linkedin-preferences/README.fr.md) garde dans ton profil les règles de forme que tu choisis : des guillemets droits plutôt que « », pas d'emoji dans les listes, ne jamais signer avec un lien. Quand tu dis « je préfère », « toujours » ou « jamais » ou quand tu corriges la forme d'un texte écrit par un skill, les skills d'écriture te proposent « Retenir une préférence » dans leurs suites. Précilia te montre la règle exacte, sa portée et un exemple avant → après. Elle signale un doublon ou une ligne de ton playbook qu'elle contredit. Tu valides, refuses ou précises chaque règle. Rien n'est écrit sans ton oui, une règle refusée n'est plus proposée. Tous les skills d'écriture appliquent ensuite tes règles d'office. Une préférence est ton choix, pas un résultat mesuré : elle ne va jamais dans ton playbook.
+
+```text
+Utilise linkedin-preferences.
+Retiens que je préfère les guillemets droits "" aux « » dans mes posts.
+```
+
 ## Personnaliser les skills
 
 La personnalisation est commune aux skills. Ce n'est pas un skill supplémentaire à installer. Chaque ZIP candidat contient `references/personalization.md` et `references/profile-schema.md` pour rester utilisable seul.

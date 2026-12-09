@@ -2,7 +2,7 @@
 name: linkedin-post-analyzer
 description: Analyze a LinkedIn post using the connected BarakaSocial MCP and its current criteria. Explain strengths and specific weaknesses, optionally correct the requested passages or save the diagnostic when explicitly requested. Requires BarakaSocial MCP; never publishes or schedules, and saves a post as a draft only at the end with explicit agreement.
 metadata:
-  version: "0.1.0-preview.31"
+  version: "0.1.0-preview.32"
   author: BarakaSocial
 ---
 

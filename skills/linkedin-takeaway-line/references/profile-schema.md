@@ -15,6 +15,17 @@ Read when interpreting structured reader knowledge, checking which profile secti
 | `editorial.pillars`, `reader_responses` | Arrays of strings within `editorial`. Responses accept free text. |
 | `editorial.offers` | Array of objects with supplied `name`, `description` and optional exact `url`. Optional `buyer` (who buys it) and `problem` (what it solves for them). |
 
+## Author preferences
+
+Two optional top-level arrays hold the author's own rules of form, written only by linkedin-preferences after the author validates each one:
+
+| Field | Shape |
+| --- | --- |
+| `preferences` | Array of objects: `rule` (the exact rule, applied as is), `scope` (`posts`, `comments`, `images`, `profile` or `all`), optional `example` (before → after), `source` (the message or post it came from), `since` (ISO date). |
+| `preferences_refused` | Array of objects: `rule`, `since`. A refused rule is not proposed again unless the author asks for it. |
+
+Every skill that writes or corrects a text applies the `preferences` within its scope, in addition to `voice` and `avoid`, without asking. A preference is the author's choice, not a measured result: it never goes into a playbook and never changes a score. Only linkedin-preferences writes these two fields.
+
 ## Reader knowledge and author perspectives
 
 Two optional arrays inside `editorial` extend version 1 without changing older fields:

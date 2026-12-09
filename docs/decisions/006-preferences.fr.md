@@ -6,7 +6,7 @@ Statut : **cadrage validé par Kaba le 9 décembre 2026**. Rien n'est codé.
 
 Kaba corrige parfois un texte produit par un skill parce qu'il préfère une autre forme. Exemple du 9 décembre 2026, sur le post 3604 : « sur le post je préfère les "" au « » ». Aujourd'hui, la préférence est appliquée au post en cours, puis oubliée. Elle n'a été retenue que parce que Kaba a demandé où l'écrire.
 
-Le but : chaque préférence durable est repérée au moment où elle apparaît, proposée à l'auteur, et écrite dans son profil seulement s'il la valide. Tous les skills l'appliquent ensuite d'office.
+Le but : chaque préférence durable est repérée au moment où elle apparaît, proposée à l'auteur puis écrite dans son profil seulement s'il la valide. Tous les skills l'appliquent ensuite d'office.
 
 ## Ce qu'est une préférence
 
@@ -28,7 +28,7 @@ Un signal clair suffit. Rien n'est déduit en silence.
 
 1. **L'auteur le dit** : « je préfère », « toujours », « jamais », « à chaque fois », « arrête de », « ne mets plus ».
 2. **L'auteur corrige un texte produit par un skill**, sur un point de forme qui peut valoir pour d'autres posts (ponctuation, tournure, mise en forme, ton). Une correction de fait ou de contenu propre à ce post n'est pas une préférence.
-3. **L'auteur lance le skill lui-même** : « retiens que… », ou sans phrase précise pour faire le tri des corrections de la conversation.
+3. **L'auteur lance le skill lui-même** : « retiens que… » ou sans phrase précise pour faire le tri des corrections de la conversation.
 
 Pas de signal : rien n'est proposé. Une même préférence n'est proposée qu'une fois par conversation.
 
@@ -38,7 +38,7 @@ Nom technique : `linkedin-preferences`. Nom d'équipe : **Précilia · Préfére
 
 ### Modes
 
-- `direct` : l'auteur lance le skill. Il dit sa préférence, ou demande de relever celles de la conversation, ou veut voir, corriger ou retirer ses préférences enregistrées.
+- `direct` : l'auteur lance le skill. Il dit sa préférence ou demande de relever celles de la conversation ou veut voir, corriger ou retirer ses préférences enregistrées.
 - `routed` : un autre skill l'appelle avec la préférence repérée et l'exemple. Il rend la main à l'appelant, qui repose ses suites restantes.
 
 ### Étapes
@@ -47,7 +47,7 @@ Nom technique : `linkedin-preferences`. Nom d'équipe : **Précilia · Préfére
 | --- | --- | --- | --- |
 | 1 | lecture | agent | Lit le profil (`preferences`, `preferences_refused`, `voice`, `avoid`) et le playbook en lecture seule |
 | 2 | relevé | agent | Formule chaque préférence candidate en une règle courte, avec son exemple tiré de la conversation (avant → après) et sa portée |
-| 3 | contrôle | agent | Doublon d'une règle déjà là, conflit avec une autre préférence, avec `voice` ou `avoid`, ou avec une ligne Confirmed du playbook, déjà refusée : le signaler |
+| 3 | contrôle | agent | Doublon d'une règle déjà là, conflit avec une autre préférence, avec `voice` ou `avoid` ou avec une ligne Confirmed du playbook, déjà refusée : le signaler |
 | 4 | proposition | agent | Tableau dans le message final : règle exacte telle qu'elle sera écrite, portée, exemple, conflit éventuel |
 | 5 | décision | auteur | Pour chaque règle : **valider**, **refuser** ou **préciser**. Préciser revient à l'étape 2 avec ses mots |
 | 6 | écriture | auteur (accord) | Écrit seulement les règles validées, après un oui donné après la question ; note les refus |
@@ -57,7 +57,7 @@ Plusieurs préférences relevées d'un coup : une question par règle dans la m�
 
 ### Voir et gérer
 
-En direct, l'auteur peut aussi demander la liste de ses préférences. Le skill la montre en tableau, puis propose : en corriger une, en retirer une, en ajouter une, ou arrêter. Retirer ou corriger demande le même accord que l'ajout.
+En direct, l'auteur peut aussi demander la liste de ses préférences. Le skill la montre en tableau, puis propose : en corriger une, en retirer une, en ajouter une ou arrêter. Retirer ou corriger demande le même accord que l'ajout.
 
 ## Où c'est écrit
 
@@ -84,7 +84,7 @@ Dans le profil partagé (`~/.config/barakasocial/editorial-profile.json`), deux 
 
 ## Ce qui change dans les autres skills
 
-1. **Lecture.** Tous les skills qui écrivent ou corrigent un texte lisent `preferences` (dans leur portée) en plus de `voice` et `avoid`, et les appliquent d'office. `scripts/check_post.py` ne change pas : il reste générique.
+1. **Lecture.** Tous les skills qui écrivent ou corrigent un texte lisent `preferences` (dans leur portée) en plus de `voice` et `avoid` et les appliquent d'office. `scripts/check_post.py` ne change pas : il reste générique.
 2. **Une suite de plus.** Les skills qui produisent du texte déclarent dans `flow.json` une suite `remember` : « Retenir une préférence (Préférences) », vers `linkedin-preferences` en mode routed, qui rend la main. Elle n'est proposée que quand un signal est apparu pendant le parcours. Skills concernés : Post Writer, Post Writer Sales, Post Writer From Image, Hook Generator, Takeaway Line, Post Analyzer, Post Compare Top, Comment Writer, Profile Optimizer.
 3. **Règle commune** dans `references/process.md` : repérer un signal, ne rien écrire soi-même, proposer la suite `remember` en fin de parcours.
 

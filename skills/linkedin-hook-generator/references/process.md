@@ -36,6 +36,9 @@ Image = linkedin-image-finder, which routes by image type:
    generated image ──> stays in linkedin-image-finder
 
 Profile (separate track, any time)
+
+Preferences = linkedin-preferences (any time, direct or routed from a writing skill's "remember" next step):
+   a stated preference or a form correction ──> the exact rule, its scope and an example ──> the author validates, refuses or refines ──> written to the profile
 ```
 
 | Stage | Skills | Result |
@@ -51,6 +54,7 @@ Profile (separate track, any time)
 | Publication | The author, outside these skills | A published post |
 | Review | linkedin-performance-review | Approved playbook updates that feed Write and Image |
 | Profile | linkedin-profile-optimizer | Headline, About, banner to apply by hand |
+| Preferences | linkedin-preferences | The author's validated rules of form in the profile, applied by every writing skill |
 
 A post already written enters at Verdict (linkedin-post-writer's "finished post supplied" entry, or linkedin-post-analyzer).
 
@@ -76,8 +80,17 @@ A post already written enters at Verdict (linkedin-post-writer's "finished post 
 | linkedin-comment-writer | A written or saved post (Post Writer, its specialists, Image Finder), a direct request | First comment, second comment or reply. The "Do you like it?" loop ends the skill. First comment only: save it as the post's first comment in BarakaSocial (fresh explicit agreement) or stop; routed: hand back to the caller |
 | linkedin-performance-review | Published posts with stats of 7 days or more | Find the next topic with the updated playbooks (linkedin-topic-finder); write a post (linkedin-post-writer); rework a weak post as a new draft; stop |
 | linkedin-profile-optimizer | A profile, a goal | Write a post that supports the new positioning (linkedin-topic-finder or linkedin-post-writer); stop |
+| linkedin-preferences | A direct request, or the "remember" next step of linkedin-post-writer, linkedin-post-writer-sales, linkedin-post-writer-from-image, linkedin-hook-generator, linkedin-takeaway-line, linkedin-post-analyzer, linkedin-post-compare-top or linkedin-profile-optimizer | Routed: hand back what was written, refused or left. Direct: apply the new rules to the current post (linkedin-post-writer, refine); another preference; stop |
 
 Offer only the steps that make sense for this result: do not offer an image for a post judged weak, nor a takeaway line the verdict found useless.
+
+## Remember a preference
+
+The author's validated `preferences` (profile schema, "Author preferences") apply in every skill that writes or corrects a text, within their scope, like `voice` and `avoid`.
+
+1. **Spot a signal** during the run: the author states a durable preference ("je préfère", "toujours", "jamais", "arrête de") or corrects the form of a text this skill produced (punctuation, wording, layout, tone) in a way that can hold for other posts. A correction of a fact or of this post's content is not a preference. Apply the correction to the current text as asked.
+2. **Never write it yourself.** When a signal occurred, add the next step "Retenir une préférence (Préférences)" (`remember` in `flow.json`) to the next steps of this run, after the recommended one. It loads linkedin-preferences in its routed mode with the spotted preference, its example and this skill's name, and hands back here.
+3. Offer it once per preference and conversation; a refusal stands. No signal: do not offer it.
 
 ## Missing profile section (just in time)
 

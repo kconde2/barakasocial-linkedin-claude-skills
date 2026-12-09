@@ -88,7 +88,7 @@ class PostCompareTopSkillTest(unittest.TestCase):
     def test_one_priority_fix_smallest_first_and_no_invention(self):
         verdict = section(self.skill, "## 6. Verdict and one priority fix")
         for needle in ("one sentence", "ONE priority fix", "smallest fix that needs no new fact",
-                       "best line up to the opening", "only when it invents nothing", "`voice` and `avoid`",
+                       "best line up to the opening", "only when it invents nothing", "`voice`, `avoid`",
                        "ask the exact question", "Never invent", "Regardez, puis dites go ou donnez votre choix",
                        "`flow.py offer"):
             self.assertIn(needle, verdict)
@@ -126,7 +126,7 @@ class PostCompareTopFlowTest(unittest.TestCase):
         self.assertIn("jamais une prévision", spec["steps"]["tables"]["do"])
         self.assertIn("UNE seule correction prioritaire", spec["steps"]["verdict"]["do"])
         self.assertIn("ce skill n'écrit jamais dans le compte", spec["steps"]["next"]["do"])
-        self.assertEqual(list(spec["steps"]["next"]["choices"]), ["apply", "fact", "analyze", "stop"])
+        self.assertEqual(list(spec["steps"]["next"]["choices"]), ["apply", "fact", "analyze", "remember", "stop"])
         self.assertEqual(spec["steps"]["next"]["choices"]["apply"]["handoff"], "linkedin-post-writer")
         self.assertEqual(spec["steps"]["next"]["choices"]["fact"]["loop"], "verdict")
         self.assertIn("flow.py offer", spec["steps"]["verdict"]["do"])

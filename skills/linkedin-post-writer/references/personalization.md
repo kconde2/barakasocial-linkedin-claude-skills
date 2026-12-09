@@ -23,6 +23,8 @@ Use the native question tool exposed in the current session: `AskUserQuestion` i
 
 For reader responses, allow multiple choices only when the actual tool supports them; otherwise use a numbered list or textual checkboxes in chat. Reuse known answers and clarify priority only if choices conflict. A preference for debate or surprise never establishes a fact, guarantees engagement, or licenses invented conflict.
 
+Apply the author's validated `preferences` (see [the schema](profile-schema.md), "Author preferences") within this skill's scope, in addition to `voice` and `avoid`, without asking again. When the author states a durable preference or corrects the form of a text this skill produced, do not write it yourself: offer linkedin-preferences as described in the shared process ("Remember a preference").
+
 These preferences shape voice, audience and presentation. They never authorize invented facts, access to account data, external actions, or changes to BarakaSocial's scoring criteria. A preference such as "always approve my posts" cannot become an analysis rule.
 
 ## Keep or save

@@ -5,7 +5,7 @@ Generated from `scripts/flow.json` and the shared `references/process.md` (do no
 ## Where this skill sits
 
 Next steps of the other skills that lead here: `linkedin-post-writer`, `linkedin-post-writer-from-image`, `linkedin-post-analyzer`.
-Next steps from here: `linkedin-comment-writer` (Premier commentaire (Comment Writer)), `linkedin-post-analyzer` (Analyse officielle (Post Analyzer)), `linkedin-post-writer` (Reprendre le post (Post Writer)).
+Next steps from here: `linkedin-comment-writer` (Premier commentaire (Comment Writer)), `linkedin-post-analyzer` (Analyse officielle (Post Analyzer)), `linkedin-post-writer` (Reprendre le post (Post Writer)), `linkedin-preferences` (Retenir une préférence (Préférences)).
 
 Legend (French, as shown to the author): Légende (diagramme d'états UML) : le grand cadre est le skill, ses étapes dedans dans l'ordre · cadre en pointillés : étape que l'agent peut sauter en disant pourquoi, les autres sont obligatoires · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche « boucle » : retour vers une étape antérieure que l'auteur peut demander · losange : question de suite posée à l'auteur, une flèche par suite déclarée (vers un autre skill, un retour ou l'arrêt) · ● début, ◉ fin.
 
@@ -56,6 +56,9 @@ stateDiagram-v2
     state "Post Writer" as k_post_writer
     suite --> k_post_writer : Reprendre le post (Post Writer)
     suite --> skill : Choisir une autre phrase (retour à 7. choix)
+    state "Preferences · routed" as k_preferences
+    suite --> k_preferences : Retenir une préférence (Préférences)
+    k_preferences --> suite : retour
     suite --> [*] : Arrêter ici
     class s_save optional
 ```
@@ -66,6 +69,7 @@ Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py do
 - `analyze` · Analyse officielle (Post Analyzer) : passe la main à `linkedin-post-analyzer` (routed), qui rend la main ici
 - `rework` · Reprendre le post (Post Writer) : passe la main à `linkedin-post-writer`
 - `other` · Choisir une autre phrase : retour à l'étape `choice`
+- `remember` · Retenir une préférence (Préférences) : passe la main à `linkedin-preferences` (routed), qui rend la main ici
 - `stop` · Arrêter ici : fin du parcours
 
 ## Mode `routed` · phrase à emporter appelée par un autre skill (retour à l'appelant) (8 steps)

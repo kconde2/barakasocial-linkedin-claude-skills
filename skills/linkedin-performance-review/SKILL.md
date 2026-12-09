@@ -2,7 +2,7 @@
 name: linkedin-performance-review
 description: Compare an author's best and weakest LinkedIn posts through the BarakaSocial MCP (topics, forms, openings, habits and images) to find what actually makes the difference, then propose updates to the author's private writing and visual playbooks. Read-only on the account. Use for weekly or monthly reviews, "what worked?" questions, or to build a first playbook.
 metadata:
-  version: "0.1.0-preview.31"
+  version: "0.1.0-preview.32"
   author: BarakaSocial
 ---
 

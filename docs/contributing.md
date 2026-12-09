@@ -13,12 +13,12 @@ The [analyzer cases](../tests/analyzer-manual-cases.md) cover MCP availability, 
 The repository stays simple:
 
 ```text
-skills/<skill>/SKILL.md                   Installable instructions (18 skills)
+skills/<skill>/SKILL.md                   Installable instructions (19 skills)
 skills/*/references/process.md           Shared process map and interaction rules, identical in every skill
 skills/*/references/personalization.md   Shared personalization guidance
 skills/*/references/profile-schema.md    Shared private profile schema: sections, objectives and required sections, onboarding progress (identical in the 12 skills that read the profile)
 skills/linkedin-image-*/references/panels.md   Shared panel layouts, identical in the 5 image skills (finder, meme, its 2 source specialists, infographic)
-skills/*/scripts/flow.json               Locked workflow of a skill: steps, modes, loops (17 skills)
+skills/*/scripts/flow.json               Locked workflow of a skill: steps, modes, loops (18 skills)
 skills/*/scripts/flow.py                 Workflow gate, byte-identical in every locked skill
 skills/*/scripts/check_post.py           Mechanical post checks (typography, layout, French narration tense), identical in the 8 skills that write text (with references/reviewer.md)
 docs/processus/                          Process diagrams and atlas (scripts/build_process_atlas.py)

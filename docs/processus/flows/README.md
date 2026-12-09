@@ -1,6 +1,6 @@
 # Workflows verrouillés
 
-17 skills suivent un workflow fixe, décrit dans leur `scripts/flow.json` et imposé par leur `scripts/flow.py` : l'agent démarre un mode, valide chaque étape dans l'ordre, cite les mots de l'auteur aux étapes qui lui reviennent et ne revient en arrière que par une boucle déclarée. Ces pages sont générées par `scripts/build_flow_diagrams.py` ; `tests/test_flow_diagrams.py` échoue si un diagramme ne correspond plus au code.
+18 skills suivent un workflow fixe, décrit dans leur `scripts/flow.json` et imposé par leur `scripts/flow.py` : l'agent démarre un mode, valide chaque étape dans l'ordre, cite les mots de l'auteur aux étapes qui lui reviennent et ne revient en arrière que par une boucle déclarée. Ces pages sont générées par `scripts/build_flow_diagrams.py` ; `tests/test_flow_diagrams.py` échoue si un diagramme ne correspond plus au code.
 
 Topic Finder n'est pas verrouillé.
 
@@ -51,7 +51,11 @@ stateDiagram-v2
     state "Commentaire · Comment Writer" as g6
     state "Revue · Performance Review" as g7
     state "Profil · Profile Optimizer" as g8
-    state "Hors parcours · Hook Generator" as g9
+    state "Hors parcours" as g9 {
+        state "Hook Generator" as k_hook_generator
+        state "Preferences" as k_preferences
+        k_hook_generator --> k_preferences
+    }
     [*] --> g0
     g0 --> g1
     g0 --> g3
@@ -61,6 +65,7 @@ stateDiagram-v2
     g2 --> g1
     g3 --> g6
     g3 --> g4
+    g3 --> g9
     g3 --> g2
     g3 --> g5
     g9 --> g6
@@ -69,12 +74,14 @@ stateDiagram-v2
     g4 --> g6
     g4 --> g5
     g4 --> g3
+    g4 --> g9
     g5 --> g6
     g5 --> g3
     g7 --> g1
     g7 --> g3
     g8 --> g1
     g8 --> g3
+    g8 --> g9
 ```
 
 ## Cartes des skills
@@ -121,6 +128,8 @@ Légende (diagramme d'états UML) : le grand cadre est le skill, ses étapes ded
 | [linkedin-post-writer-sales](linkedin-post-writer-sales.md) | `full` | post de vente | 17 |
 | [linkedin-post-writer-sales](linkedin-post-writer-sales.md) | `verdict` | verdict sur un post de vente écrit | 6 |
 | [linkedin-post-writer-sales](linkedin-post-writer-sales.md) | `edit` | correction d'un post de vente | 8 |
+| [linkedin-preferences](linkedin-preferences.md) | `direct` | préférences relevées ou gérées à la demande de l'auteur | 7 |
+| [linkedin-preferences](linkedin-preferences.md) | `routed` | préférence repérée par un autre skill (retour à l'appelant) | 7 |
 | [linkedin-profile-optimizer](linkedin-profile-optimizer.md) | `rewrite` | titre, À propos (et bannière) | 16 |
 | [linkedin-profile-optimizer](linkedin-profile-optimizer.md) | `banner` | bannière seule | 9 |
 | [linkedin-profile-optimizer](linkedin-profile-optimizer.md) | `analysis` | analyse seule | 5 |

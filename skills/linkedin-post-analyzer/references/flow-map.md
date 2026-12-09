@@ -5,7 +5,7 @@ Generated from `scripts/flow.json` and the shared `references/process.md` (do no
 ## Where this skill sits
 
 Next steps of the other skills that lead here: `linkedin-post-writer`, `linkedin-post-writer-sales`, `linkedin-post-writer-from-image`, `linkedin-hook-generator`, `linkedin-takeaway-line`, `linkedin-post-compare-top`.
-Next steps from here: `linkedin-comment-writer` (Premier commentaire (Comment Writer)), `linkedin-image-finder` (Image (Image Finder)), `linkedin-post-writer` (Correction ou reprise (Post Writer)), `linkedin-takeaway-line` (Phrase à emporter (Takeaway Line)), `linkedin-post-compare-top` (Comparer à mes meilleurs posts (Post Compare Top)).
+Next steps from here: `linkedin-comment-writer` (Premier commentaire (Comment Writer)), `linkedin-image-finder` (Image (Image Finder)), `linkedin-post-writer` (Correction ou reprise (Post Writer)), `linkedin-takeaway-line` (Phrase à emporter (Takeaway Line)), `linkedin-post-compare-top` (Comparer à mes meilleurs posts (Post Compare Top)), `linkedin-preferences` (Retenir une préférence (Préférences)).
 
 Legend (French, as shown to the author): Légende (diagramme d'états UML) : le grand cadre est le skill, ses étapes dedans dans l'ordre · cadre en pointillés : étape que l'agent peut sauter en disant pourquoi, les autres sont obligatoires · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche « boucle » : retour vers une étape antérieure que l'auteur peut demander · losange : question de suite posée à l'auteur, une flèche par suite déclarée (vers un autre skill, un retour ou l'arrêt) · ● début, ◉ fin.
 
@@ -75,6 +75,9 @@ stateDiagram-v2
     suite --> k_post_compare_top : Comparer à mes meilleurs posts (Post Compare Top)
     k_post_compare_top --> suite : retour
     suite --> skill : Réanalyser une version révisée (retour à 3. texte)
+    state "Preferences · routed" as k_preferences
+    suite --> k_preferences : Retenir une préférence (Préférences)
+    k_preferences --> suite : retour
     suite --> [*] : Arrêter ici
     class s_draft,s_image optional
 ```
@@ -88,6 +91,7 @@ Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py do
 - `takeaway` · Phrase à emporter (Takeaway Line) : passe la main à `linkedin-takeaway-line` (routed), qui rend la main ici
 - `compare` · Comparer à mes meilleurs posts (Post Compare Top) : passe la main à `linkedin-post-compare-top` (routed), qui rend la main ici
 - `reanalyze` · Réanalyser une version révisée : retour à l'étape `input`
+- `remember` · Retenir une préférence (Préférences) : passe la main à `linkedin-preferences` (routed), qui rend la main ici
 - `stop` · Arrêter ici : fin du parcours
 
 ## Mode `correct` · analyser et corriger (14 steps)
@@ -151,6 +155,9 @@ stateDiagram-v2
     k_post_compare_top --> suite : retour
     suite --> skill : Un autre tour de corrections (retour à 8. corrections)
     suite --> skill : Réanalyser une version révisée (retour à 3. texte)
+    state "Preferences · routed" as k_preferences
+    suite --> k_preferences : Retenir une préférence (Préférences)
+    k_preferences --> suite : retour
     suite --> [*] : Arrêter ici
     class s_draft,s_image optional
 ```
@@ -165,6 +172,7 @@ Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py do
 - `compare` · Comparer à mes meilleurs posts (Post Compare Top) : passe la main à `linkedin-post-compare-top` (routed), qui rend la main ici
 - `more_fixes` · Un autre tour de corrections : retour à l'étape `correct`
 - `reanalyze` · Réanalyser une version révisée : retour à l'étape `input`
+- `remember` · Retenir une préférence (Préférences) : passe la main à `linkedin-preferences` (routed), qui rend la main ici
 - `stop` · Arrêter ici : fin du parcours
 
 ## Mode `save` · enregistrer le diagnostic (11 steps)
@@ -219,6 +227,9 @@ stateDiagram-v2
     suite --> k_post_compare_top : Comparer à mes meilleurs posts (Post Compare Top)
     k_post_compare_top --> suite : retour
     suite --> skill : Réanalyser une version révisée (retour à 3. texte)
+    state "Preferences · routed" as k_preferences
+    suite --> k_preferences : Retenir une préférence (Préférences)
+    k_preferences --> suite : retour
     suite --> [*] : Arrêter ici
     class s_submit,s_draft,s_image optional
 ```
@@ -232,6 +243,7 @@ Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py do
 - `takeaway` · Phrase à emporter (Takeaway Line) : passe la main à `linkedin-takeaway-line` (routed), qui rend la main ici
 - `compare` · Comparer à mes meilleurs posts (Post Compare Top) : passe la main à `linkedin-post-compare-top` (routed), qui rend la main ici
 - `reanalyze` · Réanalyser une version révisée : retour à l'étape `input`
+- `remember` · Retenir une préférence (Préférences) : passe la main à `linkedin-preferences` (routed), qui rend la main ici
 - `stop` · Arrêter ici : fin du parcours
 
 ## Mode `read` · lire un diagnostic existant (7 steps)
@@ -275,6 +287,9 @@ stateDiagram-v2
     state "Post Compare Top · routed" as k_post_compare_top
     suite --> k_post_compare_top : Comparer à mes meilleurs posts (Post Compare Top)
     k_post_compare_top --> suite : retour
+    state "Preferences · routed" as k_preferences
+    suite --> k_preferences : Retenir une préférence (Préférences)
+    k_preferences --> suite : retour
     suite --> [*] : Arrêter ici
     class s_draft,s_image optional
 ```
@@ -287,6 +302,7 @@ Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py do
 - `fix` · Correction ou reprise (Post Writer) : passe la main à `linkedin-post-writer`
 - `takeaway` · Phrase à emporter (Takeaway Line) : passe la main à `linkedin-takeaway-line` (routed), qui rend la main ici
 - `compare` · Comparer à mes meilleurs posts (Post Compare Top) : passe la main à `linkedin-post-compare-top` (routed), qui rend la main ici
+- `remember` · Retenir une préférence (Préférences) : passe la main à `linkedin-preferences` (routed), qui rend la main ici
 - `stop` · Arrêter ici : fin du parcours
 
 ## Mode `routed` · analyse appelée par un autre skill (retour à l'appelant) (9 steps)

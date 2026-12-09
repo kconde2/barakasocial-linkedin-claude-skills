@@ -202,6 +202,15 @@ Use linkedin-profile-optimizer. Review my headline and About for startup founder
 Choose headline, About, banner or a combination. Experience provides evidence without being rewritten. Approve the proposed elements and receive a summary table and copyable text. An available image tool can generate or edit the requested banner; otherwise the output is a clearly labeled brief. Unseen elements are not assessed. Apply the changes yourself on LinkedIn. No official score or account save.
 
 <a id="personalize-the-3-skills"></a>
+## Remember your writing preferences
+
+[linkedin-preferences](../skills/linkedin-preferences/README.md) keeps in your profile the rules of form you choose: straight quotes rather than « », no emoji in lists, never sign with a link. When you say "I prefer", "always" or "never", or correct the form of a text a skill wrote, the writing skills offer "remember a preference" among their next steps. Précilia shows you the exact rule, its scope and a before → after example, and flags a duplicate or a line of your playbook it contradicts. You validate, refuse or refine each rule. Nothing is written without your yes, a refused rule is not proposed again, and every writing skill then applies your rules without asking. A preference is your choice, not a measured result: it never goes into your playbook.
+
+```text
+Use linkedin-preferences.
+Remember that I prefer straight quotes "" over « » in my posts.
+```
+
 ## Personalize the skills
 
 Personalization is shared behavior, not a separate skill to install. Each candidate ZIP includes `references/personalization.md` and `references/profile-schema.md`, so the skill remains usable on its own.

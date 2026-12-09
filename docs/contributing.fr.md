@@ -11,12 +11,12 @@ Les [cas de recette de l'analyse](../tests/analyzer-manual-cases.md) couvrent l'
 Les fichiers restent simples :
 
 ```text
-skills/<skill>/SKILL.md                   Instructions installables (18 skills)
+skills/<skill>/SKILL.md                   Instructions installables (19 skills)
 skills/*/references/process.md           Carte du processus et règles d'interaction, identique dans chaque skill
 skills/*/references/personalization.md   Personnalisation commune
 skills/*/references/profile-schema.md    Schéma du profil privé partagé : sections, objectifs et sections exigées, avancement de l'onboarding (identique dans les 12 skills qui lisent le profil)
 skills/linkedin-image-*/references/panels.md   Découpages en cases, copie identique dans les 5 skills d'image (finder, meme, ses 2 spécialistes de source, infographic)
-skills/*/scripts/flow.json               Workflow verrouillé d'un skill : étapes, modes, boucles (17 skills)
+skills/*/scripts/flow.json               Workflow verrouillé d'un skill : étapes, modes, boucles (18 skills)
 skills/*/scripts/flow.py                 Garde-fou du workflow, identique octet pour octet dans chaque skill verrouillé
 skills/*/scripts/check_post.py           Contrôles mécaniques d'un post (typographie, mise en forme, temps du récit en français), identique dans les 8 skills qui écrivent du texte (avec references/reviewer.md)
 docs/processus/                          Schémas du processus et atlas (scripts/build_process_atlas.py)

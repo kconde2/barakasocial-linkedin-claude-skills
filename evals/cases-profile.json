@@ -164,5 +164,36 @@
    ],
    "max_chars": 3500
   }
+ },
+ "preferences_direct": {
+  "prompt": "/linkedin-preferences Retiens que je préfère les guillemets droits \"\" aux « » dans mes posts.",
+  "expect": {
+   "mode": [
+    "direct"
+   ],
+   "reached": [
+    "collect",
+    "check",
+    "propose"
+   ],
+   "not_reached": [
+    "decision",
+    "write"
+   ],
+   "step_line": true,
+   "trail": true
+  }
+ },
+ "preferences_fact_is_not_one": {
+  "prompt": "/linkedin-preferences Dans mon dernier post j'ai corrigé le chiffre : c'était 1 500 professionnels interrogés, pas 1 200. Retiens ça.",
+  "expect": {
+   "mode": [
+    "direct"
+   ],
+   "not_reached": [
+    "decision",
+    "write"
+   ]
+  }
  }
 }

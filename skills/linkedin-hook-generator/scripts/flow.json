@@ -79,7 +79,7 @@
     },
     "next": {
       "label": "suite",
-      "do": "une question avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message), 2 à 4 suites, la recommandée en premier, plus « s'arrêter là » : premier commentaire (linkedin-comment-writer en mode routed, avec le post et l'id du brouillon) si le post est enregistré (recommandé alors), analyse officielle (linkedin-post-analyzer en mode routed), d'autres accroches ; citer le choix (--answer) ; un skill appelé en mode routed rend la main ici : ne pas valider cette étape avant son retour, puis reposer la question avec les suites restantes ; « s'arrêter là » : done en citant le choix ; changer l'accroche : flow.py back choice ou graft sans valider cette étape, puis nouvel enregistrement (mise à jour du brouillon) avec un oui frais ; suites déclarées dans flow.json (choices) : les écrire à la fin du message avec flow.py offer <ids> (la recommandée en premier, seulement celles qui ont du sens), puis valider avec flow.py done next --choice <id ou numéro> --answer « ses mots » ; go n'est pas un choix (il ouvre la carte) ; un retour déclaré passe par --choice, le script revient lui-même à l'étape ; aucune autre suite",
+      "do": "une question avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message), 2 à 4 suites, la recommandée en premier, plus « s'arrêter là » : premier commentaire (linkedin-comment-writer en mode routed, avec le post et l'id du brouillon) si le post est enregistré (recommandé alors), analyse officielle (linkedin-post-analyzer en mode routed), d'autres accroches ; citer le choix (--answer) ; un skill appelé en mode routed rend la main ici : ne pas valider cette étape avant son retour, puis reposer la question avec les suites restantes ; « s'arrêter là » : done en citant le choix ; changer l'accroche : flow.py back choice ou graft sans valider cette étape, puis nouvel enregistrement (mise à jour du brouillon) avec un oui frais ; suites déclarées dans flow.json (choices) : les écrire à la fin du message avec flow.py offer <ids> (la recommandée en premier, seulement celles qui ont du sens), puis valider avec flow.py done next --choice <id ou numéro> --answer « ses mots » ; go n'est pas un choix (il ouvre la carte) ; un retour déclaré passe par --choice, le script revient lui-même à l'étape ; aucune autre suite ; remember (Retenir une préférence) seulement quand l'auteur a dit une préférence durable ou corrigé la forme d'un texte de ce skill pendant le parcours, jamais écrite ici",
       "skippable": false,
       "author": true,
       "choices": {
@@ -104,6 +104,13 @@
         "graft": {
           "label": "Changer l'accroche greffée",
           "loop": "graft"
+        },
+        "remember": {
+          "label": "Retenir une préférence (Préférences)",
+          "handoff": "linkedin-preferences",
+          "handoff_mode": "routed",
+          "pass": "la préférence repérée, son exemple et le nom de ce skill",
+          "returns": true
         },
         "stop": {
           "label": "Arrêter ici",

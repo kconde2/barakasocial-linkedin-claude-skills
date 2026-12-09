@@ -22,6 +22,7 @@ LOCKED = (
     "linkedin-post-writer",
     "linkedin-post-writer-from-image",
     "linkedin-post-writer-sales",
+    "linkedin-preferences",
     "linkedin-profile-optimizer",
     "linkedin-takeaway-line",
 )

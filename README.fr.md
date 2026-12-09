@@ -4,7 +4,7 @@
 
 Ton équipe éditoriale LinkedIn, dans Claude, Codex ou Hermes.
 
-18 skills qui travaillent comme une rédaction : chacun a son rôle, suit ses étapes et passe le relais au suivant.
+19 skills qui travaillent comme une rédaction : chacun a son rôle, suit ses étapes et passe le relais au suivant.
 
 Chaque skill est un agent spécialisé de l'équipe : ton assistant prend son rôle quand la tâche l'exige.
 
@@ -36,6 +36,7 @@ Chaque membre de l'équipe est un skill. Son nom technique ne change pas.
 | **Anaïs · Analyste** | L'analyste des résultats | [`linkedin-performance-review`](skills/linkedin-performance-review/README.fr.md) |
 | **Prosper · Profil** | Le conseiller de profil | [`linkedin-profile-optimizer`](skills/linkedin-profile-optimizer/README.fr.md) |
 | **Alice · Accueil** | L'accueil, qui apprend à te connaître | [`linkedin-onboarding`](skills/linkedin-onboarding/README.fr.md) |
+| **Précilia · Préférences** | La gardienne de tes préférences, qui retient ce que tu as validé | [`linkedin-preferences`](skills/linkedin-preferences/README.fr.md) |
 
 ## Skills
 
@@ -61,6 +62,7 @@ Ouvre la fiche d'un skill pour retrouver sa description, son installation et un 
 | Trouver des modèles de mèmes vides sur Imgflip | [Image Meme Imgflip](skills/linkedin-image-meme-imgflip/README.fr.md) | [Installer](skills/linkedin-image-meme-imgflip/README.fr.md#install) | Pas nécessaire |
 | Transformer les faits de mon post en infographie | [Image Infographic](skills/linkedin-image-infographic/README.fr.md) | [Installer](skills/linkedin-image-infographic/README.fr.md#install) | Pas nécessaire |
 | Voir ce qui a marché dans mes derniers posts | [Performance Review](skills/linkedin-performance-review/README.fr.md) | [Installer](skills/linkedin-performance-review/README.fr.md#install) | Nécessaire, avec le connecteur MCP |
+| Que les skills retiennent mes préférences d'écriture (guillemets, tournures, mise en forme), seulement quand je les valide | [Preferences](skills/linkedin-preferences/README.fr.md) | [Installer](skills/linkedin-preferences/README.fr.md#install) | Pas nécessaire |
 
 L'analyse utilise les critères actuels et le calcul du score de BarakaSocial. Une note ne prédit pas la portée. Aucun de ces skills ne publie de post.
 
@@ -88,7 +90,7 @@ Indique ton public, ton ton et tes préférences. L'assistant demande seulement 
 
 ## Workflows verrouillés
 
-17 skills suivent un workflow fixe : les étapes de chaque mode, leur ordre, les étapes qui te reviennent et les boucles que tu peux demander sont écrites dans le `scripts/flow.json` du skill. Le `scripts/flow.py` du skill sert de garde-fou : il refuse une étape tant que les précédentes ne sont pas faites ou sautées avec une raison, exige tes propres mots pour tes choix et un oui donné après la question pour enregistrer ou associer une image, puis affiche la ligne « Étape n/N » que l'assistant montre à chaque étape. Topic Finder n'est pas verrouillé. Voir [tous les workflows en diagramme](docs/processus/flows/README.md) : une carte du système par étape, puis un diagramme d'états par skill. Chaque skill verrouillé embarque aussi sa propre carte dans `references/flow-map.md`, pour que l'assistant sache où il en est et ce qui peut venir après.
+18 skills suivent un workflow fixe : les étapes de chaque mode, leur ordre, les étapes qui te reviennent et les boucles que tu peux demander sont écrites dans le `scripts/flow.json` du skill. Le `scripts/flow.py` du skill sert de garde-fou : il refuse une étape tant que les précédentes ne sont pas faites ou sautées avec une raison, exige tes propres mots pour tes choix et un oui donné après la question pour enregistrer ou associer une image, puis affiche la ligne « Étape n/N » que l'assistant montre à chaque étape. Topic Finder n'est pas verrouillé. Voir [tous les workflows en diagramme](docs/processus/flows/README.md) : une carte du système par étape, puis un diagramme d'états par skill. Chaque skill verrouillé embarque aussi sa propre carte dans `references/flow-map.md`, pour que l'assistant sache où il en est et ce qui peut venir après.
 
 ## Documentation
 

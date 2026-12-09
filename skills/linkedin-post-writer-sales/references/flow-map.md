@@ -5,7 +5,7 @@ Generated from `scripts/flow.json` and the shared `references/process.md` (do no
 ## Where this skill sits
 
 Next steps of the other skills that lead here: `linkedin-topic-finder`, `linkedin-angle-finder`, `linkedin-post-writer`.
-Next steps from here: `linkedin-post-analyzer` (Analyse officielle (Post Analyzer)), `linkedin-comment-writer` (Premier commentaire (Comment Writer)), `linkedin-image-finder`.
+Next steps from here: `linkedin-post-analyzer` (Analyse officielle (Post Analyzer)), `linkedin-comment-writer` (Premier commentaire (Comment Writer)), `linkedin-preferences` (Retenir une préférence (Préférences)), `linkedin-image-finder`.
 
 Legend (French, as shown to the author): Légende (diagramme d'états UML) : le grand cadre est le skill, ses étapes dedans dans l'ordre · cadre en pointillés : étape que l'agent peut sauter en disant pourquoi, les autres sont obligatoires · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche « boucle » : retour vers une étape antérieure que l'auteur peut demander · losange : question de suite posée à l'auteur, une flèche par suite déclarée (vers un autre skill, un retour ou l'arrêt) · ● début, ◉ fin.
 
@@ -77,6 +77,9 @@ stateDiagram-v2
     suite --> k_comment_writer : Premier commentaire (Comment Writer)
     k_comment_writer --> suite : retour
     suite --> skill : Post suivant de la série (nouveau parcours full)
+    state "Preferences · routed" as k_preferences
+    suite --> k_preferences : Retenir une préférence (Préférences)
+    k_preferences --> suite : retour
     suite --> [*] : Arrêter ici
     class s_profile,s_conflicts,s_story,s_form,s_save optional
 ```
@@ -86,6 +89,7 @@ Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py do
 - `analyze` · Analyse officielle (Post Analyzer) : passe la main à `linkedin-post-analyzer` (routed), qui rend la main ici
 - `comment` · Premier commentaire (Comment Writer) : passe la main à `linkedin-comment-writer` (routed), qui rend la main ici
 - `next_post` · Post suivant de la série : nouveau parcours en mode `full`
+- `remember` · Retenir une préférence (Préférences) : passe la main à `linkedin-preferences` (routed), qui rend la main ici
 - `stop` · Arrêter ici : fin du parcours
 
 ## Mode `verdict` · verdict sur un post de vente écrit (6 steps)
@@ -121,6 +125,9 @@ stateDiagram-v2
     suite --> k_comment_writer : Premier commentaire (Comment Writer)
     k_comment_writer --> suite : retour
     suite --> skill : Post suivant de la série (nouveau parcours full)
+    state "Preferences · routed" as k_preferences
+    suite --> k_preferences : Retenir une préférence (Préférences)
+    k_preferences --> suite : retour
     suite --> [*] : Arrêter ici
     class s_save optional
 ```
@@ -130,6 +137,7 @@ Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py do
 - `analyze` · Analyse officielle (Post Analyzer) : passe la main à `linkedin-post-analyzer` (routed), qui rend la main ici
 - `comment` · Premier commentaire (Comment Writer) : passe la main à `linkedin-comment-writer` (routed), qui rend la main ici
 - `next_post` · Post suivant de la série : nouveau parcours en mode `full`
+- `remember` · Retenir une préférence (Préférences) : passe la main à `linkedin-preferences` (routed), qui rend la main ici
 - `stop` · Arrêter ici : fin du parcours
 
 ## Mode `edit` · correction d'un post de vente (8 steps)
@@ -172,6 +180,9 @@ stateDiagram-v2
     suite --> k_comment_writer : Premier commentaire (Comment Writer)
     k_comment_writer --> suite : retour
     suite --> skill : Post suivant de la série (nouveau parcours full)
+    state "Preferences · routed" as k_preferences
+    suite --> k_preferences : Retenir une préférence (Préférences)
+    k_preferences --> suite : retour
     suite --> [*] : Arrêter ici
     class s_save optional
 ```
@@ -181,4 +192,5 @@ Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py do
 - `analyze` · Analyse officielle (Post Analyzer) : passe la main à `linkedin-post-analyzer` (routed), qui rend la main ici
 - `comment` · Premier commentaire (Comment Writer) : passe la main à `linkedin-comment-writer` (routed), qui rend la main ici
 - `next_post` · Post suivant de la série : nouveau parcours en mode `full`
+- `remember` · Retenir une préférence (Préférences) : passe la main à `linkedin-preferences` (routed), qui rend la main ici
 - `stop` · Arrêter ici : fin du parcours

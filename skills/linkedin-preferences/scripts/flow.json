@@ -1,0 +1,102 @@
+{
+  "steps": {
+    "read": {
+      "label": "lecture",
+      "do": "lire le profil choisi (~/.config/barakasocial/editorial-profile.json par défaut ; absent : normal, il sera créé à l'écriture) : preferences, preferences_refused, voice, avoid ; lire le playbook d'écriture privé (~/.config/barakasocial/writing-playbook.md) en lecture seule, jamais modifié ; profil malformé ou d'un autre auteur : le dire, ne rien écraser, demander s'il faut continuer et attendre ; mode routed : prendre aussi la préférence repérée, son exemple et le skill appelant",
+      "skippable": false
+    },
+    "collect": {
+      "label": "relevé",
+      "do": "formuler chaque préférence candidate en une règle courte et applicable telle quelle, à partir des mots de l'auteur (« je préfère », « toujours », « jamais », « arrête de ») ou d'une correction de forme qu'il a faite sur un texte produit par un skill ; pour chacune : action (ajouter, corriger ou retirer une règle déjà là), règle exacte, portée (posts, comments, images, profile ou all), exemple avant → après tiré de la conversation, source (le message ou le post) ; une correction de fait ou de contenu propre à un post n'est pas une préférence ; rien de déduit en silence ; aucune candidate : le dire et flow.py stop --reason (mode routed : rendre d'abord la main) ; mode direct sans phrase précise : relever les corrections de forme de la conversation ; demande de voir ses préférences : les montrer en tableau et demander laquelle corriger, retirer ou ajouter",
+      "skippable": false
+    },
+    "check": {
+      "label": "contrôle",
+      "do": "pour chaque candidate : doublon d'une règle déjà dans preferences, voice ou avoid (le dire, ne pas la reproposer telle quelle) ; conflit avec une autre préférence, voice, avoid ou une ligne Confirmed du playbook (citer la ligne et ses taux) ; déjà dans preferences_refused (ne la reproposer que si l'auteur la redemande) ; un conflit n'empêche rien : l'auteur garde la main",
+      "skippable": false
+    },
+    "propose": {
+      "label": "proposition",
+      "do": "tableau dans le message final, une ligne par règle : action, règle exacte telle qu'elle sera écrite, portée, exemple avant → après, doublon ou conflit éventuel ; finir sur « Regardez, puis dites go ou donnez votre choix »",
+      "skippable": false
+    },
+    "decision": {
+      "label": "décision",
+      "do": "pour chaque règle, une question dans la même carte avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message ; sinon une question courte numérotée) : valider, refuser ou préciser (texte libre), jamais un seul « tout valider » ; si un contenu à lire précède, finir le tour sur le contenu et poser la carte au tour suivant (sauf si l'auteur a déjà répondu) ; citer sa réponse (--answer), donnée après la question ; préciser : flow.py back collect avec ses mots, la règle est réécrite puis remontrée ; tout refusé : refus notés à l'écriture, rien d'autre",
+      "skippable": false,
+      "author": true,
+      "consent": true
+    },
+    "write": {
+      "label": "écriture",
+      "do": "écrire seulement ce que l'auteur a décidé, mot pour mot : règle validée ajoutée à preferences ({rule, scope, example, source, since}), corrigée sur place, ou retirée ; refus ajoutés à preferences_refused ({rule, since}) ; garder tous les autres champs, champs inconnus et l'ordre ; pas de doublon ; relire le fichier pour vérifier et donner son chemin et ce qui a changé ; écriture impossible : dire que rien n'est enregistré et donner la règle à copier ; jamais dans un ZIP ni dans le dépôt",
+      "skippable": false
+    },
+    "next": {
+      "label": "suite",
+      "do": "mode direct : écrire les suites à la fin du message avec flow.py offer <ids> (la recommandée en premier, seulement celles qui ont du sens), puis valider avec flow.py done next --choice <id ou numéro> --answer « ses mots » ; go n'est pas un choix (il ouvre la carte) ; apply = linkedin-post-writer en mode refine sur le post en cours, avec la règle (le post n'est modifié qu'après son oui) ; more = flow.py revient au relevé ; aucune autre suite",
+      "skippable": false,
+      "author": true,
+      "choices": {
+        "apply": {
+          "label": "Appliquer au post en cours (Post Writer)",
+          "handoff": "linkedin-post-writer",
+          "handoff_mode": "refine",
+          "pass": "le post en cours, son postId et les règles validées"
+        },
+        "more": {
+          "label": "Une autre préférence",
+          "loop": "collect"
+        },
+        "stop": {
+          "label": "Arrêter ici",
+          "stop": true
+        }
+      }
+    },
+    "handback": {
+      "label": "retour",
+      "do": "mode routed : pas de question de suite ici ; rendre à l'appelant ce qui a été écrit, refusé ou laissé ; l'appelant applique les règles validées et repose ses suites restantes",
+      "skippable": false
+    }
+  },
+  "modes": {
+    "direct": {
+      "label": "préférences relevées ou gérées à la demande de l'auteur",
+      "steps": [
+        "read",
+        "collect",
+        "check",
+        "propose",
+        "decision",
+        "write",
+        "next"
+      ],
+      "loops": {
+        "decision": [
+          "collect"
+        ],
+        "next": [
+          "collect"
+        ]
+      }
+    },
+    "routed": {
+      "label": "préférence repérée par un autre skill (retour à l'appelant)",
+      "steps": [
+        "read",
+        "collect",
+        "check",
+        "propose",
+        "decision",
+        "write",
+        "handback"
+      ],
+      "loops": {
+        "decision": [
+          "collect"
+        ]
+      }
+    }
+  }
+}

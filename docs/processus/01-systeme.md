@@ -35,6 +35,9 @@ flowchart TD
     PUB --> BIL["Bilan<br/>Performance Review"]
     BIL -.->|"playbook d'écriture"| ECR
     BIL -.->|"playbook visuel"| IMG
+    ECR -.->|"préférence dite ou corrigée"| PRF["Retenir une préférence<br/>Preferences<br/>validée règle par règle"]
+    VER -.-> PRF
+    PRF -.->|"règles du profil"| ECR
     click ONB href "#07-onboarding" "Ouvrir le processus"
     click ECR href "#02-ecrire-un-post" "Ouvrir le processus"
     click ANG href "#11-trouver-un-angle" "Ouvrir le processus"
@@ -48,9 +51,10 @@ flowchart TD
     click INF href "#06-infographie"
     click BIL href "#05-bilan"
     click COM href "#10-premier-commentaire"
+    click PRF href "#13-retenir-une-preference" "Ouvrir le processus"
 ```
 
-- Fin de chaque skill : une seule question avec les 2 à 4 étapes suivantes possibles, la recommandée en premier, plus « arrêter ici ». Rien ne s'enchaîne sans le choix de l'utilisateur. Carte partagée : `references/process.md`, identique dans les 18 skills.
+- Fin de chaque skill : une seule question avec les 2 à 4 étapes suivantes possibles, la recommandée en premier, plus « arrêter ici ». Rien ne s'enchaîne sans le choix de l'utilisateur. Carte partagée : `references/process.md`, identique dans les 19 skills.
 - Enregistrer : seulement avec un connecteur BarakaSocial et l'accord explicite de l'auteur. Brouillon sans date, image associée puis confirmée. Jamais de programmation ni de publication par les skills. Sans connecteur : le texte et le fichier.
 - Onboarding (étape 0) : jamais un préalable. Un skill qui a besoin d'une section manquante la fait remplir sur place puis reprend sa tâche (voir l'onboarding).
 - Profile Optimizer vit à côté du flux : profil (titre, à propos, bannière) appliqué à la main.
@@ -61,3 +65,4 @@ flowchart TD
 - Angle : Angle Finder part d'une matière déjà là et propose 5 à 6 angles vraiment différents (chacun ouvre sa propre discussion), avec l'émotion visée, la question ouverte et l'action du lecteur. Post Writer l'appelle pour un nouveau post sans angle choisi puis écrit l'histoire et la forme de l'angle choisi. Topic Finder trouve de quoi parler, Angle Finder tourne une matière donnée dans tous les sens.
 - Premier commentaire : Comment Writer, facultatif après l'écriture ou l'enregistrement d'un post. Seul le premier commentaire sous son propre post est disponible ; le deuxième commentaire et la réponse à un commentaire viendront plus tard.
 - Comparer un brouillon : Post Compare Top, facultatif au verdict. Il pose le brouillon à côté de 3 à 5 posts publiés de l'auteur de la même famille (sujet, forme, ouverture, posture) avec leurs impressions réelles, vérifie les ingrédients confirmés du playbook d'écriture puis donne une seule correction prioritaire. Aucune prédiction, aucune écriture dans le compte.
+- Préférences : Preferences (Précilia) garde dans le profil les règles de forme que l'auteur choisit (guillemets, tournures, mise en forme), seulement après sa validation, règle par règle. Les skills d'écriture la proposent en suite quand l'auteur dit une préférence ou corrige la forme de leur texte puis appliquent ensuite les règles d'office. Une préférence n'est pas un résultat mesuré : elle ne va jamais dans le playbook.
