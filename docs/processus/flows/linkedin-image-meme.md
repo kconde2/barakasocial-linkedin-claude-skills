@@ -2,45 +2,53 @@
 
 Workflow verrouillé de `linkedin-image-meme` : 3 modes. Page générée par `scripts/build_flow_diagrams.py` depuis `skills/linkedin-image-meme/scripts/flow.json` (ne pas la modifier à la main). Le script `scripts/flow.py` du skill refuse une étape tant que les précédentes ne sont pas faites ou sautées et affiche la ligne « Étape n/N ».
 
-Légende : `[[ double bordure ]]` étape obligatoire (ne peut pas être sautée) · `[ simple ]` étape que l'agent peut sauter en disant pourquoi · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche en pointillés : boucle que l'auteur peut demander, de l'étape d'où part la flèche vers une étape antérieure.
+Légende (diagramme d'états UML) : le grand cadre est le skill, ses étapes dedans dans l'ordre · cadre en pointillés : étape que l'agent peut sauter en disant pourquoi, les autres sont obligatoires · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche « boucle » : retour vers une étape antérieure que l'auteur peut demander · losange : question de suite posée à l'auteur, une flèche par suite déclarée (vers un autre skill, un retour ou l'arrêt) · ● début, ◉ fin.
 
 ## Mode `direct` · mème, appel direct (10 étapes)
 
 Démarrage : `python3 <skill-dir>/scripts/flow.py start direct`
 
 ```mermaid
-flowchart TD
-    s_post[["1. post et mécanisme"]]
-    s_sources[["👤 2. sources et nombre<br/><small>réponse de l'auteur</small>"]]
-    s_search[["3. recherche par source"]]
-    s_show[["4. tableaux"]]
-    s_choice[["👤 5. choix<br/><small>réponse de l'auteur</small>"]]
-    s_edit["6. édition"]
-    s_verify["7. contrôle de l'image"]
-    s_save["👤 8. enregistrement<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
-    s_attach["👤 9. association de l'image<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
-    s_next[["👤 10. suite<br/><small>réponse de l'auteur</small>"]]
-    s_post --> s_sources
-    s_sources --> s_search
-    s_search --> s_show
-    s_show --> s_choice
-    s_choice --> s_edit
-    s_edit --> s_verify
-    s_verify --> s_save
-    s_save --> s_attach
-    s_attach --> s_next
-    s_choice -.->|boucle depuis 5| s_search
-    s_choice -.->|boucle depuis 5| s_sources
-    s_verify -.->|boucle depuis 7| s_edit
-    s_verify -.->|boucle depuis 7| s_choice
-    s_save -.->|boucle depuis 8| s_edit
-    s_save -.->|boucle depuis 8| s_choice
-    s_save -.->|boucle depuis 8| s_search
-    s_save -.->|boucle depuis 8| s_sources
-    s_attach -.->|boucle depuis 9| s_edit
-    s_attach -.->|boucle depuis 9| s_choice
-    s_next -.->|boucle depuis 10| s_choice
-    s_next -.->|boucle depuis 10| s_sources
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Image Meme · direct" as skill {
+        state "1. post et mécanisme" as s_post
+        state "👤 2. sources et nombre" as s_sources
+        state "3. recherche par source" as s_search
+        state "4. tableaux" as s_show
+        state "👤 5. choix" as s_choice
+        state "6. édition" as s_edit
+        state "7. contrôle de l'image" as s_verify
+        state "👤 8. enregistrement" as s_save
+        state "👤 9. association de l'image" as s_attach
+        state "👤 10. suite" as s_next
+        [*] --> s_post
+        s_post --> s_sources
+        s_sources --> s_search
+        s_search --> s_show
+        s_show --> s_choice
+        s_choice --> s_edit
+        s_edit --> s_verify
+        s_verify --> s_save
+        s_save --> s_attach
+        s_attach --> s_next
+        s_choice --> s_search : boucle
+        s_choice --> s_sources : boucle
+        s_verify --> s_edit : boucle
+        s_verify --> s_choice : boucle
+        s_save --> s_edit : boucle
+        s_save --> s_choice : boucle
+        s_save --> s_search : boucle
+        s_save --> s_sources : boucle
+        s_attach --> s_edit : boucle
+        s_attach --> s_choice : boucle
+        s_next --> s_choice : boucle
+        s_next --> s_sources : boucle
+        s_next --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
+    class s_edit,s_verify,s_save,s_attach optional
 ```
 
 Boucles : 5. choice vers 3. search, 2. sources ; 7. verify vers 6. edit, 5. choice ; 8. save vers 6. edit, 5. choice, 3. search, 2. sources ; 9. attach vers 6. edit, 5. choice ; 10. next vers 5. choice, 2. sources.
@@ -61,27 +69,35 @@ Boucles : 5. choice vers 3. search, 2. sources ; 7. verify vers 6. edit, 5. choi
 Démarrage : `python3 <skill-dir>/scripts/flow.py start routed`
 
 ```mermaid
-flowchart TD
-    s_sources[["👤 1. sources et nombre<br/><small>réponse de l'auteur</small>"]]
-    s_search[["2. recherche par source"]]
-    s_show[["3. tableaux"]]
-    s_choice[["👤 4. choix<br/><small>réponse de l'auteur</small>"]]
-    s_edit["5. édition"]
-    s_verify["6. contrôle de l'image"]
-    s_handback[["7. retour à l'appelant"]]
-    s_sources --> s_search
-    s_search --> s_show
-    s_show --> s_choice
-    s_choice --> s_edit
-    s_edit --> s_verify
-    s_verify --> s_handback
-    s_choice -.->|boucle depuis 4| s_search
-    s_choice -.->|boucle depuis 4| s_sources
-    s_verify -.->|boucle depuis 6| s_edit
-    s_verify -.->|boucle depuis 6| s_choice
-    s_handback -.->|boucle depuis 7| s_edit
-    s_handback -.->|boucle depuis 7| s_choice
-    s_handback -.->|boucle depuis 7| s_sources
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Image Meme · routed" as skill {
+        state "👤 1. sources et nombre" as s_sources
+        state "2. recherche par source" as s_search
+        state "3. tableaux" as s_show
+        state "👤 4. choix" as s_choice
+        state "5. édition" as s_edit
+        state "6. contrôle de l'image" as s_verify
+        state "7. retour à l'appelant" as s_handback
+        [*] --> s_sources
+        s_sources --> s_search
+        s_search --> s_show
+        s_show --> s_choice
+        s_choice --> s_edit
+        s_edit --> s_verify
+        s_verify --> s_handback
+        s_choice --> s_search : boucle
+        s_choice --> s_sources : boucle
+        s_verify --> s_edit : boucle
+        s_verify --> s_choice : boucle
+        s_handback --> s_edit : boucle
+        s_handback --> s_choice : boucle
+        s_handback --> s_sources : boucle
+        s_handback --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
+    class s_edit,s_verify optional
 ```
 
 Boucles : 4. choice vers 2. search, 1. sources ; 6. verify vers 5. edit, 4. choice ; 7. handback vers 5. edit, 4. choice, 1. sources.
@@ -99,14 +115,22 @@ Boucles : 4. choice vers 2. search, 1. sources ; 6. verify vers 5. edit, 4. choi
 Démarrage : `python3 <skill-dir>/scripts/flow.py start edit`
 
 ```mermaid
-flowchart TD
-    s_edit["1. édition"]
-    s_verify["2. contrôle de l'image"]
-    s_handback[["3. retour à l'appelant"]]
-    s_edit --> s_verify
-    s_verify --> s_handback
-    s_verify -.->|boucle depuis 2| s_edit
-    s_handback -.->|boucle depuis 3| s_edit
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Image Meme · edit" as skill {
+        state "1. édition" as s_edit
+        state "2. contrôle de l'image" as s_verify
+        state "3. retour à l'appelant" as s_handback
+        [*] --> s_edit
+        s_edit --> s_verify
+        s_verify --> s_handback
+        s_verify --> s_edit : boucle
+        s_handback --> s_edit : boucle
+        s_handback --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
+    class s_edit,s_verify optional
 ```
 
 Boucles : 2. verify vers 1. edit ; 3. handback vers 1. edit.

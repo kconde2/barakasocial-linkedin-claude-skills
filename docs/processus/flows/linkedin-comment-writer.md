@@ -2,35 +2,43 @@
 
 Workflow verrouillé de `linkedin-comment-writer` : 4 modes. Page générée par `scripts/build_flow_diagrams.py` depuis `skills/linkedin-comment-writer/scripts/flow.json` (ne pas la modifier à la main). Le script `scripts/flow.py` du skill refuse une étape tant que les précédentes ne sont pas faites ou sautées et affiche la ligne « Étape n/N ».
 
-Légende : `[[ double bordure ]]` étape obligatoire (ne peut pas être sautée) · `[ simple ]` étape que l'agent peut sauter en disant pourquoi · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche en pointillés : boucle que l'auteur peut demander, de l'étape d'où part la flèche vers une étape antérieure.
+Légende (diagramme d'états UML) : le grand cadre est le skill, ses étapes dedans dans l'ordre · cadre en pointillés : étape que l'agent peut sauter en disant pourquoi, les autres sont obligatoires · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche « boucle » : retour vers une étape antérieure que l'auteur peut demander · losange : question de suite posée à l'auteur, une flèche par suite déclarée (vers un autre skill, un retour ou l'arrêt) · ● début, ◉ fin.
 
 ## Mode `first` · premier commentaire (9 étapes)
 
 Démarrage : `python3 <skill-dir>/scripts/flow.py start first`
 
 ```mermaid
-flowchart TD
-    s_read[["1. lecture"]]
-    s_replace["👤 2. commentaire existant<br/><small>réponse de l'auteur · sautable si la condition du skill est remplie</small>"]
-    s_link["👤 3. lien annoncé<br/><small>réponse de l'auteur · sautable si la condition du skill est remplie</small>"]
-    s_angle[["👤 4. angle<br/><small>réponse de l'auteur</small>"]]
-    s_write[["5. écriture"]]
-    s_check[["6. contrôle"]]
-    s_review[["7. relecture"]]
-    s_like[["👤 8. il vous plaît ?<br/><small>réponse de l'auteur</small>"]]
-    s_save["👤 9. enregistrement<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
-    s_read --> s_replace
-    s_replace --> s_link
-    s_link --> s_angle
-    s_angle --> s_write
-    s_write --> s_check
-    s_check --> s_review
-    s_review --> s_like
-    s_like --> s_save
-    s_like -.->|boucle depuis 8| s_write
-    s_like -.->|boucle depuis 8| s_angle
-    s_save -.->|boucle depuis 9| s_write
-    s_save -.->|boucle depuis 9| s_angle
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Comment Writer · first" as skill {
+        state "1. lecture" as s_read
+        state "👤 2. commentaire existant" as s_replace
+        state "👤 3. lien annoncé" as s_link
+        state "👤 4. angle" as s_angle
+        state "5. écriture" as s_write
+        state "6. contrôle" as s_check
+        state "7. relecture" as s_review
+        state "👤 8. il vous plaît ?" as s_like
+        state "👤 9. enregistrement" as s_save
+        [*] --> s_read
+        s_read --> s_replace
+        s_replace --> s_link
+        s_link --> s_angle
+        s_angle --> s_write
+        s_write --> s_check
+        s_check --> s_review
+        s_review --> s_like
+        s_like --> s_save
+        s_like --> s_write : boucle
+        s_like --> s_angle : boucle
+        s_save --> s_write : boucle
+        s_save --> s_angle : boucle
+        s_save --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
+    class s_replace,s_link,s_save optional
 ```
 
 Boucles : 8. like vers 5. write, 4. angle ; 9. save vers 5. write, 4. angle.
@@ -50,30 +58,38 @@ Boucles : 8. like vers 5. write, 4. angle ; 9. save vers 5. write, 4. angle.
 Démarrage : `python3 <skill-dir>/scripts/flow.py start routed`
 
 ```mermaid
-flowchart TD
-    s_read[["1. lecture"]]
-    s_replace["👤 2. commentaire existant<br/><small>réponse de l'auteur · sautable si la condition du skill est remplie</small>"]
-    s_link["👤 3. lien annoncé<br/><small>réponse de l'auteur · sautable si la condition du skill est remplie</small>"]
-    s_angle[["👤 4. angle<br/><small>réponse de l'auteur</small>"]]
-    s_write[["5. écriture"]]
-    s_check[["6. contrôle"]]
-    s_review[["7. relecture"]]
-    s_like[["👤 8. il vous plaît ?<br/><small>réponse de l'auteur</small>"]]
-    s_save["👤 9. enregistrement<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
-    s_handback[["10. retour à l'appelant"]]
-    s_read --> s_replace
-    s_replace --> s_link
-    s_link --> s_angle
-    s_angle --> s_write
-    s_write --> s_check
-    s_check --> s_review
-    s_review --> s_like
-    s_like --> s_save
-    s_save --> s_handback
-    s_like -.->|boucle depuis 8| s_write
-    s_like -.->|boucle depuis 8| s_angle
-    s_save -.->|boucle depuis 9| s_write
-    s_save -.->|boucle depuis 9| s_angle
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Comment Writer · routed" as skill {
+        state "1. lecture" as s_read
+        state "👤 2. commentaire existant" as s_replace
+        state "👤 3. lien annoncé" as s_link
+        state "👤 4. angle" as s_angle
+        state "5. écriture" as s_write
+        state "6. contrôle" as s_check
+        state "7. relecture" as s_review
+        state "👤 8. il vous plaît ?" as s_like
+        state "👤 9. enregistrement" as s_save
+        state "10. retour à l'appelant" as s_handback
+        [*] --> s_read
+        s_read --> s_replace
+        s_replace --> s_link
+        s_link --> s_angle
+        s_angle --> s_write
+        s_write --> s_check
+        s_check --> s_review
+        s_review --> s_like
+        s_like --> s_save
+        s_save --> s_handback
+        s_like --> s_write : boucle
+        s_like --> s_angle : boucle
+        s_save --> s_write : boucle
+        s_save --> s_angle : boucle
+        s_handback --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
+    class s_replace,s_link,s_save optional
 ```
 
 Boucles : 8. like vers 5. write, 4. angle ; 9. save vers 5. write, 4. angle.
@@ -94,20 +110,27 @@ Boucles : 8. like vers 5. write, 4. angle ; 9. save vers 5. write, 4. angle.
 Démarrage : `python3 <skill-dir>/scripts/flow.py start second`
 
 ```mermaid
-flowchart TD
-    s_read[["1. lecture"]]
-    s_follow[["👤 2. apport<br/><small>réponse de l'auteur</small>"]]
-    s_write[["3. écriture"]]
-    s_check[["4. contrôle"]]
-    s_review[["5. relecture"]]
-    s_like[["👤 6. il vous plaît ?<br/><small>réponse de l'auteur</small>"]]
-    s_read --> s_follow
-    s_follow --> s_write
-    s_write --> s_check
-    s_check --> s_review
-    s_review --> s_like
-    s_like -.->|boucle depuis 6| s_write
-    s_like -.->|boucle depuis 6| s_follow
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Comment Writer · second" as skill {
+        state "1. lecture" as s_read
+        state "👤 2. apport" as s_follow
+        state "3. écriture" as s_write
+        state "4. contrôle" as s_check
+        state "5. relecture" as s_review
+        state "👤 6. il vous plaît ?" as s_like
+        [*] --> s_read
+        s_read --> s_follow
+        s_follow --> s_write
+        s_write --> s_check
+        s_check --> s_review
+        s_review --> s_like
+        s_like --> s_write : boucle
+        s_like --> s_follow : boucle
+        s_like --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
 ```
 
 Boucles : 6. like vers 3. write, 2. follow.
@@ -124,20 +147,27 @@ Boucles : 6. like vers 3. write, 2. follow.
 Démarrage : `python3 <skill-dir>/scripts/flow.py start reply`
 
 ```mermaid
-flowchart TD
-    s_read[["1. lecture"]]
-    s_ctype[["👤 2. type de commentaire<br/><small>réponse de l'auteur</small>"]]
-    s_write[["3. écriture"]]
-    s_check[["4. contrôle"]]
-    s_review[["5. relecture"]]
-    s_like[["👤 6. il vous plaît ?<br/><small>réponse de l'auteur</small>"]]
-    s_read --> s_ctype
-    s_ctype --> s_write
-    s_write --> s_check
-    s_check --> s_review
-    s_review --> s_like
-    s_like -.->|boucle depuis 6| s_write
-    s_like -.->|boucle depuis 6| s_ctype
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Comment Writer · reply" as skill {
+        state "1. lecture" as s_read
+        state "👤 2. type de commentaire" as s_ctype
+        state "3. écriture" as s_write
+        state "4. contrôle" as s_check
+        state "5. relecture" as s_review
+        state "👤 6. il vous plaît ?" as s_like
+        [*] --> s_read
+        s_read --> s_ctype
+        s_ctype --> s_write
+        s_write --> s_check
+        s_check --> s_review
+        s_review --> s_like
+        s_like --> s_write : boucle
+        s_like --> s_ctype : boucle
+        s_like --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
 ```
 
 Boucles : 6. like vers 3. write, 2. ctype.

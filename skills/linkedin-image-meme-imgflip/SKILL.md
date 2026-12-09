@@ -2,7 +2,7 @@
 name: linkedin-image-meme-imgflip
 description: Find blank meme templates on Imgflip that carry a LinkedIn post's mechanism, inspect each template, propose a caption per panel from the post's beats, rank by panel layout and return a proposal table. Search specialist of linkedin-image-meme, which asks the source, shows the tables and captions the chosen template. Use through linkedin-image-meme or directly when the user asks for Imgflip templates.
 metadata:
-  version: "0.1.0-preview.29"
+  version: "0.1.0-preview.30"
   author: BarakaSocial
 ---
 
@@ -11,6 +11,8 @@ metadata:
 This skill is a search specialist of linkedin-image-meme (router of the meme sources). It only searches blank templates on https://imgflip.com/memetemplates, to be captioned from scratch for the post. linkedin-image-meme asks the source and the count, shows the tables, lets the user choose and captions the chosen template. Respond in the user's language.
 
 ## Workflow lock (do this first, every time)
+
+**Map.** `references/flow-map.md` (generated from `scripts/flow.json`, do not edit) draws this skill's steps, loops and declared next steps, and where it sits among the other skills. Read it when you need to see where you are or what can come next; `scripts/flow.py` stays the authority.
 
 This skill runs a fixed workflow enforced by a script. Do not improvise another one.
 

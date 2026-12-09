@@ -72,6 +72,11 @@ RELEASE_NOTES = {
     ("linkedin-profile-optimizer", "0.1.0-preview.29"): "Chaque réponse montre le fil des étapes (faites, sautées, en cours, à venir), et la fin du parcours écrit en clair les suites possibles avant de poser la question ; « go » ouvre la carte de choix, il ne choisit jamais à ta place.",
     ("linkedin-topic-finder", "0.1.0-preview.29"): "Chaque réponse montre le fil des étapes (faites, sautées, en cours, à venir), et la fin du parcours écrit en clair les suites possibles avant de poser la question ; « go » ouvre la carte de choix, il ne choisit jamais à ta place.",
     ("linkedin-image-finder", "0.1.0-preview.29"): "Chaque réponse montre le fil des étapes (faites, sautées, en cours, à venir), et la fin du parcours écrit en clair les suites possibles avant de poser la question ; « go » ouvre la carte de choix, il ne choisit jamais à ta place.",
+    ("linkedin-hook-generator", "0.1.0-preview.30"): "Chaque skill embarque sa carte (references/flow-map.md) : ses étapes, ses boucles, ses suites et sa place parmi les autres skills, en diagramme d'états, pour que l'agent sache où il en est et ce qui peut venir après.",
+    ("linkedin-post-analyzer", "0.1.0-preview.30"): "Chaque skill embarque sa carte (references/flow-map.md) : ses étapes, ses boucles, ses suites et sa place parmi les autres skills, en diagramme d'états, pour que l'agent sache où il en est et ce qui peut venir après.",
+    ("linkedin-post-writer", "0.1.0-preview.30"): "Chaque skill embarque sa carte (references/flow-map.md) : ses étapes, ses boucles, ses suites et sa place parmi les autres skills, en diagramme d'états, pour que l'agent sache où il en est et ce qui peut venir après.",
+    ("linkedin-profile-optimizer", "0.1.0-preview.30"): "Chaque skill embarque sa carte (references/flow-map.md) : ses étapes, ses boucles, ses suites et sa place parmi les autres skills, en diagramme d'états, pour que l'agent sache où il en est et ce qui peut venir après.",
+    ("linkedin-image-finder", "0.1.0-preview.30"): "Chaque skill embarque sa carte (references/flow-map.md) : ses étapes, ses boucles, ses suites et sa place parmi les autres skills, en diagramme d'états, pour que l'agent sache où il en est et ce qui peut venir après.",
 }
 
 

@@ -2,51 +2,59 @@
 
 Workflow verrouillé de `linkedin-profile-optimizer` : 3 modes. Page générée par `scripts/build_flow_diagrams.py` depuis `skills/linkedin-profile-optimizer/scripts/flow.json` (ne pas la modifier à la main). Le script `scripts/flow.py` du skill refuse une étape tant que les précédentes ne sont pas faites ou sautées et affiche la ligne « Étape n/N ».
 
-Légende : `[[ double bordure ]]` étape obligatoire (ne peut pas être sautée) · `[ simple ]` étape que l'agent peut sauter en disant pourquoi · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche en pointillés : boucle que l'auteur peut demander, de l'étape d'où part la flèche vers une étape antérieure.
+Légende (diagramme d'états UML) : le grand cadre est le skill, ses étapes dedans dans l'ordre · cadre en pointillés : étape que l'agent peut sauter en disant pourquoi, les autres sont obligatoires · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche « boucle » : retour vers une étape antérieure que l'auteur peut demander · losange : question de suite posée à l'auteur, une flèche par suite déclarée (vers un autre skill, un retour ou l'arrêt) · ● début, ◉ fin.
 
 ## Mode `rewrite` · titre, À propos (et bannière) (16 étapes)
 
 Démarrage : `python3 <skill-dir>/scripts/flow.py start rewrite`
 
 ```mermaid
-flowchart TD
-    s_scope[["👤 1. éléments<br/><small>réponse de l'auteur</small>"]]
-    s_goal["👤 2. objectif<br/><small>réponse de l'auteur · sautable si la condition du skill est remplie</small>"]
-    s_material[["3. matière"]]
-    s_diagnosis[["4. diagnostic"]]
-    s_positioning["👤 5. positionnement<br/><small>réponse de l'auteur · sautable si la condition du skill est remplie</small>"]
-    s_rewrite[["6. propositions"]]
-    s_check[["7. contrôle"]]
-    s_review[["8. relecture"]]
-    s_validate[["👤 9. validation des textes<br/><small>réponse de l'auteur</small>"]]
-    s_banner_copy["10. texte de bannière"]
-    s_banner_check["11. contrôle du texte de bannière"]
-    s_banner_review["12. relecture du texte de bannière"]
-    s_banner["13. bannière"]
-    s_banner_ok["👤 14. validation de la bannière<br/><small>réponse de l'auteur · sautable si la condition du skill est remplie</small>"]
-    s_handoff[["15. livraison"]]
-    s_next[["👤 16. suite<br/><small>réponse de l'auteur</small>"]]
-    s_scope --> s_goal
-    s_goal --> s_material
-    s_material --> s_diagnosis
-    s_diagnosis --> s_positioning
-    s_positioning --> s_rewrite
-    s_rewrite --> s_check
-    s_check --> s_review
-    s_review --> s_validate
-    s_validate --> s_banner_copy
-    s_banner_copy --> s_banner_check
-    s_banner_check --> s_banner_review
-    s_banner_review --> s_banner
-    s_banner --> s_banner_ok
-    s_banner_ok --> s_handoff
-    s_handoff --> s_next
-    s_validate -.->|boucle depuis 9| s_rewrite
-    s_validate -.->|boucle depuis 9| s_positioning
-    s_validate -.->|boucle depuis 9| s_goal
-    s_banner_ok -.->|boucle depuis 14| s_banner
-    s_banner_ok -.->|boucle depuis 14| s_banner_copy
-    s_next -.->|boucle depuis 16| s_scope
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Profile Optimizer · rewrite" as skill {
+        state "👤 1. éléments" as s_scope
+        state "👤 2. objectif" as s_goal
+        state "3. matière" as s_material
+        state "4. diagnostic" as s_diagnosis
+        state "👤 5. positionnement" as s_positioning
+        state "6. propositions" as s_rewrite
+        state "7. contrôle" as s_check
+        state "8. relecture" as s_review
+        state "👤 9. validation des textes" as s_validate
+        state "10. texte de bannière" as s_banner_copy
+        state "11. contrôle du texte de bannière" as s_banner_check
+        state "12. relecture du texte de bannière" as s_banner_review
+        state "13. bannière" as s_banner
+        state "👤 14. validation de la bannière" as s_banner_ok
+        state "15. livraison" as s_handoff
+        state "👤 16. suite" as s_next
+        [*] --> s_scope
+        s_scope --> s_goal
+        s_goal --> s_material
+        s_material --> s_diagnosis
+        s_diagnosis --> s_positioning
+        s_positioning --> s_rewrite
+        s_rewrite --> s_check
+        s_check --> s_review
+        s_review --> s_validate
+        s_validate --> s_banner_copy
+        s_banner_copy --> s_banner_check
+        s_banner_check --> s_banner_review
+        s_banner_review --> s_banner
+        s_banner --> s_banner_ok
+        s_banner_ok --> s_handoff
+        s_handoff --> s_next
+        s_validate --> s_rewrite : boucle
+        s_validate --> s_positioning : boucle
+        s_validate --> s_goal : boucle
+        s_banner_ok --> s_banner : boucle
+        s_banner_ok --> s_banner_copy : boucle
+        s_next --> s_scope : boucle
+        s_next --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
+    class s_goal,s_positioning,s_banner_copy,s_banner_check,s_banner_review,s_banner,s_banner_ok optional
 ```
 
 Boucles : 9. validate vers 6. rewrite, 5. positioning, 2. goal ; 14. banner_ok vers 13. banner, 10. banner_copy ; 16. next vers 1. scope.
@@ -73,27 +81,35 @@ Boucles : 9. validate vers 6. rewrite, 5. positioning, 2. goal ; 14. banner_ok v
 Démarrage : `python3 <skill-dir>/scripts/flow.py start banner`
 
 ```mermaid
-flowchart TD
-    s_goal["👤 1. objectif<br/><small>réponse de l'auteur · sautable si la condition du skill est remplie</small>"]
-    s_material[["2. matière"]]
-    s_banner_copy["3. texte de bannière"]
-    s_banner_check["4. contrôle du texte de bannière"]
-    s_banner_review["5. relecture du texte de bannière"]
-    s_banner["6. bannière"]
-    s_banner_ok["👤 7. validation de la bannière<br/><small>réponse de l'auteur · sautable si la condition du skill est remplie</small>"]
-    s_handoff[["8. livraison"]]
-    s_next[["👤 9. suite<br/><small>réponse de l'auteur</small>"]]
-    s_goal --> s_material
-    s_material --> s_banner_copy
-    s_banner_copy --> s_banner_check
-    s_banner_check --> s_banner_review
-    s_banner_review --> s_banner
-    s_banner --> s_banner_ok
-    s_banner_ok --> s_handoff
-    s_handoff --> s_next
-    s_banner_ok -.->|boucle depuis 7| s_banner
-    s_banner_ok -.->|boucle depuis 7| s_banner_copy
-    s_banner_ok -.->|boucle depuis 7| s_goal
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Profile Optimizer · banner" as skill {
+        state "👤 1. objectif" as s_goal
+        state "2. matière" as s_material
+        state "3. texte de bannière" as s_banner_copy
+        state "4. contrôle du texte de bannière" as s_banner_check
+        state "5. relecture du texte de bannière" as s_banner_review
+        state "6. bannière" as s_banner
+        state "👤 7. validation de la bannière" as s_banner_ok
+        state "8. livraison" as s_handoff
+        state "👤 9. suite" as s_next
+        [*] --> s_goal
+        s_goal --> s_material
+        s_material --> s_banner_copy
+        s_banner_copy --> s_banner_check
+        s_banner_check --> s_banner_review
+        s_banner_review --> s_banner
+        s_banner --> s_banner_ok
+        s_banner_ok --> s_handoff
+        s_handoff --> s_next
+        s_banner_ok --> s_banner : boucle
+        s_banner_ok --> s_banner_copy : boucle
+        s_banner_ok --> s_goal : boucle
+        s_next --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
+    class s_goal,s_banner_copy,s_banner_check,s_banner_review,s_banner,s_banner_ok optional
 ```
 
 Boucles : 7. banner_ok vers 6. banner, 3. banner_copy, 1. goal.
@@ -113,18 +129,26 @@ Boucles : 7. banner_ok vers 6. banner, 3. banner_copy, 1. goal.
 Démarrage : `python3 <skill-dir>/scripts/flow.py start analysis`
 
 ```mermaid
-flowchart TD
-    s_scope[["👤 1. éléments<br/><small>réponse de l'auteur</small>"]]
-    s_goal["👤 2. objectif<br/><small>réponse de l'auteur · sautable si la condition du skill est remplie</small>"]
-    s_material[["3. matière"]]
-    s_diagnosis[["4. diagnostic"]]
-    s_next[["👤 5. suite<br/><small>réponse de l'auteur</small>"]]
-    s_scope --> s_goal
-    s_goal --> s_material
-    s_material --> s_diagnosis
-    s_diagnosis --> s_next
-    s_next -.->|boucle depuis 5| s_scope
-    s_next -.->|boucle depuis 5| s_goal
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Profile Optimizer · analysis" as skill {
+        state "👤 1. éléments" as s_scope
+        state "👤 2. objectif" as s_goal
+        state "3. matière" as s_material
+        state "4. diagnostic" as s_diagnosis
+        state "👤 5. suite" as s_next
+        [*] --> s_scope
+        s_scope --> s_goal
+        s_goal --> s_material
+        s_material --> s_diagnosis
+        s_diagnosis --> s_next
+        s_next --> s_scope : boucle
+        s_next --> s_goal : boucle
+        s_next --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
+    class s_goal optional
 ```
 
 Boucles : 5. next vers 1. scope, 2. goal.

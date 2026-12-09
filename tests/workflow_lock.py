@@ -1,6 +1,7 @@
 """Which skills ship the workflow lock, shared by the packaging tests.
 
-A locked skill ships scripts/flow.py (identical engine) and its own scripts/flow.json.
+A locked skill ships scripts/flow.py (identical engine), its own scripts/flow.json and
+references/flow-map.md (generated from it by scripts/build_flow_diagrams.py).
 A locked skill that produces post text also ships scripts/check_post.py and
 references/reviewer.md. test_flow_diagrams.py checks these lists against the files.
 """
@@ -43,7 +44,7 @@ def lock_files(name):
     """Paths, relative to the skill folder, that the workflow lock adds to its archive."""
     files = []
     if name in LOCKED:
-        files += ["scripts/flow.json", "scripts/flow.py"]
+        files += ["references/flow-map.md", "scripts/flow.json", "scripts/flow.py"]
     if name in WITH_TEXT_CHECK:
         files += ["references/reviewer.md", "scripts/check_post.py"]
     return files

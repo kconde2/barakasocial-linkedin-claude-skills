@@ -2,7 +2,7 @@
 name: linkedin-post-writer-sales
 description: Write a LinkedIn sales or opportunity post in 5 beats (a real human story in tension the target reader recognizes, why it is told and what it cost, the turn and the before/after transformation, true proof, the offer with its price and link), from the author's profile and material. Proposes human stories and forms to pick, then one post or the number of versions the author chose (ask "One post or versions?" when the request does not say it), each version in a different voice. Never invents a person, a result, a price or a link. Use when a post must sell an offer or generate opportunities; linkedin-post-writer routes here.
 metadata:
-  version: "0.1.0-preview.29"
+  version: "0.1.0-preview.30"
   author: BarakaSocial
 ---
 
@@ -13,6 +13,8 @@ A sales post makes the target reader think "that's me", shows them a change they
 This skill is a specialist of linkedin-post-writer, which routes sales and opportunity posts here. It can also be used alone.
 
 ## Workflow lock (do this first, every time)
+
+**Map.** `references/flow-map.md` (generated from `scripts/flow.json`, do not edit) draws this skill's steps, loops and declared next steps, and where it sits among the other skills. Read it when you need to see where you are or what can come next; `scripts/flow.py` stays the authority.
 
 This skill runs a fixed workflow enforced by a script. Do not improvise another one.
 

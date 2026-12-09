@@ -2,15 +2,22 @@
 
 Workflow verrouillé de `linkedin-post-analyzer` : 7 modes. Page générée par `scripts/build_flow_diagrams.py` depuis `skills/linkedin-post-analyzer/scripts/flow.json` (ne pas la modifier à la main). Le script `scripts/flow.py` du skill refuse une étape tant que les précédentes ne sont pas faites ou sautées et affiche la ligne « Étape n/N ».
 
-Légende : `[[ double bordure ]]` étape obligatoire (ne peut pas être sautée) · `[ simple ]` étape que l'agent peut sauter en disant pourquoi · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche en pointillés : boucle que l'auteur peut demander, de l'étape d'où part la flèche vers une étape antérieure.
+Légende (diagramme d'états UML) : le grand cadre est le skill, ses étapes dedans dans l'ordre · cadre en pointillés : étape que l'agent peut sauter en disant pourquoi, les autres sont obligatoires · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche « boucle » : retour vers une étape antérieure que l'auteur peut demander · losange : question de suite posée à l'auteur, une flèche par suite déclarée (vers un autre skill, un retour ou l'arrêt) · ● début, ◉ fin.
 
 ## Mode `ask` · choix du mode (invocation nue) (1 étape)
 
 Démarrage : `python3 <skill-dir>/scripts/flow.py start ask`
 
 ```mermaid
-flowchart TD
-    s_scope[["👤 1. portée<br/><small>réponse de l'auteur</small>"]]
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Post Analyzer · ask" as skill {
+        state "👤 1. portée" as s_scope
+        [*] --> s_scope
+        s_scope --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
 ```
 
 Boucles : aucune.
@@ -22,31 +29,39 @@ Boucles : aucune.
 Démarrage : `python3 <skill-dir>/scripts/flow.py start analyze`
 
 ```mermaid
-flowchart TD
-    s_scope[["👤 1. portée<br/><small>réponse de l'auteur</small>"]]
-    s_connect[["2. connexion"]]
-    s_input[["3. texte"]]
-    s_criteria[["4. critères"]]
-    s_evaluate[["5. évaluation"]]
-    s_preview[["6. calcul"]]
-    s_signals[["7. pourquoi et qui agit"]]
-    s_report[["8. rendu"]]
-    s_draft["👤 9. brouillon<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
-    s_image["👤 10. image<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
-    s_next[["👤 11. suite<br/><small>réponse de l'auteur</small>"]]
-    s_scope --> s_connect
-    s_connect --> s_input
-    s_input --> s_criteria
-    s_criteria --> s_evaluate
-    s_evaluate --> s_preview
-    s_preview --> s_signals
-    s_signals --> s_report
-    s_report --> s_draft
-    s_draft --> s_image
-    s_image --> s_next
-    s_draft -.->|boucle depuis 9| s_input
-    s_next -.->|boucle depuis 11| s_draft
-    s_next -.->|boucle depuis 11| s_input
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Post Analyzer · analyze" as skill {
+        state "👤 1. portée" as s_scope
+        state "2. connexion" as s_connect
+        state "3. texte" as s_input
+        state "4. critères" as s_criteria
+        state "5. évaluation" as s_evaluate
+        state "6. calcul" as s_preview
+        state "7. pourquoi et qui agit" as s_signals
+        state "8. rendu" as s_report
+        state "👤 9. brouillon" as s_draft
+        state "👤 10. image" as s_image
+        state "👤 11. suite" as s_next
+        [*] --> s_scope
+        s_scope --> s_connect
+        s_connect --> s_input
+        s_input --> s_criteria
+        s_criteria --> s_evaluate
+        s_evaluate --> s_preview
+        s_preview --> s_signals
+        s_signals --> s_report
+        s_report --> s_draft
+        s_draft --> s_image
+        s_image --> s_next
+        s_draft --> s_input : boucle
+        s_next --> s_draft : boucle
+        s_next --> s_input : boucle
+        s_next --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
+    class s_draft,s_image optional
 ```
 
 Boucles : 9. draft vers 3. input ; 11. next vers 9. draft, 3. input.
@@ -68,39 +83,47 @@ Boucles : 9. draft vers 3. input ; 11. next vers 9. draft, 3. input.
 Démarrage : `python3 <skill-dir>/scripts/flow.py start correct`
 
 ```mermaid
-flowchart TD
-    s_scope[["👤 1. portée<br/><small>réponse de l'auteur</small>"]]
-    s_connect[["2. connexion"]]
-    s_input[["3. texte"]]
-    s_criteria[["4. critères"]]
-    s_evaluate[["5. évaluation"]]
-    s_preview[["6. calcul"]]
-    s_signals[["7. pourquoi et qui agit"]]
-    s_correct[["8. corrections"]]
-    s_check[["9. contrôle"]]
-    s_review[["10. relecture"]]
-    s_report[["11. rendu"]]
-    s_draft["👤 12. brouillon<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
-    s_image["👤 13. image<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
-    s_next[["👤 14. suite<br/><small>réponse de l'auteur</small>"]]
-    s_scope --> s_connect
-    s_connect --> s_input
-    s_input --> s_criteria
-    s_criteria --> s_evaluate
-    s_evaluate --> s_preview
-    s_preview --> s_signals
-    s_signals --> s_correct
-    s_correct --> s_check
-    s_check --> s_review
-    s_review --> s_report
-    s_report --> s_draft
-    s_draft --> s_image
-    s_image --> s_next
-    s_draft -.->|boucle depuis 12| s_correct
-    s_draft -.->|boucle depuis 12| s_input
-    s_next -.->|boucle depuis 14| s_draft
-    s_next -.->|boucle depuis 14| s_correct
-    s_next -.->|boucle depuis 14| s_input
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Post Analyzer · correct" as skill {
+        state "👤 1. portée" as s_scope
+        state "2. connexion" as s_connect
+        state "3. texte" as s_input
+        state "4. critères" as s_criteria
+        state "5. évaluation" as s_evaluate
+        state "6. calcul" as s_preview
+        state "7. pourquoi et qui agit" as s_signals
+        state "8. corrections" as s_correct
+        state "9. contrôle" as s_check
+        state "10. relecture" as s_review
+        state "11. rendu" as s_report
+        state "👤 12. brouillon" as s_draft
+        state "👤 13. image" as s_image
+        state "👤 14. suite" as s_next
+        [*] --> s_scope
+        s_scope --> s_connect
+        s_connect --> s_input
+        s_input --> s_criteria
+        s_criteria --> s_evaluate
+        s_evaluate --> s_preview
+        s_preview --> s_signals
+        s_signals --> s_correct
+        s_correct --> s_check
+        s_check --> s_review
+        s_review --> s_report
+        s_report --> s_draft
+        s_draft --> s_image
+        s_image --> s_next
+        s_draft --> s_correct : boucle
+        s_draft --> s_input : boucle
+        s_next --> s_draft : boucle
+        s_next --> s_correct : boucle
+        s_next --> s_input : boucle
+        s_next --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
+    class s_draft,s_image optional
 ```
 
 Boucles : 12. draft vers 8. correct, 3. input ; 14. next vers 12. draft, 8. correct, 3. input.
@@ -125,31 +148,39 @@ Boucles : 12. draft vers 8. correct, 3. input ; 14. next vers 12. draft, 8. corr
 Démarrage : `python3 <skill-dir>/scripts/flow.py start save`
 
 ```mermaid
-flowchart TD
-    s_scope[["👤 1. portée<br/><small>réponse de l'auteur</small>"]]
-    s_connect[["2. connexion"]]
-    s_input[["3. texte"]]
-    s_criteria[["4. critères"]]
-    s_evaluate[["5. évaluation"]]
-    s_submit["👤 6. enregistrement du diagnostic<br/><small>accord de l'auteur donné après la question</small>"]
-    s_signals[["7. pourquoi et qui agit"]]
-    s_report[["8. rendu"]]
-    s_draft["👤 9. brouillon<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
-    s_image["👤 10. image<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
-    s_next[["👤 11. suite<br/><small>réponse de l'auteur</small>"]]
-    s_scope --> s_connect
-    s_connect --> s_input
-    s_input --> s_criteria
-    s_criteria --> s_evaluate
-    s_evaluate --> s_submit
-    s_submit --> s_signals
-    s_signals --> s_report
-    s_report --> s_draft
-    s_draft --> s_image
-    s_image --> s_next
-    s_draft -.->|boucle depuis 9| s_input
-    s_next -.->|boucle depuis 11| s_draft
-    s_next -.->|boucle depuis 11| s_input
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Post Analyzer · save" as skill {
+        state "👤 1. portée" as s_scope
+        state "2. connexion" as s_connect
+        state "3. texte" as s_input
+        state "4. critères" as s_criteria
+        state "5. évaluation" as s_evaluate
+        state "👤 6. enregistrement du diagnostic" as s_submit
+        state "7. pourquoi et qui agit" as s_signals
+        state "8. rendu" as s_report
+        state "👤 9. brouillon" as s_draft
+        state "👤 10. image" as s_image
+        state "👤 11. suite" as s_next
+        [*] --> s_scope
+        s_scope --> s_connect
+        s_connect --> s_input
+        s_input --> s_criteria
+        s_criteria --> s_evaluate
+        s_evaluate --> s_submit
+        s_submit --> s_signals
+        s_signals --> s_report
+        s_report --> s_draft
+        s_draft --> s_image
+        s_image --> s_next
+        s_draft --> s_input : boucle
+        s_next --> s_draft : boucle
+        s_next --> s_input : boucle
+        s_next --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
+    class s_submit,s_draft,s_image optional
 ```
 
 Boucles : 9. draft vers 3. input ; 11. next vers 9. draft, 3. input.
@@ -171,21 +202,29 @@ Boucles : 9. draft vers 3. input ; 11. next vers 9. draft, 3. input.
 Démarrage : `python3 <skill-dir>/scripts/flow.py start read`
 
 ```mermaid
-flowchart TD
-    s_scope[["👤 1. portée<br/><small>réponse de l'auteur</small>"]]
-    s_connect[["2. connexion"]]
-    s_read[["3. lecture du diagnostic"]]
-    s_report[["4. rendu"]]
-    s_draft["👤 5. brouillon<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
-    s_image["👤 6. image<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
-    s_next[["👤 7. suite<br/><small>réponse de l'auteur</small>"]]
-    s_scope --> s_connect
-    s_connect --> s_read
-    s_read --> s_report
-    s_report --> s_draft
-    s_draft --> s_image
-    s_image --> s_next
-    s_next -.->|boucle depuis 7| s_draft
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Post Analyzer · read" as skill {
+        state "👤 1. portée" as s_scope
+        state "2. connexion" as s_connect
+        state "3. lecture du diagnostic" as s_read
+        state "4. rendu" as s_report
+        state "👤 5. brouillon" as s_draft
+        state "👤 6. image" as s_image
+        state "👤 7. suite" as s_next
+        [*] --> s_scope
+        s_scope --> s_connect
+        s_connect --> s_read
+        s_read --> s_report
+        s_report --> s_draft
+        s_draft --> s_image
+        s_image --> s_next
+        s_next --> s_draft : boucle
+        s_next --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
+    class s_draft,s_image optional
 ```
 
 Boucles : 7. next vers 5. draft.
@@ -203,24 +242,31 @@ Boucles : 7. next vers 5. draft.
 Démarrage : `python3 <skill-dir>/scripts/flow.py start routed`
 
 ```mermaid
-flowchart TD
-    s_scope[["👤 1. portée<br/><small>réponse de l'auteur</small>"]]
-    s_connect[["2. connexion"]]
-    s_input[["3. texte"]]
-    s_criteria[["4. critères"]]
-    s_evaluate[["5. évaluation"]]
-    s_preview[["6. calcul"]]
-    s_signals[["7. pourquoi et qui agit"]]
-    s_report[["8. rendu"]]
-    s_handback[["9. retour"]]
-    s_scope --> s_connect
-    s_connect --> s_input
-    s_input --> s_criteria
-    s_criteria --> s_evaluate
-    s_evaluate --> s_preview
-    s_preview --> s_signals
-    s_signals --> s_report
-    s_report --> s_handback
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Post Analyzer · routed" as skill {
+        state "👤 1. portée" as s_scope
+        state "2. connexion" as s_connect
+        state "3. texte" as s_input
+        state "4. critères" as s_criteria
+        state "5. évaluation" as s_evaluate
+        state "6. calcul" as s_preview
+        state "7. pourquoi et qui agit" as s_signals
+        state "8. rendu" as s_report
+        state "9. retour" as s_handback
+        [*] --> s_scope
+        s_scope --> s_connect
+        s_connect --> s_input
+        s_input --> s_criteria
+        s_criteria --> s_evaluate
+        s_evaluate --> s_preview
+        s_preview --> s_signals
+        s_signals --> s_report
+        s_report --> s_handback
+        s_handback --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
 ```
 
 Boucles : aucune.
@@ -240,30 +286,37 @@ Boucles : aucune.
 Démarrage : `python3 <skill-dir>/scripts/flow.py start routed_correct`
 
 ```mermaid
-flowchart TD
-    s_scope[["👤 1. portée<br/><small>réponse de l'auteur</small>"]]
-    s_connect[["2. connexion"]]
-    s_input[["3. texte"]]
-    s_criteria[["4. critères"]]
-    s_evaluate[["5. évaluation"]]
-    s_preview[["6. calcul"]]
-    s_signals[["7. pourquoi et qui agit"]]
-    s_correct[["8. corrections"]]
-    s_check[["9. contrôle"]]
-    s_review[["10. relecture"]]
-    s_report[["11. rendu"]]
-    s_handback[["12. retour"]]
-    s_scope --> s_connect
-    s_connect --> s_input
-    s_input --> s_criteria
-    s_criteria --> s_evaluate
-    s_evaluate --> s_preview
-    s_preview --> s_signals
-    s_signals --> s_correct
-    s_correct --> s_check
-    s_check --> s_review
-    s_review --> s_report
-    s_report --> s_handback
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Post Analyzer · routed_correct" as skill {
+        state "👤 1. portée" as s_scope
+        state "2. connexion" as s_connect
+        state "3. texte" as s_input
+        state "4. critères" as s_criteria
+        state "5. évaluation" as s_evaluate
+        state "6. calcul" as s_preview
+        state "7. pourquoi et qui agit" as s_signals
+        state "8. corrections" as s_correct
+        state "9. contrôle" as s_check
+        state "10. relecture" as s_review
+        state "11. rendu" as s_report
+        state "12. retour" as s_handback
+        [*] --> s_scope
+        s_scope --> s_connect
+        s_connect --> s_input
+        s_input --> s_criteria
+        s_criteria --> s_evaluate
+        s_evaluate --> s_preview
+        s_preview --> s_signals
+        s_signals --> s_correct
+        s_correct --> s_check
+        s_check --> s_review
+        s_review --> s_report
+        s_report --> s_handback
+        s_handback --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
 ```
 
 Boucles : aucune.

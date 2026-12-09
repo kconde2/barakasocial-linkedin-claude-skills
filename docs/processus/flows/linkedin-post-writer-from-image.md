@@ -2,69 +2,77 @@
 
 Workflow verrouillé de `linkedin-post-writer-from-image` : 1 mode. Page générée par `scripts/build_flow_diagrams.py` depuis `skills/linkedin-post-writer-from-image/scripts/flow.json` (ne pas la modifier à la main). Le script `scripts/flow.py` du skill refuse une étape tant que les précédentes ne sont pas faites ou sautées et affiche la ligne « Étape n/N ».
 
-Légende : `[[ double bordure ]]` étape obligatoire (ne peut pas être sautée) · `[ simple ]` étape que l'agent peut sauter en disant pourquoi · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche en pointillés : boucle que l'auteur peut demander, de l'étape d'où part la flèche vers une étape antérieure.
+Légende (diagramme d'états UML) : le grand cadre est le skill, ses étapes dedans dans l'ordre · cadre en pointillés : étape que l'agent peut sauter en disant pourquoi, les autres sont obligatoires · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche « boucle » : retour vers une étape antérieure que l'auteur peut demander · losange : question de suite posée à l'auteur, une flèche par suite déclarée (vers un autre skill, un retour ou l'arrêt) · ● début, ◉ fin.
 
 ## Mode `full` · post à partir d'une image (18 étapes)
 
 Démarrage : `python3 <skill-dir>/scripts/flow.py start full`
 
 ```mermaid
-flowchart TD
-    s_read[["1. lecture de l'image"]]
-    s_verify[["2. vérification de l'image"]]
-    s_credit["👤 3. crédit et signalements<br/><small>réponse de l'auteur · sautable si la condition du skill est remplie</small>"]
-    s_why["4. pourquoi"]
-    s_angle[["👤 5. angles<br/><small>réponse de l'auteur</small>"]]
-    s_count[["👤 6. un post ou des versions<br/><small>réponse de l'auteur</small>"]]
-    s_brief[["7. fiche"]]
-    s_versions[["8. versions"]]
-    s_check[["9. contrôle"]]
-    s_review[["10. relecture"]]
-    s_choice[["👤 11. choix<br/><small>réponse de l'auteur</small>"]]
-    s_adapt[["👤 12. adapter l'image ?<br/><small>réponse de l'auteur</small>"]]
-    s_edit["13. retouche"]
-    s_edit_ok["👤 14. retouche validée<br/><small>réponse de l'auteur · sautable si la condition du skill est remplie</small>"]
-    s_finish["👤 15. avant l'enregistrement<br/><small>réponse de l'auteur</small>"]
-    s_save["👤 16. enregistrement<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
-    s_attach["👤 17. association de l'image<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
-    s_next[["👤 18. suite<br/><small>réponse de l'auteur</small>"]]
-    s_read --> s_verify
-    s_verify --> s_credit
-    s_credit --> s_why
-    s_why --> s_angle
-    s_angle --> s_count
-    s_count --> s_brief
-    s_brief --> s_versions
-    s_versions --> s_check
-    s_check --> s_review
-    s_review --> s_choice
-    s_choice --> s_adapt
-    s_adapt --> s_edit
-    s_edit --> s_edit_ok
-    s_edit_ok --> s_finish
-    s_finish --> s_save
-    s_save --> s_attach
-    s_attach --> s_next
-    s_choice -.->|boucle depuis 11| s_angle
-    s_choice -.->|boucle depuis 11| s_count
-    s_choice -.->|boucle depuis 11| s_brief
-    s_choice -.->|boucle depuis 11| s_versions
-    s_adapt -.->|boucle depuis 12| s_choice
-    s_adapt -.->|boucle depuis 12| s_versions
-    s_edit_ok -.->|boucle depuis 14| s_edit
-    s_edit_ok -.->|boucle depuis 14| s_adapt
-    s_finish -.->|boucle depuis 15| s_adapt
-    s_finish -.->|boucle depuis 15| s_choice
-    s_finish -.->|boucle depuis 15| s_versions
-    s_save -.->|boucle depuis 16| s_finish
-    s_save -.->|boucle depuis 16| s_adapt
-    s_save -.->|boucle depuis 16| s_choice
-    s_save -.->|boucle depuis 16| s_versions
-    s_attach -.->|boucle depuis 17| s_edit
-    s_attach -.->|boucle depuis 17| s_adapt
-    s_next -.->|boucle depuis 18| s_finish
-    s_next -.->|boucle depuis 18| s_adapt
-    s_next -.->|boucle depuis 18| s_versions
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Post Writer From Image · full" as skill {
+        state "1. lecture de l'image" as s_read
+        state "2. vérification de l'image" as s_verify
+        state "👤 3. crédit et signalements" as s_credit
+        state "4. pourquoi" as s_why
+        state "👤 5. angles" as s_angle
+        state "👤 6. un post ou des versions" as s_count
+        state "7. fiche" as s_brief
+        state "8. versions" as s_versions
+        state "9. contrôle" as s_check
+        state "10. relecture" as s_review
+        state "👤 11. choix" as s_choice
+        state "👤 12. adapter l'image ?" as s_adapt
+        state "13. retouche" as s_edit
+        state "👤 14. retouche validée" as s_edit_ok
+        state "👤 15. avant l'enregistrement" as s_finish
+        state "👤 16. enregistrement" as s_save
+        state "👤 17. association de l'image" as s_attach
+        state "👤 18. suite" as s_next
+        [*] --> s_read
+        s_read --> s_verify
+        s_verify --> s_credit
+        s_credit --> s_why
+        s_why --> s_angle
+        s_angle --> s_count
+        s_count --> s_brief
+        s_brief --> s_versions
+        s_versions --> s_check
+        s_check --> s_review
+        s_review --> s_choice
+        s_choice --> s_adapt
+        s_adapt --> s_edit
+        s_edit --> s_edit_ok
+        s_edit_ok --> s_finish
+        s_finish --> s_save
+        s_save --> s_attach
+        s_attach --> s_next
+        s_choice --> s_angle : boucle
+        s_choice --> s_count : boucle
+        s_choice --> s_brief : boucle
+        s_choice --> s_versions : boucle
+        s_adapt --> s_choice : boucle
+        s_adapt --> s_versions : boucle
+        s_edit_ok --> s_edit : boucle
+        s_edit_ok --> s_adapt : boucle
+        s_finish --> s_adapt : boucle
+        s_finish --> s_choice : boucle
+        s_finish --> s_versions : boucle
+        s_save --> s_finish : boucle
+        s_save --> s_adapt : boucle
+        s_save --> s_choice : boucle
+        s_save --> s_versions : boucle
+        s_attach --> s_edit : boucle
+        s_attach --> s_adapt : boucle
+        s_next --> s_finish : boucle
+        s_next --> s_adapt : boucle
+        s_next --> s_versions : boucle
+        s_next --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
+    class s_credit,s_why,s_edit,s_edit_ok,s_finish,s_save,s_attach optional
 ```
 
 Boucles : 11. choice vers 5. angle, 6. count, 7. brief, 8. versions ; 12. adapt vers 11. choice, 8. versions ; 14. edit_ok vers 13. edit, 12. adapt ; 15. finish vers 12. adapt, 11. choice, 8. versions ; 16. save vers 15. finish, 12. adapt, 11. choice, 8. versions ; 17. attach vers 13. edit, 12. adapt ; 18. next vers 15. finish, 12. adapt, 8. versions.

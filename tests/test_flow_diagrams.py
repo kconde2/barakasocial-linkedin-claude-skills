@@ -37,26 +37,62 @@ class FlowDiagramsTest(unittest.TestCase):
                 self.assertEqual(committed[name], content,
                                  f"docs/processus/flows/{name} drifted from flow.json: run python3 scripts/build_flow_diagrams.py")
 
-    def test_every_mode_has_a_diagram_with_numbered_steps_shapes_and_loops(self):
+    def test_every_mode_has_a_statechart_with_numbered_steps_marks_loops_and_choices(self):
         for name, flow in builder.flows():
             page = (FLOWS_DIR / f"{name}.md").read_text(encoding="utf-8")
             for mode, spec in flow["modes"].items():
                 with self.subTest(skill=name, mode=mode):
                     self.assertIn(f"## Mode `{mode}` · {spec['label']} ({len(spec['steps'])} étape", page)
-                    chart = builder.diagram(flow, mode)
-                    self.assertTrue(chart.startswith("flowchart TD\n"))
+                    chart = builder.diagram(flow, mode, name)
+                    self.assertTrue(chart.startswith("stateDiagram-v2\n"))
                     self.assertIn(chart, page)
+                    self.assertIn(f'state "{builder.short(name)} · {mode}" as skill {{', chart)
+                    optional = next((l for l in chart.splitlines() if l.strip().startswith("class ")), "")
                     for index, step in enumerate(spec["steps"], 1):
                         rule = flow["steps"][step]
-                        node = next(line for line in chart.splitlines() if line.strip().startswith(builder.node_id(step) + "["))
+                        node = next(l for l in chart.splitlines() if l.strip().endswith(f" as {builder.node_id(step)}"))
                         self.assertIn(f"{index}. ", node)
-                        self.assertEqual("[[" in node, not rule.get("skippable", True), node)
+                        self.assertEqual(builder.node_id(step) in optional.replace(",", " ").split(),
+                                         rule.get("skippable", True), node)
                         self.assertEqual(builder.AUTHOR in node, bool(rule.get("author")), node)
                         self.assertEqual(builder.MATERIAL in node, bool(rule.get("material")), node)
                     for source, targets in spec.get("loops", {}).items():
                         for target in targets:
-                            self.assertIn(f"{builder.node_id(source)} -.->|boucle depuis "
-                                          f"{spec['steps'].index(source) + 1}| {builder.node_id(target)}", chart)
+                            self.assertIn(f"{builder.node_id(source)} --> {builder.node_id(target)} : boucle", chart)
+                    choices = flow["steps"][spec["steps"][-1]].get("choices", {})
+                    self.assertEqual("state suite <<choice>>" in chart, bool(choices))
+                    for choice in choices.values():
+                        if choice.get("handoff"):
+                            self.assertIn(f"suite --> {builder.skill_id(choice['handoff'])} : ", chart)
+
+    def test_system_map_groups_every_skill_by_stage(self):
+        index = (FLOWS_DIR / "README.md").read_text(encoding="utf-8")
+        chart = builder.system_diagram(builder.flows())
+        self.assertIn(chart, index)
+        grouped = [n for _, names in builder.stages() for n in names]
+        self.assertEqual(sorted(grouped), skills_with("SKILL.md"))
+        self.assertEqual(len(grouped), len(set(grouped)))
+        stage = {n: s for s, names in builder.stages() for n in names}
+        self.assertEqual(stage["linkedin-post-writer"], "Rédaction")
+        self.assertEqual(stage["linkedin-image-finder"], "Image")
+        self.assertEqual(stage["linkedin-post-compare-top"], "Verdict")
+        edges = builder.system_edges(builder.flows())
+        self.assertIn(("linkedin-post-compare-top", "linkedin-post-writer", "Appliquer la correction (Post Writer)"), edges)
+        self.assertIn(("linkedin-image-finder", "linkedin-image-meme", ""), edges)
+        self.assertNotIn(("linkedin-image-infographic", "linkedin-image-meme", ""), edges)   # "Same as" is not a transition
+
+    def test_each_locked_skill_ships_its_generated_map_and_points_to_it(self):
+        maps = builder.render_maps()
+        self.assertEqual(sorted(maps), sorted(LOCKED))
+        for name, content in maps.items():
+            with self.subTest(skill=name):
+                shipped = ROOT / "skills" / name / "references/flow-map.md"
+                self.assertEqual(shipped.read_text(encoding="utf-8"), content,
+                                 "Run python3 scripts/build_flow_diagrams.py")
+                self.assertIn("stateDiagram-v2", content)
+                self.assertIn("## Where this skill sits", content)
+                skill = (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+                self.assertIn("`references/flow-map.md`", skill.split("## Workflow lock", 1)[1].split("\n## ", 1)[0])
 
     def test_index_lists_every_skill_and_mode(self):
         index = (FLOWS_DIR / "README.md").read_text(encoding="utf-8")

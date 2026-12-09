@@ -2,7 +2,7 @@
 name: linkedin-image-infographic
 description: Build an infographic for a LinkedIn post (comparison, before and after, panels, iceberg) from facts already in the post, always ending on a large punchline. Recommends a variant, proposes three content drafts for the user to pick, writes the final prompt, generates the image when the agent can or hands over the prompt, then checks it. Use directly or through linkedin-image-finder.
 metadata:
-  version: "0.1.0-preview.29"
+  version: "0.1.0-preview.30"
   author: BarakaSocial
 ---
 
@@ -13,6 +13,8 @@ This skill is the Infographic specialist of the `linkedin-image-*` family. It wo
 An infographic here is not a lesson. It shows two sides or a hidden part of the post's situation, then hits with a punchline at the bottom.
 
 ## Workflow lock (do this first, every time)
+
+**Map.** `references/flow-map.md` (generated from `scripts/flow.json`, do not edit) draws this skill's steps, loops and declared next steps, and where it sits among the other skills. Read it when you need to see where you are or what can come next; `scripts/flow.py` stays the authority.
 
 This skill runs a fixed workflow enforced by a script. Do not improvise another one.
 

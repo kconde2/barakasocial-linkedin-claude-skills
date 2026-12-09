@@ -2,7 +2,7 @@
 name: linkedin-post-compare-top
 description: Compare a LinkedIn draft (a BarakaSocial postId or a pasted text) with the author's own best published posts of the same family (topic, form, opening, posture), using their real impressions and the confirmed lines of the author's private writing playbook. Shows the reference posts and the ingredients of the best posts present or missing in this draft, then gives a one-sentence verdict and one priority fix, never a reach prediction. Read-only on the account. Use when the author asks "where does this draft stand against my best posts?". Not for the official score (linkedin-post-analyzer) nor for building the playbook (linkedin-performance-review).
 metadata:
-  version: "0.1.0-preview.29"
+  version: "0.1.0-preview.30"
   author: BarakaSocial
 ---
 
@@ -13,6 +13,8 @@ One question: this draft, compared with the author's best posts of the same type
 Distinct from linkedin-post-writer (its verdict mode lists criteria with the playbook rates but names no reference post), from linkedin-post-analyzer (the official score, with no comparison to the author's history) and from linkedin-performance-review (compares best and weakest posts to build the playbook, not a draft).
 
 ## Workflow lock (do this first, every time)
+
+**Map.** `references/flow-map.md` (generated from `scripts/flow.json`, do not edit) draws this skill's steps, loops and declared next steps, and where it sits among the other skills. Read it when you need to see where you are or what can come next; `scripts/flow.py` stays the authority.
 
 This skill runs a fixed workflow enforced by a script. Do not improvise another one.
 

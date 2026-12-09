@@ -2,28 +2,36 @@
 
 Workflow verrouillé de `linkedin-post-writer` : 4 modes. Page générée par `scripts/build_flow_diagrams.py` depuis `skills/linkedin-post-writer/scripts/flow.json` (ne pas la modifier à la main). Le script `scripts/flow.py` du skill refuse une étape tant que les précédentes ne sont pas faites ou sautées et affiche la ligne « Étape n/N ».
 
-Légende : `[[ double bordure ]]` étape obligatoire (ne peut pas être sautée) · `[ simple ]` étape que l'agent peut sauter en disant pourquoi · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche en pointillés : boucle que l'auteur peut demander, de l'étape d'où part la flèche vers une étape antérieure.
+Légende (diagramme d'états UML) : le grand cadre est le skill, ses étapes dedans dans l'ordre · cadre en pointillés : étape que l'agent peut sauter en disant pourquoi, les autres sont obligatoires · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche « boucle » : retour vers une étape antérieure que l'auteur peut demander · losange : question de suite posée à l'auteur, une flèche par suite déclarée (vers un autre skill, un retour ou l'arrêt) · ● début, ◉ fin.
 
 ## Mode `verdict` · verdict sur un post écrit (6 étapes)
 
 Démarrage : `python3 <skill-dir>/scripts/flow.py start verdict`
 
 ```mermaid
-flowchart TD
-    s_read[["1. lecture"]]
-    s_verdict[["2. verdict"]]
-    s_decision[["👤 3. suite du verdict<br/><small>réponse de l'auteur</small>"]]
-    s_save["👤 4. enregistrement<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
-    s_image[["👤 5. image<br/><small>accord de l'auteur donné après la question</small>"]]
-    s_next[["👤 6. suite<br/><small>réponse de l'auteur</small>"]]
-    s_read --> s_verdict
-    s_verdict --> s_decision
-    s_decision --> s_save
-    s_save --> s_image
-    s_image --> s_next
-    s_save -.->|boucle depuis 4| s_decision
-    s_image -.->|boucle depuis 5| s_decision
-    s_next -.->|boucle depuis 6| s_decision
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Post Writer · verdict" as skill {
+        state "1. lecture" as s_read
+        state "2. verdict" as s_verdict
+        state "👤 3. suite du verdict" as s_decision
+        state "👤 4. enregistrement" as s_save
+        state "👤 5. image" as s_image
+        state "👤 6. suite" as s_next
+        [*] --> s_read
+        s_read --> s_verdict
+        s_verdict --> s_decision
+        s_decision --> s_save
+        s_save --> s_image
+        s_image --> s_next
+        s_save --> s_decision : boucle
+        s_image --> s_decision : boucle
+        s_next --> s_decision : boucle
+        s_next --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
+    class s_save optional
 ```
 
 Boucles : 4. save vers 3. decision ; 5. image vers 3. decision ; 6. next vers 3. decision.
@@ -40,27 +48,35 @@ Boucles : 4. save vers 3. decision ; 5. image vers 3. decision ; 6. next vers 3.
 Démarrage : `python3 <skill-dir>/scripts/flow.py start fix`
 
 ```mermaid
-flowchart TD
-    s_fix[["👤 1. correction ciblée<br/><small>réponse de l'auteur</small>"]]
-    s_check[["2. contrôle"]]
-    s_review[["3. relecture"]]
-    s_finish["👤 4. avant l'enregistrement<br/><small>réponse de l'auteur</small>"]
-    s_save["👤 5. enregistrement<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
-    s_image[["👤 6. image<br/><small>accord de l'auteur donné après la question</small>"]]
-    s_next[["👤 7. suite<br/><small>réponse de l'auteur</small>"]]
-    s_fix --> s_check
-    s_check --> s_review
-    s_review --> s_finish
-    s_finish --> s_save
-    s_save --> s_image
-    s_image --> s_next
-    s_finish -.->|boucle depuis 4| s_fix
-    s_save -.->|boucle depuis 5| s_finish
-    s_save -.->|boucle depuis 5| s_fix
-    s_image -.->|boucle depuis 6| s_finish
-    s_image -.->|boucle depuis 6| s_fix
-    s_next -.->|boucle depuis 7| s_finish
-    s_next -.->|boucle depuis 7| s_fix
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Post Writer · fix" as skill {
+        state "👤 1. correction ciblée" as s_fix
+        state "2. contrôle" as s_check
+        state "3. relecture" as s_review
+        state "👤 4. avant l'enregistrement" as s_finish
+        state "👤 5. enregistrement" as s_save
+        state "👤 6. image" as s_image
+        state "👤 7. suite" as s_next
+        [*] --> s_fix
+        s_fix --> s_check
+        s_check --> s_review
+        s_review --> s_finish
+        s_finish --> s_save
+        s_save --> s_image
+        s_image --> s_next
+        s_finish --> s_fix : boucle
+        s_save --> s_finish : boucle
+        s_save --> s_fix : boucle
+        s_image --> s_finish : boucle
+        s_image --> s_fix : boucle
+        s_next --> s_finish : boucle
+        s_next --> s_fix : boucle
+        s_next --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
+    class s_finish,s_save optional
 ```
 
 Boucles : 4. finish vers 1. fix ; 5. save vers 4. finish, 1. fix ; 6. image vers 4. finish, 1. fix ; 7. next vers 4. finish, 1. fix.
@@ -78,32 +94,40 @@ Boucles : 4. finish vers 1. fix ; 5. save vers 4. finish, 1. fix ; 6. image vers
 Démarrage : `python3 <skill-dir>/scripts/flow.py start refine`
 
 ```mermaid
-flowchart TD
-    s_read[["1. lecture"]]
-    s_why["2. pourquoi"]
-    s_refine[["3. affinage"]]
-    s_check[["4. contrôle"]]
-    s_review[["5. relecture"]]
-    s_finish["👤 6. avant l'enregistrement<br/><small>réponse de l'auteur</small>"]
-    s_save["👤 7. enregistrement<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
-    s_image[["👤 8. image<br/><small>accord de l'auteur donné après la question</small>"]]
-    s_next[["👤 9. suite<br/><small>réponse de l'auteur</small>"]]
-    s_read --> s_why
-    s_why --> s_refine
-    s_refine --> s_check
-    s_check --> s_review
-    s_review --> s_finish
-    s_finish --> s_save
-    s_save --> s_image
-    s_image --> s_next
-    s_finish -.->|boucle depuis 6| s_refine
-    s_finish -.->|boucle depuis 6| s_why
-    s_save -.->|boucle depuis 7| s_finish
-    s_save -.->|boucle depuis 7| s_refine
-    s_image -.->|boucle depuis 8| s_finish
-    s_image -.->|boucle depuis 8| s_refine
-    s_next -.->|boucle depuis 9| s_finish
-    s_next -.->|boucle depuis 9| s_refine
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Post Writer · refine" as skill {
+        state "1. lecture" as s_read
+        state "2. pourquoi" as s_why
+        state "3. affinage" as s_refine
+        state "4. contrôle" as s_check
+        state "5. relecture" as s_review
+        state "👤 6. avant l'enregistrement" as s_finish
+        state "👤 7. enregistrement" as s_save
+        state "👤 8. image" as s_image
+        state "👤 9. suite" as s_next
+        [*] --> s_read
+        s_read --> s_why
+        s_why --> s_refine
+        s_refine --> s_check
+        s_check --> s_review
+        s_review --> s_finish
+        s_finish --> s_save
+        s_save --> s_image
+        s_image --> s_next
+        s_finish --> s_refine : boucle
+        s_finish --> s_why : boucle
+        s_save --> s_finish : boucle
+        s_save --> s_refine : boucle
+        s_image --> s_finish : boucle
+        s_image --> s_refine : boucle
+        s_next --> s_finish : boucle
+        s_next --> s_refine : boucle
+        s_next --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
+    class s_why,s_finish,s_save optional
 ```
 
 Boucles : 6. finish vers 3. refine, 2. why ; 7. save vers 6. finish, 3. refine ; 8. image vers 6. finish, 3. refine ; 9. next vers 6. finish, 3. refine.
@@ -123,69 +147,77 @@ Boucles : 6. finish vers 3. refine, 2. why ; 7. save vers 6. finish, 3. refine ;
 Démarrage : `python3 <skill-dir>/scripts/flow.py start full`
 
 ```mermaid
-flowchart TD
-    s_type[["1. type de post"]]
-    s_why["2. pourquoi"]
-    s_sources["👤 3. sources externes<br/><small>réponse de l'auteur · sautable si la condition du skill est remplie</small>"]
-    s_material[["📌 4. matière<br/><small>qui · quoi · quand</small>"]]
-    s_angle["👤 5. angle<br/><small>réponse de l'auteur</small>"]
-    s_story["👤 6. histoire<br/><small>réponse de l'auteur</small>"]
-    s_form["👤 7. forme<br/><small>réponse de l'auteur</small>"]
-    s_count[["👤 8. un post ou des versions<br/><small>réponse de l'auteur</small>"]]
-    s_brief[["9. fiche"]]
-    s_versions[["10. écriture"]]
-    s_check[["11. contrôle"]]
-    s_review[["12. relecture"]]
-    s_choice[["👤 13. choix<br/><small>réponse de l'auteur</small>"]]
-    s_finish["👤 14. avant l'enregistrement<br/><small>réponse de l'auteur</small>"]
-    s_save["👤 15. enregistrement<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
-    s_image[["👤 16. image<br/><small>accord de l'auteur donné après la question</small>"]]
-    s_next[["👤 17. suite<br/><small>réponse de l'auteur</small>"]]
-    s_type --> s_why
-    s_why --> s_sources
-    s_sources --> s_material
-    s_material --> s_angle
-    s_angle --> s_story
-    s_story --> s_form
-    s_form --> s_count
-    s_count --> s_brief
-    s_brief --> s_versions
-    s_versions --> s_check
-    s_check --> s_review
-    s_review --> s_choice
-    s_choice --> s_finish
-    s_finish --> s_save
-    s_save --> s_image
-    s_image --> s_next
-    s_material -.->|boucle depuis 4| s_sources
-    s_story -.->|boucle depuis 6| s_angle
-    s_form -.->|boucle depuis 7| s_story
-    s_form -.->|boucle depuis 7| s_angle
-    s_count -.->|boucle depuis 8| s_form
-    s_count -.->|boucle depuis 8| s_story
-    s_count -.->|boucle depuis 8| s_angle
-    s_choice -.->|boucle depuis 13| s_versions
-    s_choice -.->|boucle depuis 13| s_brief
-    s_choice -.->|boucle depuis 13| s_count
-    s_choice -.->|boucle depuis 13| s_form
-    s_choice -.->|boucle depuis 13| s_story
-    s_choice -.->|boucle depuis 13| s_angle
-    s_choice -.->|boucle depuis 13| s_material
-    s_choice -.->|boucle depuis 13| s_sources
-    s_finish -.->|boucle depuis 14| s_choice
-    s_finish -.->|boucle depuis 14| s_versions
-    s_save -.->|boucle depuis 15| s_finish
-    s_save -.->|boucle depuis 15| s_choice
-    s_save -.->|boucle depuis 15| s_versions
-    s_image -.->|boucle depuis 16| s_finish
-    s_image -.->|boucle depuis 16| s_choice
-    s_image -.->|boucle depuis 16| s_versions
-    s_next -.->|boucle depuis 17| s_finish
-    s_next -.->|boucle depuis 17| s_choice
-    s_next -.->|boucle depuis 17| s_versions
-    s_next -.->|boucle depuis 17| s_form
-    s_next -.->|boucle depuis 17| s_story
-    s_next -.->|boucle depuis 17| s_angle
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Post Writer · full" as skill {
+        state "1. type de post" as s_type
+        state "2. pourquoi" as s_why
+        state "👤 3. sources externes" as s_sources
+        state "📌 4. matière" as s_material
+        state "👤 5. angle" as s_angle
+        state "👤 6. histoire" as s_story
+        state "👤 7. forme" as s_form
+        state "👤 8. un post ou des versions" as s_count
+        state "9. fiche" as s_brief
+        state "10. écriture" as s_versions
+        state "11. contrôle" as s_check
+        state "12. relecture" as s_review
+        state "👤 13. choix" as s_choice
+        state "👤 14. avant l'enregistrement" as s_finish
+        state "👤 15. enregistrement" as s_save
+        state "👤 16. image" as s_image
+        state "👤 17. suite" as s_next
+        [*] --> s_type
+        s_type --> s_why
+        s_why --> s_sources
+        s_sources --> s_material
+        s_material --> s_angle
+        s_angle --> s_story
+        s_story --> s_form
+        s_form --> s_count
+        s_count --> s_brief
+        s_brief --> s_versions
+        s_versions --> s_check
+        s_check --> s_review
+        s_review --> s_choice
+        s_choice --> s_finish
+        s_finish --> s_save
+        s_save --> s_image
+        s_image --> s_next
+        s_material --> s_sources : boucle
+        s_story --> s_angle : boucle
+        s_form --> s_story : boucle
+        s_form --> s_angle : boucle
+        s_count --> s_form : boucle
+        s_count --> s_story : boucle
+        s_count --> s_angle : boucle
+        s_choice --> s_versions : boucle
+        s_choice --> s_brief : boucle
+        s_choice --> s_count : boucle
+        s_choice --> s_form : boucle
+        s_choice --> s_story : boucle
+        s_choice --> s_angle : boucle
+        s_choice --> s_material : boucle
+        s_choice --> s_sources : boucle
+        s_finish --> s_choice : boucle
+        s_finish --> s_versions : boucle
+        s_save --> s_finish : boucle
+        s_save --> s_choice : boucle
+        s_save --> s_versions : boucle
+        s_image --> s_finish : boucle
+        s_image --> s_choice : boucle
+        s_image --> s_versions : boucle
+        s_next --> s_finish : boucle
+        s_next --> s_choice : boucle
+        s_next --> s_versions : boucle
+        s_next --> s_form : boucle
+        s_next --> s_story : boucle
+        s_next --> s_angle : boucle
+        s_next --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
+    class s_why,s_sources,s_angle,s_story,s_form,s_finish,s_save optional
 ```
 
 Boucles : 4. material vers 3. sources ; 6. story vers 5. angle ; 7. form vers 6. story, 5. angle ; 8. count vers 7. form, 6. story, 5. angle ; 13. choice vers 10. versions, 9. brief, 8. count, 7. form, 6. story, 5. angle, 4. material, 3. sources ; 14. finish vers 13. choice, 10. versions ; 15. save vers 14. finish, 13. choice, 10. versions ; 16. image vers 14. finish, 13. choice, 10. versions ; 17. next vers 14. finish, 13. choice, 10. versions, 7. form, 6. story, 5. angle.

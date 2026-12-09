@@ -2,40 +2,48 @@
 
 Workflow verrouillé de `linkedin-takeaway-line` : 2 modes. Page générée par `scripts/build_flow_diagrams.py` depuis `skills/linkedin-takeaway-line/scripts/flow.json` (ne pas la modifier à la main). Le script `scripts/flow.py` du skill refuse une étape tant que les précédentes ne sont pas faites ou sautées et affiche la ligne « Étape n/N ».
 
-Légende : `[[ double bordure ]]` étape obligatoire (ne peut pas être sautée) · `[ simple ]` étape que l'agent peut sauter en disant pourquoi · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche en pointillés : boucle que l'auteur peut demander, de l'étape d'où part la flèche vers une étape antérieure.
+Légende (diagramme d'états UML) : le grand cadre est le skill, ses étapes dedans dans l'ordre · cadre en pointillés : étape que l'agent peut sauter en disant pourquoi, les autres sont obligatoires · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche « boucle » : retour vers une étape antérieure que l'auteur peut demander · losange : question de suite posée à l'auteur, une flèche par suite déclarée (vers un autre skill, un retour ou l'arrêt) · ● début, ◉ fin.
 
 ## Mode `full` · phrase à emporter (10 étapes)
 
 Démarrage : `python3 <skill-dir>/scripts/flow.py start full`
 
 ```mermaid
-flowchart TD
-    s_read[["1. lecture"]]
-    s_find[["2. lignes existantes"]]
-    s_verdict[["3. verdict"]]
-    s_candidates[["4. candidates"]]
-    s_check[["5. contrôle"]]
-    s_review[["6. relecture"]]
-    s_choice[["👤 7. choix<br/><small>réponse de l'auteur</small>"]]
-    s_save["👤 8. enregistrement<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
-    s_image[["👤 9. image<br/><small>accord de l'auteur donné après la question</small>"]]
-    s_next[["👤 10. suite<br/><small>réponse de l'auteur</small>"]]
-    s_read --> s_find
-    s_find --> s_verdict
-    s_verdict --> s_candidates
-    s_candidates --> s_check
-    s_check --> s_review
-    s_review --> s_choice
-    s_choice --> s_save
-    s_save --> s_image
-    s_image --> s_next
-    s_choice -.->|boucle depuis 7| s_candidates
-    s_save -.->|boucle depuis 8| s_choice
-    s_save -.->|boucle depuis 8| s_candidates
-    s_image -.->|boucle depuis 9| s_choice
-    s_image -.->|boucle depuis 9| s_candidates
-    s_next -.->|boucle depuis 10| s_choice
-    s_next -.->|boucle depuis 10| s_candidates
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Takeaway Line · full" as skill {
+        state "1. lecture" as s_read
+        state "2. lignes existantes" as s_find
+        state "3. verdict" as s_verdict
+        state "4. candidates" as s_candidates
+        state "5. contrôle" as s_check
+        state "6. relecture" as s_review
+        state "👤 7. choix" as s_choice
+        state "👤 8. enregistrement" as s_save
+        state "👤 9. image" as s_image
+        state "👤 10. suite" as s_next
+        [*] --> s_read
+        s_read --> s_find
+        s_find --> s_verdict
+        s_verdict --> s_candidates
+        s_candidates --> s_check
+        s_check --> s_review
+        s_review --> s_choice
+        s_choice --> s_save
+        s_save --> s_image
+        s_image --> s_next
+        s_choice --> s_candidates : boucle
+        s_save --> s_choice : boucle
+        s_save --> s_candidates : boucle
+        s_image --> s_choice : boucle
+        s_image --> s_candidates : boucle
+        s_next --> s_choice : boucle
+        s_next --> s_candidates : boucle
+        s_next --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
+    class s_save optional
 ```
 
 Boucles : 7. choice vers 4. candidates ; 8. save vers 7. choice, 4. candidates ; 9. image vers 7. choice, 4. candidates ; 10. next vers 7. choice, 4. candidates.
@@ -56,23 +64,30 @@ Boucles : 7. choice vers 4. candidates ; 8. save vers 7. choice, 4. candidates ;
 Démarrage : `python3 <skill-dir>/scripts/flow.py start routed`
 
 ```mermaid
-flowchart TD
-    s_read[["1. lecture"]]
-    s_find[["2. lignes existantes"]]
-    s_verdict[["3. verdict"]]
-    s_candidates[["4. candidates"]]
-    s_check[["5. contrôle"]]
-    s_review[["6. relecture"]]
-    s_choice[["👤 7. choix<br/><small>réponse de l'auteur</small>"]]
-    s_handback[["8. retour"]]
-    s_read --> s_find
-    s_find --> s_verdict
-    s_verdict --> s_candidates
-    s_candidates --> s_check
-    s_check --> s_review
-    s_review --> s_choice
-    s_choice --> s_handback
-    s_choice -.->|boucle depuis 7| s_candidates
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Takeaway Line · routed" as skill {
+        state "1. lecture" as s_read
+        state "2. lignes existantes" as s_find
+        state "3. verdict" as s_verdict
+        state "4. candidates" as s_candidates
+        state "5. contrôle" as s_check
+        state "6. relecture" as s_review
+        state "👤 7. choix" as s_choice
+        state "8. retour" as s_handback
+        [*] --> s_read
+        s_read --> s_find
+        s_find --> s_verdict
+        s_verdict --> s_candidates
+        s_candidates --> s_check
+        s_check --> s_review
+        s_review --> s_choice
+        s_choice --> s_handback
+        s_choice --> s_candidates : boucle
+        s_handback --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
 ```
 
 Boucles : 7. choice vers 4. candidates.

@@ -2,29 +2,45 @@
 
 Workflow verrouillé de `linkedin-post-compare-top` : 2 modes. Page générée par `scripts/build_flow_diagrams.py` depuis `skills/linkedin-post-compare-top/scripts/flow.json` (ne pas la modifier à la main). Le script `scripts/flow.py` du skill refuse une étape tant que les précédentes ne sont pas faites ou sautées et affiche la ligne « Étape n/N ».
 
-Légende : `[[ double bordure ]]` étape obligatoire (ne peut pas être sautée) · `[ simple ]` étape que l'agent peut sauter en disant pourquoi · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche en pointillés : boucle que l'auteur peut demander, de l'étape d'où part la flèche vers une étape antérieure.
+Légende (diagramme d'états UML) : le grand cadre est le skill, ses étapes dedans dans l'ordre · cadre en pointillés : étape que l'agent peut sauter en disant pourquoi, les autres sont obligatoires · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche « boucle » : retour vers une étape antérieure que l'auteur peut demander · losange : question de suite posée à l'auteur, une flèche par suite déclarée (vers un autre skill, un retour ou l'arrêt) · ● début, ◉ fin.
 
 ## Mode `direct` · brouillon comparé à mes meilleurs posts (7 étapes)
 
 Démarrage : `python3 <skill-dir>/scripts/flow.py start direct`
 
 ```mermaid
-flowchart TD
-    s_read[["1. post"]]
-    s_family[["2. famille"]]
-    s_references["3. références"]
-    s_playbook["4. playbook"]
-    s_tables[["5. tableaux"]]
-    s_verdict[["6. verdict"]]
-    s_next[["👤 7. suite<br/><small>réponse de l'auteur</small>"]]
-    s_read --> s_family
-    s_family --> s_references
-    s_references --> s_playbook
-    s_playbook --> s_tables
-    s_tables --> s_verdict
-    s_verdict --> s_next
-    s_next -.->|boucle depuis 7| s_verdict
-    s_next -.->|boucle depuis 7| s_read
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Post Compare Top · direct" as skill {
+        state "1. post" as s_read
+        state "2. famille" as s_family
+        state "3. références" as s_references
+        state "4. playbook" as s_playbook
+        state "5. tableaux" as s_tables
+        state "6. verdict" as s_verdict
+        state "👤 7. suite" as s_next
+        [*] --> s_read
+        s_read --> s_family
+        s_family --> s_references
+        s_references --> s_playbook
+        s_playbook --> s_tables
+        s_tables --> s_verdict
+        s_verdict --> s_next
+        s_next --> s_verdict : boucle
+        s_next --> s_read : boucle
+        s_next --> [*]
+    }
+    [*] --> skill
+    state suite <<choice>>
+    skill --> suite : 👤 suite
+    state "Post Writer · fix, ou refine pour le texte de l'auteur" as k_post_writer
+    suite --> k_post_writer : Appliquer la correction (Post Writer)
+    suite --> skill : Donner le fait manquant (retour à 6. verdict)
+    state "Post Analyzer · routed" as k_post_analyzer
+    suite --> k_post_analyzer : Analyse officielle (Post Analyzer)
+    k_post_analyzer --> suite : retour
+    suite --> [*] : Arrêter ici
+    class s_references,s_playbook optional
 ```
 
 Boucles : 7. next vers 6. verdict, 1. read.
@@ -37,25 +53,40 @@ Boucles : 7. next vers 6. verdict, 1. read.
 6. **verdict** (`verdict`, obligatoire) : verdict en une phrase : où en est ce brouillon face à sa famille de référence et l'ingrédient qui manque le plus ; puis UNE seule correction prioritaire, cherchée dans cet ordre : d'abord la plus petite correction sans nouveau fait (souvent remonter la meilleure phrase du post en ouverture ou supprimer un passage qui répète), ensuite seulement une correction plus large ; version corrigée dans un bloc de code seulement si elle n'invente rien (mots du brouillon ou simples liaisons), dans la voix du profil (voice) et sans ce qu'il évite (avoid) ; correction qui demande un fait absent (scène vécue, réplique réelle, chiffre) : ne pas l'écrire, poser la question exacte à l'auteur ; toute inférence marquée comme telle ; puis lancer flow.py offer avec les suites qui ont du sens ici, la recommandée en premier (fact en premier quand la correction attend un fait de l'auteur, sinon apply) et recopier la ligne « Suite possible : ... Regardez, puis dites go ou donnez votre choix. » qu'il imprime à la fin du message final, après les tableaux, le verdict et la correction
 7. **suite** (`next`, obligatoire, 👤 auteur) : mode direct : l'auteur répond à la ligne « Suite possible » ; un numéro ou ses mots = son choix ; go ou pas de choix = au tour suivant une carte avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message ; sinon une question courte numérotée) avec exactement les suites offertes, la recommandée en premier ; go n'est pas un choix ; valider avec flow.py done next --choice \<id ou numéro\> --answer « ses mots » : apply = charger linkedin-post-writer en mode fix (ou refine pour le texte de l'auteur) en lui passant le post, la correction choisie et le postId, même si l'auteur a dit « mets-le à jour » : c'est Post Writer qui montre la version et pose sa question d'enregistrement ; fact = le script revient au verdict, refaire la correction avec ce fait ; analyze = linkedin-post-analyzer en mode routed, qui rend la main ici, puis flow.py offer avec les suites restantes ; stop = arrêter ici ; aucune autre action (enregistrer, programmer, mettre à jour, publier) : le script la refuse ; nouvelle version du brouillon : flow.py back read ; skill absent : le dire et proposer de l'installer ; ce skill n'écrit jamais dans le compte
 
+Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py done --choice`) :
+
+- `apply` · Appliquer la correction (Post Writer) : passe la main à `linkedin-post-writer` (fix, ou refine pour le texte de l'auteur)
+- `fact` · Donner le fait manquant : retour à l'étape `verdict`
+- `analyze` · Analyse officielle (Post Analyzer) : passe la main à `linkedin-post-analyzer` (routed), qui rend la main ici
+- `stop` · Arrêter ici : fin du parcours
+
 ## Mode `routed` · comparaison appelée par un autre skill (retour à l'appelant) (7 étapes)
 
 Démarrage : `python3 <skill-dir>/scripts/flow.py start routed`
 
 ```mermaid
-flowchart TD
-    s_read[["1. post"]]
-    s_family[["2. famille"]]
-    s_references["3. références"]
-    s_playbook["4. playbook"]
-    s_tables[["5. tableaux"]]
-    s_verdict[["6. verdict"]]
-    s_handback[["7. retour"]]
-    s_read --> s_family
-    s_family --> s_references
-    s_references --> s_playbook
-    s_playbook --> s_tables
-    s_tables --> s_verdict
-    s_verdict --> s_handback
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Post Compare Top · routed" as skill {
+        state "1. post" as s_read
+        state "2. famille" as s_family
+        state "3. références" as s_references
+        state "4. playbook" as s_playbook
+        state "5. tableaux" as s_tables
+        state "6. verdict" as s_verdict
+        state "7. retour" as s_handback
+        [*] --> s_read
+        s_read --> s_family
+        s_family --> s_references
+        s_references --> s_playbook
+        s_playbook --> s_tables
+        s_tables --> s_verdict
+        s_verdict --> s_handback
+        s_handback --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
+    class s_references,s_playbook optional
 ```
 
 Boucles : aucune.

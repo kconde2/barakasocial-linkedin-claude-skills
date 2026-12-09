@@ -88,14 +88,14 @@ Tell the assistant your audience, tone and preferences. It asks only for what is
 
 ## Locked workflows
 
-17 skills follow a fixed workflow: the steps of each mode, their order, the steps that belong to you and the loops you can ask for are written in the skill's `scripts/flow.json`. The skill's `scripts/flow.py` acts as a gate: it refuses a step while the earlier ones are neither done nor skipped with a reason, needs your own words for your choices and a yes given after the question for saving or attaching, and prints the line "Étape n/N" that the assistant shows at each step. Topic Finder is not locked. See [every workflow as a diagram](docs/processus/flows/README.md).
+17 skills follow a fixed workflow: the steps of each mode, their order, the steps that belong to you and the loops you can ask for are written in the skill's `scripts/flow.json`. The skill's `scripts/flow.py` acts as a gate: it refuses a step while the earlier ones are neither done nor skipped with a reason, needs your own words for your choices and a yes given after the question for saving or attaching, and prints the line "Étape n/N" that the assistant shows at each step. Topic Finder is not locked. See [every workflow as a diagram](docs/processus/flows/README.md): a system map by stage, then one state diagram per skill. Each locked skill also ships its own map in `references/flow-map.md`, so the assistant can check where it is and what can come next.
 
 ## Documentation
 
 - [User guide](docs/guide.md): installation, examples, personalization and updates.
 - [MCP tools](docs/mcp-tools.md): available tools and analysis workflow.
 - [Testing and contributing](docs/contributing.md): evaluation cases, locked workflows and ZIP packaging.
-- [Locked workflows](docs/processus/flows/README.md): one diagram per skill and mode, generated from `flow.json`.
+- [Locked workflows](docs/processus/flows/README.md): system map by stage and one state diagram per skill and mode, generated from `flow.json` and `process.md`.
 
 Built by [BarakaSocial](https://barakasocial.com). Free under the [MIT license](LICENSE). Independent of Anthropic and LinkedIn.
 

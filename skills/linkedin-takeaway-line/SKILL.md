@@ -2,7 +2,7 @@
 name: linkedin-takeaway-line
 description: Check whether a finished LinkedIn post holds a takeaway line (a line the reader can remember and quote out of context), give an honest verdict, and when useful propose a few candidates built only from the post's material, each with where to insert it, for the user to pick. Adds or replaces one line, never rewrites the post. Use after writing a post, not for openings or full rewrites.
 metadata:
-  version: "0.1.0-preview.29"
+  version: "0.1.0-preview.30"
   author: BarakaSocial
 ---
 
@@ -11,6 +11,8 @@ metadata:
 A takeaway line is a sentence the reader can carry away and repeat without the rest of the post: a formula, a punchline, a sticky line. It helps a post that already holds up. It never saves a weak subject. Respond in the user's language.
 
 ## Workflow lock (do this first, every time)
+
+**Map.** `references/flow-map.md` (generated from `scripts/flow.json`, do not edit) draws this skill's steps, loops and declared next steps, and where it sits among the other skills. Read it when you need to see where you are or what can come next; `scripts/flow.py` stays the authority.
 
 This skill runs a fixed workflow enforced by a script. Do not improvise another one.
 

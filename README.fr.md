@@ -88,14 +88,14 @@ Indique ton public, ton ton et tes préférences. L'assistant demande seulement 
 
 ## Workflows verrouillés
 
-17 skills suivent un workflow fixe : les étapes de chaque mode, leur ordre, les étapes qui te reviennent et les boucles que tu peux demander sont écrites dans le `scripts/flow.json` du skill. Le `scripts/flow.py` du skill sert de garde-fou : il refuse une étape tant que les précédentes ne sont pas faites ou sautées avec une raison, exige tes propres mots pour tes choix et un oui donné après la question pour enregistrer ou associer une image, puis affiche la ligne « Étape n/N » que l'assistant montre à chaque étape. Topic Finder n'est pas verrouillé. Voir [tous les workflows en diagramme](docs/processus/flows/README.md).
+17 skills suivent un workflow fixe : les étapes de chaque mode, leur ordre, les étapes qui te reviennent et les boucles que tu peux demander sont écrites dans le `scripts/flow.json` du skill. Le `scripts/flow.py` du skill sert de garde-fou : il refuse une étape tant que les précédentes ne sont pas faites ou sautées avec une raison, exige tes propres mots pour tes choix et un oui donné après la question pour enregistrer ou associer une image, puis affiche la ligne « Étape n/N » que l'assistant montre à chaque étape. Topic Finder n'est pas verrouillé. Voir [tous les workflows en diagramme](docs/processus/flows/README.md) : une carte du système par étape, puis un diagramme d'états par skill. Chaque skill verrouillé embarque aussi sa propre carte dans `references/flow-map.md`, pour que l'assistant sache où il en est et ce qui peut venir après.
 
 ## Documentation
 
 - [Guide d'utilisation](docs/guide.fr.md) : installation, exemples, personnalisation et mises à jour.
 - [Outils MCP](docs/mcp-tools.fr.md) : outils disponibles et parcours d'analyse.
 - [Tests et contribution](docs/contributing.fr.md) : cas de recette, workflows verrouillés et fabrication des ZIP.
-- [Workflows verrouillés](docs/processus/flows/README.md) : un diagramme par skill et par mode, généré depuis `flow.json`.
+- [Workflows verrouillés](docs/processus/flows/README.md) : carte du système par étape et un diagramme d'états par skill et par mode, générés depuis `flow.json` et `process.md`.
 
 Créé par [BarakaSocial](https://barakasocial.com). Gratuit sous [licence MIT](LICENSE). Indépendant d'Anthropic et de LinkedIn.
 

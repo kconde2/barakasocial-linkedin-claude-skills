@@ -2,60 +2,68 @@
 
 Workflow verrouillé de `linkedin-image-finder` : 2 modes. Page générée par `scripts/build_flow_diagrams.py` depuis `skills/linkedin-image-finder/scripts/flow.json` (ne pas la modifier à la main). Le script `scripts/flow.py` du skill refuse une étape tant que les précédentes ne sont pas faites ou sautées et affiche la ligne « Étape n/N ».
 
-Légende : `[[ double bordure ]]` étape obligatoire (ne peut pas être sautée) · `[ simple ]` étape que l'agent peut sauter en disant pourquoi · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche en pointillés : boucle que l'auteur peut demander, de l'étape d'où part la flèche vers une étape antérieure.
+Légende (diagramme d'états UML) : le grand cadre est le skill, ses étapes dedans dans l'ordre · cadre en pointillés : étape que l'agent peut sauter en disant pourquoi, les autres sont obligatoires · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche « boucle » : retour vers une étape antérieure que l'auteur peut demander · losange : question de suite posée à l'auteur, une flèche par suite déclarée (vers un autre skill, un retour ou l'arrêt) · ● début, ◉ fin.
 
 ## Mode `full` · trouver une image pour un post (13 étapes)
 
 Démarrage : `python3 <skill-dir>/scripts/flow.py start full`
 
 ```mermaid
-flowchart TD
-    s_ready["1. post prêt ?"]
-    s_weak["👤 2. post faible<br/><small>réponse de l'auteur · sautable si la condition du skill est remplie</small>"]
-    s_need[["3. besoin d'image"]]
-    s_mechanism["4. mécanisme"]
-    s_type["👤 5. type d'image<br/><small>réponse de l'auteur · sautable si la condition du skill est remplie</small>"]
-    s_proposals["6. propositions"]
-    s_choice["👤 7. choix<br/><small>réponse de l'auteur · sautable si la condition du skill est remplie</small>"]
-    s_prompt["8. prompt final"]
-    s_generate["9. génération"]
-    s_verify["10. contrôle de l'image"]
-    s_save["👤 11. enregistrement<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
-    s_attach["👤 12. association de l'image<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
-    s_next[["👤 13. suite<br/><small>réponse de l'auteur</small>"]]
-    s_ready --> s_weak
-    s_weak --> s_need
-    s_need --> s_mechanism
-    s_mechanism --> s_type
-    s_type --> s_proposals
-    s_proposals --> s_choice
-    s_choice --> s_prompt
-    s_prompt --> s_generate
-    s_generate --> s_verify
-    s_verify --> s_save
-    s_save --> s_attach
-    s_attach --> s_next
-    s_proposals -.->|boucle depuis 6| s_type
-    s_choice -.->|boucle depuis 7| s_proposals
-    s_choice -.->|boucle depuis 7| s_type
-    s_choice -.->|boucle depuis 7| s_mechanism
-    s_generate -.->|boucle depuis 9| s_prompt
-    s_generate -.->|boucle depuis 9| s_choice
-    s_verify -.->|boucle depuis 10| s_generate
-    s_verify -.->|boucle depuis 10| s_prompt
-    s_verify -.->|boucle depuis 10| s_choice
-    s_verify -.->|boucle depuis 10| s_proposals
-    s_save -.->|boucle depuis 11| s_prompt
-    s_save -.->|boucle depuis 11| s_choice
-    s_save -.->|boucle depuis 11| s_proposals
-    s_save -.->|boucle depuis 11| s_type
-    s_save -.->|boucle depuis 11| s_mechanism
-    s_attach -.->|boucle depuis 12| s_prompt
-    s_attach -.->|boucle depuis 12| s_choice
-    s_attach -.->|boucle depuis 12| s_proposals
-    s_attach -.->|boucle depuis 12| s_type
-    s_next -.->|boucle depuis 13| s_proposals
-    s_next -.->|boucle depuis 13| s_type
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Image Finder · full" as skill {
+        state "1. post prêt ?" as s_ready
+        state "👤 2. post faible" as s_weak
+        state "3. besoin d'image" as s_need
+        state "4. mécanisme" as s_mechanism
+        state "👤 5. type d'image" as s_type
+        state "6. propositions" as s_proposals
+        state "👤 7. choix" as s_choice
+        state "8. prompt final" as s_prompt
+        state "9. génération" as s_generate
+        state "10. contrôle de l'image" as s_verify
+        state "👤 11. enregistrement" as s_save
+        state "👤 12. association de l'image" as s_attach
+        state "👤 13. suite" as s_next
+        [*] --> s_ready
+        s_ready --> s_weak
+        s_weak --> s_need
+        s_need --> s_mechanism
+        s_mechanism --> s_type
+        s_type --> s_proposals
+        s_proposals --> s_choice
+        s_choice --> s_prompt
+        s_prompt --> s_generate
+        s_generate --> s_verify
+        s_verify --> s_save
+        s_save --> s_attach
+        s_attach --> s_next
+        s_proposals --> s_type : boucle
+        s_choice --> s_proposals : boucle
+        s_choice --> s_type : boucle
+        s_choice --> s_mechanism : boucle
+        s_generate --> s_prompt : boucle
+        s_generate --> s_choice : boucle
+        s_verify --> s_generate : boucle
+        s_verify --> s_prompt : boucle
+        s_verify --> s_choice : boucle
+        s_verify --> s_proposals : boucle
+        s_save --> s_prompt : boucle
+        s_save --> s_choice : boucle
+        s_save --> s_proposals : boucle
+        s_save --> s_type : boucle
+        s_save --> s_mechanism : boucle
+        s_attach --> s_prompt : boucle
+        s_attach --> s_choice : boucle
+        s_attach --> s_proposals : boucle
+        s_attach --> s_type : boucle
+        s_next --> s_proposals : boucle
+        s_next --> s_type : boucle
+        s_next --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
+    class s_ready,s_weak,s_mechanism,s_type,s_proposals,s_choice,s_prompt,s_generate,s_verify,s_save,s_attach optional
 ```
 
 Boucles : 6. proposals vers 5. type ; 7. choice vers 6. proposals, 5. type, 4. mechanism ; 9. generate vers 8. prompt, 7. choice ; 10. verify vers 9. generate, 8. prompt, 7. choice, 6. proposals ; 11. save vers 8. prompt, 7. choice, 6. proposals, 5. type, 4. mechanism ; 12. attach vers 8. prompt, 7. choice, 6. proposals, 5. type ; 13. next vers 6. proposals, 5. type.
@@ -79,49 +87,57 @@ Boucles : 6. proposals vers 5. type ; 7. choice vers 6. proposals, 5. type, 4. m
 Démarrage : `python3 <skill-dir>/scripts/flow.py start routed`
 
 ```mermaid
-flowchart TD
-    s_need[["1. besoin d'image"]]
-    s_mechanism["2. mécanisme"]
-    s_type["👤 3. type d'image<br/><small>réponse de l'auteur · sautable si la condition du skill est remplie</small>"]
-    s_proposals["4. propositions"]
-    s_choice["👤 5. choix<br/><small>réponse de l'auteur · sautable si la condition du skill est remplie</small>"]
-    s_prompt["6. prompt final"]
-    s_generate["7. génération"]
-    s_verify["8. contrôle de l'image"]
-    s_save["👤 9. enregistrement<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
-    s_attach["👤 10. association de l'image<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
-    s_handback[["11. retour à l'appelant"]]
-    s_need --> s_mechanism
-    s_mechanism --> s_type
-    s_type --> s_proposals
-    s_proposals --> s_choice
-    s_choice --> s_prompt
-    s_prompt --> s_generate
-    s_generate --> s_verify
-    s_verify --> s_save
-    s_save --> s_attach
-    s_attach --> s_handback
-    s_proposals -.->|boucle depuis 4| s_type
-    s_choice -.->|boucle depuis 5| s_proposals
-    s_choice -.->|boucle depuis 5| s_type
-    s_choice -.->|boucle depuis 5| s_mechanism
-    s_generate -.->|boucle depuis 7| s_prompt
-    s_generate -.->|boucle depuis 7| s_choice
-    s_verify -.->|boucle depuis 8| s_generate
-    s_verify -.->|boucle depuis 8| s_prompt
-    s_verify -.->|boucle depuis 8| s_choice
-    s_verify -.->|boucle depuis 8| s_proposals
-    s_save -.->|boucle depuis 9| s_prompt
-    s_save -.->|boucle depuis 9| s_choice
-    s_save -.->|boucle depuis 9| s_proposals
-    s_save -.->|boucle depuis 9| s_type
-    s_save -.->|boucle depuis 9| s_mechanism
-    s_attach -.->|boucle depuis 10| s_prompt
-    s_attach -.->|boucle depuis 10| s_choice
-    s_attach -.->|boucle depuis 10| s_proposals
-    s_attach -.->|boucle depuis 10| s_type
-    s_handback -.->|boucle depuis 11| s_proposals
-    s_handback -.->|boucle depuis 11| s_type
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Image Finder · routed" as skill {
+        state "1. besoin d'image" as s_need
+        state "2. mécanisme" as s_mechanism
+        state "👤 3. type d'image" as s_type
+        state "4. propositions" as s_proposals
+        state "👤 5. choix" as s_choice
+        state "6. prompt final" as s_prompt
+        state "7. génération" as s_generate
+        state "8. contrôle de l'image" as s_verify
+        state "👤 9. enregistrement" as s_save
+        state "👤 10. association de l'image" as s_attach
+        state "11. retour à l'appelant" as s_handback
+        [*] --> s_need
+        s_need --> s_mechanism
+        s_mechanism --> s_type
+        s_type --> s_proposals
+        s_proposals --> s_choice
+        s_choice --> s_prompt
+        s_prompt --> s_generate
+        s_generate --> s_verify
+        s_verify --> s_save
+        s_save --> s_attach
+        s_attach --> s_handback
+        s_proposals --> s_type : boucle
+        s_choice --> s_proposals : boucle
+        s_choice --> s_type : boucle
+        s_choice --> s_mechanism : boucle
+        s_generate --> s_prompt : boucle
+        s_generate --> s_choice : boucle
+        s_verify --> s_generate : boucle
+        s_verify --> s_prompt : boucle
+        s_verify --> s_choice : boucle
+        s_verify --> s_proposals : boucle
+        s_save --> s_prompt : boucle
+        s_save --> s_choice : boucle
+        s_save --> s_proposals : boucle
+        s_save --> s_type : boucle
+        s_save --> s_mechanism : boucle
+        s_attach --> s_prompt : boucle
+        s_attach --> s_choice : boucle
+        s_attach --> s_proposals : boucle
+        s_attach --> s_type : boucle
+        s_handback --> s_proposals : boucle
+        s_handback --> s_type : boucle
+        s_handback --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
+    class s_mechanism,s_type,s_proposals,s_choice,s_prompt,s_generate,s_verify,s_save,s_attach optional
 ```
 
 Boucles : 4. proposals vers 3. type ; 5. choice vers 4. proposals, 3. type, 2. mechanism ; 7. generate vers 6. prompt, 5. choice ; 8. verify vers 7. generate, 6. prompt, 5. choice, 4. proposals ; 9. save vers 6. prompt, 5. choice, 4. proposals, 3. type, 2. mechanism ; 10. attach vers 6. prompt, 5. choice, 4. proposals, 3. type ; 11. handback vers 4. proposals, 3. type.

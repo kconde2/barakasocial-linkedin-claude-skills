@@ -4,7 +4,77 @@
 
 Topic Finder n'est pas verrouillé.
 
-Légende : `[[ double bordure ]]` étape obligatoire (ne peut pas être sautée) · `[ simple ]` étape que l'agent peut sauter en disant pourquoi · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche en pointillés : boucle que l'auteur peut demander, de l'étape d'où part la flèche vers une étape antérieure.
+## Carte du système
+
+Un état par skill ; une flèche par suite possible d'un skill à l'autre (les suites déclarées dans `flow.json`, nommées, sinon la ligne du skill dans `references/process.md`). Chaque skill a sa propre carte d'étapes, listée plus bas.
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    state "Accueil · Onboarding" as g0
+    state "Sujet · Topic Finder" as g1
+    state "Angle · Angle Finder" as g2
+    state "Rédaction" as g3 {
+        state "Post Writer" as k_post_writer
+        state "Post Writer Sales" as k_post_writer_sales
+        state "Post Writer From Image" as k_post_writer_from_image
+        state "Takeaway Line" as k_takeaway_line
+        k_post_writer --> k_post_writer_sales
+        k_post_writer --> k_post_writer_from_image
+        k_post_writer --> k_takeaway_line
+        k_post_writer_from_image --> k_takeaway_line
+    }
+    state "Verdict" as g4 {
+        state "Post Analyzer" as k_post_analyzer
+        state "Post Compare Top" as k_post_compare_top
+        k_post_analyzer --> k_post_compare_top
+        k_post_compare_top --> k_post_analyzer
+    }
+    state "Image" as g5 {
+        state "Image Finder" as k_image_finder
+        state "Image Meme" as k_image_meme
+        state "Image Meme Programmerhumor" as k_image_meme_programmerhumor
+        state "Image Meme Imgflip" as k_image_meme_imgflip
+        state "Image Infographic" as k_image_infographic
+        k_image_finder --> k_image_meme
+        k_image_finder --> k_image_infographic
+        k_image_meme --> k_image_finder
+        k_image_meme --> k_image_meme_programmerhumor
+        k_image_meme --> k_image_meme_imgflip
+        k_image_infographic --> k_image_finder
+        k_image_meme_programmerhumor --> k_image_meme
+        k_image_meme_imgflip --> k_image_meme
+    }
+    state "Commentaire · Comment Writer" as g6
+    state "Revue · Performance Review" as g7
+    state "Profil · Profile Optimizer" as g8
+    state "Hors parcours · Hook Generator" as g9
+    [*] --> g0
+    g0 --> g1
+    g0 --> g3
+    g1 --> g3
+    g1 --> g2
+    g2 --> g3
+    g2 --> g1
+    g3 --> g2
+    g3 --> g4
+    g3 --> g5
+    g3 --> g6
+    g9 --> g3
+    g4 --> g5
+    g4 --> g6
+    g4 --> g3
+    g5 --> g6
+    g5 --> g3
+    g7 --> g1
+    g7 --> g3
+    g8 --> g1
+    g8 --> g3
+```
+
+## Cartes des skills
+
+Légende (diagramme d'états UML) : le grand cadre est le skill, ses étapes dedans dans l'ordre · cadre en pointillés : étape que l'agent peut sauter en disant pourquoi, les autres sont obligatoires · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche « boucle » : retour vers une étape antérieure que l'auteur peut demander · losange : question de suite posée à l'auteur, une flèche par suite déclarée (vers un autre skill, un retour ou l'arrêt) · ● début, ◉ fin.
 
 | Skill | Mode | Libellé | Étapes |
 | --- | --- | --- | --- |

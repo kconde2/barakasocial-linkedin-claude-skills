@@ -2,7 +2,7 @@
 name: linkedin-angle-finder
 description: Turn material the author already has (news, notes, a story, a draft, a chosen topic) in every direction and propose 5 to 6 genuinely different angles (plus up to 3 strong angles to unlock with one missing fact), each opening its own discussion, with its target emotion, the open question that holds reading and the reader action it invites; recommend one and let the author choose. Use when material exists and the author wants angles before writing. Not for finding what to talk about (linkedin-topic-finder) nor for writing the post (linkedin-post-writer).
 metadata:
-  version: "0.1.0-preview.29"
+  version: "0.1.0-preview.30"
   author: BarakaSocial
 ---
 
@@ -13,6 +13,8 @@ The same material can hold several posts. An angle is what the post is really ab
 Distinct from linkedin-topic-finder, which finds what to talk about from an intention, a theme or a goal. Here the material is given: turn it in every direction.
 
 ## Workflow lock (do this first, every time)
+
+**Map.** `references/flow-map.md` (generated from `scripts/flow.json`, do not edit) draws this skill's steps, loops and declared next steps, and where it sits among the other skills. Read it when you need to see where you are or what can come next; `scripts/flow.py` stays the authority.
 
 This skill runs a fixed workflow enforced by a script. Do not improvise another one.
 

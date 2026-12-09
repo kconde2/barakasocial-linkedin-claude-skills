@@ -2,36 +2,44 @@
 
 Workflow verrouillé de `linkedin-onboarding` : 2 modes. Page générée par `scripts/build_flow_diagrams.py` depuis `skills/linkedin-onboarding/scripts/flow.json` (ne pas la modifier à la main). Le script `scripts/flow.py` du skill refuse une étape tant que les précédentes ne sont pas faites ou sautées et affiche la ligne « Étape n/N ».
 
-Légende : `[[ double bordure ]]` étape obligatoire (ne peut pas être sautée) · `[ simple ]` étape que l'agent peut sauter en disant pourquoi · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche en pointillés : boucle que l'auteur peut demander, de l'étape d'où part la flèche vers une étape antérieure.
+Légende (diagramme d'états UML) : le grand cadre est le skill, ses étapes dedans dans l'ordre · cadre en pointillés : étape que l'agent peut sauter en disant pourquoi, les autres sont obligatoires · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche « boucle » : retour vers une étape antérieure que l'auteur peut demander · losange : question de suite posée à l'auteur, une flèche par suite déclarée (vers un autre skill, un retour ou l'arrêt) · ● début, ◉ fin.
 
 ## Mode `full` · onboarding complet (10 étapes)
 
 Démarrage : `python3 <skill-dir>/scripts/flow.py start full`
 
 ```mermaid
-flowchart TD
-    s_status[["1. état"]]
-    s_objectives["👤 2. objectifs<br/><small>réponse de l'auteur · sautable si la condition du skill est remplie</small>"]
-    s_choose[["👤 3. section<br/><small>réponse de l'auteur</small>"]]
-    s_consent_read["👤 4. accord de lecture<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
-    s_prefill[["5. pré-remplissage"]]
-    s_questions[["👤 6. questions<br/><small>réponse de l'auteur</small>"]]
-    s_preview[["7. aperçu"]]
-    s_write["👤 8. écriture<br/><small>accord de l'auteur donné après la question</small>"]
-    s_report[["9. compte rendu"]]
-    s_next[["👤 10. suite<br/><small>réponse de l'auteur</small>"]]
-    s_status --> s_objectives
-    s_objectives --> s_choose
-    s_choose --> s_consent_read
-    s_consent_read --> s_prefill
-    s_prefill --> s_questions
-    s_questions --> s_preview
-    s_preview --> s_write
-    s_write --> s_report
-    s_report --> s_next
-    s_write -.->|boucle depuis 8| s_questions
-    s_write -.->|boucle depuis 8| s_preview
-    s_next -.->|boucle depuis 10| s_choose
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Onboarding · full" as skill {
+        state "1. état" as s_status
+        state "👤 2. objectifs" as s_objectives
+        state "👤 3. section" as s_choose
+        state "👤 4. accord de lecture" as s_consent_read
+        state "5. pré-remplissage" as s_prefill
+        state "👤 6. questions" as s_questions
+        state "7. aperçu" as s_preview
+        state "👤 8. écriture" as s_write
+        state "9. compte rendu" as s_report
+        state "👤 10. suite" as s_next
+        [*] --> s_status
+        s_status --> s_objectives
+        s_objectives --> s_choose
+        s_choose --> s_consent_read
+        s_consent_read --> s_prefill
+        s_prefill --> s_questions
+        s_questions --> s_preview
+        s_preview --> s_write
+        s_write --> s_report
+        s_report --> s_next
+        s_write --> s_questions : boucle
+        s_write --> s_preview : boucle
+        s_next --> s_choose : boucle
+        s_next --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
+    class s_objectives,s_consent_read,s_write optional
 ```
 
 Boucles : 8. write vers 6. questions, 7. preview ; 10. next vers 3. choose.
@@ -52,24 +60,32 @@ Boucles : 8. write vers 6. questions, 7. preview ; 10. next vers 3. choose.
 Démarrage : `python3 <skill-dir>/scripts/flow.py start jit`
 
 ```mermaid
-flowchart TD
-    s_section[["1. section demandée"]]
-    s_consent_read["👤 2. accord de lecture<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
-    s_prefill[["3. pré-remplissage"]]
-    s_questions[["👤 4. questions<br/><small>réponse de l'auteur</small>"]]
-    s_preview[["5. aperçu"]]
-    s_write["👤 6. écriture<br/><small>accord de l'auteur donné après la question</small>"]
-    s_report[["7. compte rendu"]]
-    s_handback[["8. retour"]]
-    s_section --> s_consent_read
-    s_consent_read --> s_prefill
-    s_prefill --> s_questions
-    s_questions --> s_preview
-    s_preview --> s_write
-    s_write --> s_report
-    s_report --> s_handback
-    s_write -.->|boucle depuis 6| s_questions
-    s_write -.->|boucle depuis 6| s_preview
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Onboarding · jit" as skill {
+        state "1. section demandée" as s_section
+        state "👤 2. accord de lecture" as s_consent_read
+        state "3. pré-remplissage" as s_prefill
+        state "👤 4. questions" as s_questions
+        state "5. aperçu" as s_preview
+        state "👤 6. écriture" as s_write
+        state "7. compte rendu" as s_report
+        state "8. retour" as s_handback
+        [*] --> s_section
+        s_section --> s_consent_read
+        s_consent_read --> s_prefill
+        s_prefill --> s_questions
+        s_questions --> s_preview
+        s_preview --> s_write
+        s_write --> s_report
+        s_report --> s_handback
+        s_write --> s_questions : boucle
+        s_write --> s_preview : boucle
+        s_handback --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
+    class s_consent_read,s_write optional
 ```
 
 Boucles : 6. write vers 4. questions, 5. preview.

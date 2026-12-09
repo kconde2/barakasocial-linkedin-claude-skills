@@ -2,27 +2,34 @@
 
 Workflow verrouillé de `linkedin-image-meme-imgflip` : 2 modes. Page générée par `scripts/build_flow_diagrams.py` depuis `skills/linkedin-image-meme-imgflip/scripts/flow.json` (ne pas la modifier à la main). Le script `scripts/flow.py` du skill refuse une étape tant que les précédentes ne sont pas faites ou sautées et affiche la ligne « Étape n/N ».
 
-Légende : `[[ double bordure ]]` étape obligatoire (ne peut pas être sautée) · `[ simple ]` étape que l'agent peut sauter en disant pourquoi · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche en pointillés : boucle que l'auteur peut demander, de l'étape d'où part la flèche vers une étape antérieure.
+Légende (diagramme d'états UML) : le grand cadre est le skill, ses étapes dedans dans l'ordre · cadre en pointillés : étape que l'agent peut sauter en disant pourquoi, les autres sont obligatoires · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche « boucle » : retour vers une étape antérieure que l'auteur peut demander · losange : question de suite posée à l'auteur, une flèche par suite déclarée (vers un autre skill, un retour ou l'arrêt) · ● début, ◉ fin.
 
 ## Mode `routed` · recherche Imgflip pour linkedin-image-meme (6 étapes)
 
 Démarrage : `python3 <skill-dir>/scripts/flow.py start routed`
 
 ```mermaid
-flowchart TD
-    s_inputs[["1. entrées"]]
-    s_search[["2. recherche"]]
-    s_inspect[["3. inspection et filtre"]]
-    s_rank[["4. classement"]]
-    s_table[["5. tableau"]]
-    s_handback[["6. retour au routeur"]]
-    s_inputs --> s_search
-    s_search --> s_inspect
-    s_inspect --> s_rank
-    s_rank --> s_table
-    s_table --> s_handback
-    s_handback -.->|boucle depuis 6| s_search
-    s_handback -.->|boucle depuis 6| s_inputs
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Image Meme Imgflip · routed" as skill {
+        state "1. entrées" as s_inputs
+        state "2. recherche" as s_search
+        state "3. inspection et filtre" as s_inspect
+        state "4. classement" as s_rank
+        state "5. tableau" as s_table
+        state "6. retour au routeur" as s_handback
+        [*] --> s_inputs
+        s_inputs --> s_search
+        s_search --> s_inspect
+        s_inspect --> s_rank
+        s_rank --> s_table
+        s_table --> s_handback
+        s_handback --> s_search : boucle
+        s_handback --> s_inputs : boucle
+        s_handback --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
 ```
 
 Boucles : 6. handback vers 2. search, 1. inputs.
@@ -39,41 +46,49 @@ Boucles : 6. handback vers 2. search, 1. inputs.
 Démarrage : `python3 <skill-dir>/scripts/flow.py start direct`
 
 ```mermaid
-flowchart TD
-    s_inputs[["1. entrées"]]
-    s_search[["2. recherche"]]
-    s_inspect[["3. inspection et filtre"]]
-    s_rank[["4. classement"]]
-    s_table[["5. tableau"]]
-    s_show[["6. affichage"]]
-    s_choice[["👤 7. choix<br/><small>réponse de l'auteur</small>"]]
-    s_edit[["8. édition"]]
-    s_verify["9. contrôle de l'image"]
-    s_save["👤 10. enregistrement<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
-    s_attach["👤 11. association de l'image<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
-    s_next[["👤 12. suite<br/><small>réponse de l'auteur</small>"]]
-    s_inputs --> s_search
-    s_search --> s_inspect
-    s_inspect --> s_rank
-    s_rank --> s_table
-    s_table --> s_show
-    s_show --> s_choice
-    s_choice --> s_edit
-    s_edit --> s_verify
-    s_verify --> s_save
-    s_save --> s_attach
-    s_attach --> s_next
-    s_choice -.->|boucle depuis 7| s_search
-    s_choice -.->|boucle depuis 7| s_inputs
-    s_verify -.->|boucle depuis 9| s_edit
-    s_verify -.->|boucle depuis 9| s_choice
-    s_save -.->|boucle depuis 10| s_edit
-    s_save -.->|boucle depuis 10| s_choice
-    s_save -.->|boucle depuis 10| s_search
-    s_attach -.->|boucle depuis 11| s_edit
-    s_attach -.->|boucle depuis 11| s_choice
-    s_next -.->|boucle depuis 12| s_choice
-    s_next -.->|boucle depuis 12| s_search
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Image Meme Imgflip · direct" as skill {
+        state "1. entrées" as s_inputs
+        state "2. recherche" as s_search
+        state "3. inspection et filtre" as s_inspect
+        state "4. classement" as s_rank
+        state "5. tableau" as s_table
+        state "6. affichage" as s_show
+        state "👤 7. choix" as s_choice
+        state "8. édition" as s_edit
+        state "9. contrôle de l'image" as s_verify
+        state "👤 10. enregistrement" as s_save
+        state "👤 11. association de l'image" as s_attach
+        state "👤 12. suite" as s_next
+        [*] --> s_inputs
+        s_inputs --> s_search
+        s_search --> s_inspect
+        s_inspect --> s_rank
+        s_rank --> s_table
+        s_table --> s_show
+        s_show --> s_choice
+        s_choice --> s_edit
+        s_edit --> s_verify
+        s_verify --> s_save
+        s_save --> s_attach
+        s_attach --> s_next
+        s_choice --> s_search : boucle
+        s_choice --> s_inputs : boucle
+        s_verify --> s_edit : boucle
+        s_verify --> s_choice : boucle
+        s_save --> s_edit : boucle
+        s_save --> s_choice : boucle
+        s_save --> s_search : boucle
+        s_attach --> s_edit : boucle
+        s_attach --> s_choice : boucle
+        s_next --> s_choice : boucle
+        s_next --> s_search : boucle
+        s_next --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
+    class s_verify,s_save,s_attach optional
 ```
 
 Boucles : 7. choice vers 2. search, 1. inputs ; 9. verify vers 8. edit, 7. choice ; 10. save vers 8. edit, 7. choice, 2. search ; 11. attach vers 8. edit, 7. choice ; 12. next vers 7. choice, 2. search.

@@ -2,63 +2,71 @@
 
 Workflow verrouillé de `linkedin-post-writer-sales` : 3 modes. Page générée par `scripts/build_flow_diagrams.py` depuis `skills/linkedin-post-writer-sales/scripts/flow.json` (ne pas la modifier à la main). Le script `scripts/flow.py` du skill refuse une étape tant que les précédentes ne sont pas faites ou sautées et affiche la ligne « Étape n/N ».
 
-Légende : `[[ double bordure ]]` étape obligatoire (ne peut pas être sautée) · `[ simple ]` étape que l'agent peut sauter en disant pourquoi · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche en pointillés : boucle que l'auteur peut demander, de l'étape d'où part la flèche vers une étape antérieure.
+Légende (diagramme d'états UML) : le grand cadre est le skill, ses étapes dedans dans l'ordre · cadre en pointillés : étape que l'agent peut sauter en disant pourquoi, les autres sont obligatoires · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche « boucle » : retour vers une étape antérieure que l'auteur peut demander · losange : question de suite posée à l'auteur, une flèche par suite déclarée (vers un autre skill, un retour ou l'arrêt) · ● début, ◉ fin.
 
 ## Mode `full` · post de vente (17 étapes)
 
 Démarrage : `python3 <skill-dir>/scripts/flow.py start full`
 
 ```mermaid
-flowchart TD
-    s_profile["👤 1. profil<br/><small>réponse de l'auteur · sautable si la condition du skill est remplie</small>"]
-    s_sheet[["2. fiche de l'offre"]]
-    s_conflicts["👤 3. contradictions<br/><small>réponse de l'auteur · sautable si la condition du skill est remplie</small>"]
-    s_angle[["👤 4. angle et type<br/><small>réponse de l'auteur</small>"]]
-    s_story["👤 5. histoire humaine<br/><small>réponse de l'auteur</small>"]
-    s_material[["📌 6. interview<br/><small>qui · quoi · quand</small>"]]
-    s_recap[["7. récap"]]
-    s_form["👤 8. forme<br/><small>réponse de l'auteur</small>"]
-    s_count[["👤 9. un post ou des versions<br/><small>réponse de l'auteur</small>"]]
-    s_brief[["10. fiche"]]
-    s_versions[["11. versions"]]
-    s_check[["12. contrôle"]]
-    s_review[["13. relecture"]]
-    s_choice[["👤 14. choix<br/><small>réponse de l'auteur</small>"]]
-    s_save["👤 15. enregistrement<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
-    s_image[["👤 16. image<br/><small>accord de l'auteur donné après la question</small>"]]
-    s_next[["👤 17. suite<br/><small>réponse de l'auteur</small>"]]
-    s_profile --> s_sheet
-    s_sheet --> s_conflicts
-    s_conflicts --> s_angle
-    s_angle --> s_story
-    s_story --> s_material
-    s_material --> s_recap
-    s_recap --> s_form
-    s_form --> s_count
-    s_count --> s_brief
-    s_brief --> s_versions
-    s_versions --> s_check
-    s_check --> s_review
-    s_review --> s_choice
-    s_choice --> s_save
-    s_save --> s_image
-    s_image --> s_next
-    s_story -.->|boucle depuis 5| s_angle
-    s_form -.->|boucle depuis 8| s_story
-    s_form -.->|boucle depuis 8| s_material
-    s_choice -.->|boucle depuis 14| s_angle
-    s_choice -.->|boucle depuis 14| s_story
-    s_choice -.->|boucle depuis 14| s_material
-    s_choice -.->|boucle depuis 14| s_form
-    s_choice -.->|boucle depuis 14| s_count
-    s_choice -.->|boucle depuis 14| s_brief
-    s_choice -.->|boucle depuis 14| s_versions
-    s_save -.->|boucle depuis 15| s_choice
-    s_save -.->|boucle depuis 15| s_versions
-    s_image -.->|boucle depuis 16| s_choice
-    s_image -.->|boucle depuis 16| s_versions
-    s_next -.->|boucle depuis 17| s_choice
-    s_next -.->|boucle depuis 17| s_versions
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Post Writer Sales · full" as skill {
+        state "👤 1. profil" as s_profile
+        state "2. fiche de l'offre" as s_sheet
+        state "👤 3. contradictions" as s_conflicts
+        state "👤 4. angle et type" as s_angle
+        state "👤 5. histoire humaine" as s_story
+        state "📌 6. interview" as s_material
+        state "7. récap" as s_recap
+        state "👤 8. forme" as s_form
+        state "👤 9. un post ou des versions" as s_count
+        state "10. fiche" as s_brief
+        state "11. versions" as s_versions
+        state "12. contrôle" as s_check
+        state "13. relecture" as s_review
+        state "👤 14. choix" as s_choice
+        state "👤 15. enregistrement" as s_save
+        state "👤 16. image" as s_image
+        state "👤 17. suite" as s_next
+        [*] --> s_profile
+        s_profile --> s_sheet
+        s_sheet --> s_conflicts
+        s_conflicts --> s_angle
+        s_angle --> s_story
+        s_story --> s_material
+        s_material --> s_recap
+        s_recap --> s_form
+        s_form --> s_count
+        s_count --> s_brief
+        s_brief --> s_versions
+        s_versions --> s_check
+        s_check --> s_review
+        s_review --> s_choice
+        s_choice --> s_save
+        s_save --> s_image
+        s_image --> s_next
+        s_story --> s_angle : boucle
+        s_form --> s_story : boucle
+        s_form --> s_material : boucle
+        s_choice --> s_angle : boucle
+        s_choice --> s_story : boucle
+        s_choice --> s_material : boucle
+        s_choice --> s_form : boucle
+        s_choice --> s_count : boucle
+        s_choice --> s_brief : boucle
+        s_choice --> s_versions : boucle
+        s_save --> s_choice : boucle
+        s_save --> s_versions : boucle
+        s_image --> s_choice : boucle
+        s_image --> s_versions : boucle
+        s_next --> s_choice : boucle
+        s_next --> s_versions : boucle
+        s_next --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
+    class s_profile,s_conflicts,s_story,s_form,s_save optional
 ```
 
 Boucles : 5. story vers 4. angle ; 8. form vers 5. story, 6. material ; 14. choice vers 4. angle, 5. story, 6. material, 8. form, 9. count, 10. brief, 11. versions ; 15. save vers 14. choice, 11. versions ; 16. image vers 14. choice, 11. versions ; 17. next vers 14. choice, 11. versions.
@@ -86,21 +94,29 @@ Boucles : 5. story vers 4. angle ; 8. form vers 5. story, 6. material ; 14. choi
 Démarrage : `python3 <skill-dir>/scripts/flow.py start verdict`
 
 ```mermaid
-flowchart TD
-    s_read[["1. lecture"]]
-    s_verdict[["2. verdict 5 temps"]]
-    s_decision[["👤 3. suite du verdict<br/><small>réponse de l'auteur</small>"]]
-    s_save["👤 4. enregistrement<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
-    s_image[["👤 5. image<br/><small>accord de l'auteur donné après la question</small>"]]
-    s_next[["👤 6. suite<br/><small>réponse de l'auteur</small>"]]
-    s_read --> s_verdict
-    s_verdict --> s_decision
-    s_decision --> s_save
-    s_save --> s_image
-    s_image --> s_next
-    s_save -.->|boucle depuis 4| s_decision
-    s_image -.->|boucle depuis 5| s_decision
-    s_next -.->|boucle depuis 6| s_decision
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Post Writer Sales · verdict" as skill {
+        state "1. lecture" as s_read
+        state "2. verdict 5 temps" as s_verdict
+        state "👤 3. suite du verdict" as s_decision
+        state "👤 4. enregistrement" as s_save
+        state "👤 5. image" as s_image
+        state "👤 6. suite" as s_next
+        [*] --> s_read
+        s_read --> s_verdict
+        s_verdict --> s_decision
+        s_decision --> s_save
+        s_save --> s_image
+        s_image --> s_next
+        s_save --> s_decision : boucle
+        s_image --> s_decision : boucle
+        s_next --> s_decision : boucle
+        s_next --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
+    class s_save optional
 ```
 
 Boucles : 4. save vers 3. decision ; 5. image vers 3. decision ; 6. next vers 3. decision.
@@ -117,28 +133,36 @@ Boucles : 4. save vers 3. decision ; 5. image vers 3. decision ; 6. next vers 3.
 Démarrage : `python3 <skill-dir>/scripts/flow.py start edit`
 
 ```mermaid
-flowchart TD
-    s_read[["1. lecture"]]
-    s_edit[["👤 2. correction<br/><small>réponse de l'auteur</small>"]]
-    s_check[["3. contrôle"]]
-    s_review[["4. relecture"]]
-    s_approve[["👤 5. validation<br/><small>réponse de l'auteur</small>"]]
-    s_save["👤 6. enregistrement<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
-    s_image[["👤 7. image<br/><small>accord de l'auteur donné après la question</small>"]]
-    s_next[["👤 8. suite<br/><small>réponse de l'auteur</small>"]]
-    s_read --> s_edit
-    s_edit --> s_check
-    s_check --> s_review
-    s_review --> s_approve
-    s_approve --> s_save
-    s_save --> s_image
-    s_image --> s_next
-    s_approve -.->|boucle depuis 5| s_edit
-    s_save -.->|boucle depuis 6| s_approve
-    s_save -.->|boucle depuis 6| s_edit
-    s_image -.->|boucle depuis 7| s_approve
-    s_image -.->|boucle depuis 7| s_edit
-    s_next -.->|boucle depuis 8| s_edit
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Post Writer Sales · edit" as skill {
+        state "1. lecture" as s_read
+        state "👤 2. correction" as s_edit
+        state "3. contrôle" as s_check
+        state "4. relecture" as s_review
+        state "👤 5. validation" as s_approve
+        state "👤 6. enregistrement" as s_save
+        state "👤 7. image" as s_image
+        state "👤 8. suite" as s_next
+        [*] --> s_read
+        s_read --> s_edit
+        s_edit --> s_check
+        s_check --> s_review
+        s_review --> s_approve
+        s_approve --> s_save
+        s_save --> s_image
+        s_image --> s_next
+        s_approve --> s_edit : boucle
+        s_save --> s_approve : boucle
+        s_save --> s_edit : boucle
+        s_image --> s_approve : boucle
+        s_image --> s_edit : boucle
+        s_next --> s_edit : boucle
+        s_next --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
+    class s_save optional
 ```
 
 Boucles : 5. approve vers 2. edit ; 6. save vers 5. approve, 2. edit ; 7. image vers 5. approve, 2. edit ; 8. next vers 2. edit.

@@ -2,34 +2,42 @@
 
 Workflow verrouillé de `linkedin-angle-finder` : 2 modes. Page générée par `scripts/build_flow_diagrams.py` depuis `skills/linkedin-angle-finder/scripts/flow.json` (ne pas la modifier à la main). Le script `scripts/flow.py` du skill refuse une étape tant que les précédentes ne sont pas faites ou sautées et affiche la ligne « Étape n/N ».
 
-Légende : `[[ double bordure ]]` étape obligatoire (ne peut pas être sautée) · `[ simple ]` étape que l'agent peut sauter en disant pourquoi · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche en pointillés : boucle que l'auteur peut demander, de l'étape d'où part la flèche vers une étape antérieure.
+Légende (diagramme d'états UML) : le grand cadre est le skill, ses étapes dedans dans l'ordre · cadre en pointillés : étape que l'agent peut sauter en disant pourquoi, les autres sont obligatoires · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche « boucle » : retour vers une étape antérieure que l'auteur peut demander · losange : question de suite posée à l'auteur, une flèche par suite déclarée (vers un autre skill, un retour ou l'arrêt) · ● début, ◉ fin.
 
 ## Mode `direct` · angles d'une matière (8 étapes)
 
 Démarrage : `python3 <skill-dir>/scripts/flow.py start direct`
 
 ```mermaid
-flowchart TD
-    s_read[["1. matière"]]
-    s_angles[["2. angles"]]
-    s_sort[["3. tri"]]
-    s_choice[["👤 4. choix de l'angle<br/><small>réponse de l'auteur</small>"]]
-    s_unlock["👤 5. fait manquant<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
-    s_position["👤 6. position de l'auteur<br/><small>réponse de l'auteur · sautable si la condition du skill est remplie</small>"]
-    s_brief[["7. fiche de l'angle"]]
-    s_next[["👤 8. suite<br/><small>réponse de l'auteur</small>"]]
-    s_read --> s_angles
-    s_angles --> s_sort
-    s_sort --> s_choice
-    s_choice --> s_unlock
-    s_unlock --> s_position
-    s_position --> s_brief
-    s_brief --> s_next
-    s_choice -.->|boucle depuis 4| s_angles
-    s_unlock -.->|boucle depuis 5| s_choice
-    s_position -.->|boucle depuis 6| s_choice
-    s_brief -.->|boucle depuis 7| s_choice
-    s_next -.->|boucle depuis 8| s_choice
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Angle Finder · direct" as skill {
+        state "1. matière" as s_read
+        state "2. angles" as s_angles
+        state "3. tri" as s_sort
+        state "👤 4. choix de l'angle" as s_choice
+        state "👤 5. fait manquant" as s_unlock
+        state "👤 6. position de l'auteur" as s_position
+        state "7. fiche de l'angle" as s_brief
+        state "👤 8. suite" as s_next
+        [*] --> s_read
+        s_read --> s_angles
+        s_angles --> s_sort
+        s_sort --> s_choice
+        s_choice --> s_unlock
+        s_unlock --> s_position
+        s_position --> s_brief
+        s_brief --> s_next
+        s_choice --> s_angles : boucle
+        s_unlock --> s_choice : boucle
+        s_position --> s_choice : boucle
+        s_brief --> s_choice : boucle
+        s_next --> s_choice : boucle
+        s_next --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
+    class s_unlock,s_position optional
 ```
 
 Boucles : 4. choice vers 2. angles ; 5. unlock vers 4. choice ; 6. position vers 4. choice ; 7. brief vers 4. choice ; 8. next vers 4. choice.
@@ -48,26 +56,34 @@ Boucles : 4. choice vers 2. angles ; 5. unlock vers 4. choice ; 6. position vers
 Démarrage : `python3 <skill-dir>/scripts/flow.py start routed`
 
 ```mermaid
-flowchart TD
-    s_read[["1. matière"]]
-    s_angles[["2. angles"]]
-    s_sort[["3. tri"]]
-    s_choice[["👤 4. choix de l'angle<br/><small>réponse de l'auteur</small>"]]
-    s_unlock["👤 5. fait manquant<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
-    s_position["👤 6. position de l'auteur<br/><small>réponse de l'auteur · sautable si la condition du skill est remplie</small>"]
-    s_brief[["7. fiche de l'angle"]]
-    s_handback[["8. retour"]]
-    s_read --> s_angles
-    s_angles --> s_sort
-    s_sort --> s_choice
-    s_choice --> s_unlock
-    s_unlock --> s_position
-    s_position --> s_brief
-    s_brief --> s_handback
-    s_choice -.->|boucle depuis 4| s_angles
-    s_unlock -.->|boucle depuis 5| s_choice
-    s_position -.->|boucle depuis 6| s_choice
-    s_brief -.->|boucle depuis 7| s_choice
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Angle Finder · routed" as skill {
+        state "1. matière" as s_read
+        state "2. angles" as s_angles
+        state "3. tri" as s_sort
+        state "👤 4. choix de l'angle" as s_choice
+        state "👤 5. fait manquant" as s_unlock
+        state "👤 6. position de l'auteur" as s_position
+        state "7. fiche de l'angle" as s_brief
+        state "8. retour" as s_handback
+        [*] --> s_read
+        s_read --> s_angles
+        s_angles --> s_sort
+        s_sort --> s_choice
+        s_choice --> s_unlock
+        s_unlock --> s_position
+        s_position --> s_brief
+        s_brief --> s_handback
+        s_choice --> s_angles : boucle
+        s_unlock --> s_choice : boucle
+        s_position --> s_choice : boucle
+        s_brief --> s_choice : boucle
+        s_handback --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
+    class s_unlock,s_position optional
 ```
 
 Boucles : 4. choice vers 2. angles ; 5. unlock vers 4. choice ; 6. position vers 4. choice ; 7. brief vers 4. choice.

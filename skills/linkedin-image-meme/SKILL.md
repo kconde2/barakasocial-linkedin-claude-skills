@@ -2,7 +2,7 @@
 name: linkedin-image-meme
 description: Router of the meme sources for a LinkedIn post. Asks which sources to search (ProgrammerHumor ready-made memes, Imgflip blank templates, one or both, multiple choice) and how many per source, runs the source specialists linkedin-image-meme-programmerhumor and linkedin-image-meme-imgflip, shows one proposal table per source, then edits the chosen meme with available tools. Use directly or through linkedin-image-finder, which routes the Meme image type here. Formerly linkedin-meme-finder.
 metadata:
-  version: "0.1.0-preview.29"
+  version: "0.1.0-preview.30"
   author: BarakaSocial
 ---
 
@@ -18,6 +18,8 @@ This skill was named linkedin-meme-finder up to preview.16. It is the Meme speci
 Adding a source means adding one row and its specialist. Use the post and constraints supplied by the user or orchestrator; if no usable post is available, ask for the text. Reading posts through a connector requires a corresponding request or authorization. Do not ask again for supplied information. Respond and propose captions in the user's language unless they request another language.
 
 ## Workflow lock (do this first, every time)
+
+**Map.** `references/flow-map.md` (generated from `scripts/flow.json`, do not edit) draws this skill's steps, loops and declared next steps, and where it sits among the other skills. Read it when you need to see where you are or what can come next; `scripts/flow.py` stays the authority.
 
 This skill runs a fixed workflow enforced by a script. Do not improvise another one.
 

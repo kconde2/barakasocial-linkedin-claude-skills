@@ -2,46 +2,54 @@
 
 Workflow verrouillé de `linkedin-image-infographic` : 2 modes. Page générée par `scripts/build_flow_diagrams.py` depuis `skills/linkedin-image-infographic/scripts/flow.json` (ne pas la modifier à la main). Le script `scripts/flow.py` du skill refuse une étape tant que les précédentes ne sont pas faites ou sautées et affiche la ligne « Étape n/N ».
 
-Légende : `[[ double bordure ]]` étape obligatoire (ne peut pas être sautée) · `[ simple ]` étape que l'agent peut sauter en disant pourquoi · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche en pointillés : boucle que l'auteur peut demander, de l'étape d'où part la flèche vers une étape antérieure.
+Légende (diagramme d'états UML) : le grand cadre est le skill, ses étapes dedans dans l'ordre · cadre en pointillés : étape que l'agent peut sauter en disant pourquoi, les autres sont obligatoires · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche « boucle » : retour vers une étape antérieure que l'auteur peut demander · losange : question de suite posée à l'auteur, une flèche par suite déclarée (vers un autre skill, un retour ou l'arrêt) · ● début, ◉ fin.
 
 ## Mode `direct` · infographie, appel direct (10 étapes)
 
 Démarrage : `python3 <skill-dir>/scripts/flow.py start direct`
 
 ```mermaid
-flowchart TD
-    s_inputs[["1. entrées"]]
-    s_variant[["👤 2. variante et nombre<br/><small>réponse de l'auteur</small>"]]
-    s_proposals[["3. propositions"]]
-    s_choice[["👤 4. choix<br/><small>réponse de l'auteur</small>"]]
-    s_prompt["5. prompt final"]
-    s_generate["6. génération"]
-    s_verify["7. contrôle de l'image"]
-    s_save["👤 8. enregistrement<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
-    s_attach["👤 9. association de l'image<br/><small>accord de l'auteur donné après la question · sautable si la condition du skill est remplie</small>"]
-    s_next[["👤 10. suite<br/><small>réponse de l'auteur</small>"]]
-    s_inputs --> s_variant
-    s_variant --> s_proposals
-    s_proposals --> s_choice
-    s_choice --> s_prompt
-    s_prompt --> s_generate
-    s_generate --> s_verify
-    s_verify --> s_save
-    s_save --> s_attach
-    s_attach --> s_next
-    s_choice -.->|boucle depuis 4| s_proposals
-    s_choice -.->|boucle depuis 4| s_variant
-    s_verify -.->|boucle depuis 7| s_generate
-    s_verify -.->|boucle depuis 7| s_prompt
-    s_verify -.->|boucle depuis 7| s_choice
-    s_save -.->|boucle depuis 8| s_prompt
-    s_save -.->|boucle depuis 8| s_choice
-    s_save -.->|boucle depuis 8| s_proposals
-    s_save -.->|boucle depuis 8| s_variant
-    s_attach -.->|boucle depuis 9| s_prompt
-    s_attach -.->|boucle depuis 9| s_choice
-    s_next -.->|boucle depuis 10| s_choice
-    s_next -.->|boucle depuis 10| s_variant
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Image Infographic · direct" as skill {
+        state "1. entrées" as s_inputs
+        state "👤 2. variante et nombre" as s_variant
+        state "3. propositions" as s_proposals
+        state "👤 4. choix" as s_choice
+        state "5. prompt final" as s_prompt
+        state "6. génération" as s_generate
+        state "7. contrôle de l'image" as s_verify
+        state "👤 8. enregistrement" as s_save
+        state "👤 9. association de l'image" as s_attach
+        state "👤 10. suite" as s_next
+        [*] --> s_inputs
+        s_inputs --> s_variant
+        s_variant --> s_proposals
+        s_proposals --> s_choice
+        s_choice --> s_prompt
+        s_prompt --> s_generate
+        s_generate --> s_verify
+        s_verify --> s_save
+        s_save --> s_attach
+        s_attach --> s_next
+        s_choice --> s_proposals : boucle
+        s_choice --> s_variant : boucle
+        s_verify --> s_generate : boucle
+        s_verify --> s_prompt : boucle
+        s_verify --> s_choice : boucle
+        s_save --> s_prompt : boucle
+        s_save --> s_choice : boucle
+        s_save --> s_proposals : boucle
+        s_save --> s_variant : boucle
+        s_attach --> s_prompt : boucle
+        s_attach --> s_choice : boucle
+        s_next --> s_choice : boucle
+        s_next --> s_variant : boucle
+        s_next --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
+    class s_prompt,s_generate,s_verify,s_save,s_attach optional
 ```
 
 Boucles : 4. choice vers 3. proposals, 2. variant ; 7. verify vers 6. generate, 5. prompt, 4. choice ; 8. save vers 5. prompt, 4. choice, 3. proposals, 2. variant ; 9. attach vers 5. prompt, 4. choice ; 10. next vers 4. choice, 2. variant.
@@ -62,30 +70,38 @@ Boucles : 4. choice vers 3. proposals, 2. variant ; 7. verify vers 6. generate, 
 Démarrage : `python3 <skill-dir>/scripts/flow.py start routed`
 
 ```mermaid
-flowchart TD
-    s_inputs[["1. entrées"]]
-    s_variant[["👤 2. variante et nombre<br/><small>réponse de l'auteur</small>"]]
-    s_proposals[["3. propositions"]]
-    s_choice[["👤 4. choix<br/><small>réponse de l'auteur</small>"]]
-    s_prompt["5. prompt final"]
-    s_generate["6. génération"]
-    s_verify["7. contrôle de l'image"]
-    s_handback[["8. retour au routeur"]]
-    s_inputs --> s_variant
-    s_variant --> s_proposals
-    s_proposals --> s_choice
-    s_choice --> s_prompt
-    s_prompt --> s_generate
-    s_generate --> s_verify
-    s_verify --> s_handback
-    s_choice -.->|boucle depuis 4| s_proposals
-    s_choice -.->|boucle depuis 4| s_variant
-    s_verify -.->|boucle depuis 7| s_generate
-    s_verify -.->|boucle depuis 7| s_prompt
-    s_verify -.->|boucle depuis 7| s_choice
-    s_handback -.->|boucle depuis 8| s_prompt
-    s_handback -.->|boucle depuis 8| s_choice
-    s_handback -.->|boucle depuis 8| s_variant
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Image Infographic · routed" as skill {
+        state "1. entrées" as s_inputs
+        state "👤 2. variante et nombre" as s_variant
+        state "3. propositions" as s_proposals
+        state "👤 4. choix" as s_choice
+        state "5. prompt final" as s_prompt
+        state "6. génération" as s_generate
+        state "7. contrôle de l'image" as s_verify
+        state "8. retour au routeur" as s_handback
+        [*] --> s_inputs
+        s_inputs --> s_variant
+        s_variant --> s_proposals
+        s_proposals --> s_choice
+        s_choice --> s_prompt
+        s_prompt --> s_generate
+        s_generate --> s_verify
+        s_verify --> s_handback
+        s_choice --> s_proposals : boucle
+        s_choice --> s_variant : boucle
+        s_verify --> s_generate : boucle
+        s_verify --> s_prompt : boucle
+        s_verify --> s_choice : boucle
+        s_handback --> s_prompt : boucle
+        s_handback --> s_choice : boucle
+        s_handback --> s_variant : boucle
+        s_handback --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
+    class s_prompt,s_generate,s_verify optional
 ```
 
 Boucles : 4. choice vers 3. proposals, 2. variant ; 7. verify vers 6. generate, 5. prompt, 4. choice ; 8. handback vers 5. prompt, 4. choice, 2. variant.

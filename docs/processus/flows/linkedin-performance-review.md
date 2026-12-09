@@ -2,32 +2,40 @@
 
 Workflow verrouillé de `linkedin-performance-review` : 1 mode. Page générée par `scripts/build_flow_diagrams.py` depuis `skills/linkedin-performance-review/scripts/flow.json` (ne pas la modifier à la main). Le script `scripts/flow.py` du skill refuse une étape tant que les précédentes ne sont pas faites ou sautées et affiche la ligne « Étape n/N ».
 
-Légende : `[[ double bordure ]]` étape obligatoire (ne peut pas être sautée) · `[ simple ]` étape que l'agent peut sauter en disant pourquoi · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche en pointillés : boucle que l'auteur peut demander, de l'étape d'où part la flèche vers une étape antérieure.
+Légende (diagramme d'états UML) : le grand cadre est le skill, ses étapes dedans dans l'ordre · cadre en pointillés : étape que l'agent peut sauter en disant pourquoi, les autres sont obligatoires · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche « boucle » : retour vers une étape antérieure que l'auteur peut demander · losange : question de suite posée à l'auteur, une flèche par suite déclarée (vers un autre skill, un retour ou l'arrêt) · ● début, ◉ fin.
 
 ## Mode `review` · revue de ce qui a marché (8 étapes)
 
 Démarrage : `python3 <skill-dir>/scripts/flow.py start review`
 
 ```mermaid
-flowchart TD
-    s_connect[["1. connexion"]]
-    s_scope[["2. période"]]
-    s_groups[["3. groupes"]]
-    s_describe[["4. description"]]
-    s_compare[["5. comparaison"]]
-    s_report[["6. rapport"]]
-    s_update["👤 7. mise à jour des playbooks<br/><small>accord de l'auteur donné après la question</small>"]
-    s_next[["👤 8. suite<br/><small>réponse de l'auteur</small>"]]
-    s_connect --> s_scope
-    s_scope --> s_groups
-    s_groups --> s_describe
-    s_describe --> s_compare
-    s_compare --> s_report
-    s_report --> s_update
-    s_update --> s_next
-    s_update -.->|boucle depuis 7| s_scope
-    s_update -.->|boucle depuis 7| s_report
-    s_next -.->|boucle depuis 8| s_scope
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Performance Review · review" as skill {
+        state "1. connexion" as s_connect
+        state "2. période" as s_scope
+        state "3. groupes" as s_groups
+        state "4. description" as s_describe
+        state "5. comparaison" as s_compare
+        state "6. rapport" as s_report
+        state "👤 7. mise à jour des playbooks" as s_update
+        state "👤 8. suite" as s_next
+        [*] --> s_connect
+        s_connect --> s_scope
+        s_scope --> s_groups
+        s_groups --> s_describe
+        s_describe --> s_compare
+        s_compare --> s_report
+        s_report --> s_update
+        s_update --> s_next
+        s_update --> s_scope : boucle
+        s_update --> s_report : boucle
+        s_next --> s_scope : boucle
+        s_next --> [*]
+    }
+    [*] --> skill
+    skill --> [*]
+    class s_update optional
 ```
 
 Boucles : 7. update vers 2. scope, 6. report ; 8. next vers 2. scope.

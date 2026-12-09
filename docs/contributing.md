@@ -22,7 +22,7 @@ skills/*/scripts/flow.json               Locked workflow of a skill: steps, mode
 skills/*/scripts/flow.py                 Workflow gate, byte-identical in every locked skill
 skills/*/scripts/check_post.py           Mechanical post checks (typography, layout, French narration tense), identical in the 8 skills that write text (with references/reviewer.md)
 docs/processus/                          Process diagrams and atlas (scripts/build_process_atlas.py)
-docs/processus/flows/                    Locked workflow diagrams, generated (scripts/build_flow_diagrams.py)
+docs/processus/flows/                    System map and skill state diagrams, generated (scripts/build_flow_diagrams.py, which also writes skills/*/references/flow-map.md)
 tests/test_*.py                          Automated checks (packaging, shared copies, process, flow engine, diagrams)
 evals/                                   Behavior evals with Claude Code (not run by unittest, see evals/README.md)
 tests/*manual-cases.md                   Manual evaluation scenarios
