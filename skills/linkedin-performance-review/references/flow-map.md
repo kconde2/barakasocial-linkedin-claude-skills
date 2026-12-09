@@ -5,7 +5,7 @@ Generated from `scripts/flow.json` and the shared `references/process.md` (do no
 ## Where this skill sits
 
 Next steps of the other skills that lead here: none.
-Next steps from here: `linkedin-topic-finder`, `linkedin-post-writer`.
+Next steps from here: `linkedin-topic-finder` (Prochain sujet avec les playbooks à jour (Topic Finder)), `linkedin-post-writer` (Écrire un post (Post Writer)).
 
 Legend (French, as shown to the author): Légende (diagramme d'états UML) : le grand cadre est le skill, ses étapes dedans dans l'ordre · cadre en pointillés : étape que l'agent peut sauter en disant pourquoi, les autres sont obligatoires · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche « boucle » : retour vers une étape antérieure que l'auteur peut demander · losange : question de suite posée à l'auteur, une flèche par suite déclarée (vers un autre skill, un retour ou l'arrêt) · ● début, ◉ fin.
 
@@ -37,6 +37,23 @@ stateDiagram-v2
         s_next --> [*]
     }
     [*] --> skill
-    skill --> [*]
+    state suite <<choice>>
+    skill --> suite : 👤 suite
+    state "Topic Finder" as k_topic_finder
+    suite --> k_topic_finder : Prochain sujet avec les playbooks à jour (Topic Finder)
+    state "Post Writer" as k_post_writer
+    suite --> k_post_writer : Écrire un post (Post Writer)
+    state "Post Writer" as k_post_writer
+    suite --> k_post_writer : Reprendre un post faible en nouveau brouillon (Post Writer)
+    suite --> skill : Revoir une autre période (retour à 2. période)
+    suite --> [*] : Arrêter ici
     class s_update optional
 ```
+
+Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py done --choice`) :
+
+- `topic` · Prochain sujet avec les playbooks à jour (Topic Finder) : passe la main à `linkedin-topic-finder`
+- `write` · Écrire un post (Post Writer) : passe la main à `linkedin-post-writer`
+- `rework` · Reprendre un post faible en nouveau brouillon (Post Writer) : passe la main à `linkedin-post-writer`
+- `period` · Revoir une autre période : retour à l'étape `scope`
+- `stop` · Arrêter ici : fin du parcours

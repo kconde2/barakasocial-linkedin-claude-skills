@@ -47,7 +47,15 @@ stateDiagram-v2
         s_next --> [*]
     }
     [*] --> skill
-    skill --> [*]
+    state suite <<choice>>
+    skill --> suite : 👤 suite
+    state "Comment Writer" as k_comment_writer
+    suite --> k_comment_writer : Premier commentaire (Comment Writer)
+    suite --> skill : Un autre mème (retour à 5. choix)
+    suite --> skill : D'autres sources (retour à 2. sources et nombre)
+    state "Image Finder" as k_image_finder
+    suite --> k_image_finder : Un autre type d'image (Image Finder)
+    suite --> [*] : Arrêter ici
     class s_edit,s_verify,s_save,s_attach optional
 ```
 
@@ -62,7 +70,15 @@ Boucles : 5. choice vers 3. search, 2. sources ; 7. verify vers 6. edit, 5. choi
 7. **contrôle de l'image** (`verify`, sautable avec une raison) : inspecter le résultat : texte exact, accents, ordre des cases, contraste, restes de l'ancien texte, débordement, lisibilité mobile ; un défaut : boucle vers édition ; montrer l'image finale avec un fichier téléchargeable ; sauter seulement si l'édition n'a pas pu être faite ou a été sautée
 8. **enregistrement** (`save`, sautable avec une raison, 👤 auteur, accord frais, sautable sans citation si la condition est remplie) : demander avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant ; une réponse directe (numéro, nom, choix) vaut réponse, ne pas redemander ; sans outil natif, une question courte à options numérotées (l'image validée vient d'être montrée) : enregistrer le post et cette image en brouillon dans BarakaSocial (recommandé si un connecteur est disponible et autorisé), un autre mème ou un autre texte (boucle vers édition, choix, recherche ou sources), s'arrêter là (flow.py stop) ; seulement sur un oui donné après cette question (cité avec --answer) : brouillon sans date, jamais programmé ni publié ; si un brouillon existe déjà (id transmis par l'appelant ou enregistré plus tôt), ne pas en créer un autre : y envoyer l'image ; envoyer l'image par l'upload du connecteur, montrer l'aperçu et finir le tour sur « Regardez l'aperçu, puis dites oui pour l'associer » ; refus : sauter avec sa réponse citée ; pas de connecteur BarakaSocial : sauter sans citation avec la raison « pas de connecteur », remettre le texte et le fichier (ou le prompt) et dire que rien n'est enregistré
 9. **association de l'image** (`attach`, sautable avec une raison, 👤 auteur, accord frais, sautable sans citation si la condition est remplie) : l'auteur a vu l'aperçu envoyé et dit oui explicitement après l'aperçu (cité avec --answer, un message reçu depuis l'enregistrement) : confirmer l'image (mode add quand le post n'a pas de média, remplacement seulement sur son choix explicite) ; rapporter ce qui est enregistré (id du brouillon, image associée ou non) ; refus : sauter avec sa réponse citée ; enregistrement sauté ou aucune image envoyée : sauter sans citation avec cette raison
-10. **suite** (`next`, obligatoire, 👤 auteur) : demander avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message), rien à lire juste avant donc la carte tout de suite ; sans outil natif, une question courte à options numérotées : premier commentaire (linkedin-comment-writer, proposé seulement quand le post est enregistré, recommandé alors), un autre mème (boucle vers choix ou sources), un autre type d'image (flow.py stop puis linkedin-image-finder), s'arrêter là ; finir le tour et attendre la réponse (citée avec --answer) ; journal visuel seulement sur demande
+10. **suite** (`next`, obligatoire, 👤 auteur) : demander avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message), rien à lire juste avant donc la carte tout de suite ; sans outil natif, une question courte à options numérotées : premier commentaire (linkedin-comment-writer, proposé seulement quand le post est enregistré, recommandé alors), un autre mème (boucle vers choix ou sources), un autre type d'image (flow.py stop puis linkedin-image-finder), s'arrêter là ; finir le tour et attendre la réponse (citée avec --answer) ; journal visuel seulement sur demande ; suites déclarées dans flow.json (choices) : les écrire à la fin du message avec flow.py offer \<ids\> (la recommandée en premier, seulement celles qui ont du sens), puis valider avec flow.py done next --choice \<id ou numéro\> --answer « ses mots » ; go n'est pas un choix (il ouvre la carte) ; un retour déclaré passe par --choice, le script revient lui-même à l'étape ; aucune autre suite
+
+Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py done --choice`) :
+
+- `comment` · Premier commentaire (Comment Writer) : passe la main à `linkedin-comment-writer`
+- `other` · Un autre mème : retour à l'étape `choice`
+- `sources` · D'autres sources : retour à l'étape `sources`
+- `type` · Un autre type d'image (Image Finder) : passe la main à `linkedin-image-finder`
+- `stop` · Arrêter ici : fin du parcours
 
 ## Mode `routed` · mème, routé par linkedin-image-finder (7 étapes)
 

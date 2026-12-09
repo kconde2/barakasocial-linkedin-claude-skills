@@ -4,8 +4,8 @@ Generated from `scripts/flow.json` and the shared `references/process.md` (do no
 
 ## Where this skill sits
 
-Next steps of the other skills that lead here: `linkedin-onboarding`, `linkedin-topic-finder`, `linkedin-angle-finder`, `linkedin-hook-generator`, `linkedin-post-analyzer`, `linkedin-post-compare-top`, `linkedin-image-finder`, `linkedin-performance-review`, `linkedin-profile-optimizer`.
-Next steps from here: `linkedin-angle-finder`, `linkedin-post-writer-sales`, `linkedin-post-writer-from-image`, `linkedin-takeaway-line`, `linkedin-post-analyzer`, `linkedin-image-finder`, `linkedin-comment-writer`, `linkedin-post-compare-top`.
+Next steps of the other skills that lead here: `linkedin-onboarding`, `linkedin-topic-finder`, `linkedin-angle-finder`, `linkedin-hook-generator`, `linkedin-takeaway-line`, `linkedin-post-analyzer`, `linkedin-post-compare-top`, `linkedin-image-finder`, `linkedin-performance-review`, `linkedin-profile-optimizer`.
+Next steps from here: `linkedin-comment-writer` (Premier commentaire (Comment Writer)), `linkedin-post-analyzer` (Analyse officielle (Post Analyzer)), `linkedin-takeaway-line` (Phrase à emporter (Takeaway Line)), `linkedin-post-compare-top` (Comparer à mes meilleurs posts (Post Compare Top)), `linkedin-angle-finder`, `linkedin-post-writer-sales`, `linkedin-post-writer-from-image`, `linkedin-image-finder`.
 
 Legend (French, as shown to the author): Légende (diagramme d'états UML) : le grand cadre est le skill, ses étapes dedans dans l'ordre · cadre en pointillés : étape que l'agent peut sauter en disant pourquoi, les autres sont obligatoires · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche « boucle » : retour vers une étape antérieure que l'auteur peut demander · losange : question de suite posée à l'auteur, une flèche par suite déclarée (vers un autre skill, un retour ou l'arrêt) · ● début, ◉ fin.
 
@@ -33,9 +33,31 @@ stateDiagram-v2
         s_next --> [*]
     }
     [*] --> skill
-    skill --> [*]
+    state suite <<choice>>
+    skill --> suite : 👤 suite
+    state "Comment Writer · routed" as k_comment_writer
+    suite --> k_comment_writer : Premier commentaire (Comment Writer)
+    k_comment_writer --> suite : retour
+    state "Post Analyzer · routed" as k_post_analyzer
+    suite --> k_post_analyzer : Analyse officielle (Post Analyzer)
+    k_post_analyzer --> suite : retour
+    state "Takeaway Line · routed" as k_takeaway_line
+    suite --> k_takeaway_line : Phrase à emporter (Takeaway Line)
+    k_takeaway_line --> suite : retour
+    state "Post Compare Top · routed" as k_post_compare_top
+    suite --> k_post_compare_top : Comparer à mes meilleurs posts (Post Compare Top)
+    k_post_compare_top --> suite : retour
+    suite --> [*] : Arrêter ici
     class s_save optional
 ```
+
+Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py done --choice`) :
+
+- `comment` · Premier commentaire (Comment Writer) : passe la main à `linkedin-comment-writer` (routed), qui rend la main ici
+- `analyze` · Analyse officielle (Post Analyzer) : passe la main à `linkedin-post-analyzer` (routed), qui rend la main ici
+- `takeaway` · Phrase à emporter (Takeaway Line) : passe la main à `linkedin-takeaway-line` (routed), qui rend la main ici
+- `compare` · Comparer à mes meilleurs posts (Post Compare Top) : passe la main à `linkedin-post-compare-top` (routed), qui rend la main ici
+- `stop` · Arrêter ici : fin du parcours
 
 ## Mode `fix` · correction ciblée (7 steps)
 
@@ -67,9 +89,31 @@ stateDiagram-v2
         s_next --> [*]
     }
     [*] --> skill
-    skill --> [*]
+    state suite <<choice>>
+    skill --> suite : 👤 suite
+    state "Comment Writer · routed" as k_comment_writer
+    suite --> k_comment_writer : Premier commentaire (Comment Writer)
+    k_comment_writer --> suite : retour
+    state "Post Analyzer · routed" as k_post_analyzer
+    suite --> k_post_analyzer : Analyse officielle (Post Analyzer)
+    k_post_analyzer --> suite : retour
+    state "Takeaway Line · routed" as k_takeaway_line
+    suite --> k_takeaway_line : Phrase à emporter (Takeaway Line)
+    k_takeaway_line --> suite : retour
+    state "Post Compare Top · routed" as k_post_compare_top
+    suite --> k_post_compare_top : Comparer à mes meilleurs posts (Post Compare Top)
+    k_post_compare_top --> suite : retour
+    suite --> [*] : Arrêter ici
     class s_finish,s_save optional
 ```
+
+Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py done --choice`) :
+
+- `comment` · Premier commentaire (Comment Writer) : passe la main à `linkedin-comment-writer` (routed), qui rend la main ici
+- `analyze` · Analyse officielle (Post Analyzer) : passe la main à `linkedin-post-analyzer` (routed), qui rend la main ici
+- `takeaway` · Phrase à emporter (Takeaway Line) : passe la main à `linkedin-takeaway-line` (routed), qui rend la main ici
+- `compare` · Comparer à mes meilleurs posts (Post Compare Top) : passe la main à `linkedin-post-compare-top` (routed), qui rend la main ici
+- `stop` · Arrêter ici : fin du parcours
 
 ## Mode `refine` · affinage du texte de l'auteur (9 steps)
 
@@ -106,9 +150,31 @@ stateDiagram-v2
         s_next --> [*]
     }
     [*] --> skill
-    skill --> [*]
+    state suite <<choice>>
+    skill --> suite : 👤 suite
+    state "Comment Writer · routed" as k_comment_writer
+    suite --> k_comment_writer : Premier commentaire (Comment Writer)
+    k_comment_writer --> suite : retour
+    state "Post Analyzer · routed" as k_post_analyzer
+    suite --> k_post_analyzer : Analyse officielle (Post Analyzer)
+    k_post_analyzer --> suite : retour
+    state "Takeaway Line · routed" as k_takeaway_line
+    suite --> k_takeaway_line : Phrase à emporter (Takeaway Line)
+    k_takeaway_line --> suite : retour
+    state "Post Compare Top · routed" as k_post_compare_top
+    suite --> k_post_compare_top : Comparer à mes meilleurs posts (Post Compare Top)
+    k_post_compare_top --> suite : retour
+    suite --> [*] : Arrêter ici
     class s_why,s_finish,s_save optional
 ```
+
+Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py done --choice`) :
+
+- `comment` · Premier commentaire (Comment Writer) : passe la main à `linkedin-comment-writer` (routed), qui rend la main ici
+- `analyze` · Analyse officielle (Post Analyzer) : passe la main à `linkedin-post-analyzer` (routed), qui rend la main ici
+- `takeaway` · Phrase à emporter (Takeaway Line) : passe la main à `linkedin-takeaway-line` (routed), qui rend la main ici
+- `compare` · Comparer à mes meilleurs posts (Post Compare Top) : passe la main à `linkedin-post-compare-top` (routed), qui rend la main ici
+- `stop` · Arrêter ici : fin du parcours
 
 ## Mode `full` · parcours complet (17 steps)
 
@@ -182,6 +248,28 @@ stateDiagram-v2
         s_next --> [*]
     }
     [*] --> skill
-    skill --> [*]
+    state suite <<choice>>
+    skill --> suite : 👤 suite
+    state "Comment Writer · routed" as k_comment_writer
+    suite --> k_comment_writer : Premier commentaire (Comment Writer)
+    k_comment_writer --> suite : retour
+    state "Post Analyzer · routed" as k_post_analyzer
+    suite --> k_post_analyzer : Analyse officielle (Post Analyzer)
+    k_post_analyzer --> suite : retour
+    state "Takeaway Line · routed" as k_takeaway_line
+    suite --> k_takeaway_line : Phrase à emporter (Takeaway Line)
+    k_takeaway_line --> suite : retour
+    state "Post Compare Top · routed" as k_post_compare_top
+    suite --> k_post_compare_top : Comparer à mes meilleurs posts (Post Compare Top)
+    k_post_compare_top --> suite : retour
+    suite --> [*] : Arrêter ici
     class s_why,s_sources,s_angle,s_story,s_form,s_finish,s_save optional
 ```
+
+Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py done --choice`) :
+
+- `comment` · Premier commentaire (Comment Writer) : passe la main à `linkedin-comment-writer` (routed), qui rend la main ici
+- `analyze` · Analyse officielle (Post Analyzer) : passe la main à `linkedin-post-analyzer` (routed), qui rend la main ici
+- `takeaway` · Phrase à emporter (Takeaway Line) : passe la main à `linkedin-takeaway-line` (routed), qui rend la main ici
+- `compare` · Comparer à mes meilleurs posts (Post Compare Top) : passe la main à `linkedin-post-compare-top` (routed), qui rend la main ici
+- `stop` · Arrêter ici : fin du parcours

@@ -4,8 +4,8 @@ Generated from `scripts/flow.json` and the shared `references/process.md` (do no
 
 ## Where this skill sits
 
-Next steps of the other skills that lead here: `linkedin-post-writer`, `linkedin-post-writer-sales`, `linkedin-post-analyzer`, `linkedin-image-meme`, `linkedin-image-infographic`.
-Next steps from here: `linkedin-comment-writer`, `linkedin-post-writer`, `linkedin-image-meme`, `linkedin-image-infographic`.
+Next steps of the other skills that lead here: `linkedin-post-writer`, `linkedin-post-writer-sales`, `linkedin-post-analyzer`, `linkedin-image-meme`, `linkedin-image-infographic`, `linkedin-image-meme-programmerhumor`, `linkedin-image-meme-imgflip`.
+Next steps from here: `linkedin-comment-writer` (Premier commentaire (Comment Writer)), `linkedin-post-writer`, `linkedin-image-meme`, `linkedin-image-infographic`.
 
 Legend (French, as shown to the author): Légende (diagramme d'états UML) : le grand cadre est le skill, ses étapes dedans dans l'ordre · cadre en pointillés : étape que l'agent peut sauter en disant pourquoi, les autres sont obligatoires · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche « boucle » : retour vers une étape antérieure que l'auteur peut demander · losange : question de suite posée à l'auteur, une flèche par suite déclarée (vers un autre skill, un retour ou l'arrêt) · ● début, ◉ fin.
 
@@ -65,9 +65,22 @@ stateDiagram-v2
         s_next --> [*]
     }
     [*] --> skill
-    skill --> [*]
+    state suite <<choice>>
+    skill --> suite : 👤 suite
+    state "Comment Writer" as k_comment_writer
+    suite --> k_comment_writer : Premier commentaire (Comment Writer)
+    suite --> skill : Une autre image (retour à 6. propositions)
+    suite --> skill : Un autre type d'image (retour à 5. type d'image)
+    suite --> [*] : Arrêter ici
     class s_ready,s_weak,s_mechanism,s_type,s_proposals,s_choice,s_prompt,s_generate,s_verify,s_save,s_attach optional
 ```
+
+Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py done --choice`) :
+
+- `comment` · Premier commentaire (Comment Writer) : passe la main à `linkedin-comment-writer`
+- `other` · Une autre image : retour à l'étape `proposals`
+- `type` · Un autre type d'image : retour à l'étape `type`
+- `stop` · Arrêter ici : fin du parcours
 
 ## Mode `routed` · image pour un post déjà relu, appelée par une autre skill (11 steps)
 

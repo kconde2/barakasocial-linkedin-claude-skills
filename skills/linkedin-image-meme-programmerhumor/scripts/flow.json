@@ -69,9 +69,33 @@
     },
     "next": {
       "label": "suite",
-      "do": "demander avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message), rien à lire juste avant donc la carte tout de suite ; sans outil natif, une question courte à options numérotées : premier commentaire (linkedin-comment-writer, proposé seulement quand le post est enregistré, recommandé alors), un autre mème (boucle vers choix ou recherche), un autre type d'image (flow.py stop puis linkedin-image-finder), s'arrêter là ; finir le tour et attendre la réponse (citée avec --answer) ; journal visuel seulement sur demande",
+      "do": "demander avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message), rien à lire juste avant donc la carte tout de suite ; sans outil natif, une question courte à options numérotées : premier commentaire (linkedin-comment-writer, proposé seulement quand le post est enregistré, recommandé alors), un autre mème (boucle vers choix ou recherche), un autre type d'image (flow.py stop puis linkedin-image-finder), s'arrêter là ; finir le tour et attendre la réponse (citée avec --answer) ; journal visuel seulement sur demande ; suites déclarées dans flow.json (choices) : les écrire à la fin du message avec flow.py offer <ids> (la recommandée en premier, seulement celles qui ont du sens), puis valider avec flow.py done next --choice <id ou numéro> --answer « ses mots » ; go n'est pas un choix (il ouvre la carte) ; un retour déclaré passe par --choice, le script revient lui-même à l'étape ; aucune autre suite",
       "skippable": false,
-      "author": true
+      "author": true,
+      "choices": {
+        "comment": {
+          "label": "Premier commentaire (Comment Writer)",
+          "handoff": "linkedin-comment-writer",
+          "pass": "le post et l'id du brouillon"
+        },
+        "other": {
+          "label": "Un autre mème",
+          "loop": "choice"
+        },
+        "search": {
+          "label": "Une nouvelle recherche",
+          "loop": "search"
+        },
+        "type": {
+          "label": "Un autre type d'image (Image Finder)",
+          "handoff": "linkedin-image-finder",
+          "pass": "le post et l'id du brouillon"
+        },
+        "stop": {
+          "label": "Arrêter ici",
+          "stop": true
+        }
+      }
     }
   },
   "modes": {

@@ -119,9 +119,33 @@
     },
     "next": {
       "label": "suite",
-      "do": "proposer en une carte 2 à 4 étapes, la recommandée en premier, plus « arrêter ici », seulement celles qui ont du sens : analyse officielle (linkedin-post-analyzer en mode routé), premier commentaire (linkedin-comment-writer en mode routé ; utile si le lien va en premier commentaire), post suivant de la série (un à la fois : nouveau flow full, autre angle, autre histoire, autre preuve) ; avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message ; sinon une question courte numérotée) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant (sauf si l'auteur a déjà répondu) ; citer le choix (--answer) ; un skill appelé tourne en mode routé avec son propre flow et rend la main ici : ne pas valider cette étape avant son retour, puis reposer la question avec les étapes restantes ; « arrêter ici » ou un skill lancé sans retour : done en citant le choix ; une correction du texte : flow.py back vers l'étape de texte, puis nouvel enregistrement (mise à jour du brouillon) avec un oui frais",
+      "do": "proposer en une carte 2 à 4 étapes, la recommandée en premier, plus « arrêter ici », seulement celles qui ont du sens : analyse officielle (linkedin-post-analyzer en mode routé), premier commentaire (linkedin-comment-writer en mode routé ; utile si le lien va en premier commentaire), post suivant de la série (un à la fois : nouveau flow full, autre angle, autre histoire, autre preuve) ; avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message ; sinon une question courte numérotée) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant (sauf si l'auteur a déjà répondu) ; citer le choix (--answer) ; un skill appelé tourne en mode routé avec son propre flow et rend la main ici : ne pas valider cette étape avant son retour, puis reposer la question avec les étapes restantes ; « arrêter ici » ou un skill lancé sans retour : done en citant le choix ; une correction du texte : flow.py back vers l'étape de texte, puis nouvel enregistrement (mise à jour du brouillon) avec un oui frais ; suites déclarées dans flow.json (choices) : les écrire à la fin du message avec flow.py offer <ids> (la recommandée en premier, seulement celles qui ont du sens), puis valider avec flow.py done next --choice <id ou numéro> --answer « ses mots » ; go n'est pas un choix (il ouvre la carte) ; un retour déclaré passe par --choice, le script revient lui-même à l'étape ; aucune autre suite",
       "skippable": false,
-      "author": true
+      "author": true,
+      "choices": {
+        "analyze": {
+          "label": "Analyse officielle (Post Analyzer)",
+          "handoff": "linkedin-post-analyzer",
+          "handoff_mode": "routed",
+          "pass": "le post et son postId",
+          "returns": true
+        },
+        "comment": {
+          "label": "Premier commentaire (Comment Writer)",
+          "handoff": "linkedin-comment-writer",
+          "handoff_mode": "routed",
+          "pass": "le post et l'id du brouillon",
+          "returns": true
+        },
+        "next_post": {
+          "label": "Post suivant de la série",
+          "restart": "full"
+        },
+        "stop": {
+          "label": "Arrêter ici",
+          "stop": true
+        }
+      }
     },
     "count": {
       "label": "un post ou des versions",

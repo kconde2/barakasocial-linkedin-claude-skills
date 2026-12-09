@@ -77,6 +77,11 @@ RELEASE_NOTES = {
     ("linkedin-post-writer", "0.1.0-preview.30"): "Chaque skill embarque sa carte (references/flow-map.md) : ses étapes, ses boucles, ses suites et sa place parmi les autres skills, en diagramme d'états, pour que l'agent sache où il en est et ce qui peut venir après.",
     ("linkedin-profile-optimizer", "0.1.0-preview.30"): "Chaque skill embarque sa carte (references/flow-map.md) : ses étapes, ses boucles, ses suites et sa place parmi les autres skills, en diagramme d'états, pour que l'agent sache où il en est et ce qui peut venir après.",
     ("linkedin-image-finder", "0.1.0-preview.30"): "Chaque skill embarque sa carte (references/flow-map.md) : ses étapes, ses boucles, ses suites et sa place parmi les autres skills, en diagramme d'états, pour que l'agent sache où il en est et ce qui peut venir après.",
+    ("linkedin-hook-generator", "0.1.0-preview.31"): "Les suites de fin de parcours sont déclarées et contrôlées dans chaque skill : écrites en fin de message, choisies par numéro ou par tes mots ; « go » ouvre la carte de choix, et toute autre suite est refusée.",
+    ("linkedin-post-analyzer", "0.1.0-preview.31"): "Les suites de fin de parcours sont déclarées et contrôlées dans chaque skill : écrites en fin de message, choisies par numéro ou par tes mots ; « go » ouvre la carte de choix, et toute autre suite est refusée.",
+    ("linkedin-post-writer", "0.1.0-preview.31"): "Les suites de fin de parcours sont déclarées et contrôlées dans chaque skill : écrites en fin de message, choisies par numéro ou par tes mots ; « go » ouvre la carte de choix, et toute autre suite est refusée.",
+    ("linkedin-profile-optimizer", "0.1.0-preview.31"): "Les suites de fin de parcours sont déclarées et contrôlées dans chaque skill : écrites en fin de message, choisies par numéro ou par tes mots ; « go » ouvre la carte de choix, et toute autre suite est refusée.",
+    ("linkedin-image-finder", "0.1.0-preview.31"): "Les suites de fin de parcours sont déclarées et contrôlées dans chaque skill : écrites en fin de message, choisies par numéro ou par tes mots ; « go » ouvre la carte de choix, et toute autre suite est refusée.",
 }
 
 

@@ -43,9 +43,33 @@
     },
     "next": {
       "label": "suite",
-      "do": "mode direct : proposer en une carte avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message ; sinon une question courte numérotée) 2 à 4 suites, la recommandée en premier, plus « arrêter ici » : écrire cet angle (linkedin-post-writer, en lui passant la fiche ; angle de vente ou d'opportunité : linkedin-post-writer-sales, directement ou par l'aiguillage de linkedin-post-writer), choisir un autre angle (flow.py back choice), trouver d'autres sujets (linkedin-topic-finder) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant (sauf si l'auteur a déjà répondu) ; citer le choix (--answer) ; skill absent : le dire et proposer de l'installer ; l'écriture ne commence que si l'auteur choisit l'étape d'écriture ; jamais d'enregistrement ni de publication",
+      "do": "mode direct : proposer en une carte avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message ; sinon une question courte numérotée) 2 à 4 suites, la recommandée en premier, plus « arrêter ici » : écrire cet angle (linkedin-post-writer, en lui passant la fiche ; angle de vente ou d'opportunité : linkedin-post-writer-sales, directement ou par l'aiguillage de linkedin-post-writer), choisir un autre angle (flow.py back choice), trouver d'autres sujets (linkedin-topic-finder) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant (sauf si l'auteur a déjà répondu) ; citer le choix (--answer) ; skill absent : le dire et proposer de l'installer ; l'écriture ne commence que si l'auteur choisit l'étape d'écriture ; jamais d'enregistrement ni de publication ; suites déclarées dans flow.json (choices) : les écrire à la fin du message avec flow.py offer <ids> (la recommandée en premier, seulement celles qui ont du sens), puis valider avec flow.py done next --choice <id ou numéro> --answer « ses mots » ; go n'est pas un choix (il ouvre la carte) ; un retour déclaré passe par --choice, le script revient lui-même à l'étape ; aucune autre suite",
       "skippable": false,
-      "author": true
+      "author": true,
+      "choices": {
+        "write": {
+          "label": "Écrire cet angle (Post Writer)",
+          "handoff": "linkedin-post-writer",
+          "pass": "la fiche de l'angle"
+        },
+        "sales": {
+          "label": "Écrire cet angle de vente (Post Writer Sales)",
+          "handoff": "linkedin-post-writer-sales",
+          "pass": "la fiche de l'angle"
+        },
+        "other": {
+          "label": "Choisir un autre angle",
+          "loop": "choice"
+        },
+        "topics": {
+          "label": "Trouver d'autres sujets (Topic Finder)",
+          "handoff": "linkedin-topic-finder"
+        },
+        "stop": {
+          "label": "Arrêter ici",
+          "stop": true
+        }
+      }
     },
     "handback": {
       "label": "retour",

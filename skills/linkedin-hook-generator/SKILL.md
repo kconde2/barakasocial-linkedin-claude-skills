@@ -2,7 +2,7 @@
 name: linkedin-hook-generator
 description: Generate or improve LinkedIn opening lines from a finished post. Judge whether the post is strong enough, ask how many hooks and which types, rank them, then graft the chosen one onto the post. Use for hook requests, not full-post writing.
 metadata:
-  version: "0.1.0-preview.30"
+  version: "0.1.0-preview.31"
   author: BarakaSocial
 ---
 
@@ -11,6 +11,8 @@ metadata:
 The opening has one job: make the intended reader understand, in one second, what the post is about and why the next line is worth reading. The post must deliver what its opening promises.
 
 ## Workflow lock (do this first, every time)
+
+**Next steps.** They are declared as `choices` of the `next` step in `scripts/flow.json`: write them at the end of the final message with `flow.py offer <ids>` (recommended first, only those that make sense), record the pick with `flow.py done next --choice <id or number> --answer "<their words>"`. "go" is not a pick: it opens the native question card. The script refuses any other next step.
 
 **Map.** `references/flow-map.md` (generated from `scripts/flow.json`, do not edit) draws this skill's steps, loops and declared next steps, and where it sits among the other skills. Read it when you need to see where you are or what can come next; `scripts/flow.py` stays the authority.
 

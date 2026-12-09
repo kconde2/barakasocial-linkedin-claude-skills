@@ -19,10 +19,11 @@ stateDiagram-v2
         state "Post Writer Sales" as k_post_writer_sales
         state "Post Writer From Image" as k_post_writer_from_image
         state "Takeaway Line" as k_takeaway_line
+        k_post_writer --> k_takeaway_line
         k_post_writer --> k_post_writer_sales
         k_post_writer --> k_post_writer_from_image
-        k_post_writer --> k_takeaway_line
         k_post_writer_from_image --> k_takeaway_line
+        k_takeaway_line --> k_post_writer
     }
     state "Verdict" as g4 {
         state "Post Analyzer" as k_post_analyzer
@@ -42,7 +43,9 @@ stateDiagram-v2
         k_image_meme --> k_image_meme_programmerhumor
         k_image_meme --> k_image_meme_imgflip
         k_image_infographic --> k_image_finder
+        k_image_meme_programmerhumor --> k_image_finder
         k_image_meme_programmerhumor --> k_image_meme
+        k_image_meme_imgflip --> k_image_finder
         k_image_meme_imgflip --> k_image_meme
     }
     state "Commentaire · Comment Writer" as g6
@@ -56,13 +59,15 @@ stateDiagram-v2
     g1 --> g2
     g2 --> g3
     g2 --> g1
-    g3 --> g2
-    g3 --> g4
-    g3 --> g5
     g3 --> g6
+    g3 --> g4
+    g3 --> g2
+    g3 --> g5
+    g9 --> g6
+    g9 --> g4
     g9 --> g3
-    g4 --> g5
     g4 --> g6
+    g4 --> g5
     g4 --> g3
     g5 --> g6
     g5 --> g3

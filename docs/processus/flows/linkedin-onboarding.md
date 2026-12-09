@@ -38,7 +38,14 @@ stateDiagram-v2
         s_next --> [*]
     }
     [*] --> skill
-    skill --> [*]
+    state suite <<choice>>
+    skill --> suite : 👤 suite
+    suite --> skill : Une autre section manquante (retour à 3. section)
+    state "Topic Finder" as k_topic_finder
+    suite --> k_topic_finder : Trouver un sujet (Topic Finder)
+    state "Post Writer" as k_post_writer
+    suite --> k_post_writer : Écrire un post (Post Writer)
+    suite --> [*] : Arrêter ici
     class s_objectives,s_consent_read,s_write optional
 ```
 
@@ -53,7 +60,14 @@ Boucles : 8. write vers 6. questions, 7. preview ; 10. next vers 3. choose.
 7. **aperçu** (`preview`, obligatoire) : afficher dans le message final le tableau champ, valeur, base (reported ou inferred), source et le statut qui serait enregistré (done si le minimum est atteint, sinon partial avec missing ou skipped) ; finir le tour sur « Regardez, puis dites go ou donnez votre choix (écrire, modifier, ne pas écrire) » ; la carte écrire, modifier, ne pas écrire vient au tour suivant si l'auteur n'a pas déjà répondu
 8. **écriture** (`write`, sautable avec une raison, 👤 auteur, accord frais) : écrire seulement après un accord explicite donné depuis l'aperçu (cité avec --answer) : relire le fichier, fusionner sans supprimer, garder les ID, sans doublon, onboarding.sections.\<key\> (statut, updated_at, missing) dans la même écriture, vérifier le JSON enregistré ; « modifier » : flow.py back questions (changer des réponses) ou flow.py back preview (corriger l'aperçu) ; « ne pas écrire » : sauter en citant l'auteur ; silence, option présélectionnée ou choix antérieur n'est pas un accord
 9. **compte rendu** (`report`, obligatoire) : donner le chemin et ce qui a vraiment été enregistré, dont ce qui reste inferred ; rien écrit : le dire ; sans accès fichier, donner le JSON à copier et dire que rien n'est enregistré
-10. **suite** (`next`, obligatoire, 👤 auteur) : une question, la recommandée en premier, plus « s'arrêter là » : autre section manquante (celle que l'objectif exige d'abord), trouver un sujet (linkedin-topic-finder), écrire un post (linkedin-post-writer) ; outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message) ; si un contenu à lire précède, finir le tour sur le contenu et poser la carte au tour suivant ; citer le choix (--answer) ; une autre section : flow.py back choose sans valider cette étape ; autre skill ou « s'arrêter là » : done en citant le choix, puis charger le skill choisi
+10. **suite** (`next`, obligatoire, 👤 auteur) : une question, la recommandée en premier, plus « s'arrêter là » : autre section manquante (celle que l'objectif exige d'abord), trouver un sujet (linkedin-topic-finder), écrire un post (linkedin-post-writer) ; outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message) ; si un contenu à lire précède, finir le tour sur le contenu et poser la carte au tour suivant ; citer le choix (--answer) ; une autre section : flow.py back choose sans valider cette étape ; autre skill ou « s'arrêter là » : done en citant le choix, puis charger le skill choisi ; suites déclarées dans flow.json (choices) : les écrire à la fin du message avec flow.py offer \<ids\> (la recommandée en premier, seulement celles qui ont du sens), puis valider avec flow.py done next --choice \<id ou numéro\> --answer « ses mots » ; go n'est pas un choix (il ouvre la carte) ; un retour déclaré passe par --choice, le script revient lui-même à l'étape ; aucune autre suite
+
+Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py done --choice`) :
+
+- `section` · Une autre section manquante : retour à l'étape `choose`
+- `topic` · Trouver un sujet (Topic Finder) : passe la main à `linkedin-topic-finder`
+- `write` · Écrire un post (Post Writer) : passe la main à `linkedin-post-writer`
+- `stop` · Arrêter ici : fin du parcours
 
 ## Mode `jit` · juste à temps (une section) (8 étapes)
 

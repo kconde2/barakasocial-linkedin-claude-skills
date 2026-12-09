@@ -70,9 +70,60 @@
     },
     "next": {
       "label": "suite",
-      "do": "une question, 2 à 4 suites, la recommandée en premier, plus « s'arrêter là », seulement celles qui ont du sens : brouillon enregistré : premier commentaire (linkedin-comment-writer en mode routed, avec le post et l'id du brouillon ; recommandé alors) ; prêt mais non enregistré : image (linkedin-image-finder en mode routed), enregistrer quand même (flow.py back draft) ; à renforcer : correction ou reprise (linkedin-post-writer), phrase à emporter (linkedin-takeaway-line en mode routed) si la fin en manque ; mode correct : autre tour de corrections ; réanalyser une version révisée ; outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message) ; si un contenu à lire précède, finir le tour sur le contenu et poser la carte au tour suivant ; attendre le choix et le citer (--answer) ; boucles, sans valider cette étape : autre tour de corrections : flow.py back correct ; réanalyser : flow.py back input ; enregistrer : flow.py back draft ; un skill appelé en mode routed rend la main ici : ne pas valider cette étape avant son retour, puis reposer la question avec les suites restantes ; « s'arrêter là » ou linkedin-post-writer : done en citant le choix (puis charger linkedin-post-writer avec le post et les choix faits)",
+      "do": "une question, 2 à 4 suites, la recommandée en premier, plus « s'arrêter là », seulement celles qui ont du sens : brouillon enregistré : premier commentaire (linkedin-comment-writer en mode routed, avec le post et l'id du brouillon ; recommandé alors) ; prêt mais non enregistré : image (linkedin-image-finder en mode routed), enregistrer quand même (flow.py back draft) ; à renforcer : correction ou reprise (linkedin-post-writer), phrase à emporter (linkedin-takeaway-line en mode routed) si la fin en manque ; mode correct : autre tour de corrections ; réanalyser une version révisée ; outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message) ; si un contenu à lire précède, finir le tour sur le contenu et poser la carte au tour suivant ; attendre le choix et le citer (--answer) ; boucles, sans valider cette étape : autre tour de corrections : flow.py back correct ; réanalyser : flow.py back input ; enregistrer : flow.py back draft ; un skill appelé en mode routed rend la main ici : ne pas valider cette étape avant son retour, puis reposer la question avec les suites restantes ; « s'arrêter là » ou linkedin-post-writer : done en citant le choix (puis charger linkedin-post-writer avec le post et les choix faits) ; suites déclarées dans flow.json (choices) : les écrire à la fin du message avec flow.py offer <ids> (la recommandée en premier, seulement celles qui ont du sens), puis valider avec flow.py done next --choice <id ou numéro> --answer « ses mots » ; go n'est pas un choix (il ouvre la carte) ; un retour déclaré passe par --choice, le script revient lui-même à l'étape ; aucune autre suite",
       "skippable": false,
-      "author": true
+      "author": true,
+      "choices": {
+        "comment": {
+          "label": "Premier commentaire (Comment Writer)",
+          "handoff": "linkedin-comment-writer",
+          "handoff_mode": "routed",
+          "pass": "le post et l'id du brouillon",
+          "returns": true
+        },
+        "image": {
+          "label": "Image (Image Finder)",
+          "handoff": "linkedin-image-finder",
+          "handoff_mode": "routed",
+          "pass": "le post et l'id du brouillon",
+          "returns": true
+        },
+        "save": {
+          "label": "Enregistrer quand même",
+          "loop": "draft"
+        },
+        "fix": {
+          "label": "Correction ou reprise (Post Writer)",
+          "handoff": "linkedin-post-writer",
+          "pass": "le post, le diagnostic et le postId"
+        },
+        "takeaway": {
+          "label": "Phrase à emporter (Takeaway Line)",
+          "handoff": "linkedin-takeaway-line",
+          "handoff_mode": "routed",
+          "pass": "le post",
+          "returns": true
+        },
+        "compare": {
+          "label": "Comparer à mes meilleurs posts (Post Compare Top)",
+          "handoff": "linkedin-post-compare-top",
+          "handoff_mode": "routed",
+          "pass": "le post et son postId",
+          "returns": true
+        },
+        "more_fixes": {
+          "label": "Un autre tour de corrections",
+          "loop": "correct"
+        },
+        "reanalyze": {
+          "label": "Réanalyser une version révisée",
+          "loop": "input"
+        },
+        "stop": {
+          "label": "Arrêter ici",
+          "stop": true
+        }
+      }
     },
     "draft": {
       "label": "brouillon",

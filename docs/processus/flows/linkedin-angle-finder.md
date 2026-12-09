@@ -36,7 +36,16 @@ stateDiagram-v2
         s_next --> [*]
     }
     [*] --> skill
-    skill --> [*]
+    state suite <<choice>>
+    skill --> suite : 👤 suite
+    state "Post Writer" as k_post_writer
+    suite --> k_post_writer : Écrire cet angle (Post Writer)
+    state "Post Writer Sales" as k_post_writer_sales
+    suite --> k_post_writer_sales : Écrire cet angle de vente (Post Writer Sales)
+    suite --> skill : Choisir un autre angle (retour à 4. choix de l'angle)
+    state "Topic Finder" as k_topic_finder
+    suite --> k_topic_finder : Trouver d'autres sujets (Topic Finder)
+    suite --> [*] : Arrêter ici
     class s_unlock,s_position optional
 ```
 
@@ -49,7 +58,15 @@ Boucles : 4. choice vers 2. angles ; 5. unlock vers 4. choice ; 6. position vers
 5. **fait manquant** (`unlock`, sautable avec une raison, 👤 auteur, accord frais, sautable sans citation si la condition est remplie) : seulement si l'angle choisi est un angle à débloquer : poser en une question avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message ; sinon une question courte numérotée) la question exacte du fait manquant, finir le tour et attendre la réponse ; enregistrer la réponse (flow.py author) et valider en la citant (--answer, une réponse donnée après le choix) ; le fait garde sa provenance (vécu de l'auteur, position de l'auteur ou fait sourcé) et l'angle passe dans les angles possibles ; l'auteur n'a pas le fait ou la réponse ne porte pas l'angle : le dire et proposer un autre angle (flow.py back choice) ; jamais écrire l'angle sur un fait deviné ; angle possible choisi : sauter avec la raison (sans citation) ; fait déjà donné par l'auteur avec son choix : sauter en citant ses mots dans la raison
 6. **position de l'auteur** (`position`, sautable avec une raison, 👤 auteur, sautable sans citation si la condition est remplie) : seulement si l'angle choisi est une prise de position marquée « à valider » : demander en une question avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message ; sinon une question courte numérotée) si l'auteur tient cette position et pourquoi, dans ses mots ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant (sauf si l'auteur a déjà répondu) ; sans oui : proposer un autre angle (flow.py back choice) ou garder l'angle comme une question ouverte, jamais comme l'avis de l'auteur ; angle sans prise de position ou position déjà citée : sauter avec la raison (sans citation)
 7. **fiche de l'angle** (`brief`, obligatoire) : écrire une ligne chacun : matière avec sa provenance, angle choisi (en une phrase ; angle principal et angles de contraste ou de preuve s'ils sont combinés), émotion visée et le fait dont elle vient, question ouverte et la chute qui y répond, action du lecteur et commentaire probable, position de l'auteur (citée, aucune nécessaire ou à valider), faits manquants à demander, jamais à inventer ; angle débloqué : le fait donné par l'auteur, cité
-8. **suite** (`next`, obligatoire, 👤 auteur) : mode direct : proposer en une carte avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message ; sinon une question courte numérotée) 2 à 4 suites, la recommandée en premier, plus « arrêter ici » : écrire cet angle (linkedin-post-writer, en lui passant la fiche ; angle de vente ou d'opportunité : linkedin-post-writer-sales, directement ou par l'aiguillage de linkedin-post-writer), choisir un autre angle (flow.py back choice), trouver d'autres sujets (linkedin-topic-finder) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant (sauf si l'auteur a déjà répondu) ; citer le choix (--answer) ; skill absent : le dire et proposer de l'installer ; l'écriture ne commence que si l'auteur choisit l'étape d'écriture ; jamais d'enregistrement ni de publication
+8. **suite** (`next`, obligatoire, 👤 auteur) : mode direct : proposer en une carte avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message ; sinon une question courte numérotée) 2 à 4 suites, la recommandée en premier, plus « arrêter ici » : écrire cet angle (linkedin-post-writer, en lui passant la fiche ; angle de vente ou d'opportunité : linkedin-post-writer-sales, directement ou par l'aiguillage de linkedin-post-writer), choisir un autre angle (flow.py back choice), trouver d'autres sujets (linkedin-topic-finder) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant (sauf si l'auteur a déjà répondu) ; citer le choix (--answer) ; skill absent : le dire et proposer de l'installer ; l'écriture ne commence que si l'auteur choisit l'étape d'écriture ; jamais d'enregistrement ni de publication ; suites déclarées dans flow.json (choices) : les écrire à la fin du message avec flow.py offer \<ids\> (la recommandée en premier, seulement celles qui ont du sens), puis valider avec flow.py done next --choice \<id ou numéro\> --answer « ses mots » ; go n'est pas un choix (il ouvre la carte) ; un retour déclaré passe par --choice, le script revient lui-même à l'étape ; aucune autre suite
+
+Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py done --choice`) :
+
+- `write` · Écrire cet angle (Post Writer) : passe la main à `linkedin-post-writer`
+- `sales` · Écrire cet angle de vente (Post Writer Sales) : passe la main à `linkedin-post-writer-sales`
+- `other` · Choisir un autre angle : retour à l'étape `choice`
+- `topics` · Trouver d'autres sujets (Topic Finder) : passe la main à `linkedin-topic-finder`
+- `stop` · Arrêter ici : fin du parcours
 
 ## Mode `routed` · angles appelés par un autre skill (retour à l'appelant) (8 étapes)
 

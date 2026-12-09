@@ -39,9 +39,32 @@
     },
     "next": {
       "label": "suite",
-      "do": "une question, la recommandée en premier, plus « s'arrêter là » : prochain sujet avec les playbooks à jour (linkedin-topic-finder), écrire un post (linkedin-post-writer), reprendre un post faible en nouveau brouillon (linkedin-post-writer, jamais modifier un post publié), revoir une autre période ; outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message) ; si un contenu à lire précède, finir le tour sur le contenu et poser la carte au tour suivant ; citer le choix (--answer) ; autre période : flow.py back scope sans valider cette étape ; autre skill ou « s'arrêter là » : done en citant le choix, puis charger le skill choisi ; ce skill n'enregistre jamais de post",
+      "do": "une question, la recommandée en premier, plus « s'arrêter là » : prochain sujet avec les playbooks à jour (linkedin-topic-finder), écrire un post (linkedin-post-writer), reprendre un post faible en nouveau brouillon (linkedin-post-writer, jamais modifier un post publié), revoir une autre période ; outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message) ; si un contenu à lire précède, finir le tour sur le contenu et poser la carte au tour suivant ; citer le choix (--answer) ; autre période : flow.py back scope sans valider cette étape ; autre skill ou « s'arrêter là » : done en citant le choix, puis charger le skill choisi ; ce skill n'enregistre jamais de post ; suites déclarées dans flow.json (choices) : les écrire à la fin du message avec flow.py offer <ids> (la recommandée en premier, seulement celles qui ont du sens), puis valider avec flow.py done next --choice <id ou numéro> --answer « ses mots » ; go n'est pas un choix (il ouvre la carte) ; un retour déclaré passe par --choice, le script revient lui-même à l'étape ; aucune autre suite",
       "skippable": false,
-      "author": true
+      "author": true,
+      "choices": {
+        "topic": {
+          "label": "Prochain sujet avec les playbooks à jour (Topic Finder)",
+          "handoff": "linkedin-topic-finder"
+        },
+        "write": {
+          "label": "Écrire un post (Post Writer)",
+          "handoff": "linkedin-post-writer"
+        },
+        "rework": {
+          "label": "Reprendre un post faible en nouveau brouillon (Post Writer)",
+          "handoff": "linkedin-post-writer",
+          "pass": "le post faible ; jamais modifier un post publié"
+        },
+        "period": {
+          "label": "Revoir une autre période",
+          "loop": "scope"
+        },
+        "stop": {
+          "label": "Arrêter ici",
+          "stop": true
+        }
+      }
     }
   },
   "modes": {

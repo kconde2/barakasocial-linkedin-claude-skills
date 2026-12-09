@@ -5,7 +5,7 @@ Generated from `scripts/flow.json` and the shared `references/process.md` (do no
 ## Where this skill sits
 
 Next steps of the other skills that lead here: none.
-Next steps from here: `linkedin-post-writer`.
+Next steps from here: `linkedin-comment-writer` (Premier commentaire (Comment Writer)), `linkedin-post-analyzer` (Analyse officielle (Post Analyzer)), `linkedin-post-writer`.
 
 Legend (French, as shown to the author): Légende (diagramme d'états UML) : le grand cadre est le skill, ses étapes dedans dans l'ordre · cadre en pointillés : étape que l'agent peut sauter en disant pourquoi, les autres sont obligatoires · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche « boucle » : retour vers une étape antérieure que l'auteur peut demander · losange : question de suite posée à l'auteur, une flèche par suite déclarée (vers un autre skill, un retour ou l'arrêt) · ● début, ◉ fin.
 
@@ -57,6 +57,24 @@ stateDiagram-v2
         s_next --> [*]
     }
     [*] --> skill
-    skill --> [*]
+    state suite <<choice>>
+    skill --> suite : 👤 suite
+    state "Comment Writer · routed" as k_comment_writer
+    suite --> k_comment_writer : Premier commentaire (Comment Writer)
+    k_comment_writer --> suite : retour
+    state "Post Analyzer · routed" as k_post_analyzer
+    suite --> k_post_analyzer : Analyse officielle (Post Analyzer)
+    k_post_analyzer --> suite : retour
+    suite --> skill : D'autres accroches (retour à 8. choix)
+    suite --> skill : Changer l'accroche greffée (retour à 10. greffe)
+    suite --> [*] : Arrêter ici
     class s_weak,s_save,s_image optional
 ```
+
+Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py done --choice`) :
+
+- `comment` · Premier commentaire (Comment Writer) : passe la main à `linkedin-comment-writer` (routed), qui rend la main ici
+- `analyze` · Analyse officielle (Post Analyzer) : passe la main à `linkedin-post-analyzer` (routed), qui rend la main ici
+- `other` · D'autres accroches : retour à l'étape `choice`
+- `graft` · Changer l'accroche greffée : retour à l'étape `graft`
+- `stop` · Arrêter ici : fin du parcours

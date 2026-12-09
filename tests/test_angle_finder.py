@@ -236,8 +236,14 @@ class AngleFinderUnlockPathTest(unittest.TestCase):
         self.ok("done", "unlock", "--answer", "je l'ai vécu en mars avec un client qui a refusé la facture")
         self.ok("skip", "position", "--reason", "angle sans prise de position")
         self.ok("done", "brief")
+        self.refused("offer", "schedule")
+        self.assertIn("1. Écrire cet angle (Post Writer) (recommandé)", self.ok("offer", "write", "other", "stop"))
         self.ok("author", "go")
-        self.assertIn("terminé", self.ok("done", "next", "--answer", "go"))
+        self.refused("done", "next", "--choice", "write", "--answer", "go")
+        self.ok("author", "écris-le")
+        out = self.ok("done", "next", "--choice", "1", "--answer", "écris-le")
+        self.assertIn("Relais vers linkedin-post-writer", out)
+        self.assertIn("terminé", out)
 
     def test_no_fact_goes_back_to_the_choice(self):
         self.reach_choice("routed")

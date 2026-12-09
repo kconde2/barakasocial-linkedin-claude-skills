@@ -2,7 +2,7 @@
 name: linkedin-post-writer-from-image
 description: Write a LinkedIn post starting from an image the author already has (meme, screenshot, photo, drawing). Reads the image and its mechanism, checks its origin, links it to the author, proposes 3 angles, asks at most one question for true material, then writes 3 versions where the text tells what the image does not show. Specialist of linkedin-post-writer; never invents a memory, never describes the image in the text.
 metadata:
-  version: "0.1.0-preview.30"
+  version: "0.1.0-preview.31"
   author: BarakaSocial
 ---
 
@@ -13,6 +13,8 @@ Here the image is fixed and the text adapts to it, the reverse of the usual path
 This skill is a specialist of linkedin-post-writer, which routes "write a post from this image" requests here. It can also be used alone.
 
 ## Workflow lock (do this first, every time)
+
+**Next steps.** They are declared as `choices` of the `next` step in `scripts/flow.json`: write them at the end of the final message with `flow.py offer <ids>` (recommended first, only those that make sense), record the pick with `flow.py done next --choice <id or number> --answer "<their words>"`. "go" is not a pick: it opens the native question card. The script refuses any other next step.
 
 **Map.** `references/flow-map.md` (generated from `scripts/flow.json`, do not edit) draws this skill's steps, loops and declared next steps, and where it sits among the other skills. Read it when you need to see where you are or what can come next; `scripts/flow.py` stays the authority.
 

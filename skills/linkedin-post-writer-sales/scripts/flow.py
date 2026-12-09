@@ -206,6 +206,11 @@ def main():
         if unknown or not offered:
             sys.exit(f"GATE: unknown or missing choice(s) {', '.join(unknown) or '-'}. Declared for "
                      f"'{label(cur)}': {', '.join(choices)}. Offer only these, never another action.")
+        mode_loops = FLOW["modes"][state["mode"]].get("loops", {}).get(cur, [])
+        off_mode = [c for c in offered if (choices[c].get("loop") and choices[c]["loop"] not in mode_loops)
+                    or state["mode"] in choices[c].get("not_in", [])]
+        if off_mode:
+            sys.exit(f"GATE: not available in mode '{state['mode']}': {', '.join(off_mode)}.")
         used = [c for c in offered if c in state.get("used", [])]
         if used:
             sys.exit(f"GATE: already done in this flow: {', '.join(used)}. Offer the remaining ones.")
@@ -336,6 +341,9 @@ def main():
                 return
             rec["handoff"] = spec["handoff"]
             print(f"Choix : {spec['label']}. {relay}")
+        if spec.get("restart"):
+            print(f"Choix : {spec['label']}. Ce parcours est terminé ; démarrez le suivant avec "
+                  f"flow.py start {spec['restart']}.")
         rec["answer"] = a.answer
         rec["choice"] = pick
     elif rule.get("author"):

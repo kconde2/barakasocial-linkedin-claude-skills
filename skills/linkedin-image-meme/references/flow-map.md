@@ -5,7 +5,7 @@ Generated from `scripts/flow.json` and the shared `references/process.md` (do no
 ## Where this skill sits
 
 Next steps of the other skills that lead here: `linkedin-post-writer-from-image`, `linkedin-image-finder`, `linkedin-image-meme-programmerhumor`, `linkedin-image-meme-imgflip`.
-Next steps from here: `linkedin-image-finder`, `linkedin-image-meme-programmerhumor`, `linkedin-image-meme-imgflip`.
+Next steps from here: `linkedin-comment-writer` (Premier commentaire (Comment Writer)), `linkedin-image-finder` (Un autre type d'image (Image Finder)), `linkedin-image-meme-programmerhumor`, `linkedin-image-meme-imgflip`.
 
 Legend (French, as shown to the author): Légende (diagramme d'états UML) : le grand cadre est le skill, ses étapes dedans dans l'ordre · cadre en pointillés : étape que l'agent peut sauter en disant pourquoi, les autres sont obligatoires · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche « boucle » : retour vers une étape antérieure que l'auteur peut demander · losange : question de suite posée à l'auteur, une flèche par suite déclarée (vers un autre skill, un retour ou l'arrêt) · ● début, ◉ fin.
 
@@ -50,9 +50,25 @@ stateDiagram-v2
         s_next --> [*]
     }
     [*] --> skill
-    skill --> [*]
+    state suite <<choice>>
+    skill --> suite : 👤 suite
+    state "Comment Writer" as k_comment_writer
+    suite --> k_comment_writer : Premier commentaire (Comment Writer)
+    suite --> skill : Un autre mème (retour à 5. choix)
+    suite --> skill : D'autres sources (retour à 2. sources et nombre)
+    state "Image Finder" as k_image_finder
+    suite --> k_image_finder : Un autre type d'image (Image Finder)
+    suite --> [*] : Arrêter ici
     class s_edit,s_verify,s_save,s_attach optional
 ```
+
+Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py done --choice`) :
+
+- `comment` · Premier commentaire (Comment Writer) : passe la main à `linkedin-comment-writer`
+- `other` · Un autre mème : retour à l'étape `choice`
+- `sources` · D'autres sources : retour à l'étape `sources`
+- `type` · Un autre type d'image (Image Finder) : passe la main à `linkedin-image-finder`
+- `stop` · Arrêter ici : fin du parcours
 
 ## Mode `routed` · mème, routé par linkedin-image-finder (7 steps)
 

@@ -59,7 +59,7 @@ class FlowDiagramsTest(unittest.TestCase):
                     for source, targets in spec.get("loops", {}).items():
                         for target in targets:
                             self.assertIn(f"{builder.node_id(source)} --> {builder.node_id(target)} : boucle", chart)
-                    choices = flow["steps"][spec["steps"][-1]].get("choices", {})
+                    choices = builder.available(flow, mode)
                     self.assertEqual("state suite <<choice>>" in chart, bool(choices))
                     for choice in choices.values():
                         if choice.get("handoff"):
@@ -131,16 +131,17 @@ class FlowDefinitionTest(unittest.TestCase):
                         self.assertTrue(rule.get("author"), f"{step}: choices belong to author steps")
                         self.assertRegex(cid, r"^[a-z][a-z0-9_]*$")
                         self.assertLessEqual(set(choice), {"label", "handoff", "handoff_mode", "pass", "returns",
-                                                           "loop", "stop"}, f"{step}.{cid}")
+                                                           "loop", "stop", "restart", "not_in"}, f"{step}.{cid}")
                         self.assertTrue(choice["label"].strip(), f"{step}.{cid}")
                         if choice.get("handoff"):
                             self.assertTrue((ROOT / "skills" / choice["handoff"] / "SKILL.md").exists(),
                                             f"{step}.{cid}: handoff to an unknown skill")
                         if choice.get("loop"):
-                            for mode, spec in flow["modes"].items():
-                                if step in spec["steps"]:
-                                    self.assertIn(choice["loop"], spec.get("loops", {}).get(step, []),
-                                                  f"{mode}: choice {cid} loops outside the declared loops")
+                                self.assertTrue(any(choice["loop"] in spec.get("loops", {}).get(step, [])
+                                                    for spec in flow["modes"].values()),
+                                                f"choice {cid} loops outside every declared loop")
+                        if choice.get("restart"):
+                            self.assertIn(choice["restart"], flow["modes"], f"{step}.{cid}")
                 self.assertTrue(flow["modes"])
                 for mode, spec in flow["modes"].items():
                     steps = spec["steps"]

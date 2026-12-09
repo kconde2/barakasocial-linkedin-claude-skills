@@ -4,8 +4,8 @@ Generated from `scripts/flow.json` and the shared `references/process.md` (do no
 
 ## Where this skill sits
 
-Next steps of the other skills that lead here: `linkedin-post-writer`, `linkedin-post-writer-sales`, `linkedin-post-writer-from-image`, `linkedin-post-compare-top`.
-Next steps from here: `linkedin-image-finder`, `linkedin-comment-writer`, `linkedin-post-writer`, `linkedin-takeaway-line`, `linkedin-post-compare-top`.
+Next steps of the other skills that lead here: `linkedin-post-writer`, `linkedin-post-writer-sales`, `linkedin-post-writer-from-image`, `linkedin-hook-generator`, `linkedin-takeaway-line`, `linkedin-post-compare-top`.
+Next steps from here: `linkedin-comment-writer` (Premier commentaire (Comment Writer)), `linkedin-image-finder` (Image (Image Finder)), `linkedin-post-writer` (Correction ou reprise (Post Writer)), `linkedin-takeaway-line` (Phrase à emporter (Takeaway Line)), `linkedin-post-compare-top` (Comparer à mes meilleurs posts (Post Compare Top)).
 
 Legend (French, as shown to the author): Légende (diagramme d'états UML) : le grand cadre est le skill, ses étapes dedans dans l'ordre · cadre en pointillés : étape que l'agent peut sauter en disant pourquoi, les autres sont obligatoires · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche « boucle » : retour vers une étape antérieure que l'auteur peut demander · losange : question de suite posée à l'auteur, une flèche par suite déclarée (vers un autre skill, un retour ou l'arrêt) · ● début, ◉ fin.
 
@@ -57,9 +57,38 @@ stateDiagram-v2
         s_next --> [*]
     }
     [*] --> skill
-    skill --> [*]
+    state suite <<choice>>
+    skill --> suite : 👤 suite
+    state "Comment Writer · routed" as k_comment_writer
+    suite --> k_comment_writer : Premier commentaire (Comment Writer)
+    k_comment_writer --> suite : retour
+    state "Image Finder · routed" as k_image_finder
+    suite --> k_image_finder : Image (Image Finder)
+    k_image_finder --> suite : retour
+    suite --> skill : Enregistrer quand même (retour à 9. brouillon)
+    state "Post Writer" as k_post_writer
+    suite --> k_post_writer : Correction ou reprise (Post Writer)
+    state "Takeaway Line · routed" as k_takeaway_line
+    suite --> k_takeaway_line : Phrase à emporter (Takeaway Line)
+    k_takeaway_line --> suite : retour
+    state "Post Compare Top · routed" as k_post_compare_top
+    suite --> k_post_compare_top : Comparer à mes meilleurs posts (Post Compare Top)
+    k_post_compare_top --> suite : retour
+    suite --> skill : Réanalyser une version révisée (retour à 3. texte)
+    suite --> [*] : Arrêter ici
     class s_draft,s_image optional
 ```
+
+Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py done --choice`) :
+
+- `comment` · Premier commentaire (Comment Writer) : passe la main à `linkedin-comment-writer` (routed), qui rend la main ici
+- `image` · Image (Image Finder) : passe la main à `linkedin-image-finder` (routed), qui rend la main ici
+- `save` · Enregistrer quand même : retour à l'étape `draft`
+- `fix` · Correction ou reprise (Post Writer) : passe la main à `linkedin-post-writer`
+- `takeaway` · Phrase à emporter (Takeaway Line) : passe la main à `linkedin-takeaway-line` (routed), qui rend la main ici
+- `compare` · Comparer à mes meilleurs posts (Post Compare Top) : passe la main à `linkedin-post-compare-top` (routed), qui rend la main ici
+- `reanalyze` · Réanalyser une version révisée : retour à l'étape `input`
+- `stop` · Arrêter ici : fin du parcours
 
 ## Mode `correct` · analyser et corriger (14 steps)
 
@@ -103,9 +132,40 @@ stateDiagram-v2
         s_next --> [*]
     }
     [*] --> skill
-    skill --> [*]
+    state suite <<choice>>
+    skill --> suite : 👤 suite
+    state "Comment Writer · routed" as k_comment_writer
+    suite --> k_comment_writer : Premier commentaire (Comment Writer)
+    k_comment_writer --> suite : retour
+    state "Image Finder · routed" as k_image_finder
+    suite --> k_image_finder : Image (Image Finder)
+    k_image_finder --> suite : retour
+    suite --> skill : Enregistrer quand même (retour à 12. brouillon)
+    state "Post Writer" as k_post_writer
+    suite --> k_post_writer : Correction ou reprise (Post Writer)
+    state "Takeaway Line · routed" as k_takeaway_line
+    suite --> k_takeaway_line : Phrase à emporter (Takeaway Line)
+    k_takeaway_line --> suite : retour
+    state "Post Compare Top · routed" as k_post_compare_top
+    suite --> k_post_compare_top : Comparer à mes meilleurs posts (Post Compare Top)
+    k_post_compare_top --> suite : retour
+    suite --> skill : Un autre tour de corrections (retour à 8. corrections)
+    suite --> skill : Réanalyser une version révisée (retour à 3. texte)
+    suite --> [*] : Arrêter ici
     class s_draft,s_image optional
 ```
+
+Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py done --choice`) :
+
+- `comment` · Premier commentaire (Comment Writer) : passe la main à `linkedin-comment-writer` (routed), qui rend la main ici
+- `image` · Image (Image Finder) : passe la main à `linkedin-image-finder` (routed), qui rend la main ici
+- `save` · Enregistrer quand même : retour à l'étape `draft`
+- `fix` · Correction ou reprise (Post Writer) : passe la main à `linkedin-post-writer`
+- `takeaway` · Phrase à emporter (Takeaway Line) : passe la main à `linkedin-takeaway-line` (routed), qui rend la main ici
+- `compare` · Comparer à mes meilleurs posts (Post Compare Top) : passe la main à `linkedin-post-compare-top` (routed), qui rend la main ici
+- `more_fixes` · Un autre tour de corrections : retour à l'étape `correct`
+- `reanalyze` · Réanalyser une version révisée : retour à l'étape `input`
+- `stop` · Arrêter ici : fin du parcours
 
 ## Mode `save` · enregistrer le diagnostic (11 steps)
 
@@ -141,9 +201,38 @@ stateDiagram-v2
         s_next --> [*]
     }
     [*] --> skill
-    skill --> [*]
+    state suite <<choice>>
+    skill --> suite : 👤 suite
+    state "Comment Writer · routed" as k_comment_writer
+    suite --> k_comment_writer : Premier commentaire (Comment Writer)
+    k_comment_writer --> suite : retour
+    state "Image Finder · routed" as k_image_finder
+    suite --> k_image_finder : Image (Image Finder)
+    k_image_finder --> suite : retour
+    suite --> skill : Enregistrer quand même (retour à 9. brouillon)
+    state "Post Writer" as k_post_writer
+    suite --> k_post_writer : Correction ou reprise (Post Writer)
+    state "Takeaway Line · routed" as k_takeaway_line
+    suite --> k_takeaway_line : Phrase à emporter (Takeaway Line)
+    k_takeaway_line --> suite : retour
+    state "Post Compare Top · routed" as k_post_compare_top
+    suite --> k_post_compare_top : Comparer à mes meilleurs posts (Post Compare Top)
+    k_post_compare_top --> suite : retour
+    suite --> skill : Réanalyser une version révisée (retour à 3. texte)
+    suite --> [*] : Arrêter ici
     class s_submit,s_draft,s_image optional
 ```
+
+Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py done --choice`) :
+
+- `comment` · Premier commentaire (Comment Writer) : passe la main à `linkedin-comment-writer` (routed), qui rend la main ici
+- `image` · Image (Image Finder) : passe la main à `linkedin-image-finder` (routed), qui rend la main ici
+- `save` · Enregistrer quand même : retour à l'étape `draft`
+- `fix` · Correction ou reprise (Post Writer) : passe la main à `linkedin-post-writer`
+- `takeaway` · Phrase à emporter (Takeaway Line) : passe la main à `linkedin-takeaway-line` (routed), qui rend la main ici
+- `compare` · Comparer à mes meilleurs posts (Post Compare Top) : passe la main à `linkedin-post-compare-top` (routed), qui rend la main ici
+- `reanalyze` · Réanalyser une version révisée : retour à l'étape `input`
+- `stop` · Arrêter ici : fin du parcours
 
 ## Mode `read` · lire un diagnostic existant (7 steps)
 
@@ -169,9 +258,36 @@ stateDiagram-v2
         s_next --> [*]
     }
     [*] --> skill
-    skill --> [*]
+    state suite <<choice>>
+    skill --> suite : 👤 suite
+    state "Comment Writer · routed" as k_comment_writer
+    suite --> k_comment_writer : Premier commentaire (Comment Writer)
+    k_comment_writer --> suite : retour
+    state "Image Finder · routed" as k_image_finder
+    suite --> k_image_finder : Image (Image Finder)
+    k_image_finder --> suite : retour
+    suite --> skill : Enregistrer quand même (retour à 5. brouillon)
+    state "Post Writer" as k_post_writer
+    suite --> k_post_writer : Correction ou reprise (Post Writer)
+    state "Takeaway Line · routed" as k_takeaway_line
+    suite --> k_takeaway_line : Phrase à emporter (Takeaway Line)
+    k_takeaway_line --> suite : retour
+    state "Post Compare Top · routed" as k_post_compare_top
+    suite --> k_post_compare_top : Comparer à mes meilleurs posts (Post Compare Top)
+    k_post_compare_top --> suite : retour
+    suite --> [*] : Arrêter ici
     class s_draft,s_image optional
 ```
+
+Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py done --choice`) :
+
+- `comment` · Premier commentaire (Comment Writer) : passe la main à `linkedin-comment-writer` (routed), qui rend la main ici
+- `image` · Image (Image Finder) : passe la main à `linkedin-image-finder` (routed), qui rend la main ici
+- `save` · Enregistrer quand même : retour à l'étape `draft`
+- `fix` · Correction ou reprise (Post Writer) : passe la main à `linkedin-post-writer`
+- `takeaway` · Phrase à emporter (Takeaway Line) : passe la main à `linkedin-takeaway-line` (routed), qui rend la main ici
+- `compare` · Comparer à mes meilleurs posts (Post Compare Top) : passe la main à `linkedin-post-compare-top` (routed), qui rend la main ici
+- `stop` · Arrêter ici : fin du parcours
 
 ## Mode `routed` · analyse appelée par un autre skill (retour à l'appelant) (9 steps)
 

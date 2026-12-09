@@ -5,7 +5,7 @@ Generated from `scripts/flow.json` and the shared `references/process.md` (do no
 ## Where this skill sits
 
 Next steps of the other skills that lead here: `linkedin-topic-finder`, `linkedin-post-writer`.
-Next steps from here: `linkedin-post-writer`, `linkedin-post-writer-sales`, `linkedin-topic-finder`.
+Next steps from here: `linkedin-post-writer` (Écrire cet angle (Post Writer)), `linkedin-post-writer-sales` (Écrire cet angle de vente (Post Writer Sales)), `linkedin-topic-finder` (Trouver d'autres sujets (Topic Finder)).
 
 Legend (French, as shown to the author): Légende (diagramme d'états UML) : le grand cadre est le skill, ses étapes dedans dans l'ordre · cadre en pointillés : étape que l'agent peut sauter en disant pourquoi, les autres sont obligatoires · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche « boucle » : retour vers une étape antérieure que l'auteur peut demander · losange : question de suite posée à l'auteur, une flèche par suite déclarée (vers un autre skill, un retour ou l'arrêt) · ● début, ◉ fin.
 
@@ -39,9 +39,26 @@ stateDiagram-v2
         s_next --> [*]
     }
     [*] --> skill
-    skill --> [*]
+    state suite <<choice>>
+    skill --> suite : 👤 suite
+    state "Post Writer" as k_post_writer
+    suite --> k_post_writer : Écrire cet angle (Post Writer)
+    state "Post Writer Sales" as k_post_writer_sales
+    suite --> k_post_writer_sales : Écrire cet angle de vente (Post Writer Sales)
+    suite --> skill : Choisir un autre angle (retour à 4. choix de l'angle)
+    state "Topic Finder" as k_topic_finder
+    suite --> k_topic_finder : Trouver d'autres sujets (Topic Finder)
+    suite --> [*] : Arrêter ici
     class s_unlock,s_position optional
 ```
+
+Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py done --choice`) :
+
+- `write` · Écrire cet angle (Post Writer) : passe la main à `linkedin-post-writer`
+- `sales` · Écrire cet angle de vente (Post Writer Sales) : passe la main à `linkedin-post-writer-sales`
+- `other` · Choisir un autre angle : retour à l'étape `choice`
+- `topics` · Trouver d'autres sujets (Topic Finder) : passe la main à `linkedin-topic-finder`
+- `stop` · Arrêter ici : fin du parcours
 
 ## Mode `routed` · angles appelés par un autre skill (retour à l'appelant) (8 steps)
 

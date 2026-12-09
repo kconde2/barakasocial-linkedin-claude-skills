@@ -2,7 +2,7 @@
 name: linkedin-onboarding
 description: Fill the author's shared editorial profile section by section (who I am, target, proof, offer, references), with at most 3 questions per section, pre-filled answers to validate and nothing written without explicit agreement. Resumable at any time. Runs in full mode when the user asks to set up or complete the profile, or just in time for one section when another linkedin-* skill needs it mid-task. Not for writing posts or editing a LinkedIn profile.
 metadata:
-  version: "0.1.0-preview.30"
+  version: "0.1.0-preview.31"
   author: BarakaSocial
 ---
 
@@ -13,6 +13,8 @@ Fill the shared editorial profile that every linkedin-* skill reads, one section
 Read [the shared schema](references/profile-schema.md) (sections, fields, objectives and required sections, merge rules) and [shared personalization](references/personalization.md) (where the profile lives, reuse before asking, keep or save). This preview has no automatic update check.
 
 ## Workflow lock (do this first, every time)
+
+**Next steps.** They are declared as `choices` of the `next` step in `scripts/flow.json`: write them at the end of the final message with `flow.py offer <ids>` (recommended first, only those that make sense), record the pick with `flow.py done next --choice <id or number> --answer "<their words>"`. "go" is not a pick: it opens the native question card. The script refuses any other next step.
 
 **Map.** `references/flow-map.md` (generated from `scripts/flow.json`, do not edit) draws this skill's steps, loops and declared next steps, and where it sits among the other skills. Read it when you need to see where you are or what can come next; `scripts/flow.py` stays the authority.
 

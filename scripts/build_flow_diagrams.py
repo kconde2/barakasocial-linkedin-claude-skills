@@ -98,12 +98,21 @@ def step_name(index, rule):
     return label_text(f"{marks}{index}. {rule['label']}")
 
 
+def available(flow, mode):
+    """Choices of the mode's last step that the engine accepts in this mode."""
+    spec = flow["modes"][mode]
+    last = spec["steps"][-1]
+    loops = spec.get("loops", {}).get(last, [])
+    return {cid: c for cid, c in flow["steps"][last].get("choices", {}).items()
+            if not (c.get("loop") and c["loop"] not in loops) and mode not in c.get("not_in", [])}
+
+
 def diagram(flow, mode, name="skill"):
     """One mode of a skill as a statechart: composite state, steps, loops, next-step choice."""
     spec = flow["modes"][mode]
     steps = spec["steps"]
     last = flow["steps"][steps[-1]]
-    choices = last.get("choices", {})
+    choices = available(flow, mode)
     lines = ["stateDiagram-v2", "    classDef optional stroke-dasharray:5 4",
              f'    state "{label_text(short(name))} · {mode}" as skill {{']
     for index, step in enumerate(steps, 1):
@@ -129,6 +138,8 @@ def diagram(flow, mode, name="skill"):
                 lines.append(f"    suite --> {target} : {text}")
                 if choice.get("returns"):
                     lines.append(f"    {target} --> suite : retour")
+            elif choice.get("restart"):
+                lines.append(f"    suite --> skill : {text} (nouveau parcours {choice['restart']})")
             elif choice.get("loop"):
                 index = steps.index(choice["loop"]) + 1
                 lines.append(f"    suite --> skill : {text} (retour à {index}. {edge_text(flow['steps'][choice['loop']]['label'])})")
@@ -172,13 +183,12 @@ def system_edges(all_flows):
         for rule in flow["steps"].values():
             for choice in rule.get("choices", {}).values():
                 if choice.get("handoff"):
-                    declared.setdefault(name, {})[choice["handoff"]] = choice["label"]
+                    declared.setdefault(name, {}).setdefault(choice["handoff"], choice["label"])
     out = []
     for source, targets in process_edges().items():
-        if source in declared:
-            out += [(source, t, label) for t, label in declared[source].items()]
-        else:
-            out += [(source, t, "") for t in targets]
+        named = declared.get(source, {})
+        out += [(source, t, label) for t, label in named.items()]
+        out += [(source, t, "") for t in targets if t not in named]
     return out
 
 
@@ -302,12 +312,12 @@ def page(name, flow):
         for index, step in enumerate(steps, 1):
             rule = flow["steps"][step]
             out.append(f"{index}. **{rule['label']}** (`{step}`, {kinds(rule)}) : {md_text(rule['do'])}")
-        out += choices_text(flow["steps"][steps[-1]])
+        out += choices_text(flow["steps"][steps[-1]], available(flow, mode))
     return "\n".join(out) + "\n"
 
 
-def choices_text(rule):
-    choices = rule.get("choices")
+def choices_text(rule, choices=None):
+    choices = rule.get("choices") if choices is None else choices
     if not choices:
         return []
     out = ["", f"Suites déclarées ({AUTHOR} {rule['label']}, vérifiées par `flow.py offer` puis `flow.py done --choice`) :", ""]
@@ -315,6 +325,8 @@ def choices_text(rule):
         if choice.get("handoff"):
             where = f"passe la main à `{choice['handoff']}`" + (f" ({choice['handoff_mode']})" if choice.get("handoff_mode") else "")
             where += ", qui rend la main ici" if choice.get("returns") else ""
+        elif choice.get("restart"):
+            where = f"nouveau parcours en mode `{choice['restart']}`"
         elif choice.get("loop"):
             where = f"retour à l'étape `{choice['loop']}`"
         else:
@@ -379,7 +391,7 @@ def skill_map(name, flow, all_flows):
     for mode, spec in flow["modes"].items():
         out += ["", f"## Mode `{mode}` · {spec['label']} ({len(spec['steps'])} steps)", "",
                 "```mermaid", diagram(flow, mode, name), "```"]
-        out += choices_text(flow["steps"][spec["steps"][-1]])
+        out += choices_text(flow["steps"][spec["steps"][-1]], available(flow, mode))
     return "\n".join(out) + "\n"
 
 

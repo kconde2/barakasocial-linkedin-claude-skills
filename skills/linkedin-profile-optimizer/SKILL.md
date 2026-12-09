@@ -2,7 +2,7 @@
 name: linkedin-profile-optimizer
 description: Improve a LinkedIn headline, About section or banner, individually or together, using supplied material or an authorized BarakaSocial profile read. Create or edit a requested banner when an image tool is available. Validate selected elements with the user and deliver copyable text and image files for manual application, not account updates or post analysis.
 metadata:
-  version: "0.1.0-preview.30"
+  version: "0.1.0-preview.31"
   author: BarakaSocial
 ---
 
@@ -15,6 +15,8 @@ Help the intended visitor understand the person's expertise, find reasons to tru
 Follow [the shared update workflow](references/updates.md) at invocation when client capabilities permit. Checks are shared across the five skills for 48 hours. Never block the requested work or replace files without the user's approval.
 
 ## Workflow lock (do this first, every time)
+
+**Next steps.** They are declared as `choices` of the `next` step in `scripts/flow.json`: write them at the end of the final message with `flow.py offer <ids>` (recommended first, only those that make sense), record the pick with `flow.py done next --choice <id or number> --answer "<their words>"`. "go" is not a pick: it opens the native question card. The script refuses any other next step.
 
 **Map.** `references/flow-map.md` (generated from `scripts/flow.json`, do not edit) draws this skill's steps, loops and declared next steps, and where it sits among the other skills. Read it when you need to see where you are or what can come next; `scripts/flow.py` stays the authority.
 

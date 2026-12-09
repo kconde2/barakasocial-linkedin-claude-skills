@@ -54,7 +54,17 @@ stateDiagram-v2
         s_next --> [*]
     }
     [*] --> skill
-    skill --> [*]
+    state suite <<choice>>
+    skill --> suite : 👤 suite
+    state "Comment Writer · routed" as k_comment_writer
+    suite --> k_comment_writer : Premier commentaire (Comment Writer)
+    k_comment_writer --> suite : retour
+    state "Post Analyzer · routed" as k_post_analyzer
+    suite --> k_post_analyzer : Analyse officielle (Post Analyzer)
+    k_post_analyzer --> suite : retour
+    suite --> skill : D'autres accroches (retour à 8. choix)
+    suite --> skill : Changer l'accroche greffée (retour à 10. greffe)
+    suite --> [*] : Arrêter ici
     class s_weak,s_save,s_image optional
 ```
 
@@ -73,4 +83,12 @@ Boucles : 8. choice vers 4. settings, 5. generate ; 9. use vers 8. choice ; 11. 
 11. **validation** (`graft_ok`, obligatoire, 👤 auteur) : au tour suivant, demander avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message) : il me va (recommandé), ajuster (flow.py back graft), une autre accroche (flow.py back choice) ; citer la réponse (--answer)
 12. **enregistrement** (`save`, sautable avec une raison, 👤 auteur, accord frais, sautable sans citation si la condition est remplie) : connecteur BarakaSocial disponible : demander avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message) d'enregistrer ce post exact en brouillon sans date (un brouillon existant, venu de l'id lu au départ, est mis à jour plutôt que dupliqué) ; enregistrer seulement après un oui donné depuis la question (cité avec --answer) ; rapporter l'id ; refus : sauter en citant l'auteur ; sans connecteur : sauter sans citation, donner le post en bloc copiable et dire que rien n'est enregistré ; jamais publier ni programmer
 13. **image** (`image`, sautable avec une raison, 👤 auteur, accord frais, sautable sans citation si la condition est remplie) : toujours après l'enregistrement (ou son refus) : demander en une carte avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message) : trouver une image (linkedin-image-finder en mode routed, flow.py start routed dans son dossier, avec le post et l'id du brouillon pour associer l'image à ce brouillon sans en créer un second ; association seulement après un oui frais sur l'aperçu), pas d'image, s'arrêter là ; citer la réponse donnée depuis cette question (--answer) ; sauter sans citation seulement quand aucun brouillon n'a été enregistré, avec la raison « post non enregistré » ; Image Finder rend la main ici, puis l'étape suite ; « s'arrêter là » : done en citant puis flow.py stop --reason
-14. **suite** (`next`, obligatoire, 👤 auteur) : une question avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message), 2 à 4 suites, la recommandée en premier, plus « s'arrêter là » : premier commentaire (linkedin-comment-writer en mode routed, avec le post et l'id du brouillon) si le post est enregistré (recommandé alors), analyse officielle (linkedin-post-analyzer en mode routed), d'autres accroches ; citer le choix (--answer) ; un skill appelé en mode routed rend la main ici : ne pas valider cette étape avant son retour, puis reposer la question avec les suites restantes ; « s'arrêter là » : done en citant le choix ; changer l'accroche : flow.py back choice ou graft sans valider cette étape, puis nouvel enregistrement (mise à jour du brouillon) avec un oui frais
+14. **suite** (`next`, obligatoire, 👤 auteur) : une question avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message), 2 à 4 suites, la recommandée en premier, plus « s'arrêter là » : premier commentaire (linkedin-comment-writer en mode routed, avec le post et l'id du brouillon) si le post est enregistré (recommandé alors), analyse officielle (linkedin-post-analyzer en mode routed), d'autres accroches ; citer le choix (--answer) ; un skill appelé en mode routed rend la main ici : ne pas valider cette étape avant son retour, puis reposer la question avec les suites restantes ; « s'arrêter là » : done en citant le choix ; changer l'accroche : flow.py back choice ou graft sans valider cette étape, puis nouvel enregistrement (mise à jour du brouillon) avec un oui frais ; suites déclarées dans flow.json (choices) : les écrire à la fin du message avec flow.py offer \<ids\> (la recommandée en premier, seulement celles qui ont du sens), puis valider avec flow.py done next --choice \<id ou numéro\> --answer « ses mots » ; go n'est pas un choix (il ouvre la carte) ; un retour déclaré passe par --choice, le script revient lui-même à l'étape ; aucune autre suite
+
+Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py done --choice`) :
+
+- `comment` · Premier commentaire (Comment Writer) : passe la main à `linkedin-comment-writer` (routed), qui rend la main ici
+- `analyze` · Analyse officielle (Post Analyzer) : passe la main à `linkedin-post-analyzer` (routed), qui rend la main ici
+- `other` · D'autres accroches : retour à l'étape `choice`
+- `graft` · Changer l'accroche greffée : retour à l'étape `graft`
+- `stop` · Arrêter ici : fin du parcours

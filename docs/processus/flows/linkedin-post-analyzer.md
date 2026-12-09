@@ -60,7 +60,25 @@ stateDiagram-v2
         s_next --> [*]
     }
     [*] --> skill
-    skill --> [*]
+    state suite <<choice>>
+    skill --> suite : 👤 suite
+    state "Comment Writer · routed" as k_comment_writer
+    suite --> k_comment_writer : Premier commentaire (Comment Writer)
+    k_comment_writer --> suite : retour
+    state "Image Finder · routed" as k_image_finder
+    suite --> k_image_finder : Image (Image Finder)
+    k_image_finder --> suite : retour
+    suite --> skill : Enregistrer quand même (retour à 9. brouillon)
+    state "Post Writer" as k_post_writer
+    suite --> k_post_writer : Correction ou reprise (Post Writer)
+    state "Takeaway Line · routed" as k_takeaway_line
+    suite --> k_takeaway_line : Phrase à emporter (Takeaway Line)
+    k_takeaway_line --> suite : retour
+    state "Post Compare Top · routed" as k_post_compare_top
+    suite --> k_post_compare_top : Comparer à mes meilleurs posts (Post Compare Top)
+    k_post_compare_top --> suite : retour
+    suite --> skill : Réanalyser une version révisée (retour à 3. texte)
+    suite --> [*] : Arrêter ici
     class s_draft,s_image optional
 ```
 
@@ -76,7 +94,18 @@ Boucles : 9. draft vers 3. input ; 11. next vers 9. draft, 3. input.
 8. **rendu** (`report`, obligatoire) : dans le message final du tour : version analysée, score réel et provenance, forces, faiblesse principale, suggestions par priorité, avertissements pourquoi et qui agit dans un bloc après le score, lien seulement s'il existe, diagnostic enregistré ou non ; version révisée seule dans un bloc de code si corrections ; mode direct : finir sur « Regardez, puis dites go ou donnez votre choix » (la carte d'enregistrement ou de suite vient au tour suivant)
 9. **brouillon** (`draft`, sautable avec une raison, 👤 auteur, accord frais, sautable sans citation si la condition est remplie) : mode direct, juste après le rendu : connecteur BarakaSocial disponible et post prêt (ou version révisée ou l'auteur vient de demander l'enregistrement à la suite) : au tour suivant, demander en une carte (outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message) : enregistrer ce texte exact en brouillon sans date (dire lequel : texte analysé ou version révisée) ou pas maintenant ; enregistrer seulement après un oui donné depuis cette question (cité avec --answer) : save_post en brouillon sans date, un brouillon existant transmis est mis à jour plutôt que dupliqué ; rapporter l'id du brouillon ; jamais publier ni programmer ; refus : sauter en citant l'auteur ; sauter sans citation, avec la raison dite à l'auteur, seulement quand : pas de connecteur (texte en bloc copiable, rien n'est enregistré), post à renforcer (l'enregistrement reste proposé à la suite), post déjà enregistré et inchangé (mode lecture : donner son id)
 10. **image** (`image`, sautable avec une raison, 👤 auteur, accord frais, sautable sans citation si la condition est remplie) : un brouillon vient d'être enregistré ou mis à jour dans ce flow : toujours demander en une carte (outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message), carte directe si rien n'est à lire avant) : trouver une image (linkedin-image-finder en mode routed, flow.py start routed dans son dossier, avec le post et l'id du brouillon pour associer l'image à ce brouillon sans en créer un second ; association seulement après un oui frais sur l'aperçu), pas d'image ou s'arrêter là ; citer la réponse donnée depuis cette question (--answer) ; jamais sauter sans citation après un brouillon enregistré ; Image Finder rend la main ici, puis l'étape suite ; « s'arrêter là » : done en citant puis flow.py stop --reason ; aucun brouillon enregistré dans ce flow (refus, pas de connecteur, post à renforcer, déjà enregistré) : sauter sans citation avec la raison « post non enregistré »
-11. **suite** (`next`, obligatoire, 👤 auteur) : une question, 2 à 4 suites, la recommandée en premier, plus « s'arrêter là », seulement celles qui ont du sens : brouillon enregistré : premier commentaire (linkedin-comment-writer en mode routed, avec le post et l'id du brouillon ; recommandé alors) ; prêt mais non enregistré : image (linkedin-image-finder en mode routed), enregistrer quand même (flow.py back draft) ; à renforcer : correction ou reprise (linkedin-post-writer), phrase à emporter (linkedin-takeaway-line en mode routed) si la fin en manque ; mode correct : autre tour de corrections ; réanalyser une version révisée ; outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message) ; si un contenu à lire précède, finir le tour sur le contenu et poser la carte au tour suivant ; attendre le choix et le citer (--answer) ; boucles, sans valider cette étape : autre tour de corrections : flow.py back correct ; réanalyser : flow.py back input ; enregistrer : flow.py back draft ; un skill appelé en mode routed rend la main ici : ne pas valider cette étape avant son retour, puis reposer la question avec les suites restantes ; « s'arrêter là » ou linkedin-post-writer : done en citant le choix (puis charger linkedin-post-writer avec le post et les choix faits)
+11. **suite** (`next`, obligatoire, 👤 auteur) : une question, 2 à 4 suites, la recommandée en premier, plus « s'arrêter là », seulement celles qui ont du sens : brouillon enregistré : premier commentaire (linkedin-comment-writer en mode routed, avec le post et l'id du brouillon ; recommandé alors) ; prêt mais non enregistré : image (linkedin-image-finder en mode routed), enregistrer quand même (flow.py back draft) ; à renforcer : correction ou reprise (linkedin-post-writer), phrase à emporter (linkedin-takeaway-line en mode routed) si la fin en manque ; mode correct : autre tour de corrections ; réanalyser une version révisée ; outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message) ; si un contenu à lire précède, finir le tour sur le contenu et poser la carte au tour suivant ; attendre le choix et le citer (--answer) ; boucles, sans valider cette étape : autre tour de corrections : flow.py back correct ; réanalyser : flow.py back input ; enregistrer : flow.py back draft ; un skill appelé en mode routed rend la main ici : ne pas valider cette étape avant son retour, puis reposer la question avec les suites restantes ; « s'arrêter là » ou linkedin-post-writer : done en citant le choix (puis charger linkedin-post-writer avec le post et les choix faits) ; suites déclarées dans flow.json (choices) : les écrire à la fin du message avec flow.py offer \<ids\> (la recommandée en premier, seulement celles qui ont du sens), puis valider avec flow.py done next --choice \<id ou numéro\> --answer « ses mots » ; go n'est pas un choix (il ouvre la carte) ; un retour déclaré passe par --choice, le script revient lui-même à l'étape ; aucune autre suite
+
+Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py done --choice`) :
+
+- `comment` · Premier commentaire (Comment Writer) : passe la main à `linkedin-comment-writer` (routed), qui rend la main ici
+- `image` · Image (Image Finder) : passe la main à `linkedin-image-finder` (routed), qui rend la main ici
+- `save` · Enregistrer quand même : retour à l'étape `draft`
+- `fix` · Correction ou reprise (Post Writer) : passe la main à `linkedin-post-writer`
+- `takeaway` · Phrase à emporter (Takeaway Line) : passe la main à `linkedin-takeaway-line` (routed), qui rend la main ici
+- `compare` · Comparer à mes meilleurs posts (Post Compare Top) : passe la main à `linkedin-post-compare-top` (routed), qui rend la main ici
+- `reanalyze` · Réanalyser une version révisée : retour à l'étape `input`
+- `stop` · Arrêter ici : fin du parcours
 
 ## Mode `correct` · analyser et corriger (14 étapes)
 
@@ -122,7 +151,26 @@ stateDiagram-v2
         s_next --> [*]
     }
     [*] --> skill
-    skill --> [*]
+    state suite <<choice>>
+    skill --> suite : 👤 suite
+    state "Comment Writer · routed" as k_comment_writer
+    suite --> k_comment_writer : Premier commentaire (Comment Writer)
+    k_comment_writer --> suite : retour
+    state "Image Finder · routed" as k_image_finder
+    suite --> k_image_finder : Image (Image Finder)
+    k_image_finder --> suite : retour
+    suite --> skill : Enregistrer quand même (retour à 12. brouillon)
+    state "Post Writer" as k_post_writer
+    suite --> k_post_writer : Correction ou reprise (Post Writer)
+    state "Takeaway Line · routed" as k_takeaway_line
+    suite --> k_takeaway_line : Phrase à emporter (Takeaway Line)
+    k_takeaway_line --> suite : retour
+    state "Post Compare Top · routed" as k_post_compare_top
+    suite --> k_post_compare_top : Comparer à mes meilleurs posts (Post Compare Top)
+    k_post_compare_top --> suite : retour
+    suite --> skill : Un autre tour de corrections (retour à 8. corrections)
+    suite --> skill : Réanalyser une version révisée (retour à 3. texte)
+    suite --> [*] : Arrêter ici
     class s_draft,s_image optional
 ```
 
@@ -141,7 +189,19 @@ Boucles : 12. draft vers 8. correct, 3. input ; 14. next vers 12. draft, 8. corr
 11. **rendu** (`report`, obligatoire) : dans le message final du tour : version analysée, score réel et provenance, forces, faiblesse principale, suggestions par priorité, avertissements pourquoi et qui agit dans un bloc après le score, lien seulement s'il existe, diagnostic enregistré ou non ; version révisée seule dans un bloc de code si corrections ; mode direct : finir sur « Regardez, puis dites go ou donnez votre choix » (la carte d'enregistrement ou de suite vient au tour suivant)
 12. **brouillon** (`draft`, sautable avec une raison, 👤 auteur, accord frais, sautable sans citation si la condition est remplie) : mode direct, juste après le rendu : connecteur BarakaSocial disponible et post prêt (ou version révisée ou l'auteur vient de demander l'enregistrement à la suite) : au tour suivant, demander en une carte (outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message) : enregistrer ce texte exact en brouillon sans date (dire lequel : texte analysé ou version révisée) ou pas maintenant ; enregistrer seulement après un oui donné depuis cette question (cité avec --answer) : save_post en brouillon sans date, un brouillon existant transmis est mis à jour plutôt que dupliqué ; rapporter l'id du brouillon ; jamais publier ni programmer ; refus : sauter en citant l'auteur ; sauter sans citation, avec la raison dite à l'auteur, seulement quand : pas de connecteur (texte en bloc copiable, rien n'est enregistré), post à renforcer (l'enregistrement reste proposé à la suite), post déjà enregistré et inchangé (mode lecture : donner son id)
 13. **image** (`image`, sautable avec une raison, 👤 auteur, accord frais, sautable sans citation si la condition est remplie) : un brouillon vient d'être enregistré ou mis à jour dans ce flow : toujours demander en une carte (outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message), carte directe si rien n'est à lire avant) : trouver une image (linkedin-image-finder en mode routed, flow.py start routed dans son dossier, avec le post et l'id du brouillon pour associer l'image à ce brouillon sans en créer un second ; association seulement après un oui frais sur l'aperçu), pas d'image ou s'arrêter là ; citer la réponse donnée depuis cette question (--answer) ; jamais sauter sans citation après un brouillon enregistré ; Image Finder rend la main ici, puis l'étape suite ; « s'arrêter là » : done en citant puis flow.py stop --reason ; aucun brouillon enregistré dans ce flow (refus, pas de connecteur, post à renforcer, déjà enregistré) : sauter sans citation avec la raison « post non enregistré »
-14. **suite** (`next`, obligatoire, 👤 auteur) : une question, 2 à 4 suites, la recommandée en premier, plus « s'arrêter là », seulement celles qui ont du sens : brouillon enregistré : premier commentaire (linkedin-comment-writer en mode routed, avec le post et l'id du brouillon ; recommandé alors) ; prêt mais non enregistré : image (linkedin-image-finder en mode routed), enregistrer quand même (flow.py back draft) ; à renforcer : correction ou reprise (linkedin-post-writer), phrase à emporter (linkedin-takeaway-line en mode routed) si la fin en manque ; mode correct : autre tour de corrections ; réanalyser une version révisée ; outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message) ; si un contenu à lire précède, finir le tour sur le contenu et poser la carte au tour suivant ; attendre le choix et le citer (--answer) ; boucles, sans valider cette étape : autre tour de corrections : flow.py back correct ; réanalyser : flow.py back input ; enregistrer : flow.py back draft ; un skill appelé en mode routed rend la main ici : ne pas valider cette étape avant son retour, puis reposer la question avec les suites restantes ; « s'arrêter là » ou linkedin-post-writer : done en citant le choix (puis charger linkedin-post-writer avec le post et les choix faits)
+14. **suite** (`next`, obligatoire, 👤 auteur) : une question, 2 à 4 suites, la recommandée en premier, plus « s'arrêter là », seulement celles qui ont du sens : brouillon enregistré : premier commentaire (linkedin-comment-writer en mode routed, avec le post et l'id du brouillon ; recommandé alors) ; prêt mais non enregistré : image (linkedin-image-finder en mode routed), enregistrer quand même (flow.py back draft) ; à renforcer : correction ou reprise (linkedin-post-writer), phrase à emporter (linkedin-takeaway-line en mode routed) si la fin en manque ; mode correct : autre tour de corrections ; réanalyser une version révisée ; outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message) ; si un contenu à lire précède, finir le tour sur le contenu et poser la carte au tour suivant ; attendre le choix et le citer (--answer) ; boucles, sans valider cette étape : autre tour de corrections : flow.py back correct ; réanalyser : flow.py back input ; enregistrer : flow.py back draft ; un skill appelé en mode routed rend la main ici : ne pas valider cette étape avant son retour, puis reposer la question avec les suites restantes ; « s'arrêter là » ou linkedin-post-writer : done en citant le choix (puis charger linkedin-post-writer avec le post et les choix faits) ; suites déclarées dans flow.json (choices) : les écrire à la fin du message avec flow.py offer \<ids\> (la recommandée en premier, seulement celles qui ont du sens), puis valider avec flow.py done next --choice \<id ou numéro\> --answer « ses mots » ; go n'est pas un choix (il ouvre la carte) ; un retour déclaré passe par --choice, le script revient lui-même à l'étape ; aucune autre suite
+
+Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py done --choice`) :
+
+- `comment` · Premier commentaire (Comment Writer) : passe la main à `linkedin-comment-writer` (routed), qui rend la main ici
+- `image` · Image (Image Finder) : passe la main à `linkedin-image-finder` (routed), qui rend la main ici
+- `save` · Enregistrer quand même : retour à l'étape `draft`
+- `fix` · Correction ou reprise (Post Writer) : passe la main à `linkedin-post-writer`
+- `takeaway` · Phrase à emporter (Takeaway Line) : passe la main à `linkedin-takeaway-line` (routed), qui rend la main ici
+- `compare` · Comparer à mes meilleurs posts (Post Compare Top) : passe la main à `linkedin-post-compare-top` (routed), qui rend la main ici
+- `more_fixes` · Un autre tour de corrections : retour à l'étape `correct`
+- `reanalyze` · Réanalyser une version révisée : retour à l'étape `input`
+- `stop` · Arrêter ici : fin du parcours
 
 ## Mode `save` · enregistrer le diagnostic (11 étapes)
 
@@ -179,7 +239,25 @@ stateDiagram-v2
         s_next --> [*]
     }
     [*] --> skill
-    skill --> [*]
+    state suite <<choice>>
+    skill --> suite : 👤 suite
+    state "Comment Writer · routed" as k_comment_writer
+    suite --> k_comment_writer : Premier commentaire (Comment Writer)
+    k_comment_writer --> suite : retour
+    state "Image Finder · routed" as k_image_finder
+    suite --> k_image_finder : Image (Image Finder)
+    k_image_finder --> suite : retour
+    suite --> skill : Enregistrer quand même (retour à 9. brouillon)
+    state "Post Writer" as k_post_writer
+    suite --> k_post_writer : Correction ou reprise (Post Writer)
+    state "Takeaway Line · routed" as k_takeaway_line
+    suite --> k_takeaway_line : Phrase à emporter (Takeaway Line)
+    k_takeaway_line --> suite : retour
+    state "Post Compare Top · routed" as k_post_compare_top
+    suite --> k_post_compare_top : Comparer à mes meilleurs posts (Post Compare Top)
+    k_post_compare_top --> suite : retour
+    suite --> skill : Réanalyser une version révisée (retour à 3. texte)
+    suite --> [*] : Arrêter ici
     class s_submit,s_draft,s_image optional
 ```
 
@@ -195,7 +273,18 @@ Boucles : 9. draft vers 3. input ; 11. next vers 9. draft, 3. input.
 8. **rendu** (`report`, obligatoire) : dans le message final du tour : version analysée, score réel et provenance, forces, faiblesse principale, suggestions par priorité, avertissements pourquoi et qui agit dans un bloc après le score, lien seulement s'il existe, diagnostic enregistré ou non ; version révisée seule dans un bloc de code si corrections ; mode direct : finir sur « Regardez, puis dites go ou donnez votre choix » (la carte d'enregistrement ou de suite vient au tour suivant)
 9. **brouillon** (`draft`, sautable avec une raison, 👤 auteur, accord frais, sautable sans citation si la condition est remplie) : mode direct, juste après le rendu : connecteur BarakaSocial disponible et post prêt (ou version révisée ou l'auteur vient de demander l'enregistrement à la suite) : au tour suivant, demander en une carte (outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message) : enregistrer ce texte exact en brouillon sans date (dire lequel : texte analysé ou version révisée) ou pas maintenant ; enregistrer seulement après un oui donné depuis cette question (cité avec --answer) : save_post en brouillon sans date, un brouillon existant transmis est mis à jour plutôt que dupliqué ; rapporter l'id du brouillon ; jamais publier ni programmer ; refus : sauter en citant l'auteur ; sauter sans citation, avec la raison dite à l'auteur, seulement quand : pas de connecteur (texte en bloc copiable, rien n'est enregistré), post à renforcer (l'enregistrement reste proposé à la suite), post déjà enregistré et inchangé (mode lecture : donner son id)
 10. **image** (`image`, sautable avec une raison, 👤 auteur, accord frais, sautable sans citation si la condition est remplie) : un brouillon vient d'être enregistré ou mis à jour dans ce flow : toujours demander en une carte (outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message), carte directe si rien n'est à lire avant) : trouver une image (linkedin-image-finder en mode routed, flow.py start routed dans son dossier, avec le post et l'id du brouillon pour associer l'image à ce brouillon sans en créer un second ; association seulement après un oui frais sur l'aperçu), pas d'image ou s'arrêter là ; citer la réponse donnée depuis cette question (--answer) ; jamais sauter sans citation après un brouillon enregistré ; Image Finder rend la main ici, puis l'étape suite ; « s'arrêter là » : done en citant puis flow.py stop --reason ; aucun brouillon enregistré dans ce flow (refus, pas de connecteur, post à renforcer, déjà enregistré) : sauter sans citation avec la raison « post non enregistré »
-11. **suite** (`next`, obligatoire, 👤 auteur) : une question, 2 à 4 suites, la recommandée en premier, plus « s'arrêter là », seulement celles qui ont du sens : brouillon enregistré : premier commentaire (linkedin-comment-writer en mode routed, avec le post et l'id du brouillon ; recommandé alors) ; prêt mais non enregistré : image (linkedin-image-finder en mode routed), enregistrer quand même (flow.py back draft) ; à renforcer : correction ou reprise (linkedin-post-writer), phrase à emporter (linkedin-takeaway-line en mode routed) si la fin en manque ; mode correct : autre tour de corrections ; réanalyser une version révisée ; outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message) ; si un contenu à lire précède, finir le tour sur le contenu et poser la carte au tour suivant ; attendre le choix et le citer (--answer) ; boucles, sans valider cette étape : autre tour de corrections : flow.py back correct ; réanalyser : flow.py back input ; enregistrer : flow.py back draft ; un skill appelé en mode routed rend la main ici : ne pas valider cette étape avant son retour, puis reposer la question avec les suites restantes ; « s'arrêter là » ou linkedin-post-writer : done en citant le choix (puis charger linkedin-post-writer avec le post et les choix faits)
+11. **suite** (`next`, obligatoire, 👤 auteur) : une question, 2 à 4 suites, la recommandée en premier, plus « s'arrêter là », seulement celles qui ont du sens : brouillon enregistré : premier commentaire (linkedin-comment-writer en mode routed, avec le post et l'id du brouillon ; recommandé alors) ; prêt mais non enregistré : image (linkedin-image-finder en mode routed), enregistrer quand même (flow.py back draft) ; à renforcer : correction ou reprise (linkedin-post-writer), phrase à emporter (linkedin-takeaway-line en mode routed) si la fin en manque ; mode correct : autre tour de corrections ; réanalyser une version révisée ; outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message) ; si un contenu à lire précède, finir le tour sur le contenu et poser la carte au tour suivant ; attendre le choix et le citer (--answer) ; boucles, sans valider cette étape : autre tour de corrections : flow.py back correct ; réanalyser : flow.py back input ; enregistrer : flow.py back draft ; un skill appelé en mode routed rend la main ici : ne pas valider cette étape avant son retour, puis reposer la question avec les suites restantes ; « s'arrêter là » ou linkedin-post-writer : done en citant le choix (puis charger linkedin-post-writer avec le post et les choix faits) ; suites déclarées dans flow.json (choices) : les écrire à la fin du message avec flow.py offer \<ids\> (la recommandée en premier, seulement celles qui ont du sens), puis valider avec flow.py done next --choice \<id ou numéro\> --answer « ses mots » ; go n'est pas un choix (il ouvre la carte) ; un retour déclaré passe par --choice, le script revient lui-même à l'étape ; aucune autre suite
+
+Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py done --choice`) :
+
+- `comment` · Premier commentaire (Comment Writer) : passe la main à `linkedin-comment-writer` (routed), qui rend la main ici
+- `image` · Image (Image Finder) : passe la main à `linkedin-image-finder` (routed), qui rend la main ici
+- `save` · Enregistrer quand même : retour à l'étape `draft`
+- `fix` · Correction ou reprise (Post Writer) : passe la main à `linkedin-post-writer`
+- `takeaway` · Phrase à emporter (Takeaway Line) : passe la main à `linkedin-takeaway-line` (routed), qui rend la main ici
+- `compare` · Comparer à mes meilleurs posts (Post Compare Top) : passe la main à `linkedin-post-compare-top` (routed), qui rend la main ici
+- `reanalyze` · Réanalyser une version révisée : retour à l'étape `input`
+- `stop` · Arrêter ici : fin du parcours
 
 ## Mode `read` · lire un diagnostic existant (7 étapes)
 
@@ -223,7 +312,24 @@ stateDiagram-v2
         s_next --> [*]
     }
     [*] --> skill
-    skill --> [*]
+    state suite <<choice>>
+    skill --> suite : 👤 suite
+    state "Comment Writer · routed" as k_comment_writer
+    suite --> k_comment_writer : Premier commentaire (Comment Writer)
+    k_comment_writer --> suite : retour
+    state "Image Finder · routed" as k_image_finder
+    suite --> k_image_finder : Image (Image Finder)
+    k_image_finder --> suite : retour
+    suite --> skill : Enregistrer quand même (retour à 5. brouillon)
+    state "Post Writer" as k_post_writer
+    suite --> k_post_writer : Correction ou reprise (Post Writer)
+    state "Takeaway Line · routed" as k_takeaway_line
+    suite --> k_takeaway_line : Phrase à emporter (Takeaway Line)
+    k_takeaway_line --> suite : retour
+    state "Post Compare Top · routed" as k_post_compare_top
+    suite --> k_post_compare_top : Comparer à mes meilleurs posts (Post Compare Top)
+    k_post_compare_top --> suite : retour
+    suite --> [*] : Arrêter ici
     class s_draft,s_image optional
 ```
 
@@ -235,7 +341,17 @@ Boucles : 7. next vers 5. draft.
 4. **rendu** (`report`, obligatoire) : dans le message final du tour : version analysée, score réel et provenance, forces, faiblesse principale, suggestions par priorité, avertissements pourquoi et qui agit dans un bloc après le score, lien seulement s'il existe, diagnostic enregistré ou non ; version révisée seule dans un bloc de code si corrections ; mode direct : finir sur « Regardez, puis dites go ou donnez votre choix » (la carte d'enregistrement ou de suite vient au tour suivant)
 5. **brouillon** (`draft`, sautable avec une raison, 👤 auteur, accord frais, sautable sans citation si la condition est remplie) : mode direct, juste après le rendu : connecteur BarakaSocial disponible et post prêt (ou version révisée ou l'auteur vient de demander l'enregistrement à la suite) : au tour suivant, demander en une carte (outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message) : enregistrer ce texte exact en brouillon sans date (dire lequel : texte analysé ou version révisée) ou pas maintenant ; enregistrer seulement après un oui donné depuis cette question (cité avec --answer) : save_post en brouillon sans date, un brouillon existant transmis est mis à jour plutôt que dupliqué ; rapporter l'id du brouillon ; jamais publier ni programmer ; refus : sauter en citant l'auteur ; sauter sans citation, avec la raison dite à l'auteur, seulement quand : pas de connecteur (texte en bloc copiable, rien n'est enregistré), post à renforcer (l'enregistrement reste proposé à la suite), post déjà enregistré et inchangé (mode lecture : donner son id)
 6. **image** (`image`, sautable avec une raison, 👤 auteur, accord frais, sautable sans citation si la condition est remplie) : un brouillon vient d'être enregistré ou mis à jour dans ce flow : toujours demander en une carte (outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message), carte directe si rien n'est à lire avant) : trouver une image (linkedin-image-finder en mode routed, flow.py start routed dans son dossier, avec le post et l'id du brouillon pour associer l'image à ce brouillon sans en créer un second ; association seulement après un oui frais sur l'aperçu), pas d'image ou s'arrêter là ; citer la réponse donnée depuis cette question (--answer) ; jamais sauter sans citation après un brouillon enregistré ; Image Finder rend la main ici, puis l'étape suite ; « s'arrêter là » : done en citant puis flow.py stop --reason ; aucun brouillon enregistré dans ce flow (refus, pas de connecteur, post à renforcer, déjà enregistré) : sauter sans citation avec la raison « post non enregistré »
-7. **suite** (`next`, obligatoire, 👤 auteur) : une question, 2 à 4 suites, la recommandée en premier, plus « s'arrêter là », seulement celles qui ont du sens : brouillon enregistré : premier commentaire (linkedin-comment-writer en mode routed, avec le post et l'id du brouillon ; recommandé alors) ; prêt mais non enregistré : image (linkedin-image-finder en mode routed), enregistrer quand même (flow.py back draft) ; à renforcer : correction ou reprise (linkedin-post-writer), phrase à emporter (linkedin-takeaway-line en mode routed) si la fin en manque ; mode correct : autre tour de corrections ; réanalyser une version révisée ; outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message) ; si un contenu à lire précède, finir le tour sur le contenu et poser la carte au tour suivant ; attendre le choix et le citer (--answer) ; boucles, sans valider cette étape : autre tour de corrections : flow.py back correct ; réanalyser : flow.py back input ; enregistrer : flow.py back draft ; un skill appelé en mode routed rend la main ici : ne pas valider cette étape avant son retour, puis reposer la question avec les suites restantes ; « s'arrêter là » ou linkedin-post-writer : done en citant le choix (puis charger linkedin-post-writer avec le post et les choix faits)
+7. **suite** (`next`, obligatoire, 👤 auteur) : une question, 2 à 4 suites, la recommandée en premier, plus « s'arrêter là », seulement celles qui ont du sens : brouillon enregistré : premier commentaire (linkedin-comment-writer en mode routed, avec le post et l'id du brouillon ; recommandé alors) ; prêt mais non enregistré : image (linkedin-image-finder en mode routed), enregistrer quand même (flow.py back draft) ; à renforcer : correction ou reprise (linkedin-post-writer), phrase à emporter (linkedin-takeaway-line en mode routed) si la fin en manque ; mode correct : autre tour de corrections ; réanalyser une version révisée ; outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message) ; si un contenu à lire précède, finir le tour sur le contenu et poser la carte au tour suivant ; attendre le choix et le citer (--answer) ; boucles, sans valider cette étape : autre tour de corrections : flow.py back correct ; réanalyser : flow.py back input ; enregistrer : flow.py back draft ; un skill appelé en mode routed rend la main ici : ne pas valider cette étape avant son retour, puis reposer la question avec les suites restantes ; « s'arrêter là » ou linkedin-post-writer : done en citant le choix (puis charger linkedin-post-writer avec le post et les choix faits) ; suites déclarées dans flow.json (choices) : les écrire à la fin du message avec flow.py offer \<ids\> (la recommandée en premier, seulement celles qui ont du sens), puis valider avec flow.py done next --choice \<id ou numéro\> --answer « ses mots » ; go n'est pas un choix (il ouvre la carte) ; un retour déclaré passe par --choice, le script revient lui-même à l'étape ; aucune autre suite
+
+Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py done --choice`) :
+
+- `comment` · Premier commentaire (Comment Writer) : passe la main à `linkedin-comment-writer` (routed), qui rend la main ici
+- `image` · Image (Image Finder) : passe la main à `linkedin-image-finder` (routed), qui rend la main ici
+- `save` · Enregistrer quand même : retour à l'étape `draft`
+- `fix` · Correction ou reprise (Post Writer) : passe la main à `linkedin-post-writer`
+- `takeaway` · Phrase à emporter (Takeaway Line) : passe la main à `linkedin-takeaway-line` (routed), qui rend la main ici
+- `compare` · Comparer à mes meilleurs posts (Post Compare Top) : passe la main à `linkedin-post-compare-top` (routed), qui rend la main ici
+- `stop` · Arrêter ici : fin du parcours
 
 ## Mode `routed` · analyse appelée par un autre skill (retour à l'appelant) (9 étapes)
 
