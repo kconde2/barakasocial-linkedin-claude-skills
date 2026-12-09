@@ -2,7 +2,7 @@
   "schema_version": 1,
   "skills": {
     "linkedin-topic-finder": {
-      "latest": "0.1.0-preview.29",
+      "latest": "0.1.0-preview.32",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-topic-finder.zip",
@@ -152,11 +152,24 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Chaque réponse montre le fil des étapes (faites, sautées, en cours, à venir), et la fin du parcours écrit en clair les suites possibles avant de poser la question ; « go » ouvre la carte de choix, il ne choisit jamais à ta place."
+        },
+        "0.1.0-preview.32": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.32/linkedin-topic-finder.zip",
+          "sha256": "52a14aa137ba3095f6308d9fa31bc195f7fe3e4724c5899ff0fb16cea52d2d2e",
+          "files": {
+            "SKILL.md": "979678e19f543dce3eb310597c1409a2b0670ec725ea0645ffe2e76c5fe547b5",
+            "references/personalization.md": "81ea9f3782d230000c766b575f39ea4185b324382214de81e3714048ad56f486",
+            "references/process.md": "b3d7179bd8cc0d82bda3b3c7169789a58d8c830f02bc42956563c6bcba7fd978",
+            "references/profile-schema.md": "4d3689b66437193290b3a7f6873419e2a347e198659733669172d6373d89da79",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Nouveau dans l'équipe : Précilia (linkedin-preferences) retient tes préférences d'écriture, règle par règle et seulement après ta validation ; les skills d'écriture te la proposent quand tu dis une préférence ou corriges la forme de leur texte, puis appliquent tes règles d'office."
         }
       }
     },
     "linkedin-hook-generator": {
-      "latest": "0.1.0-preview.31",
+      "latest": "0.1.0-preview.32",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-hook-generator.zip",
@@ -360,11 +373,29 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Les suites de fin de parcours sont déclarées et contrôlées dans chaque skill : écrites en fin de message, choisies par numéro ou par tes mots ; « go » ouvre la carte de choix, et toute autre suite est refusée."
+        },
+        "0.1.0-preview.32": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.32/linkedin-hook-generator.zip",
+          "sha256": "5339b477e8040ad4ca2135897e9edea7bca21fab3afb09e0c3d96dff11ad5053",
+          "files": {
+            "SKILL.md": "0b8b902422ade5913915bc2750e5061b8c05054a5e5ca79816477cb9a89e864e",
+            "references/flow-map.md": "33bbe38d25cf87b578aca9fc7456350656a868998b26ff43c467d18113076f5d",
+            "references/personalization.md": "81ea9f3782d230000c766b575f39ea4185b324382214de81e3714048ad56f486",
+            "references/process.md": "b3d7179bd8cc0d82bda3b3c7169789a58d8c830f02bc42956563c6bcba7fd978",
+            "references/profile-schema.md": "4d3689b66437193290b3a7f6873419e2a347e198659733669172d6373d89da79",
+            "references/reviewer.md": "fc333c25c07d689844e3fc7c6cdde5433690800c8fbb6c3266ec2843f4f06a21",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/check_post.py": "8d8a221568ab2ef7ad37feeb820a355148ba543ba45a9218473c87a227b4fa4c",
+            "scripts/flow.json": "17f6f0b98a914e2471bd1b3b76f9ec20d2ba2d51a41d9c4e9ca78f4b2d286b11",
+            "scripts/flow.py": "45739fecd830e5c1d9a83c2c079314ddcad0f34203c29f711df87da74e9f5237",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Nouveau dans l'équipe : Précilia (linkedin-preferences) retient tes préférences d'écriture, règle par règle et seulement après ta validation ; les skills d'écriture te la proposent quand tu dis une préférence ou corriges la forme de leur texte, puis appliquent tes règles d'office."
         }
       }
     },
     "linkedin-post-writer": {
-      "latest": "0.1.0-preview.31",
+      "latest": "0.1.0-preview.32",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-post-writer.zip",
@@ -611,11 +642,31 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Les suites de fin de parcours sont déclarées et contrôlées dans chaque skill : écrites en fin de message, choisies par numéro ou par tes mots ; « go » ouvre la carte de choix, et toute autre suite est refusée."
+        },
+        "0.1.0-preview.32": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.32/linkedin-post-writer.zip",
+          "sha256": "375118af322f02fced191bdde8e2e196ca643813e005e20863435b18ca950310",
+          "files": {
+            "SKILL.md": "361c1f339ebf2f78c2f7ea1dea64b4d3c3fa94720ff0d77349f2f81f12a5ca51",
+            "references/flow-map.md": "26c20956b0da5c9f31771f40226282479ff5e259b238e100f9efe84b76a45f2e",
+            "references/forms.md": "ade696d6b2378dab31799d019c6c4764ab05959fb67f3ebbbc9114662578bb9f",
+            "references/personalization.md": "81ea9f3782d230000c766b575f39ea4185b324382214de81e3714048ad56f486",
+            "references/process.md": "b3d7179bd8cc0d82bda3b3c7169789a58d8c830f02bc42956563c6bcba7fd978",
+            "references/profile-schema.md": "4d3689b66437193290b3a7f6873419e2a347e198659733669172d6373d89da79",
+            "references/reviewer.md": "e1f40d7f1f8115f0e50c9e410f40c616ccc2ca225aec4a94cbc121aa8c6b91b7",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "references/voices.md": "2ae6dfd70b9f7c24887ffe8567a4cac5bc8bc3207622895c6d11b6bf9aefa039",
+            "scripts/check_post.py": "8d8a221568ab2ef7ad37feeb820a355148ba543ba45a9218473c87a227b4fa4c",
+            "scripts/flow.json": "511ac272c570f21f55eb4e0a223f62624733712700f210a1c2f53190386b57ae",
+            "scripts/flow.py": "45739fecd830e5c1d9a83c2c079314ddcad0f34203c29f711df87da74e9f5237",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Nouveau dans l'équipe : Précilia (linkedin-preferences) retient tes préférences d'écriture, règle par règle et seulement après ta validation ; les skills d'écriture te la proposent quand tu dis une préférence ou corriges la forme de leur texte, puis appliquent tes règles d'office."
         }
       }
     },
     "linkedin-post-analyzer": {
-      "latest": "0.1.0-preview.31",
+      "latest": "0.1.0-preview.32",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-post-analyzer.zip",
@@ -834,11 +885,29 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Les suites de fin de parcours sont déclarées et contrôlées dans chaque skill : écrites en fin de message, choisies par numéro ou par tes mots ; « go » ouvre la carte de choix, et toute autre suite est refusée."
+        },
+        "0.1.0-preview.32": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.32/linkedin-post-analyzer.zip",
+          "sha256": "ff8ad84e99bcebe1c11d600d2ea0df88ccadfbd9e93ca01f466ee9150df275ec",
+          "files": {
+            "SKILL.md": "8487791b9b30f17c5d3ca078c29bdd72358b88135d3a6459818831de18f780a8",
+            "references/flow-map.md": "f35fb53330185654802ec4afd5ef86a8480ccb3b9d6280f8313e51800548ab89",
+            "references/personalization.md": "81ea9f3782d230000c766b575f39ea4185b324382214de81e3714048ad56f486",
+            "references/process.md": "b3d7179bd8cc0d82bda3b3c7169789a58d8c830f02bc42956563c6bcba7fd978",
+            "references/profile-schema.md": "4d3689b66437193290b3a7f6873419e2a347e198659733669172d6373d89da79",
+            "references/reviewer.md": "6a68011113f4b2cbb76c2dab744050c78652e56d36cc01e17363617ffd03a87a",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/check_post.py": "8d8a221568ab2ef7ad37feeb820a355148ba543ba45a9218473c87a227b4fa4c",
+            "scripts/flow.json": "25b74cbfacfc221afbfa55dddd9a325b87d605aebf22c403288b2bc23a7799e7",
+            "scripts/flow.py": "45739fecd830e5c1d9a83c2c079314ddcad0f34203c29f711df87da74e9f5237",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Nouveau dans l'équipe : Précilia (linkedin-preferences) retient tes préférences d'écriture, règle par règle et seulement après ta validation ; les skills d'écriture te la proposent quand tu dis une préférence ou corriges la forme de leur texte, puis appliquent tes règles d'office."
         }
       }
     },
     "linkedin-profile-optimizer": {
-      "latest": "0.1.0-preview.31",
+      "latest": "0.1.0-preview.32",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-profile-optimizer.zip",
@@ -1034,6 +1103,24 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Les suites de fin de parcours sont déclarées et contrôlées dans chaque skill : écrites en fin de message, choisies par numéro ou par tes mots ; « go » ouvre la carte de choix, et toute autre suite est refusée."
+        },
+        "0.1.0-preview.32": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.32/linkedin-profile-optimizer.zip",
+          "sha256": "62168c4cbdd3cde8e3a2f8bd87722467fcb3953b3d8e5c3891144737c8eaf928",
+          "files": {
+            "SKILL.md": "fed444a0faf8f1d0c232c787776c258ee86b9f1309462b5e1be41f7a0980c622",
+            "references/flow-map.md": "88f2f80fee4b6c6cd02d69f28c7be1c199cf5eb99520a9ba80b179523c5e71c6",
+            "references/personalization.md": "81ea9f3782d230000c766b575f39ea4185b324382214de81e3714048ad56f486",
+            "references/process.md": "b3d7179bd8cc0d82bda3b3c7169789a58d8c830f02bc42956563c6bcba7fd978",
+            "references/profile-schema.md": "4d3689b66437193290b3a7f6873419e2a347e198659733669172d6373d89da79",
+            "references/reviewer.md": "f5b6782c27cb3d0ef4786ef46ab4524f0eb024026a070c72c8d9f3d4f2bfedfb",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/check_post.py": "8d8a221568ab2ef7ad37feeb820a355148ba543ba45a9218473c87a227b4fa4c",
+            "scripts/flow.json": "f20a278b1fe46401b9d960dd30c0b2d97215e49586039992fe9644c0a00b48c2",
+            "scripts/flow.py": "45739fecd830e5c1d9a83c2c079314ddcad0f34203c29f711df87da74e9f5237",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Nouveau dans l'équipe : Précilia (linkedin-preferences) retient tes préférences d'écriture, règle par règle et seulement après ta validation ; les skills d'écriture te la proposent quand tu dis une préférence ou corriges la forme de leur texte, puis appliquent tes règles d'office."
         }
       }
     }
