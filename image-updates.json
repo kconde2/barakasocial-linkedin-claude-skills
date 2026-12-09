@@ -200,9 +200,26 @@
             "scripts/skill_updates.py": "d994f9b92a752db860b2bc9f510592bfa43aeb8c004d3b50dd2f66c571590c7a"
           },
           "notes": "Chaque skill embarque sa carte (references/flow-map.md) : ses étapes, ses boucles, ses suites et sa place parmi les autres skills, en diagramme d'états, pour que l'agent sache où il en est et ce qui peut venir après."
+        },
+        "0.1.0-preview.31": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.31/linkedin-image-finder.zip",
+          "sha256": "9c995ed41fa28ad35e8d328ab0438bd02413a16c058baa49f724dd9d0ecdd10a",
+          "files": {
+            "SKILL.md": "32e3805f704c58b4a764b35142d8af542ed602e70c8425a4c8f67bb936551004",
+            "references/flow-map.md": "b5bd97423a333adb89639a8b4c04e791775b1397d34e1337b0dab58609f8e588",
+            "references/panels.md": "27747a73340844dfcb71e7cc751ef27e0b4e1004d0c1ec915415749612eefcab",
+            "references/playbook.md": "7f1015259f7319cef02a5b597d05c8285a7e4cedb741e8b83225ba4d19f3e967",
+            "references/process.md": "b55e6daf39f1cb2fb0cafd666d68ae4277292560aee928b26a2f023d00420b1b",
+            "references/styles.md": "3872dd75eaa308861720c56573f940ad5abd449504582850f11ab05f9c6e51b8",
+            "references/updates.md": "df555becdba45ad2e71da48e24bab495d11a8f9c5cdeed35ae64ce3fc00dd15d",
+            "scripts/flow.json": "a3e20e726c60fea8dd64596e777a179fe69f66411839f4f95fa0add0a19a2678",
+            "scripts/flow.py": "45739fecd830e5c1d9a83c2c079314ddcad0f34203c29f711df87da74e9f5237",
+            "scripts/skill_updates.py": "d994f9b92a752db860b2bc9f510592bfa43aeb8c004d3b50dd2f66c571590c7a"
+          },
+          "notes": "Les suites de fin de parcours sont déclarées et contrôlées dans chaque skill : écrites en fin de message, choisies par numéro ou par tes mots ; « go » ouvre la carte de choix, et toute autre suite est refusée."
         }
       },
-      "latest": "0.1.0-preview.30"
+      "latest": "0.1.0-preview.31"
     },
     "linkedin-meme-finder": {
       "releases": {
