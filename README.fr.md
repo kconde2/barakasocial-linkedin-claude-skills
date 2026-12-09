@@ -76,7 +76,7 @@ Image Meme aiguille à son tour vers ses spécialistes de source : Image Meme Pr
 2. Copie sa demande **Installer ce skill** dans Claude Code ou Codex.
 3. Essaie l'exemple de cette même fiche avec ta propre matière.
 
-**Tu utilises Claude avec import ZIP ?** Télécharge le [Topic Finder preview.28](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.28/linkedin-topic-finder.zip) ou retrouve les ZIP des autres skills dans le [guide d'installation](docs/guide.fr.md).
+**Tu utilises Claude avec import ZIP ?** Télécharge le [Topic Finder preview.29](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.29/linkedin-topic-finder.zip) ou retrouve les ZIP des autres skills dans le [guide d'installation](docs/guide.fr.md).
 
 ## Personnalisation
 
