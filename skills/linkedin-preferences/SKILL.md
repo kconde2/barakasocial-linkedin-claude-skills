@@ -12,6 +12,10 @@ One job: what the author has said they prefer stays known from one post to the n
 
 A preference is a rule of form or manner the author chooses, with no measured proof, applied at once (straight quotes for dialogue lines, no emoji in lists, never sign with the newsletter link). Two neighbours stay elsewhere: what the author's results show lives in the private playbooks (linkedin-performance-review); facts about the author live in the profile sections (linkedin-onboarding).
 
+## Updates
+
+Follow [the shared update workflow](references/updates.md) at invocation when client capabilities permit. Checks are shared for 48 hours across the skills that use this catalog. Never block the requested work or replace files without the user's approval.
+
 ## Workflow lock (do this first, every time)
 
 **Next steps.** They are declared as `choices` of the `next` step in `scripts/flow.json`: write them at the end of the final message with `flow.py offer <ids>` (recommended first, only those that make sense), record the pick with `flow.py done next --choice <id or number> --answer "<their words>"`. "go" is not a pick: it opens the native question card. The script refuses any other next step.

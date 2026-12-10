@@ -12,6 +12,10 @@ One question: this draft, compared with the author's best posts of the same type
 
 Distinct from linkedin-post-writer (its verdict mode lists criteria with the playbook rates but names no reference post), from linkedin-post-analyzer (the official score, with no comparison to the author's history) and from linkedin-performance-review (compares best and weakest posts to build the playbook, not a draft).
 
+## Updates
+
+Follow [the shared update workflow](references/updates.md) at invocation when client capabilities permit. Checks are shared for 48 hours across the skills that use this catalog. Never block the requested work or replace files without the user's approval.
+
 ## Workflow lock (do this first, every time)
 
 **Map.** `references/flow-map.md` (generated from `scripts/flow.json`, do not edit) draws this skill's steps, loops and declared next steps, and where it sits among the other skills. Read it when you need to see where you are or what can come next; `scripts/flow.py` stays the authority.

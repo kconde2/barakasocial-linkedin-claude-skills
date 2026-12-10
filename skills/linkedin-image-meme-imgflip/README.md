@@ -25,7 +25,7 @@ compare its origin and contents before replacing it.
 Preserve my personal preferences and MCP configuration.
 ```
 
-**In Claude with ZIP import:** download the [preview.33 ZIP](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.33/linkedin-image-meme-imgflip.zip) once this version is published and upload the complete archive through skill management. This preview has no automatic update check: update it manually.
+**In Claude with ZIP import:** download the [preview.33 ZIP](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.33/linkedin-image-meme-imgflip.zip) once this version is published and upload the complete archive through skill management. Releases after preview.33 check for updates themselves (at most once every 48 hours, nothing replaced without your yes): install one of them once by hand, then the skill offers its next updates.
 
 It is a source specialist of [Image Meme](../linkedin-image-meme/README.md), itself called by [Image Finder](../linkedin-image-finder/README.md) for the Meme image type. Install the three to get the full flow.
 

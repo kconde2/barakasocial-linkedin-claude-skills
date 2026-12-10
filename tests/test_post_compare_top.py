@@ -264,8 +264,8 @@ class PostCompareTopPackagingTest(unittest.TestCase):
         self.assertIn("Compare top = linkedin-post-compare-top", process)
         self.assertIn("compare with the author's best posts of the same family (linkedin-post-compare-top)", process)
 
-    def test_archive_reproducible_without_update_helper(self):
-        # Published helpers reject unknown names in updates.json: this preview ships without one.
+    def test_archive_reproducible_with_its_update_helper(self):
+        # Ships the more-updates.json helper (archive_names adds it), never the updates.json one.
         with tempfile.TemporaryDirectory() as folder:
             first = package_skill(NAME, Path(folder) / "a.zip")
             second = package_skill(NAME, Path(folder) / "b.zip")

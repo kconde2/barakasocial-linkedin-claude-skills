@@ -12,6 +12,10 @@ A sales post makes the target reader think "that's me", shows them a change they
 
 This skill is a specialist of linkedin-post-writer, which routes sales and opportunity posts here. It can also be used alone.
 
+## Updates
+
+Follow [the shared update workflow](references/updates.md) at invocation when client capabilities permit. Checks are shared for 48 hours across the skills that use this catalog. Never block the requested work or replace files without the user's approval.
+
 ## Workflow lock (do this first, every time)
 
 **Next steps.** They are declared as `choices` of the `next` step in `scripts/flow.json`: write them at the end of the final message with `flow.py offer <ids>` (recommended first, only those that make sense), record the pick with `flow.py done next --choice <id or number> --answer "<their words>"`. "go" is not a pick: it opens the native question card. The script refuses any other next step.
@@ -40,7 +44,7 @@ The sections below describe how to do each step.
 
 ## Personalization
 
-Read [shared personalization](references/personalization.md) and [the shared profile schema](references/profile-schema.md) to reuse the author profile: `audience` and `editorial.reader_world` (the target and their stakes: money, time, risk), `editorial.proof` (true results with their source), `editorial.offers` (name, description, buyer, problem, url), `identity` and `voice`. Configuration is optional. This preview has no automatic update check.
+Read [shared personalization](references/personalization.md) and [the shared profile schema](references/profile-schema.md) to reuse the author profile: `audience` and `editorial.reader_world` (the target and their stakes: money, time, risk), `editorial.proof` (true results with their source), `editorial.offers` (name, description, buyer, problem, url), `identity` and `voice`. Configuration is optional.
 
 Read the author's private writing playbook if available (`~/.config/barakasocial/writing-playbook.md` by default, or the path the user chose; never package or publish it). Look for its lines about sales posts, offers, links, promotion and the author's product posts. Treat each line as a hypothesis with its evidence: say in one line whether it is confirmed for this author, still to test or dropped, and let it weigh on the stories, forms and voices you recommend. A missing playbook is normal: use the defaults below.
 

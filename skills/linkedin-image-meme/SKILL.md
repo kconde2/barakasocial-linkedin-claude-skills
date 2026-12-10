@@ -17,6 +17,10 @@ This skill was named linkedin-meme-finder up to preview.16. It is the Meme speci
 
 Adding a source means adding one row and its specialist. Use the post and constraints supplied by the user or orchestrator; if no usable post is available, ask for the text. Reading posts through a connector requires a corresponding request or authorization. Do not ask again for supplied information. Respond and propose captions in the user's language unless they request another language.
 
+## Updates
+
+Follow [the shared update workflow](references/updates.md) at invocation when client capabilities permit. Checks are shared for 48 hours across the skills that use this catalog. Never block the requested work or replace files without the user's approval.
+
 ## Workflow lock (do this first, every time)
 
 **Next steps.** They are declared as `choices` of the `next` step in `scripts/flow.json`: write them at the end of the final message with `flow.py offer <ids>` (recommended first, only those that make sense), record the pick with `flow.py done next --choice <id or number> --answer "<their words>"`. "go" is not a pick: it opens the native question card. The script refuses any other next step.
@@ -71,5 +75,3 @@ Do not use the Imgflip API for editing either. Preserve credits and watermarks. 
 ## Next step
 
 When linkedin-image-finder routed here, return the checked image to it: it asks saving and the next step. In mode `edit`, return the image to the caller, which resumes its own flow. When invoked directly, follow [the shared process](references/process.md): show the validated image and end the turn, then ask **save the post and this image as a draft in BarakaSocial** (recommended when a connector is available and authorized; draft without a date, never scheduled or published; reuse an existing draft instead of creating another one), another meme or another text, or stop here. Save only on a yes given after that question, upload the image, show the preview and end the turn; attach it only on a yes given after the preview. Without a connector, hand over the image file (or prompt) and say nothing was saved. Then ask the next step: first comment (linkedin-comment-writer) once the post is saved, another meme, another image type (linkedin-image-finder), or stop. Record the choice in the author's private visual journal only when the user asks, using the journal format of linkedin-image-finder (../linkedin-image-finder/references/playbook.md when installed).
-
-This preview ships without an automatic update check: the user updates it manually.

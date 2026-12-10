@@ -10,7 +10,11 @@ metadata:
 
 Fill the shared editorial profile that every linkedin-* skill reads, one section at a time. The author can stop after any section and resume later. Nothing is a prerequisite: the other skills work without a profile, with less precision. Respond in the user's language.
 
-Read [the shared schema](references/profile-schema.md) (sections, fields, objectives and required sections, merge rules) and [shared personalization](references/personalization.md) (where the profile lives, reuse before asking, keep or save). This preview has no automatic update check.
+Read [the shared schema](references/profile-schema.md) (sections, fields, objectives and required sections, merge rules) and [shared personalization](references/personalization.md) (where the profile lives, reuse before asking, keep or save).
+
+## Updates
+
+Follow [the shared update workflow](references/updates.md) at invocation when client capabilities permit. Checks are shared for 48 hours across the skills that use this catalog. Never block the requested work or replace files without the user's approval.
 
 ## Workflow lock (do this first, every time)
 

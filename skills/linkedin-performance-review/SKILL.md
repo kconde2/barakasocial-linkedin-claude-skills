@@ -10,6 +10,10 @@ metadata:
 
 The author's published posts and their statistics are the source of truth. Rules, habits and guardrails, including ones already written in a playbook, are hypotheses until the data supports them. Keep the result simple: a few patterns with evidence, not a rulebook. Respond in the user's language.
 
+## Updates
+
+Follow [the shared update workflow](references/updates.md) at invocation when client capabilities permit. Checks are shared for 48 hours across the skills that use this catalog. Never block the requested work or replace files without the user's approval.
+
 ## Workflow lock (do this first, every time)
 
 **Next steps.** They are declared as `choices` of the `next` step in `scripts/flow.json`: write them at the end of the final message with `flow.py offer <ids>` (recommended first, only those that make sense), record the pick with `flow.py done next --choice <id or number> --answer "<their words>"`. "go" is not a pick: it opens the native question card. The script refuses any other next step.

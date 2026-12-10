@@ -25,7 +25,7 @@ compare its origin and contents before replacing it.
 Preserve my personal preferences and MCP configuration.
 ```
 
-**In Claude with ZIP import:** download the [preview.33 ZIP](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.33/linkedin-onboarding.zip) once that release is published, and upload the complete archive through skill management. It contains `SKILL.md` with three shared references. This preview has no automatic update check: update it manually.
+**In Claude with ZIP import:** download the [preview.33 ZIP](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.33/linkedin-onboarding.zip) once that release is published, and upload the complete archive through skill management. It contains `SKILL.md` with three shared references. Releases after preview.33 check for updates themselves (at most once every 48 hours, nothing replaced without your yes): install one of them once by hand, then the skill offers its next updates.
 
 <a id="use"></a>
 ## Use the skill

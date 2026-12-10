@@ -10,6 +10,10 @@ metadata:
 
 This skill is a search specialist of linkedin-image-meme (router of the meme sources). It only searches https://programmerhumor.io for memes already captioned for developers, to be copied and adapted for the post. linkedin-image-meme asks the source and the count, shows the tables, lets the user choose and edits the chosen meme. Respond in the user's language.
 
+## Updates
+
+Follow [the shared update workflow](references/updates.md) at invocation when client capabilities permit. Checks are shared for 48 hours across the skills that use this catalog. Never block the requested work or replace files without the user's approval.
+
 ## Workflow lock (do this first, every time)
 
 **Next steps.** They are declared as `choices` of the `next` step in `scripts/flow.json`: write them at the end of the final message with `flow.py offer <ids>` (recommended first, only those that make sense), record the pick with `flow.py done next --choice <id or number> --answer "<their words>"`. "go" is not a pick: it opens the native question card. The script refuses any other next step.
@@ -63,5 +67,3 @@ Used alone (not through the router), follow the router's display and choice rule
 ## Next step
 
 Through linkedin-image-meme, hand the proposal table back to it: it shows the tables, asks the choice and the next-step question. Used alone, once the chosen meme is edited and checked: follow [the shared process](references/process.md): show the validated image and end the turn, then ask **save the post and this image as a draft in BarakaSocial** (recommended when a connector is available and authorized; draft without a date, never scheduled or published; reuse an existing draft instead of creating another one), another meme or another text, or stop here. Save only on a yes given after that question, upload the image, show the preview and end the turn; attach it only on a yes given after the preview. Without a connector, hand over the image file (or prompt) and say nothing was saved. Then ask the next step: first comment (linkedin-comment-writer) once the post is saved, another meme, another image type (linkedin-image-finder), or stop.
-
-This preview ships without an automatic update check: the user updates it manually.

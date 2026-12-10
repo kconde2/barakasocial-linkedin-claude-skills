@@ -27,6 +27,6 @@ Works with [Image Finder](../linkedin-image-finder/README.md), which reads the p
 Use linkedin-performance-review. What worked in my posts of the last 30 days?
 ```
 
-Requires a BarakaSocial account with the MCP connector. Read-only on your account. Only posts with at least 7 days of statistics are compared. Proposed playbook changes are written only after your approval, to `~/.config/barakasocial/visual-playbook.md`. This preview has no automatic update check: update it manually.
+Requires a BarakaSocial account with the MCP connector. Read-only on your account. Only posts with at least 7 days of statistics are compared. Proposed playbook changes are written only after your approval, to `~/.config/barakasocial/visual-playbook.md`. Releases after preview.33 check for updates themselves (at most once every 48 hours, nothing replaced without your yes): install one of them once by hand, then the skill offers its next updates.
 
 **Next step:** At the end of each run, the skill offers the possible next steps of the BarakaSocial process in one question (next topic or new post with the updated playbooks), recommended first, and waits for your choice. This skill itself saves nothing.

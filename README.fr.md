@@ -92,6 +92,10 @@ Indique ton public, ton ton et tes préférences. L'assistant demande seulement 
 
 18 skills suivent un workflow fixe : les étapes de chaque mode, leur ordre, les étapes qui te reviennent et les boucles que tu peux demander sont écrites dans le `scripts/flow.json` du skill. Le `scripts/flow.py` du skill sert de garde-fou : il refuse une étape tant que les précédentes ne sont pas faites ou sautées avec une raison, exige tes propres mots pour tes choix et un oui donné après la question pour enregistrer ou associer une image, puis affiche la ligne « Étape n/N » que l'assistant montre à chaque étape. Topic Finder n'est pas verrouillé. Voir [tous les workflows en diagramme](docs/processus/flows/README.md) : une carte du système par étape, puis un diagramme d'états par skill. Chaque skill verrouillé embarque aussi sa propre carte dans `references/flow-map.md`, pour que l'assistant sache où il en est et ce qui peut venir après.
 
+## Mises à jour
+
+Les 19 skills vérifient eux-mêmes leurs mises à jour : une fois toutes les 48 heures au plus, quand un skill est utilisé dans un client qui autorise Python, le réseau et les fichiers locaux, il lit le catalogue officiel et propose une nouvelle version une seule fois, après ta tâche (Mettre à jour ou Plus tard). Rien n'est remplacé sans ton accord ; l'installation est vérifiée et l'ancienne version sauvegardée. Les 13 autres skills (Angle Finder, Comment Writer, Image Infographic, Image Meme, Image Meme Imgflip, Image Meme ProgrammerHumor, Onboarding, Performance Review, Post Compare Top, Post Writer From Image, Post Writer Sales, Preferences et Takeaway Line) reçoivent ce contrôle dans la première version publiée après la preview.33 : si tu as installé l'un d'eux en preview.33 ou avant, réinstalle-le une fois à la main puis il te proposera lui-même les suivantes. [Détails](docs/guide.fr.md#mettre-à-jour)
+
 ## Documentation
 
 - [Guide d'utilisation](docs/guide.fr.md) : installation, exemples, personnalisation et mises à jour.

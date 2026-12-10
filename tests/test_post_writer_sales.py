@@ -114,7 +114,7 @@ class PostSalesTest(unittest.TestCase):
             with self.subTest(reference=ref):
                 self.assertEqual((SKILL / "references" / ref).read_bytes(), (WRITER / "references" / ref).read_bytes())
 
-    def test_archive_reproducible_without_update_helper(self):
+    def test_archive_reproducible_with_its_update_helper(self):
         with tempfile.TemporaryDirectory() as folder:
             first = package_skill(NAME, Path(folder) / "a.zip")
             second = package_skill(NAME, Path(folder) / "b.zip")

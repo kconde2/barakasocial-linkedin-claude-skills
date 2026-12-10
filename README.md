@@ -92,6 +92,10 @@ Tell the assistant your audience, tone and preferences. It asks only for what is
 
 18 skills follow a fixed workflow: the steps of each mode, their order, the steps that belong to you and the loops you can ask for are written in the skill's `scripts/flow.json`. The skill's `scripts/flow.py` acts as a gate: it refuses a step while the earlier ones are neither done nor skipped with a reason, needs your own words for your choices and a yes given after the question for saving or attaching, and prints the line "Étape n/N" that the assistant shows at each step. Topic Finder is not locked. See [every workflow as a diagram](docs/processus/flows/README.md): a system map by stage, then one state diagram per skill. Each locked skill also ships its own map in `references/flow-map.md`, so the assistant can check where it is and what can come next.
 
+## Updates
+
+All 19 skills check for updates themselves: at most once every 48 hours, when a skill is used in a client that allows Python, network access and local files, it reads the official catalog and offers a newer version once, after your task (Update or Later). Nothing is replaced without your yes; the installation is verified and the previous version is backed up. The 13 other skills (Angle Finder, Comment Writer, Image Infographic, Image Meme, Image Meme Imgflip, Image Meme ProgrammerHumor, Onboarding, Performance Review, Post Compare Top, Post Writer From Image, Post Writer Sales, Preferences and Takeaway Line) get this checker in the first release after preview.33: if you installed one of them at preview.33 or earlier, reinstall it once by hand, then it offers its next updates itself. [Details](docs/guide.md#update)
+
 ## Documentation
 
 - [User guide](docs/guide.md): installation, examples, personalization and updates.

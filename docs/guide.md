@@ -252,9 +252,11 @@ The profile holds useful summaries, not entire client exchanges. Proposed topics
 
 ## Update
 
-Downloaded versions do not automatically update from this repository.
+All 19 skills check for updates themselves. At most once every 48 hours, when a skill is used in a client that allows Python, network access and local files, it reads the official catalog and offers a newer version once, after your task (Update or Later). Nothing is replaced without your approval: the archive and every file are verified, the previous version is backed up and your private profile stays untouched. Three catalogs share the work, each with its own cache: `updates.json` (Topic Finder, Hook Generator, Post Writer, Post Analyzer, Profile Optimizer), `image-updates.json` (Image Finder) and `more-updates.json` (the 13 others).
 
-In Claude Code:
+The 13 others (Angle Finder, Comment Writer, Image Infographic, Image Meme, Image Meme Imgflip, Image Meme ProgrammerHumor, Onboarding, Performance Review, Post Compare Top, Post Writer From Image, Post Writer Sales, Preferences and Takeaway Line) get this checker in the first release after preview.33. A skill cannot acquire the checker by itself: if you installed one of them at preview.33 or earlier, reinstall it once by hand from that release's ZIP (or with the prompt below), then it offers its next updates itself.
+
+To update by hand, or in a client without the checker, in Claude Code:
 
 ```text
 Compare my linkedin-hook-generator skill with the latest published release at

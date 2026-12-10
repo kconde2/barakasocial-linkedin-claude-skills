@@ -51,6 +51,30 @@ def lock_files(name):
     return files
 
 
+# Skills of the third update family (more-updates.json): each ships references/updates.md and
+# scripts/skill_updates.py, a copy of scripts/more_skill_updates.py (checked in test_more_updates.py).
+MORE_UPDATES = (
+    "linkedin-angle-finder",
+    "linkedin-comment-writer",
+    "linkedin-image-infographic",
+    "linkedin-image-meme",
+    "linkedin-image-meme-imgflip",
+    "linkedin-image-meme-programmerhumor",
+    "linkedin-onboarding",
+    "linkedin-performance-review",
+    "linkedin-post-compare-top",
+    "linkedin-post-writer-from-image",
+    "linkedin-post-writer-sales",
+    "linkedin-preferences",
+    "linkedin-takeaway-line",
+)
+
+
+def update_files(name):
+    """Paths the more-updates.json family adds to its archive."""
+    return ["references/updates.md", "scripts/skill_updates.py"] if name in MORE_UPDATES else []
+
+
 def archive_names(name, files):
-    """Expected sorted ZIP entries: the skill's own files plus its workflow lock files."""
-    return sorted(f"{name}/{path}" for path in [*files, *lock_files(name)])
+    """Expected sorted ZIP entries: the skill's own files plus its workflow lock and update files."""
+    return sorted(f"{name}/{path}" for path in [*files, *lock_files(name), *update_files(name)])

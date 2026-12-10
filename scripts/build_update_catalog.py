@@ -98,8 +98,13 @@ RELEASE_NOTES = {
 
 
 def build(previous, archives, verify_published=False):
+    return build_family(previous, archives, verify_published, SKILLS, read_identity, validate_catalog, unpack)
+
+
+def build_family(previous, archives, verify_published, skills, read_identity, validate_catalog, unpack):
+    """Add each skill's current version to a copy of previous, checked with that family's helper."""
     result = json.loads(json.dumps(previous))
-    for name in SKILLS:
+    for name in skills:
         version = read_identity(ROOT / "skills" / name)[1]
         archive_path = archives / f"{name}.zip"
         data = archive_path.read_bytes()

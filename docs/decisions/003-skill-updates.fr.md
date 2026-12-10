@@ -47,3 +47,13 @@ La publication initiale nécessite une installation manuelle de la preview.14 : 
 - [ ] Tester le secours sans installation accessible dans Claude Chat ou ChatGPT.
 - [ ] Vérifier le verrou Windows sur Windows (les essais locaux portent sur macOS).
 - [x] Publier preview.14 puis son catalogue après validation de Kaba et vérification des cinq archives distantes.
+
+## Troisième famille : more-updates.json (après la preview.33)
+
+Les 13 skills sans contrôle (Angle Finder, Comment Writer, Image Infographic, Image Meme, Image Meme Imgflip, Image Meme ProgrammerHumor, Onboarding, Performance Review, Post Compare Top, Post Writer From Image, Post Writer Sales, Preferences et Takeaway Line) reçoivent le même contrôle avec un troisième catalogue.
+
+Contrainte vérifiée dans le code publié : `validate_catalog` des scripts déjà installés lève « Unknown skill in catalog » pour tout nom hors de sa liste (les cinq premiers skills pour `updates.json` depuis la preview.14, Image Finder et Meme Finder pour `image-updates.json` dans les preview.15 et 16). L'erreur rend tout le catalogue indisponible : ajouter un de ces noms à l'un des deux catalogues couperait les mises à jour de toutes ces installations. Le cache conserve aussi le catalogue validé : partager un cache avec un autre catalogue rendrait l'état illisible.
+
+Choix : `more-updates.json`, un script source `scripts/more_skill_updates.py` copié tel quel en `scripts/skill_updates.py` dans les 13 skills et un cache `~/.cache/barakasocial/more-skill-updates`. Ce script n'installe que les noms de sa liste mais ignore les autres entrées du catalogue au lieu de le rejeter : un futur skill pourra rejoindre ce catalogue sans casser les installations existantes. `updates.json` et `image-updates.json` ne changent pas.
+
+La première version publiée avec ce script doit être installée une fois à la main. `scripts/release.py` construit et active `more-updates.json` à partir des ZIP publiés vérifiés et refuse une version où un de ces skills ne passe pas à la nouvelle version sans être déjà dans le catalogue.

@@ -17,7 +17,8 @@ FILES={
     'linkedin-image-meme':{'SKILL.md','references/panels.md','references/process.md'},
     'linkedin-image-infographic':{'SKILL.md','references/variants.md','references/playbook.md','references/panels.md','references/process.md'},
 }
-# Skills shipping the visual update helper. The others are not yet published: no helper, no catalogue entry.
+# Skills shipping the visual update helper. Image Meme and Image Infographic ship the more-updates.json
+# helper instead (published preview.15/16 helpers reject their names in image-updates.json).
 WITH_HELPER=('linkedin-image-finder',)
 PUBLISHED_ALLOWLIST=('linkedin-image-finder','linkedin-meme-finder')
 
@@ -147,7 +148,7 @@ class WinningLayoutsTest(unittest.TestCase):
             self.assertIn(variant,variants)
 
 class PerformanceReviewTest(unittest.TestCase):
-    def test_package_has_no_update_helper_and_no_private_data(self):
+    def test_package_has_its_update_helper_and_no_private_data(self):
         name='linkedin-performance-review'
         with tempfile.TemporaryDirectory() as tmp:
             a=package_skill(name,Path(tmp)/'a.zip')

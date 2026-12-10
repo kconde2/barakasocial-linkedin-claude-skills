@@ -5,8 +5,9 @@
 
 Steps: (a) checks (clean main up to date with origin, tests, release absent, skills at this version,
 release notes for catalogue skills) (b) empty dist/ and package only the skills whose SKILL.md has this
-version (c) gh release create with exactly those ZIPs (d) wait for the assets, activate updates.json and
-image-updates.json with --verify-published, check the other ZIPs, rebuild public-skills.json (e) point the
+version (c) gh release create with exactly those ZIPs (d) wait for the assets, activate updates.json,
+image-updates.json and more-updates.json with --verify-published, check the other ZIPs, rebuild
+public-skills.json (e) point the
 ZIP links of the READMEs and docs/guide*.md to the new tag (f) tests, commit, push (g) summary.
 --dry-run runs (a) and (b), builds the candidate catalogues and prints the rest without publishing.
 --resume skips (c) when the release already exists with exactly the expected assets (after a failure in d to g).
@@ -52,12 +53,23 @@ def step(title):
 
 
 def catalogue_skills():
-    """Skills listed in updates.json and image-updates.json (imported in this order on purpose)."""
+    """Skills of updates.json, image-updates.json and more-updates.json."""
     from skill_updates import SKILLS as legacy
     builder = importlib.import_module("build_update_catalog")
     notes = dict(builder.RELEASE_NOTES)
-    importlib.import_module("build_image_update_catalog")  # narrows builder.SKILLS to the image family
-    return tuple(legacy), tuple(builder.SKILLS), notes
+    image = importlib.import_module("build_image_update_catalog").SKILLS
+    more = importlib.import_module("build_more_update_catalog").family_skills()
+    return tuple(legacy), tuple(image), tuple(more), notes
+
+
+def unpublished_more_skills(more, released):
+    """more-updates.json skills whose source version is neither in this release nor already in that catalog.
+
+    Their published ZIP predates the helper: building the catalog would fail after the release exists."""
+    path = ROOT / "more-updates.json"
+    catalog = json.loads(path.read_text()) if path.exists() else {"skills": {}}
+    return [name for name in more if name not in released
+            and manifest.source_version(name) not in catalog["skills"].get(name, {}).get("releases", {})]
 
 
 def preview_label(version):
@@ -176,11 +188,16 @@ def main():
         expected = sorted(f"{name}.zip" for name in released)
         if args.resume and existing != expected:
             raise ReleaseError(f"release {tag} assets {existing} differ from the expected {expected}")
-        legacy, image, release_notes = catalogue_skills()
-        missing = [name for name in (*legacy, *image) if name in released and (name, version) not in release_notes]
+        legacy, image, more, release_notes = catalogue_skills()
+        missing = [name for name in (*legacy, *image, *more)
+                   if name in released and (name, version) not in release_notes]
         if missing:
             raise ReleaseError("add a note to RELEASE_NOTES in scripts/build_update_catalog.py for: "
                                + ", ".join(f"({name!r}, {version!r})" for name in missing))
+        stale = unpublished_more_skills(more, released)
+        if stale:
+            raise ReleaseError("bump to " + version + " (their published ZIP has no update helper, so "
+                               "more-updates.json cannot list it): " + ", ".join(stale))
         run_tests()
 
         step("b. Packaging")
@@ -194,12 +211,13 @@ def main():
             # The catalogue builders need every catalogue skill; unchanged ones must rebuild byte-identical
             # archives. They stay outside dist/ so no old or unrelated ZIP can be uploaded.
             staging = Path(staging_folder)
-            for name in (*legacy, *image):
+            for name in (*legacy, *image, *more):
                 package_skill(name, staging / f"{name}.zip")
             run(sys.executable, "scripts/build_update_catalog.py", "--archives", str(staging))
             run(sys.executable, "scripts/build_image_update_catalog.py", "--archives", str(staging))
-            print("candidate catalogues: dist/updates.json, dist/image-updates.json")
-            outside = [name for name in released if name not in legacy and name not in image]
+            run(sys.executable, "scripts/build_more_update_catalog.py", "--archives", str(staging))
+            print("candidate catalogues: dist/updates.json, dist/image-updates.json, dist/more-updates.json")
+            outside = [name for name in released if name not in (*legacy, *image, *more)]
 
             if args.dry_run:
                 step("Dry run: would do next")
@@ -210,7 +228,8 @@ def main():
                           f"--notes-file {args.notes_file or '<notes>'} " + " ".join(f"dist/{n}" for n in expected))
                 print("d. wait for the assets, then --verify-published for updates.json ("
                       + ", ".join(n for n in released if n in legacy) + ") and image-updates.json ("
-                      + ", ".join(n for n in released if n in image) + "), sha256 check of "
+                      + ", ".join(n for n in released if n in image) + ") and more-updates.json ("
+                      + ", ".join(n for n in released if n in more) + "), sha256 check of "
                       + (", ".join(outside) or "no other ZIP") + ", rebuild public-skills.json")
                 print("e. ZIP links to " + tag + " in READMEs and docs/guide*.md for the skills above")
                 print(f"f. tests, commit {COMMIT.format(version=version)!r}, push to main")
@@ -234,7 +253,9 @@ def main():
                 "--verify-published", "--output", "updates.json")
             run(sys.executable, "scripts/build_image_update_catalog.py", "--archives", str(staging),
                 "--verify-published")
-        print("updates.json and image-updates.json activated from verified downloads")
+            run(sys.executable, "scripts/build_more_update_catalog.py", "--archives", str(staging),
+                "--verify-published")
+        print("updates.json, image-updates.json and more-updates.json activated from verified downloads")
         print("ZIPs outside the catalogues verified: " + (", ".join(outside) or "none"))
         print(run(sys.executable, "scripts/build_public_manifest.py", "--verify-published").stdout.strip())
 
@@ -253,7 +274,7 @@ def main():
         step("f. Tests, commit, push")
         run_tests()
         run("git", "add", "-u")
-        run("git", "add", "public-skills.json")
+        run("git", "add", "public-skills.json", "more-updates.json")
         if run("git", "diff", "--cached", "--quiet", check=False).returncode == 0:
             print("nothing to commit")
         else:
@@ -266,6 +287,7 @@ def main():
         print("published skills: " + ", ".join(released))
         print("updates.json: " + (", ".join(n for n in released if n in legacy) or "unchanged"))
         print("image-updates.json: " + (", ".join(n for n in released if n in image) or "unchanged"))
+        print("more-updates.json: " + (", ".join(n for n in released if n in more) or "unchanged"))
         print("public-skills.json: " + ", ".join(released) + " -> " + version)
     except ReleaseError as error:
         sys.exit(f"\nerror: {error}")

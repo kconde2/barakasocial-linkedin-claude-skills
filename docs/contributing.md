@@ -92,9 +92,17 @@ Every skill follows the same interaction rules, written in [AGENTS.md](../AGENTS
 
 ## Update helper distribution
 
-The preview.14 candidate includes a Python standard-library helper and three references per skill. Keep scripts/skill_updates.py and every skills/*/scripts/skill_updates.py identical. Run python3 -m unittest discover -s tests -p 'test_*.py' before packaging.
+Every skill ships a Python standard-library helper as `scripts/skill_updates.py` and its workflow in `references/updates.md`. There are three families, each with its own catalog, cache and allowlist, because a published helper rejects the whole catalog as soon as it names a skill outside its allowlist ("Unknown skill in catalog"):
 
-Build each ZIP with python3 scripts/package_skill.py <skill-name>, then prepare the candidate catalog with python3 scripts/build_update_catalog.py. The candidate is written to dist/updates.json. Do not expose it as the public catalog before uploading the exact release assets.
+| Family | Source helper | Catalog | Cache | Skills |
+| --- | --- | --- | --- | --- |
+| Legacy | `scripts/skill_updates.py` | `updates.json` | `~/.cache/barakasocial/skill-updates` | the first five skills |
+| Visual | `scripts/image_skill_updates.py` | `image-updates.json` | `~/.cache/barakasocial/image-skill-updates` | Image Finder (and the old name Meme Finder) |
+| More | `scripts/more_skill_updates.py` | `more-updates.json` | `~/.cache/barakasocial/more-skill-updates` | the 13 others |
+
+Never add a name to `updates.json` or `image-updates.json`: installed clients of those families would stop seeing any update. The More helper skips names it does not know, so a new skill joins `more-updates.json` by adding its name to `SKILLS` in `scripts/more_skill_updates.py` (then the same copy in every skill of the family, and `MORE_UPDATES` in `tests/workflow_lock.py`). Keep each skill's copy identical to its family's source helper. Run python3 -m unittest discover -s tests -p 'test_*.py' before packaging.
+
+Build each ZIP with python3 scripts/package_skill.py <skill-name>, then prepare the candidate catalogs with python3 scripts/build_update_catalog.py, scripts/build_image_update_catalog.py and scripts/build_more_update_catalog.py. The candidates are written to dist/updates.json, dist/image-updates.json and dist/more-updates.json. `build_more_update_catalog.py` refuses a ZIP that lacks the family helper. Do not expose a candidate as the public catalog before uploading the exact release assets.
 
 The public catalogs are only written with --verify-published, which checks the remotely downloaded bytes first. `scripts/release.py` runs this step for you (see below). Existing published archives must never be replaced.
 
@@ -109,6 +117,6 @@ python3 scripts/release.py 0.1.0-preview.20 --dry-run
 python3 scripts/release.py 0.1.0-preview.20 --title "LinkedIn skills preview.20: ..." --notes-file ~/notes-preview.20.md
 ```
 
-The command stops at the first error. It checks a clean `main` identical to `origin/main`, the tests, that the release does not exist, that at least one skill has this version and that each catalogue skill moving to it has its release note. It empties `dist/` and packages only the skills at this version (never an old ZIP), creates the GitHub prerelease with exactly these ZIPs, waits for the downloads, activates `updates.json` and `image-updates.json` with `--verify-published`, checks the other ZIPs, rebuilds `public-skills.json`, moves the ZIP links of the READMEs and `docs/guide*.md` to the new tag, reruns the tests, commits and pushes. `--dry-run` stops after the checks and packaging. `--resume` continues after a failure that happened once the release existed. Keep the notes file outside the repository (the tree must be clean).
+The command stops at the first error. It checks a clean `main` identical to `origin/main`, the tests, that the release does not exist, that at least one skill has this version and that each catalogue skill moving to it has its release note (French) and that every `more-updates.json` skill is either in this release or already in that catalog (its older ZIPs have no helper). It empties `dist/` and packages only the skills at this version (never an old ZIP), creates the GitHub prerelease with exactly these ZIPs, waits for the downloads, activates `updates.json`, `image-updates.json` and `more-updates.json` with `--verify-published`, checks the other ZIPs, rebuilds `public-skills.json`, moves the ZIP links of the READMEs and `docs/guide*.md` to the new tag, reruns the tests, commits and pushes. `--dry-run` stops after the checks and packaging. `--resume` continues after a failure that happened once the release existed. Keep the notes file outside the repository (the tree must be clean).
 
 `public-skills.json` lists the published version of each skill (`python3 scripts/build_public_manifest.py --verify-published`). The application's public pages read it from GitHub, so a release needs no application pull request. Open one only when the text of a skill page changes or for a new skill.

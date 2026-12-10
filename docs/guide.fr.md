@@ -245,9 +245,11 @@ Ce profil contient des résumés utiles, pas une copie complète de tes échange
 
 ## Mettre à jour
 
-Les versions téléchargées ne se mettent pas à jour automatiquement depuis ce dépôt.
+Les 19 skills vérifient eux-mêmes leurs mises à jour. Une fois toutes les 48 heures au plus, quand un skill est utilisé dans un client qui autorise Python, le réseau et les fichiers locaux, il lit le catalogue officiel et propose une nouvelle version une seule fois, après ta tâche (Mettre à jour ou Plus tard). Rien n'est remplacé sans ton accord : l'archive et chaque fichier sont vérifiés, l'ancienne version est sauvegardée et ton profil privé reste intact. Trois catalogues se partagent le travail, chacun avec son propre cache : `updates.json` (Topic Finder, Hook Generator, Post Writer, Post Analyzer, Profile Optimizer), `image-updates.json` (Image Finder) et `more-updates.json` (les 13 autres).
 
-Dans Claude Code :
+Les 13 autres (Angle Finder, Comment Writer, Image Infographic, Image Meme, Image Meme Imgflip, Image Meme ProgrammerHumor, Onboarding, Performance Review, Post Compare Top, Post Writer From Image, Post Writer Sales, Preferences et Takeaway Line) reçoivent ce contrôle dans la première version publiée après la preview.33. Un skill ne peut pas l'acquérir tout seul : si tu as installé l'un d'eux en preview.33 ou avant, réinstalle-le une fois à la main depuis le ZIP de cette version (ou avec la demande ci-dessous) puis il te proposera lui-même les suivantes.
+
+Pour mettre à jour à la main ou dans un client sans ce contrôle, dans Claude Code :
 
 ```text
 Compare mon skill linkedin-hook-generator avec la dernière version publiée sur

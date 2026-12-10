@@ -104,7 +104,7 @@ class CommentWriterTest(unittest.TestCase):
         self.assertIn(f"| {NAME} |", process)
         self.assertIn(f"first comment (linkedin-comment-writer)", process)
 
-    def test_archive_reproducible_without_update_helper(self):
+    def test_archive_reproducible_with_its_update_helper(self):
         with tempfile.TemporaryDirectory() as folder:
             first = package_skill(NAME, Path(folder) / "a.zip")
             second = package_skill(NAME, Path(folder) / "b.zip")

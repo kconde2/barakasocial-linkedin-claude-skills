@@ -87,6 +87,18 @@ Tous les skills suivent les mêmes règles d'interaction, écrites dans [AGENTS.
 - **Modifier ou ajouter un skill** : mettre à jour `references/process.md` dans un dossier de skill, le copier dans tous les autres (les tests vérifient que les copies sont identiques), mettre à jour les schémas de `docs/processus/`, régénérer l'atlas avec `python3 scripts/build_process_atlas.py` et mettre à jour les deux README.
 - **Nom des spécialistes** : le spécialiste d'un aiguilleur reprend le nom du parent suivi de sa spécialité. Image Finder confie à `linkedin-image-meme` et `linkedin-image-infographic` et Image Meme confie ses sources à `linkedin-image-meme-programmerhumor` et `linkedin-image-meme-imgflip` ; Post Writer confie à `linkedin-post-writer-<spécialité>` (`linkedin-post-writer-sales` et `linkedin-post-writer-from-image` aujourd'hui, plus tard `-story`, `-opinion`, `-calcul`). L'aiguilleur garde une table de routage extensible, transmet la matière et tous les choix déjà faits, cherche d'abord le dossier frère `../<spécialiste>/SKILL.md` et, si le spécialiste manque, le dit et propose de l'installer.
 
+## Distribution du script de mise à jour
+
+Chaque skill embarque un script Python sans dépendance (`scripts/skill_updates.py`) et sa procédure dans `references/updates.md`. Il y a trois familles, chacune avec son catalogue, son cache et sa liste de noms autorisés : un script publié rejette tout le catalogue dès qu'il y trouve un skill hors de sa liste (« Unknown skill in catalog »).
+
+| Famille | Script source | Catalogue | Cache | Skills |
+| --- | --- | --- | --- | --- |
+| Historique | `scripts/skill_updates.py` | `updates.json` | `~/.cache/barakasocial/skill-updates` | les cinq premiers skills |
+| Visuels | `scripts/image_skill_updates.py` | `image-updates.json` | `~/.cache/barakasocial/image-skill-updates` | Image Finder (et l'ancien nom Meme Finder) |
+| Autres | `scripts/more_skill_updates.py` | `more-updates.json` | `~/.cache/barakasocial/more-skill-updates` | les 13 autres |
+
+N'ajoute jamais un nom à `updates.json` ni à `image-updates.json` : les installations de ces familles ne verraient plus aucune mise à jour. Le script de la famille Autres ignore les noms qu'il ne connaît pas : un nouveau skill rejoint `more-updates.json` en ajoutant son nom à `SKILLS` dans `scripts/more_skill_updates.py` (puis la même copie dans chaque skill de la famille et `MORE_UPDATES` dans `tests/workflow_lock.py`). Chaque copie reste identique au script source de sa famille. `scripts/build_more_update_catalog.py` refuse un ZIP sans ce script.
+
 ## Publier une version
 
 Uniquement sur demande explicite de Kaba. Monte la `metadata.version` de chaque skill modifié, ajoute une note par skill du catalogue dans `RELEASE_NOTES` de `scripts/build_update_catalog.py`, committe et pousse sur `main`, puis lance :
@@ -96,6 +108,6 @@ python3 scripts/release.py 0.1.0-preview.20 --dry-run
 python3 scripts/release.py 0.1.0-preview.20 --title "LinkedIn skills preview.20: ..." --notes-file ~/notes-preview.20.md
 ```
 
-La commande s'arrête à la première erreur. Elle vérifie que `main` est propre et identique à `origin/main`, que les tests passent, que la release n'existe pas, qu'au moins un skill porte cette version et que chaque skill du catalogue qui y passe a sa note de release. Elle vide `dist/` puis package uniquement les skills de cette version (jamais un ancien ZIP), crée la prerelease GitHub avec exactement ces ZIP, attend qu'ils soient téléchargeables, active `updates.json` et `image-updates.json` avec `--verify-published`, vérifie les autres ZIP, régénère `public-skills.json`, fait pointer les liens ZIP des README et de `docs/guide*.md` vers le nouveau tag, relance les tests, committe et pousse. `--dry-run` s'arrête après les vérifications et le packaging. `--resume` reprend après une erreur survenue une fois la release créée. Garde le fichier de notes hors du dépôt (l'arbre doit rester propre).
+La commande s'arrête à la première erreur. Elle vérifie que `main` est propre et identique à `origin/main`, que les tests passent, que la release n'existe pas, qu'au moins un skill porte cette version que chaque skill du catalogue qui y passe a sa note de release (en français) et que chaque skill de `more-updates.json` est dans cette version ou déjà dans ce catalogue (ses anciens ZIP n'ont pas le script). Elle vide `dist/` puis package uniquement les skills de cette version (jamais un ancien ZIP), crée la prerelease GitHub avec exactement ces ZIP, attend qu'ils soient téléchargeables, active `updates.json`, `image-updates.json` et `more-updates.json` avec `--verify-published`, vérifie les autres ZIP, régénère `public-skills.json`, fait pointer les liens ZIP des README et de `docs/guide*.md` vers le nouveau tag, relance les tests, committe et pousse. `--dry-run` s'arrête après les vérifications et le packaging. `--resume` reprend après une erreur survenue une fois la release créée. Garde le fichier de notes hors du dépôt (l'arbre doit rester propre).
 
 `public-skills.json` donne la version publiée de chaque skill (`python3 scripts/build_public_manifest.py --verify-published`). Les pages publiques de l'application le lisent sur GitHub : une release ne demande donc plus de pull request sur l'application. On en ouvre une seulement quand le texte d'une fiche change ou pour un nouveau skill.

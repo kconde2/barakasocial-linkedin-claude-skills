@@ -14,8 +14,8 @@ NAME = "linkedin-takeaway-line"
 
 
 class TakeawayLineTest(unittest.TestCase):
-    def test_archive_is_reproducible_without_update_helper(self):
-        # Published helpers reject unknown names in updates.json: this preview ships without one.
+    def test_archive_is_reproducible_with_its_update_helper(self):
+        # Ships the more-updates.json helper (archive_names adds it), never the updates.json one.
         with tempfile.TemporaryDirectory() as directory:
             first = packaging.package_skill(NAME, Path(directory) / "a.zip")
             second = packaging.package_skill(NAME, Path(directory) / "b.zip")
