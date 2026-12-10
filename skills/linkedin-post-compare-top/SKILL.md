@@ -2,7 +2,7 @@
 name: linkedin-post-compare-top
 description: Compare a LinkedIn draft (a BarakaSocial postId or a pasted text) with the author's own best published posts of the same family (topic, form, opening, posture), using their real impressions and the confirmed lines of the author's private writing playbook. Shows the reference posts and the ingredients of the best posts present or missing in this draft, then gives a one-sentence verdict and one priority fix, never a reach prediction. Read-only on the account. Use when the author asks "where does this draft stand against my best posts?". Not for the official score (linkedin-post-analyzer) nor for building the playbook (linkedin-performance-review).
 metadata:
-  version: "0.1.0-preview.33"
+  version: "0.1.0-preview.34"
   author: BarakaSocial
 ---
 

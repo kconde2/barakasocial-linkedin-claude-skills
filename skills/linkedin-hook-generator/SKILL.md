@@ -2,7 +2,7 @@
 name: linkedin-hook-generator
 description: Generate or improve LinkedIn opening lines from a finished post. Judge whether the post is strong enough, ask how many hooks and which types, rank them, then graft the chosen one onto the post. Use for hook requests, not full-post writing.
 metadata:
-  version: "0.1.0-preview.33"
+  version: "0.1.0-preview.34"
   author: BarakaSocial
 ---
 

@@ -38,6 +38,7 @@
 - Existing published archives are immutable. Assign a new version to changed skills and keep matching source tags, ZIP URLs and documentation.
 - Preserve catalog release history and verify downloaded published bytes before activating a catalogue entry.
 - Legacy skills use updates.json. Visual skills use image-updates.json because legacy clients reject unknown skill names. Preserve separate caches and helper allowlists.
+- The 13 other skills use more-updates.json with their own helper copy (`scripts/skill_updates.py` from `scripts/more_skill_updates.py`) and their own cache. Never add a skill name to updates.json or image-updates.json: installed helpers reject the whole catalogue on an unknown name. A new skill joins more-updates.json.
 - Keep helper copies identical within each family. Do not imply image viewing or editing is available in every client. Record actual test limitations.
 - In this repository, commit and push validated changes directly to `main` once tests pass; no pull request is needed. Never add Co-Authored-By.
 - Publishing a release and activating the update catalogues still require an explicit request for each batch. Then run `python3 scripts/release.py <version> --title ... --notes-file ...` (try `--dry-run` first): it checks, packages only the skills at that version, creates the release with exactly those ZIPs, activates both catalogues and `public-skills.json` from verified downloads, moves the README and guide ZIP links, tests, commits and pushes. Never upload `dist/*.zip` by hand.

@@ -2,7 +2,7 @@
 name: linkedin-image-meme
 description: Router of the meme sources for a LinkedIn post. Asks which sources to search (ProgrammerHumor ready-made memes, Imgflip blank templates, one or both, multiple choice) and how many per source, runs the source specialists linkedin-image-meme-programmerhumor and linkedin-image-meme-imgflip, shows one proposal table per source, then edits the chosen meme with available tools. Use directly or through linkedin-image-finder, which routes the Meme image type here. Formerly linkedin-meme-finder.
 metadata:
-  version: "0.1.0-preview.33"
+  version: "0.1.0-preview.34"
   author: BarakaSocial
 ---
 

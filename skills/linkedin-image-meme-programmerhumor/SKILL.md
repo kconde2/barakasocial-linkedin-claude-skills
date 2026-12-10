@@ -2,7 +2,7 @@
 name: linkedin-image-meme-programmerhumor
 description: Find ready-made, already captioned developer memes on ProgrammerHumor for a LinkedIn post, inspect each image, rank them by panel layout and return them as a proposal table. Search specialist of linkedin-image-meme, which asks the source, shows the tables and edits the chosen meme. Use through linkedin-image-meme or directly when the user asks for ProgrammerHumor memes.
 metadata:
-  version: "0.1.0-preview.33"
+  version: "0.1.0-preview.34"
   author: BarakaSocial
 ---
 
