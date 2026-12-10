@@ -58,9 +58,13 @@ A family read from the text is an inference: say so when it is not obvious.
 
 ## 3. Find the reference posts
 
-Look for 3 to 5 published posts of the author from the same family, with their real impressions and their publication date. Use `find_reference_posts` first (read its current schema; pass the topic as `subject` and the family's key words as `terms`). When it returns too few posts, use `list_posts` filtered on published posts and sorted by impressions (read its current schema), then read a candidate in full with `get_post` only when its excerpt does not show its form or opening. Favor the best posts.
+Look for 3 to 5 published posts of the author from the same family, with their real impressions and their publication date. Use `find_reference_posts` first (read its current schema; pass the topic as `subject` and the family's key words as `terms`). When it returns too few posts, use `list_posts` filtered on published posts and sorted by impressions (read its current schema), then read a candidate in full with `get_post` only when its excerpt does not show its form or opening.
 
-- Mark each reference **close by topic** (same subject) or **close by form** (same form or opening, another subject). Say when no post is close on both.
+**What a top post means here.** Select by closeness first: same topic, same form or same opening mechanism. Only then, among the close posts, favor the best posts by performance. A post far from the draft never becomes a reference because it performed well.
+
+- Measure performance against the author's own history over a comparable period when the data allows it: the impressions relative to the author's median for the same quarter, computed from their published posts of that quarter (`list_posts`), or the method the author's playbook states (its top and bottom share, its normalization), used the same way. When you only have raw impressions, say so in one line.
+- Never use a universal threshold ("over 1,000 or 2,000 impressions is a good post"): a figure is high or low only against the author's own history.
+- Mark each reference **close by topic** (same subject), **close by form** (same form, another subject) or **close by opening** (same opening mechanism). Say when no post is close on both topic and form.
 - Report the statistics as observed: impressions and the date they were read. Flag statistics never read or read more than 7 days ago before using them, in plain words with the date they were read ("chiffres du 19/10, lus il y a 52 jours"). Never show an internal label such as `late`, `stale` or a field name to the author. Exclude posts with fewer than 3 days of data and say how many.
 - A statistic is an observation, never a cause. Never write that a post performed because of an ingredient.
 - Fewer than 3 references: show what exists and say the comparison is thin. No BarakaSocial connector: say so, offer the author to paste reference posts with their impressions, or skip this step with that reason and compare only with the playbook.
@@ -69,12 +73,14 @@ Look for 3 to 5 published posts of the author from the same family, with their r
 
 Read the author's private writing playbook (`~/.config/barakasocial/writing-playbook.md` by default, or the path the user chose; read-only, never package or publish it). Only its **Confirmed** lines are ingredients, with their rates among the best and weakest posts. Its hypotheses stay hints, marked as such, never counted as ingredients. A missing playbook is normal: say so in one line and compare only with the reference posts (skip with that reason). When both the reference posts and the playbook are missing, stop as described in the workflow lock.
 
-## 5. Show the two tables
+## 5. Show the tables
 
 **Reference family**, one row per reference post:
 
-| Post (start of the first line) | Impressions | Date | What its opening does | Close by |
-| --- | --- | --- | --- | --- |
+| Post (start of the first line) | Impressions | Against the author's history | Date | What its opening does | Close by |
+| --- | --- | --- | --- | --- | --- |
+
+"Against the author's history" is the ratio to the median of a comparable period (for example "× 2.4 the quarter median"), or "raw impressions only" when the data does not allow it.
 
 **Ingredients of the best posts**, one row per confirmed playbook line that applies to this family:
 
@@ -82,6 +88,13 @@ Read the author's private writing playbook (`~/.config/barakasocial/writing-play
 | --- | --- | --- | --- |
 
 Status: ✅ present, ❌ absent, ⚠️ partial. A ❌ quotes the line where the ingredient would be expected, or says "nowhere". Without a playbook, the second table compares with what the reference posts visibly share, each row marked as an inference, with no rate. An ingredient you read in the reference posts but that the playbook does not confirm is an observation, never a rule.
+
+**Discovery path**, for the 2 or 3 closest references and for the draft:
+
+| Post | What the reader learns in the opening | What they still want to understand | Where the rest answers or adds (quoted line) |
+| --- | --- | --- | --- |
+
+Read the opening as the first lines up to the first blank line after the opening idea. In the last column, quote the line that gives the answer or an extra light (an explanation, a proof, a consequence), or write "nowhere: the rest repeats the opening". This table shows how the author's best posts of the family share out what the reader discovers; it is an observation, not a rule.
 
 A historical range (the usual spread of the author's impressions for this family) may be shown under the first table, presented as the author's usual spread, never as a forecast for this draft. No reach prediction, no score, no promise.
 
@@ -93,6 +106,8 @@ Then ONE priority fix, searched in this order:
 
 1. The smallest fix that needs no new fact: often moving the post's best line up to the opening, or cutting a passage that repeats what a scene already shows.
 2. Only then a fix that changes more.
+
+**Check the discovery path before recommending.** Run the discovery path on the corrected version, not only on the draft. An opening may give the result upfront when the rest brings an explanation, a proof or a consequence worth reading. A stake that arrives late is not fixed by packing the stake, its cause and what the person does into the opening: the rest is then left with nothing to discover. When moving the stake up would empty the rest, move up only what opens the question and leave the cause and the consequences further down. Say in the fix what the opening now tells, what the reader still wants to understand and the line that answers it further down.
 
 Show the corrected version in a code block only when it invents nothing: every word comes from the draft or is a plain connective. Respect the profile's `voice`, `avoid` and `preferences`. Follow [the shared rules for showing a post](references/process.md#showing-a-post).
 
@@ -108,7 +123,7 @@ This skill never writes to the account: it does not save, update, schedule or pu
 
 Follow [the shared process](references/process.md). Routed: hand the tables, the verdict and the priority fix back to the caller, no question here. Direct: the choices are the ones declared in `scripts/flow.json` and offered with `flow.py offer`; record the author's pick with `flow.py done next --choice <id or number> --answer "<their words>"`. When they said "go" or picked nothing, ask in the next turn with the native question tool actually available and permitted (`AskUserQuestion` in Claude Code; `request_user_input` in Codex when listed, otherwise `request_user_input_async` with the question and numbered options repeated in the final message; `clarify` in Hermes; otherwise one short numbered question in chat), with exactly the offered choices, recommended first:
 
-- **Apply the fix** (`apply`): load linkedin-post-writer in its `fix` mode (or `refine` for the author's own text), passing the post, the chosen fix and the postId. The post is updated in BarakaSocial only by Post Writer, after an explicit yes given after its save question. This holds even when the author says "update it" or "go, save it": that is the choice `apply`, never a direct write from this skill.
+- **Apply the fix** (`apply`): load linkedin-post-writer in its `fix` mode (or `refine` for the author's own text), passing the post, the chosen fix, its discovery path (what the opening tells, what stays to discover and where) and the postId. The post is updated in BarakaSocial only by Post Writer, after an explicit yes given after its save question. This holds even when the author says "update it" or "go, save it": that is the choice `apply`, never a direct write from this skill.
 - **Give the missing fact** (`fact`, when the fix needs one): the script goes back to the verdict; rebuild the fix with the author's answer.
 - **Official analysis** (`analyze`): linkedin-post-analyzer in its routed mode, which hands back here; `next` stays open, then offer the remaining choices again.
 - **Stop here** (`stop`).

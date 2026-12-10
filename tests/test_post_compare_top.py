@@ -20,7 +20,7 @@ MASTER = ROOT / "skills/linkedin-post-writer/references"
 DOC = ROOT / "docs/processus/12-comparer-un-brouillon.md"
 SHARED = ("process.md", "profile-schema.md", "personalization.md")
 STEPS = ("## 1. Read the post", "## 2. Identify the family", "## 3. Find the reference posts",
-         "## 4. Read the playbook", "## 5. Show the two tables", "## 6. Verdict and one priority fix")
+         "## 4. Read the playbook", "## 5. Show the tables", "## 6. Verdict and one priority fix")
 # No product of the maintainer other than BarakaSocial, no post id, no personal name or figure.
 PRIVATE = (re.compile(r"Baraka(?!Social)[A-Z]\w+"), re.compile(r"\b\d{5,}\b"), re.compile(r"\bTJM\b"),
            re.compile(r"\bKaba\b"), re.compile(r"\bUlrik\b"), re.compile(r"\bSanna\b"))
@@ -68,7 +68,7 @@ class PostCompareTopSkillTest(unittest.TestCase):
     def test_references_are_observations_not_causes(self):
         refs = section(self.skill, "## 3. Find the reference posts")
         for needle in ("3 to 5", "`find_reference_posts`", "read its current schema", "`list_posts`",
-                       "Favor the best posts", "**close by topic**", "**close by form**", "Never show an internal label such as `late`",
+                       "favor the best posts", "**close by topic**", "**close by form**", "Never show an internal label such as `late`",
                        "never a cause", "No BarakaSocial connector"):
             self.assertIn(needle, refs)
 
@@ -79,11 +79,30 @@ class PostCompareTopSkillTest(unittest.TestCase):
             self.assertIn(needle, playbook)
 
     def test_two_tables_with_their_columns(self):
-        tables = section(self.skill, "## 5. Show the two tables")
-        self.assertIn("| Post (start of the first line) | Impressions | Date | What its opening does | Close by |", tables)
+        tables = section(self.skill, "## 5. Show the tables")
+        self.assertIn("| Post (start of the first line) | Impressions | Against the author's history | Date | What its opening does | Close by |", tables)
         self.assertIn("| Ingredient | Best / weakest (playbook) | In this post | Line quoted from this post |", tables)
         for needle in ("✅ present", "❌ absent", "⚠️ partial", "never as a forecast", "No reach prediction"):
             self.assertIn(needle, tables)
+
+    def test_top_post_means_close_first_then_relative_performance(self):
+        refs = section(self.skill, "## 3. Find the reference posts")
+        for needle in ("Select by closeness first", "same opening mechanism", "never becomes a reference because it performed well",
+                       "relative to the author's median for the same quarter", "the method the author's playbook states",
+                       "only have raw impressions, say so", "Never use a universal threshold", "**close by opening**"):
+            self.assertIn(needle, refs)
+        self.assertNotRegex(refs.replace("over 1,000 or 2,000 impressions is a good post", ""), r"\b[12],?000 impressions")
+
+    def test_discovery_path_is_read_on_references_and_on_the_draft(self):
+        tables = section(self.skill, "## 5. Show the tables")
+        self.assertIn("| Post | What the reader learns in the opening | What they still want to understand | Where the rest answers or adds (quoted line) |", tables)
+        for needle in ("2 or 3 closest references and for the draft", "nowhere: the rest repeats the opening", "an observation, not a rule"):
+            self.assertIn(needle, tables)
+        verdict = section(self.skill, "## 6. Verdict and one priority fix")
+        for needle in ("on the corrected version", "may give the result upfront", "explanation, a proof or a consequence",
+                       "nothing to discover", "move up only what opens the question"):
+            self.assertIn(needle, verdict)
+        self.assertIn("its discovery path", section(self.skill, "## Next step"))
 
     def test_one_priority_fix_smallest_first_and_no_invention(self):
         verdict = section(self.skill, "## 6. Verdict and one priority fix")
