@@ -11,7 +11,9 @@ from package_skill import package_skill
 import skill_updates as legacy
 from workflow_lock import archive_names
 
-VERSIONS={'linkedin-image-finder':'0.1.0-preview.33','linkedin-image-meme':'0.1.0-preview.33','linkedin-image-infographic':'0.1.0-preview.33'}
+# Release-proof: any preview from 33 on (a later release bumps these skills).
+VERSION=r'0\.1\.0-preview\.(3[3-9]|[4-9][0-9])'
+VERSIONS=('linkedin-image-finder','linkedin-image-meme','linkedin-image-infographic')
 FILES={
     'linkedin-image-finder':{'SKILL.md','references/updates.md','references/styles.md','references/playbook.md','references/panels.md','references/process.md','scripts/skill_updates.py'},
     'linkedin-image-meme':{'SKILL.md','references/panels.md','references/process.md'},
@@ -27,7 +29,9 @@ class ImageSkillsTest(unittest.TestCase):
         for name in VERSIONS:
             with self.subTest(name=name), tempfile.TemporaryDirectory() as tmp:
                 source=ROOT/'skills'/name
-                self.assertEqual(updates.read_identity(source),(name,VERSIONS[name]))
+                identity=updates.read_identity(source)
+                self.assertEqual(identity[0],name)
+                self.assertRegex(identity[1],VERSION)
                 if name in WITH_HELPER:
                     self.assertEqual((source/'scripts/skill_updates.py').read_bytes(),(ROOT/'scripts/image_skill_updates.py').read_bytes())
                 a=package_skill(name,Path(tmp)/'a.zip')
@@ -44,7 +48,7 @@ class ImageSkillsTest(unittest.TestCase):
         legacy.validate_catalog(json.loads((ROOT/'updates.json').read_text()))
     def test_visual_catalog_entries_validate_and_unpack(self):
         for name in WITH_HELPER:
-            version=VERSIONS[name]
+            version=updates.read_identity(ROOT/'skills'/name)[1]
             with tempfile.TemporaryDirectory() as tmp:
                 archive=package_skill(name,Path(tmp)/'a.zip').read_bytes()
                 with zipfile.ZipFile(__import__('io').BytesIO(archive)) as z:
