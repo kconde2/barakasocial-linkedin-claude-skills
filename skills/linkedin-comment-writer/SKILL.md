@@ -106,7 +106,7 @@ Once liked, offer: save it as the post's first comment in BarakaSocial (`update_
    - **Disagreement, nuance or objection**: acknowledge what is right in it, then hold or refine the author's position with a reason.
    - **Joke**: bounce back in the same tone, short.
    - **Hostile criticism**: one short calm reply, or advise not to reply.
-3. The reply answers this person, not the whole audience: one idea, about 1 to 4 short lines, no "great comment", no repeat of the post, no link unless asked. In French, default to a friendly, direct tone and tutoiement unless the author or exchange calls for a different register. Briefly acknowledge the person's point and add one concrete detail rather than a formal preamble or a lesson. It may end with one real question back to keep the exchange going.
+3. The reply answers this person, not the whole audience: one idea, about 1 to 4 short lines, no "great comment", no repeat of the post, no link unless asked. In French, default to a friendly, direct tone and the same tu or vous as the post, unless the author's preferences or the exchange call for a different register. Briefly acknowledge the person's point and add one concrete detail rather than a formal preamble or a lesson. It may end with one real question back to keep the exchange going.
 4. Then "Write one comment" and "Loop until the author likes it" below. A reply is never saved to BarakaSocial; the author copies it.
 
 ## Boundaries

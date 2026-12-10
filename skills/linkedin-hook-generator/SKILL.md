@@ -44,7 +44,7 @@ Follow [the shared update workflow](references/updates.md) at invocation when cl
 
 Read [shared personalization](references/personalization.md) to reuse an author profile (audience, voice, things to avoid). Configuration is optional.
 
-Read the author's private writing playbook if available (`~/.config/barakasocial/writing-playbook.md` by default, or the path the user chose; never package or publish it), especially its section on openings. Treat each line as a hypothesis with its evidence: say in one line whether it is confirmed for this author, still to test or dropped, and let the confirmed figures decide which types you recommend first and which you mark as risky. A missing playbook is normal: use the defaults below.
+Read the author's private writing playbook if available (`~/.config/barakasocial/writing-playbook.md` by default, or the path the user chose; never package or publish it), especially its section on openings. Treat each line as a hypothesis with its evidence: say in one line whether it is confirmed for this author, still to test or dropped, and let the confirmed figures decide which types you recommend first and which you mark as risky: they override the defaults below. A missing playbook is normal: use the defaults below.
 
 ## 1. Read (`read`)
 
@@ -72,9 +72,9 @@ Always ask, in one native card with one block per decision, unless the request a
 | Number or proof | Start with a precise fact or result | A true, sourced number |
 | Numbered promise (to test) | How many + what + who + feeling + promise ("3 mistakes that cost freelancers their missions"): the first half says what it is, the second touches a pain, the gap pulls the reader in | A body that really delivers that list; offer it about one time in five in mixed types, marked "to test", unless the author's playbook says otherwise |
 
-Defaults when the author's playbook says nothing:
-- Put first a lived scene with someone opposite, told in the past (« Une recruteuse m'a dit… »), when the post contains one.
-- Mark a contrarian alone or a flat statement as risky: it often reads as an opinion without proof.
+Defaults to test, used only when the author's playbook says nothing (its confirmed ranking replaces them):
+- By default, put first a lived scene with someone opposite, told in the past (« Une recruteuse m'a dit… »), when the post contains one.
+- By default, mark a contrarian alone or a flat statement as risky: it often reads as an opinion without proof. Drop the mark when the author's playbook confirms these types work for them.
 - Impose no word limit; check instead that the hook is understood in one second.
 - Never force a type the material does not hold, never invent a fact, quote, emotion or drama. Several hooks may share a type when the material supports no other.
 - Use digits for counts, durations, amounts and comparisons (2 appels, 6 mois). Preserve exact quotations and the author's voice; in French, favor the passé composé for the fact and keep chronology.

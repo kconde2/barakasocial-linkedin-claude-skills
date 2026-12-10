@@ -13,7 +13,7 @@ Always pass the reviewer the lines the author wrote or explicitly validated in t
 5. **Placement.** Each candidate quotes the exact line it follows or replaces.
 6. **Mechanics.** `scripts/check_post.py` returned OK for every line and every modified post.
 
-- **Layout.** A new line after each sentence (two short linked sentences at most on one line), a blank line between most sentences or ideas, as the author writes; no dense block of several sentences on one line.
+- **Layout.** A new line after each sentence (two short linked sentences at most on one line), a blank line between most sentences or ideas (the default layout, unless the author's playbook or preferences set another one); no dense block of several sentences on one line.
 
 ## Output
 

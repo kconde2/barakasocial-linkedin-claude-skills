@@ -17,9 +17,9 @@ Always pass the reviewer the lines the author wrote or explicitly validated in t
 
 8. **Sales beats (sales post only).** Each version holds the 5 beats in order (human story in tension, why, turn, true proof, offer with its price and link); every figure, price and link comes from the author or the profile; a customer quote is word for word from a source checked in this session, cuts marked « […] », never rephrased, flagged when it was written about another product.
 
-9. **Emotion.** The brief names the target emotion and, when there is one, who or what stands opposite. Each version makes the reader feel it, through the text or the image. A version that only explains, lists or reassures, or leans on generic hope or motivation, is `flat`: quote the passage and give a direction drawn from the author's material (a scene, a line someone said, a figure, what stands opposite), never an invented fact or feeling. Emotion does not save a post about the author's own tool or with a link: say so rather than pushing for more emotion.
+9. **Emotion.** The brief names the target emotion and, when there is one, who or what stands opposite. Each version makes the reader feel it, through the text or the image. A version that only explains, lists or reassures, or (by default, unless the author's playbook shows it works for them) leans on generic hope or motivation, is `flat`: quote the passage and give a direction drawn from the author's material (a scene, a line someone said, a figure, what stands opposite), never an invented fact or feeling. By default, emotion does not save a post about the author's own tool or with a link: say so rather than pushing for more emotion, unless the author's playbook shows otherwise.
 
-- **Layout.** A new line after each sentence (two short linked sentences at most on one line), a blank line between most sentences or ideas, as the author writes; no dense block of several sentences on one line.
+- **Layout.** A new line after each sentence (two short linked sentences at most on one line), a blank line between most sentences or ideas (the default layout, unless the author's playbook or preferences set another one); no dense block of several sentences on one line.
 
 ## Output
 

@@ -36,7 +36,7 @@ stateDiagram-v2
     [*] --> skill
     state suite <<choice>>
     skill --> suite : 👤 suite
-    state "Post Writer · fix, ou refine pour le texte de l'auteur" as k_post_writer
+    state "Post Writer · fix ou refine pour le texte de l'auteur" as k_post_writer
     suite --> k_post_writer : Appliquer la correction (Post Writer)
     suite --> skill : Donner le fait manquant (retour à 6. verdict)
     state "Post Analyzer · routed" as k_post_analyzer
@@ -51,7 +51,7 @@ stateDiagram-v2
 
 Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py done --choice`) :
 
-- `apply` · Appliquer la correction (Post Writer) : passe la main à `linkedin-post-writer` (fix, ou refine pour le texte de l'auteur)
+- `apply` · Appliquer la correction (Post Writer) : passe la main à `linkedin-post-writer` (fix ou refine pour le texte de l'auteur)
 - `fact` · Donner le fait manquant : retour à l'étape `verdict`
 - `analyze` · Analyse officielle (Post Analyzer) : passe la main à `linkedin-post-analyzer` (routed), qui rend la main ici
 - `remember` · Retenir une préférence (Préférences) : passe la main à `linkedin-preferences` (routed), qui rend la main ici

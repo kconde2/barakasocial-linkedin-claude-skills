@@ -55,7 +55,7 @@ If the user names a variant, use it. Otherwise recommend the one that best fits 
 
 ### Warn first
 
-Before writing one of these, warn the user in one line that it tends to explain instead of hitting, and quote the playbook line with its evidence when one exists:
+By default, before writing one of these, warn the user in one line that it tends to explain instead of hitting, and quote the playbook line with its evidence when one exists; skip the warning for a case the author's visual playbook confirms as working for them:
 - a list, a checklist or a step-by-step tutorial;
 - an infographic without a punchline at the bottom.
 - a draft that is too busy: more than 4 panels, or more than one short sentence per panel.
@@ -85,7 +85,7 @@ Not choosing means none fits: offer the exits again. Never re-propose a rejected
 
 ## 3. Write the final prompt
 
-First check that no placeholder is left: otherwise ask for the real figure and its source, end the turn and wait. Then write one complete prompt for the chosen draft, in a copyable block, already cut into panels: the variant skeleton from the catalogue filled with the exact text of each panel (keyword in red, punchline in the last panel), then this default style unless the user asks for another:
+First check that no placeholder is left: otherwise ask for the real figure and its source, end the turn and wait. Then write one complete prompt for the chosen draft, in a copyable block, already cut into panels: the variant skeleton from the catalogue filled with the exact text of each panel (keyword in red, punchline in the last panel), then this default style unless the user asks for another or the author's visual playbook sets their own visual identity:
 
 - house visual: white background, large black text, red accents, simple clean shapes or icons;
 - vertical 4:5, 1080×1350;

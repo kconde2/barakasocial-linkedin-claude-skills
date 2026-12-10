@@ -29,7 +29,7 @@
     },
     "write": {
       "label": "écriture",
-      "do": "écrire seulement ce que l'auteur a décidé, mot pour mot : règle validée ajoutée à preferences ({rule, scope, example, source, since}), corrigée sur place, ou retirée ; refus ajoutés à preferences_refused ({rule, since}) ; garder tous les autres champs, champs inconnus et l'ordre ; pas de doublon ; relire le fichier pour vérifier et donner son chemin et ce qui a changé ; écriture impossible : dire que rien n'est enregistré et donner la règle à copier ; jamais dans un ZIP ni dans le dépôt",
+      "do": "écrire seulement ce que l'auteur a décidé, mot pour mot : règle validée ajoutée à preferences ({rule, scope, example, source, since}), corrigée sur place ou retirée ; refus ajoutés à preferences_refused ({rule, since}) ; garder tous les autres champs, champs inconnus et l'ordre ; pas de doublon ; relire le fichier pour vérifier et donner son chemin et ce qui a changé ; écriture impossible : dire que rien n'est enregistré et donner la règle à copier ; jamais dans un ZIP ni dans le dépôt",
       "skippable": false
     },
     "next": {

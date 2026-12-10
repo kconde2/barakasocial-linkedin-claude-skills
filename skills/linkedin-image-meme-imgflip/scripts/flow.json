@@ -17,7 +17,7 @@
     },
     "rank": {
       "label": "classement",
-      "do": "lire references/panels.md : d'abord les images en cases claires (2 à 4 temps, chute en dernière case, place pour une phrase courte par case), puis les blocs uniques signalés en une ligne ; appliquer les Winning layouts du playbook sans demander",
+      "do": "lire references/panels.md : par défaut (à tester) d'abord les images en cases claires (2 à 4 temps, chute en dernière case, place pour une phrase courte par case), puis les blocs uniques signalés en une ligne ; les Winning layouts du playbook, appliqués sans demander, remplacent cet ordre",
       "skippable": false
     },
     "table": {

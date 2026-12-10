@@ -13,7 +13,7 @@ import re
 import sys
 
 CONJ = r"(et|ou|ni|mais|donc|or|car)"
-MAX_LINE = 160        # the author's lines: median about 40 characters, rarely above 160
+MAX_LINE = 160        # default: a line this long reads as a dense block on a phone
 
 
 # Tenses (French). The action is told in the passé composé or the narrative present,

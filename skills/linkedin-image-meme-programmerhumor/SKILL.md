@@ -52,7 +52,7 @@ Actually view each candidate image before proposing it: panels, order, character
 
 ## Rank by layout
 
-Read [the panel layouts](references/panels.md). Rank first memes cut into clear panels with 2 to 4 beats and the punchline in the last panel, on a light readable background, with short text per panel; then single-block images, each flagged in one line as departing from the Winning layouts. Apply the author's `## Winning layouts (apply by default)` section without asking when the playbook has one.
+Read [the panel layouts](references/panels.md). By default (a default to test), rank first memes cut into clear panels with 2 to 4 beats and the punchline in the last panel, on a light readable background, with short text per panel; then single-block images, each flagged in one line. When the author's playbook has a `## Winning layouts (apply by default)` section, apply it without asking: it replaces this default order, and the flag names the Winning layouts line a proposal departs from.
 
 ## Return
 

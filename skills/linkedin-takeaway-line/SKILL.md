@@ -57,7 +57,7 @@ Pick exactly one and give the reason in one sentence:
 
 ## 3. Propose candidates
 
-When the verdict is "can gain one" (or the user asks), propose 3 candidates by default, or the requested count. Build them only from the post's own material: its facts, numbers, words, scene and point. Prefer contrast ("it's not A, it's B") when the post contains a real opposition, then vary devices so the user has a real choice.
+When the verdict is "can gain one" (or the user asks), propose 3 candidates by default, or the requested count. Build them only from the post's own material: its facts, numbers, words, scene and point. By default, prefer contrast ("it's not A, it's B") when the post contains a real opposition, unless the author's playbook confirms another device, then vary devices so the user has a real choice.
 
 | Device | Use when the post contains... |
 | --- | --- |

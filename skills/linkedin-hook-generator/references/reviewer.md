@@ -13,7 +13,7 @@ Always pass the reviewer the lines the author wrote or explicitly validated in t
 5. **Graft intact.** For a grafted post: only the opening changed, plus a flagged transition of one or two lines at most; the rest is word for word.
 6. **Mechanics.** `scripts/check_post.py` returned OK for every hook and the grafted post.
 
-- **Layout.** A new line after each sentence (two short linked sentences at most on one line), a blank line between most sentences or ideas, as the author writes; no dense block of several sentences on one line.
+- **Layout.** A new line after each sentence (two short linked sentences at most on one line), a blank line between most sentences or ideas (the default layout, unless the author's playbook or preferences set another one); no dense block of several sentences on one line.
 
 ## Output
 

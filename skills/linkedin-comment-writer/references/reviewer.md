@@ -17,7 +17,7 @@ Always pass the reviewer the lines the author wrote or explicitly validated in t
 
 8. **Emotion.** The comment makes the reader feel one thing (recognition, a laugh, surprise) from true material; a comment that only explains or reassures is `flat`: quote it and give a direction from the author's material, never an invented fact or feeling.
 
-- **Layout.** A new line after each sentence (two short linked sentences at most on one line), a blank line between most sentences or ideas, as the author writes; no dense block of several sentences on one line.
+- **Layout.** A new line after each sentence (two short linked sentences at most on one line), a blank line between most sentences or ideas (the default layout, unless the author's playbook or preferences set another one); no dense block of several sentences on one line.
 
 ## Output
 

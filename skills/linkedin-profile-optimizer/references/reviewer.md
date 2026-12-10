@@ -13,7 +13,7 @@ Always pass the reviewer the lines the author wrote or explicitly validated in t
 5. **Limits.** Headline at most 220 characters and About at most 2600, checked with a reliable counter when available; no exact count claimed without checking.
 6. **Mechanics.** `scripts/check_post.py` returned OK for every proposed text.
 
-- **Layout.** A new line after each sentence (two short linked sentences at most on one line), a blank line between most sentences or ideas, as the author writes; no dense block of several sentences on one line.
+- **Layout.** A new line after each sentence (two short linked sentences at most on one line), a blank line between most sentences or ideas (the default layout, unless the author's playbook or preferences set another one); no dense block of several sentences on one line.
 
 ## Output
 

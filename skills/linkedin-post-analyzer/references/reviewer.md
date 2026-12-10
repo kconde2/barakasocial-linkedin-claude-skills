@@ -14,7 +14,7 @@ Always pass the reviewer the lines the author wrote or explicitly validated in t
 
 6. **Emotion.** A change made to strengthen the emotion uses only the author's material (a scene, a line someone said, a figure, what stands opposite); no invented fact or feeling. The emotion signal is reported beside the score, never as part of it.
 
-- **Layout.** A new line after each sentence (two short linked sentences at most on one line), a blank line between most sentences or ideas, as the author writes; no dense block of several sentences on one line.
+- **Layout.** A new line after each sentence (two short linked sentences at most on one line), a blank line between most sentences or ideas (the default layout, unless the author's playbook or preferences set another one); no dense block of several sentences on one line.
 
 ## Output
 

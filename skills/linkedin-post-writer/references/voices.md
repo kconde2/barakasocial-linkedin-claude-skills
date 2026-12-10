@@ -13,7 +13,7 @@ Never invent the author's experience to fit a posture. A posture that needs a li
 5. Is it a method? **Practitioner** (the author as proof). **Teacher** only with a concrete calculation.
 6. **Founder** (talking about one's own product or offer) only on explicit request, with a warning about reach.
 
-Prefer postures the author's writing playbook supports. Show 3 versions in 3 different postures and say in one line why each fits.
+This order is a default to test (a lived scene first, teacher and founder rarely), not a result measured for this author: when the author's writing playbook ranks postures from their own results, follow its ranking instead. Show 3 versions in 3 different postures and say in one line why each fits.
 
 ## Catalogue
 
