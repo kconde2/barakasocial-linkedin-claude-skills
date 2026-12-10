@@ -25,7 +25,7 @@ compare son origine et son contenu avant de le remplacer.
 Conserve mes préférences personnelles et ma configuration MCP.
 ```
 
-**Dans Claude avec import ZIP :** télécharge le [ZIP preview.33](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.33/linkedin-image-meme-programmerhumor.zip) une fois cette version publiée puis importe l'archive complète dans la gestion des skills. Les versions publiées après la preview.33 vérifient elles-mêmes les mises à jour (une fois toutes les 48 heures au plus, rien n'est remplacé sans ton accord) : installe l'une d'elles une fois à la main puis le skill te propose les suivantes.
+**Dans Claude avec import ZIP :** télécharge le [ZIP preview.34](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.34/linkedin-image-meme-programmerhumor.zip) une fois cette version publiée puis importe l'archive complète dans la gestion des skills. Les versions publiées après la preview.33 vérifient elles-mêmes les mises à jour (une fois toutes les 48 heures au plus, rien n'est remplacé sans ton accord) : installe l'une d'elles une fois à la main puis le skill te propose les suivantes.
 
 C'est un spécialiste de source d'[Image Meme](../linkedin-image-meme/README.fr.md), lui-même appelé par [Image Finder](../linkedin-image-finder/README.fr.md) pour le type d'image mème. Installe les trois pour le parcours complet.
 

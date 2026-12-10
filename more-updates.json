@@ -1,4 +1,284 @@
 {
   "schema_version": 1,
-  "skills": {}
+  "skills": {
+    "linkedin-angle-finder": {
+      "releases": {
+        "0.1.0-preview.34": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.34/linkedin-angle-finder.zip",
+          "sha256": "9daa17f9fd8a67afdc91c5e6af41afc791f7f6f6a646eb97f820f6b3714b543a",
+          "files": {
+            "SKILL.md": "bac8ffa78c5faec1a502df4e6827afd44e711155a7bc5700d6c0cdc082a80f27",
+            "references/flow-map.md": "3a42eaf26385ac28e72e7901d879b377518a9604f901f840b3eb3907ce7f5135",
+            "references/leviers.md": "f5247c84daa368edcf3d859f0fa35fa1491427039ae1a4a64f2adcc46dd13806",
+            "references/personalization.md": "81ea9f3782d230000c766b575f39ea4185b324382214de81e3714048ad56f486",
+            "references/process.md": "b3d7179bd8cc0d82bda3b3c7169789a58d8c830f02bc42956563c6bcba7fd978",
+            "references/profile-schema.md": "4d3689b66437193290b3a7f6873419e2a347e198659733669172d6373d89da79",
+            "references/updates.md": "80070792d9183fa2c4a86a5afdf39834f00ad856be6d5720ada9a126c7bbaf2f",
+            "scripts/flow.json": "fba06dbd579f3dce51e9b2513f0073ee1b287c87eb1736a9dddd69f9d672c7dc",
+            "scripts/flow.py": "45739fecd830e5c1d9a83c2c079314ddcad0f34203c29f711df87da74e9f5237",
+            "scripts/skill_updates.py": "7ed01235e6e6f48d4110893ac4981dfad8b29f22b7f341b06f239e808dd9b7b4"
+          },
+          "notes": "Vérifie maintenant ses mises à jour tout seul : quand une nouvelle version sort, il te la propose après ton travail, et rien ne s'installe sans ton accord."
+        }
+      },
+      "latest": "0.1.0-preview.34"
+    },
+    "linkedin-comment-writer": {
+      "releases": {
+        "0.1.0-preview.34": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.34/linkedin-comment-writer.zip",
+          "sha256": "f93eed5494b5cc0cf80233de985bafe25c009285df84e7a335f306202219bb33",
+          "files": {
+            "SKILL.md": "8e641f0f5b10c129e4a24360c6d42305ca4832b711ff6c821128c85d7aaecd9d",
+            "references/flow-map.md": "60ad9d8f1d1e0ae8237187b2c5f457eef7a1e3df5c07c14d5f4fd9db95c25388",
+            "references/personalization.md": "81ea9f3782d230000c766b575f39ea4185b324382214de81e3714048ad56f486",
+            "references/process.md": "b3d7179bd8cc0d82bda3b3c7169789a58d8c830f02bc42956563c6bcba7fd978",
+            "references/profile-schema.md": "4d3689b66437193290b3a7f6873419e2a347e198659733669172d6373d89da79",
+            "references/reviewer.md": "ba091dc237e72221519e59c07eb9b701813a1a27af9b108daa6b93bceba5a178",
+            "references/updates.md": "80070792d9183fa2c4a86a5afdf39834f00ad856be6d5720ada9a126c7bbaf2f",
+            "scripts/check_post.py": "b48e480d0da613647b7e249058d9ed126e7640d741c8ef97b1bfc4c2777a06f0",
+            "scripts/flow.json": "c5a8cd8c987ace907517cafaabca8a37429e120b2c9172306ddee3fa574c1e95",
+            "scripts/flow.py": "45739fecd830e5c1d9a83c2c079314ddcad0f34203c29f711df87da74e9f5237",
+            "scripts/skill_updates.py": "7ed01235e6e6f48d4110893ac4981dfad8b29f22b7f341b06f239e808dd9b7b4"
+          },
+          "notes": "Vérifie maintenant ses mises à jour tout seul : quand une nouvelle version sort, il te la propose après ton travail, et rien ne s'installe sans ton accord."
+        }
+      },
+      "latest": "0.1.0-preview.34"
+    },
+    "linkedin-image-infographic": {
+      "releases": {
+        "0.1.0-preview.34": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.34/linkedin-image-infographic.zip",
+          "sha256": "9bce67bac19f80d6480d23553967715d50b9ca8b7cd7e8309e185b49a6ded695",
+          "files": {
+            "SKILL.md": "d3fcdde78628a514f9a8ff75b4f17983ce2b7dceeff187e2f6e841ab746c6132",
+            "references/flow-map.md": "5fdd96c4305bf9b20be8a90fbc3a918187dc90c6a8efd4f9b14acb8cd293e11f",
+            "references/panels.md": "27747a73340844dfcb71e7cc751ef27e0b4e1004d0c1ec915415749612eefcab",
+            "references/playbook.md": "7f1015259f7319cef02a5b597d05c8285a7e4cedb741e8b83225ba4d19f3e967",
+            "references/process.md": "b3d7179bd8cc0d82bda3b3c7169789a58d8c830f02bc42956563c6bcba7fd978",
+            "references/updates.md": "80070792d9183fa2c4a86a5afdf39834f00ad856be6d5720ada9a126c7bbaf2f",
+            "references/variants.md": "6c743b4aa8bc2075fa3ba25597f0b9e96a01ea747f18f4e9995f22aa2cd8aaec",
+            "scripts/flow.json": "292f9133dc22b9c99af66f39f0da27e6e0a4c73fba24cfe9c4bfa546dbc5a6ca",
+            "scripts/flow.py": "45739fecd830e5c1d9a83c2c079314ddcad0f34203c29f711df87da74e9f5237",
+            "scripts/skill_updates.py": "7ed01235e6e6f48d4110893ac4981dfad8b29f22b7f341b06f239e808dd9b7b4"
+          },
+          "notes": "Vérifie maintenant ses mises à jour tout seul : quand une nouvelle version sort, il te la propose après ton travail, et rien ne s'installe sans ton accord."
+        }
+      },
+      "latest": "0.1.0-preview.34"
+    },
+    "linkedin-image-meme": {
+      "releases": {
+        "0.1.0-preview.34": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.34/linkedin-image-meme.zip",
+          "sha256": "7f5ca9f47281ab0f3a1f82b45bd0e6562b3cad524e4b218fc5d387315eb07b55",
+          "files": {
+            "SKILL.md": "012765c3aec2798aa05d35025783c751f80dd759d8793823c4450a6fddd08b49",
+            "references/flow-map.md": "5fe1610fa003edbee1bae5d243965e98baa69d16a66762e64bd295cff23132ec",
+            "references/panels.md": "27747a73340844dfcb71e7cc751ef27e0b4e1004d0c1ec915415749612eefcab",
+            "references/process.md": "b3d7179bd8cc0d82bda3b3c7169789a58d8c830f02bc42956563c6bcba7fd978",
+            "references/updates.md": "80070792d9183fa2c4a86a5afdf39834f00ad856be6d5720ada9a126c7bbaf2f",
+            "scripts/flow.json": "5eb07842930c8b20f12b63f2603ba5d8916f768fce6bb8f0985246b5dbd0ffe0",
+            "scripts/flow.py": "45739fecd830e5c1d9a83c2c079314ddcad0f34203c29f711df87da74e9f5237",
+            "scripts/skill_updates.py": "7ed01235e6e6f48d4110893ac4981dfad8b29f22b7f341b06f239e808dd9b7b4"
+          },
+          "notes": "Vérifie maintenant ses mises à jour tout seul : quand une nouvelle version sort, il te la propose après ton travail, et rien ne s'installe sans ton accord."
+        }
+      },
+      "latest": "0.1.0-preview.34"
+    },
+    "linkedin-image-meme-imgflip": {
+      "releases": {
+        "0.1.0-preview.34": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.34/linkedin-image-meme-imgflip.zip",
+          "sha256": "0ed098fb57890e95aadb9bdac6b79114df79b10aca29d9c2e98e5d4e202f3a42",
+          "files": {
+            "SKILL.md": "10d1faf2c64381515e11f7e80924948e8536f906bb70ea1e3fee78f9ba14d2bf",
+            "references/flow-map.md": "2d7965fc6b268984ae7a5f59b3adb9e2d36675879638287882a626fcebf3fac3",
+            "references/panels.md": "27747a73340844dfcb71e7cc751ef27e0b4e1004d0c1ec915415749612eefcab",
+            "references/process.md": "b3d7179bd8cc0d82bda3b3c7169789a58d8c830f02bc42956563c6bcba7fd978",
+            "references/updates.md": "80070792d9183fa2c4a86a5afdf39834f00ad856be6d5720ada9a126c7bbaf2f",
+            "scripts/flow.json": "89526505b4c6095e4571874c244f8dd5a2f83667272011f2db935c16662a858c",
+            "scripts/flow.py": "45739fecd830e5c1d9a83c2c079314ddcad0f34203c29f711df87da74e9f5237",
+            "scripts/skill_updates.py": "7ed01235e6e6f48d4110893ac4981dfad8b29f22b7f341b06f239e808dd9b7b4"
+          },
+          "notes": "Vérifie maintenant ses mises à jour tout seul : quand une nouvelle version sort, il te la propose après ton travail, et rien ne s'installe sans ton accord."
+        }
+      },
+      "latest": "0.1.0-preview.34"
+    },
+    "linkedin-image-meme-programmerhumor": {
+      "releases": {
+        "0.1.0-preview.34": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.34/linkedin-image-meme-programmerhumor.zip",
+          "sha256": "88ff122914f857ff3611f37b69a13dbddec4fa369cbf5a598acee54934c655aa",
+          "files": {
+            "SKILL.md": "3067c6101bda344eb30200fee7d1849b0ff2460043a5e4f468e122148ba2ec8d",
+            "references/flow-map.md": "55c2434c26a6f9596781a348df9f8cddf8657314908f671748cbee7e8bc840b6",
+            "references/panels.md": "27747a73340844dfcb71e7cc751ef27e0b4e1004d0c1ec915415749612eefcab",
+            "references/process.md": "b3d7179bd8cc0d82bda3b3c7169789a58d8c830f02bc42956563c6bcba7fd978",
+            "references/updates.md": "80070792d9183fa2c4a86a5afdf39834f00ad856be6d5720ada9a126c7bbaf2f",
+            "scripts/flow.json": "dcb2eae48215b39c7e91154048576a90993078cb7f57889f8edec97b3ee91c2d",
+            "scripts/flow.py": "45739fecd830e5c1d9a83c2c079314ddcad0f34203c29f711df87da74e9f5237",
+            "scripts/skill_updates.py": "7ed01235e6e6f48d4110893ac4981dfad8b29f22b7f341b06f239e808dd9b7b4"
+          },
+          "notes": "Vérifie maintenant ses mises à jour tout seul : quand une nouvelle version sort, il te la propose après ton travail, et rien ne s'installe sans ton accord."
+        }
+      },
+      "latest": "0.1.0-preview.34"
+    },
+    "linkedin-onboarding": {
+      "releases": {
+        "0.1.0-preview.34": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.34/linkedin-onboarding.zip",
+          "sha256": "e6767fb3954b292987abc23b03cb8ea0340bca4bf69cf88de0ea6f034f77aeb9",
+          "files": {
+            "SKILL.md": "8893b34c9c647a98bc9c2138d221eda336780c24a884331d6d67536bbf4ec5b4",
+            "references/flow-map.md": "0a632e4f24e355b1f3fdd34d68eeea2180cddbe766c7ec5cc873d98e2c0c3ff8",
+            "references/personalization.md": "81ea9f3782d230000c766b575f39ea4185b324382214de81e3714048ad56f486",
+            "references/process.md": "b3d7179bd8cc0d82bda3b3c7169789a58d8c830f02bc42956563c6bcba7fd978",
+            "references/profile-schema.md": "4d3689b66437193290b3a7f6873419e2a347e198659733669172d6373d89da79",
+            "references/updates.md": "80070792d9183fa2c4a86a5afdf39834f00ad856be6d5720ada9a126c7bbaf2f",
+            "scripts/flow.json": "fcddd11066cb0bc61e514ce755ae2298890ecb837d1c5500640d30684660504b",
+            "scripts/flow.py": "45739fecd830e5c1d9a83c2c079314ddcad0f34203c29f711df87da74e9f5237",
+            "scripts/skill_updates.py": "7ed01235e6e6f48d4110893ac4981dfad8b29f22b7f341b06f239e808dd9b7b4"
+          },
+          "notes": "Vérifie maintenant ses mises à jour tout seul : quand une nouvelle version sort, il te la propose après ton travail, et rien ne s'installe sans ton accord."
+        }
+      },
+      "latest": "0.1.0-preview.34"
+    },
+    "linkedin-performance-review": {
+      "releases": {
+        "0.1.0-preview.34": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.34/linkedin-performance-review.zip",
+          "sha256": "7e1d9bfaf56d1bf589d773ff4cbbcad200402426ba3bfc423a5de6a8c115dd95",
+          "files": {
+            "SKILL.md": "7c6965ecf50f9b63664af79f17e3aa4373a52f37e60000173118a4e5e72ca998",
+            "references/flow-map.md": "af38e4a760278191081ad5bfe90ddd173f7f06878750af26c5cf92e4ce06648b",
+            "references/process.md": "b3d7179bd8cc0d82bda3b3c7169789a58d8c830f02bc42956563c6bcba7fd978",
+            "references/updates.md": "80070792d9183fa2c4a86a5afdf39834f00ad856be6d5720ada9a126c7bbaf2f",
+            "scripts/flow.json": "9ad07ec91b7b68b38a00fbb98a3db2ff2db6780f87281f1e54cc162f6ea7469c",
+            "scripts/flow.py": "45739fecd830e5c1d9a83c2c079314ddcad0f34203c29f711df87da74e9f5237",
+            "scripts/skill_updates.py": "7ed01235e6e6f48d4110893ac4981dfad8b29f22b7f341b06f239e808dd9b7b4"
+          },
+          "notes": "Vérifie maintenant ses mises à jour tout seul : quand une nouvelle version sort, il te la propose après ton travail, et rien ne s'installe sans ton accord."
+        }
+      },
+      "latest": "0.1.0-preview.34"
+    },
+    "linkedin-post-compare-top": {
+      "releases": {
+        "0.1.0-preview.34": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.34/linkedin-post-compare-top.zip",
+          "sha256": "c07c2103b6a4e475045c61ff9756d83c789bbd62a67c8df08d786e5c9d2257e9",
+          "files": {
+            "SKILL.md": "73bcb2cd4dae662fe2851eae2bb05f83f3932db2dc7d28bcaf69157e442f30d4",
+            "references/flow-map.md": "9360a4a2e3b469f3f895d890521cc0af47e875d5dedb3a011ac0b7f41358415f",
+            "references/personalization.md": "81ea9f3782d230000c766b575f39ea4185b324382214de81e3714048ad56f486",
+            "references/process.md": "b3d7179bd8cc0d82bda3b3c7169789a58d8c830f02bc42956563c6bcba7fd978",
+            "references/profile-schema.md": "4d3689b66437193290b3a7f6873419e2a347e198659733669172d6373d89da79",
+            "references/updates.md": "80070792d9183fa2c4a86a5afdf39834f00ad856be6d5720ada9a126c7bbaf2f",
+            "scripts/flow.json": "43468014ec9de0058ceb688b12ce37b891728f75d18c7bb2d204024ea31c6c3c",
+            "scripts/flow.py": "45739fecd830e5c1d9a83c2c079314ddcad0f34203c29f711df87da74e9f5237",
+            "scripts/skill_updates.py": "7ed01235e6e6f48d4110893ac4981dfad8b29f22b7f341b06f239e808dd9b7b4"
+          },
+          "notes": "Vérifie maintenant ses mises à jour tout seul : quand une nouvelle version sort, il te la propose après ton travail, et rien ne s'installe sans ton accord."
+        }
+      },
+      "latest": "0.1.0-preview.34"
+    },
+    "linkedin-post-writer-from-image": {
+      "releases": {
+        "0.1.0-preview.34": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.34/linkedin-post-writer-from-image.zip",
+          "sha256": "549cc072f615cc8a0d67c78324c687a33a1dbeafb6d5b261ab820e7970128354",
+          "files": {
+            "SKILL.md": "40f43642287cc89d14c4c44d901e02eb4fead6ef63b749b47764db0531290508",
+            "references/flow-map.md": "ac24cef2f883a8e22435ff450d19db2182268e90b69bd6f3c5b3178b38120b28",
+            "references/personalization.md": "81ea9f3782d230000c766b575f39ea4185b324382214de81e3714048ad56f486",
+            "references/process.md": "b3d7179bd8cc0d82bda3b3c7169789a58d8c830f02bc42956563c6bcba7fd978",
+            "references/profile-schema.md": "4d3689b66437193290b3a7f6873419e2a347e198659733669172d6373d89da79",
+            "references/reviewer.md": "a4b2a6484fae37a88f81ccb3b3dec59a6e20cfc4757ceb20cdb6b36fec4f6252",
+            "references/updates.md": "80070792d9183fa2c4a86a5afdf39834f00ad856be6d5720ada9a126c7bbaf2f",
+            "scripts/check_post.py": "b48e480d0da613647b7e249058d9ed126e7640d741c8ef97b1bfc4c2777a06f0",
+            "scripts/flow.json": "0597d5223bb1d764fb949061cd75984f050356c7272dcc0cb91eaf30b3aaa8e6",
+            "scripts/flow.py": "45739fecd830e5c1d9a83c2c079314ddcad0f34203c29f711df87da74e9f5237",
+            "scripts/skill_updates.py": "7ed01235e6e6f48d4110893ac4981dfad8b29f22b7f341b06f239e808dd9b7b4"
+          },
+          "notes": "Vérifie maintenant ses mises à jour tout seul : quand une nouvelle version sort, il te la propose après ton travail, et rien ne s'installe sans ton accord."
+        }
+      },
+      "latest": "0.1.0-preview.34"
+    },
+    "linkedin-post-writer-sales": {
+      "releases": {
+        "0.1.0-preview.34": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.34/linkedin-post-writer-sales.zip",
+          "sha256": "a3653adcb999427547f558561e80b049dc0d77f23f5ee6d4c7bc9990a8e0e8b5",
+          "files": {
+            "SKILL.md": "a23efa4812ca9cb4daa21c3439bc3fec5613f38a4314163b402cc9f1fe56c5fa",
+            "references/flow-map.md": "079ef7fe1c9cb4658dbcdc14bafc1a1429910d224dd52de7469ba7b6ac4d4704",
+            "references/personalization.md": "81ea9f3782d230000c766b575f39ea4185b324382214de81e3714048ad56f486",
+            "references/process.md": "b3d7179bd8cc0d82bda3b3c7169789a58d8c830f02bc42956563c6bcba7fd978",
+            "references/profile-schema.md": "4d3689b66437193290b3a7f6873419e2a347e198659733669172d6373d89da79",
+            "references/reviewer.md": "9b3c2b44a5555ef3401464daac4e543f433adec8579dbcf68045c1b480a7ce30",
+            "references/updates.md": "80070792d9183fa2c4a86a5afdf39834f00ad856be6d5720ada9a126c7bbaf2f",
+            "references/voices.md": "97c08b60bf5b70bf3fe1aeed9eb48d1cba7d83d4b665821bd50d9430072a9f57",
+            "scripts/check_post.py": "b48e480d0da613647b7e249058d9ed126e7640d741c8ef97b1bfc4c2777a06f0",
+            "scripts/flow.json": "381a5e8db8fd29ab700d1c602758d93681110bad07f23a541ab1a015b8f7a09c",
+            "scripts/flow.py": "45739fecd830e5c1d9a83c2c079314ddcad0f34203c29f711df87da74e9f5237",
+            "scripts/skill_updates.py": "7ed01235e6e6f48d4110893ac4981dfad8b29f22b7f341b06f239e808dd9b7b4"
+          },
+          "notes": "Vérifie maintenant ses mises à jour tout seul : quand une nouvelle version sort, il te la propose après ton travail, et rien ne s'installe sans ton accord."
+        }
+      },
+      "latest": "0.1.0-preview.34"
+    },
+    "linkedin-preferences": {
+      "releases": {
+        "0.1.0-preview.34": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.34/linkedin-preferences.zip",
+          "sha256": "4856ce8d202030369a2e833b2dc48f4c2a9ee3de904de77b2111e917e6dd6332",
+          "files": {
+            "SKILL.md": "cf46114a5e2f5488a8fd042800e08f202031480eb31bae5d4dabff48772a1298",
+            "references/flow-map.md": "511b770d1f80fdba5b8f6408f3d92942e9338ced26fd2c3430035784e8eee852",
+            "references/personalization.md": "81ea9f3782d230000c766b575f39ea4185b324382214de81e3714048ad56f486",
+            "references/process.md": "b3d7179bd8cc0d82bda3b3c7169789a58d8c830f02bc42956563c6bcba7fd978",
+            "references/profile-schema.md": "4d3689b66437193290b3a7f6873419e2a347e198659733669172d6373d89da79",
+            "references/updates.md": "80070792d9183fa2c4a86a5afdf39834f00ad856be6d5720ada9a126c7bbaf2f",
+            "scripts/flow.json": "50b50d5a52aac5e85fffa1ca5cd34d7312349b1665d980f02625a4be557fc45e",
+            "scripts/flow.py": "45739fecd830e5c1d9a83c2c079314ddcad0f34203c29f711df87da74e9f5237",
+            "scripts/skill_updates.py": "7ed01235e6e6f48d4110893ac4981dfad8b29f22b7f341b06f239e808dd9b7b4"
+          },
+          "notes": "Vérifie maintenant ses mises à jour tout seul : quand une nouvelle version sort, il te la propose après ton travail, et rien ne s'installe sans ton accord."
+        }
+      },
+      "latest": "0.1.0-preview.34"
+    },
+    "linkedin-takeaway-line": {
+      "releases": {
+        "0.1.0-preview.34": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.34/linkedin-takeaway-line.zip",
+          "sha256": "95eadfa2fe08964f23e49b4dad14efb592f1de915d072b0f6fd4542a9cd1d99c",
+          "files": {
+            "SKILL.md": "2ac6e57566fb1879c4f7f5f7b7508fd08a188d322fd7470a266641be0b21ae5e",
+            "references/flow-map.md": "b7531d685229e4f5a6a5dd963e3b76152ebebaffbca83578b180bab2d0efe0bc",
+            "references/personalization.md": "81ea9f3782d230000c766b575f39ea4185b324382214de81e3714048ad56f486",
+            "references/process.md": "b3d7179bd8cc0d82bda3b3c7169789a58d8c830f02bc42956563c6bcba7fd978",
+            "references/profile-schema.md": "4d3689b66437193290b3a7f6873419e2a347e198659733669172d6373d89da79",
+            "references/reviewer.md": "1f9cc6789e6016fa856098f9e9d512d80fdb34fa3178691e4b684dce0b278105",
+            "references/updates.md": "80070792d9183fa2c4a86a5afdf39834f00ad856be6d5720ada9a126c7bbaf2f",
+            "scripts/check_post.py": "b48e480d0da613647b7e249058d9ed126e7640d741c8ef97b1bfc4c2777a06f0",
+            "scripts/flow.json": "a0761b754bf2363b7401cd45e85319353f84fe518e919acc1c625d3d57b6692f",
+            "scripts/flow.py": "45739fecd830e5c1d9a83c2c079314ddcad0f34203c29f711df87da74e9f5237",
+            "scripts/skill_updates.py": "7ed01235e6e6f48d4110893ac4981dfad8b29f22b7f341b06f239e808dd9b7b4"
+          },
+          "notes": "Vérifie maintenant ses mises à jour tout seul : quand une nouvelle version sort, il te la propose après ton travail, et rien ne s'installe sans ton accord."
+        }
+      },
+      "latest": "0.1.0-preview.34"
+    }
+  }
 }
