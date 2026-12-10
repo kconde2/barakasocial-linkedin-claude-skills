@@ -61,7 +61,7 @@ A family read from the text is an inference: say so when it is not obvious.
 Look for 3 to 5 published posts of the author from the same family, with their real impressions and their publication date. Use `find_reference_posts` first (read its current schema; pass the topic as `subject` and the family's key words as `terms`). When it returns too few posts, use `list_posts` filtered on published posts and sorted by impressions (read its current schema), then read a candidate in full with `get_post` only when its excerpt does not show its form or opening. Favor the best posts.
 
 - Mark each reference **close by topic** (same subject) or **close by form** (same form or opening, another subject). Say when no post is close on both.
-- Report the statistics as observed: impressions and the date they were read. Flag statistics never read or older than 7 days (`late`) before using them. Exclude posts with fewer than 3 days of data and say how many.
+- Report the statistics as observed: impressions and the date they were read. Flag statistics never read or read more than 7 days ago before using them, in plain words with the date they were read ("chiffres du 19/10, lus il y a 52 jours"). Never show an internal label such as `late`, `stale` or a field name to the author. Exclude posts with fewer than 3 days of data and say how many.
 - A statistic is an observation, never a cause. Never write that a post performed because of an ingredient.
 - Fewer than 3 references: show what exists and say the comparison is thin. No BarakaSocial connector: say so, offer the author to paste reference posts with their impressions, or skip this step with that reason and compare only with the playbook.
 

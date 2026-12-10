@@ -68,7 +68,7 @@ class PostCompareTopSkillTest(unittest.TestCase):
     def test_references_are_observations_not_causes(self):
         refs = section(self.skill, "## 3. Find the reference posts")
         for needle in ("3 to 5", "`find_reference_posts`", "read its current schema", "`list_posts`",
-                       "Favor the best posts", "**close by topic**", "**close by form**", "`late`",
+                       "Favor the best posts", "**close by topic**", "**close by form**", "Never show an internal label such as `late`",
                        "never a cause", "No BarakaSocial connector"):
             self.assertIn(needle, refs)
 
