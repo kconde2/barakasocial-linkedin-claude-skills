@@ -2,7 +2,7 @@
 name: linkedin-angle-finder
 description: Turn material the author already has (news, notes, a story, a draft, a chosen topic) in every direction and propose 5 to 6 genuinely different angles (plus up to 3 strong angles to unlock with one missing fact), each opening its own discussion, with its target emotion, the open question that holds reading and the reader action it invites; recommend one and let the author choose. Use when material exists and the author wants angles before writing. Not for finding what to talk about (linkedin-topic-finder) nor for writing the post (linkedin-post-writer).
 metadata:
-  version: "0.1.0-preview.32"
+  version: "0.1.0-preview.33"
   author: BarakaSocial
 ---
 

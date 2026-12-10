@@ -88,6 +88,12 @@ RELEASE_NOTES = {
     ("linkedin-profile-optimizer", "0.1.0-preview.32"): "Nouveau dans l'équipe : Précilia (linkedin-preferences) retient tes préférences d'écriture, règle par règle et seulement après ta validation ; les skills d'écriture te la proposent quand tu dis une préférence ou corriges la forme de leur texte, puis appliquent tes règles d'office.",
     ("linkedin-topic-finder", "0.1.0-preview.32"): "Nouveau dans l'équipe : Précilia (linkedin-preferences) retient tes préférences d'écriture, règle par règle et seulement après ta validation ; les skills d'écriture te la proposent quand tu dis une préférence ou corriges la forme de leur texte, puis appliquent tes règles d'office.",
     ("linkedin-image-finder", "0.1.0-preview.32"): "Nouveau dans l'équipe : Précilia (linkedin-preferences) retient tes préférences d'écriture, règle par règle et seulement après ta validation ; les skills d'écriture te la proposent quand tu dis une préférence ou corriges la forme de leur texte, puis appliquent tes règles d'office.",
+    ("linkedin-post-writer", "0.1.0-preview.33"): "Relit l'ouverture et le paragraphe suivant ensemble pour que la suite garde quelque chose à découvrir ; les préférences tirées d'un seul auteur deviennent des réglages par défaut que ton playbook remplace.",
+    ("linkedin-post-analyzer", "0.1.0-preview.33"): "Les alertes (pourquoi, espoir, outil ou lien) sont des réglages par défaut que ton playbook remplace quand il dit autre chose.",
+    ("linkedin-hook-generator", "0.1.0-preview.33"): "La scène vécue en premier et le contre-pied marqué risqué deviennent des réglages par défaut : ton playbook les remplace dès qu'il a tes propres résultats.",
+    ("linkedin-topic-finder", "0.1.0-preview.33"): "Version alignée sur les autres skills, sans changement de comportement.",
+    ("linkedin-profile-optimizer", "0.1.0-preview.33"): "Version alignée sur les autres skills, sans changement de comportement.",
+    ("linkedin-image-finder", "0.1.0-preview.33"): "Les ordres de préférence des mèmes et le style des infographies deviennent des réglages par défaut que ton playbook visuel remplace.",
 }
 
 

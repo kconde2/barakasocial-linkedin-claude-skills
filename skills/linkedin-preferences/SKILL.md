@@ -2,7 +2,7 @@
 name: linkedin-preferences
 description: Keep the author's own writing preferences (straight quotes, tone, layout, words to avoid) in the shared profile, only after the author validates each rule. Spots a preference when the author states one ("I prefer", "always", "never") or corrects the form of a text a skill produced, proposes the exact rule with its scope and an example, and writes it after the author validates, refuses or refines it; refused rules are not proposed again. Can also list, correct or remove saved preferences. Runs on direct request or when another linkedin-* skill offers "remember a preference". Not for measured results (linkedin-performance-review) nor facts about the author (linkedin-onboarding).
 metadata:
-  version: "0.1.0-preview.32"
+  version: "0.1.0-preview.33"
   author: BarakaSocial
 ---
 
