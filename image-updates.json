@@ -234,9 +234,26 @@
             "scripts/skill_updates.py": "d994f9b92a752db860b2bc9f510592bfa43aeb8c004d3b50dd2f66c571590c7a"
           },
           "notes": "Nouveau dans l'équipe : Précilia (linkedin-preferences) retient tes préférences d'écriture, règle par règle et seulement après ta validation ; les skills d'écriture te la proposent quand tu dis une préférence ou corriges la forme de leur texte, puis appliquent tes règles d'office."
+        },
+        "0.1.0-preview.33": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.33/linkedin-image-finder.zip",
+          "sha256": "cc50d66acdc6c7231fe9e86128b20919c5d94a40aa82e32e88b18e447059081b",
+          "files": {
+            "SKILL.md": "ea40884c991329e0c0bc75bf8b3a973aa803b345a2d5a45fcf5e5286558449c7",
+            "references/flow-map.md": "b5bd97423a333adb89639a8b4c04e791775b1397d34e1337b0dab58609f8e588",
+            "references/panels.md": "27747a73340844dfcb71e7cc751ef27e0b4e1004d0c1ec915415749612eefcab",
+            "references/playbook.md": "7f1015259f7319cef02a5b597d05c8285a7e4cedb741e8b83225ba4d19f3e967",
+            "references/process.md": "b3d7179bd8cc0d82bda3b3c7169789a58d8c830f02bc42956563c6bcba7fd978",
+            "references/styles.md": "3872dd75eaa308861720c56573f940ad5abd449504582850f11ab05f9c6e51b8",
+            "references/updates.md": "df555becdba45ad2e71da48e24bab495d11a8f9c5cdeed35ae64ce3fc00dd15d",
+            "scripts/flow.json": "a3e20e726c60fea8dd64596e777a179fe69f66411839f4f95fa0add0a19a2678",
+            "scripts/flow.py": "45739fecd830e5c1d9a83c2c079314ddcad0f34203c29f711df87da74e9f5237",
+            "scripts/skill_updates.py": "d994f9b92a752db860b2bc9f510592bfa43aeb8c004d3b50dd2f66c571590c7a"
+          },
+          "notes": "Les ordres de préférence des mèmes et le style des infographies deviennent des réglages par défaut que ton playbook visuel remplace."
         }
       },
-      "latest": "0.1.0-preview.32"
+      "latest": "0.1.0-preview.33"
     },
     "linkedin-meme-finder": {
       "releases": {

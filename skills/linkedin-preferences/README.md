@@ -25,7 +25,7 @@ compare its origin and content before replacing it.
 Keep my personal preferences and MCP configuration.
 ```
 
-**In Claude with ZIP import:** download the [preview.32 ZIP](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.32/linkedin-preferences.zip) once this version is published, then import the whole archive in skill management. This preview has no automatic update check: update it by hand.
+**In Claude with ZIP import:** download the [preview.33 ZIP](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.33/linkedin-preferences.zip) once this version is published, then import the whole archive in skill management. This preview has no automatic update check: update it by hand.
 
 <a id="use"></a>
 ## Use the skill

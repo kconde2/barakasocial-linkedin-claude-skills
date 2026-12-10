@@ -78,7 +78,7 @@ Image Meme routes in turn to its source specialists: Image Meme ProgrammerHumor 
 2. Copy its **Install this skill** request into Claude Code or Codex.
 3. Try the usage example on that same page with your own material.
 
-**Using Claude with ZIP import?** Download [Topic Finder preview.32](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.32/linkedin-topic-finder.zip) or find the other skill ZIPs in the [installation guide](docs/guide.md).
+**Using Claude with ZIP import?** Download [Topic Finder preview.33](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.33/linkedin-topic-finder.zip) or find the other skill ZIPs in the [installation guide](docs/guide.md).
 
 ## Personalization
 
