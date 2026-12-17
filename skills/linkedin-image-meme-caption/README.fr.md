@@ -13,8 +13,10 @@ Version candidate locale : copie `skills/linkedin-image-meme-caption` sans les R
 
 ## Utiliser
 
+Image fournie ou licence compatible : aucun justificatif demandé. Les crédits et filigranes restent en place. Même si les droits sont inconnus, tu peux chercher, préparer, afficher et choisir un rendu normal sans justificatif. Avant le transfert, un avertissement en gras accompagne le visuel exact. Dans la même question, choisis de continuer malgré l'incertitude, de changer d'image ou d'annuler. L'association au brouillon BarakaSocial exige un accord distinct après l'aperçu reçu. Aucun envoi à LinkedIn. Un aperçu privé reste local. Si l'usage est interdit ou incompatible, le skill propose une alternative.
+
 > Utilise linkedin-image-meme-caption avec mes photos. Compare le bureau prévu et le bureau réel. Propose deux montages pour ce post : [texte].
 
-Regarde la galerie dans la conversation avant de choisir. Un numéro sélectionne un montage. « go » ouvre les choix. Utilise tes photos ou des originaux inspectés. Vérifie les droits, le consentement et la vie privée pour chaque photo. Aucune donnée personnelle ni citation inventée attribuée à une personne réelle. Tout refus exclut la photo. En cas de doute sur les droits : aperçu privé local sur demande uniquement, jamais d'envoi. Avec BarakaSocial, valide le brouillon sans date et l'envoi puis confirme séparément l'association après avoir vu l'aperçu envoyé. Aucune programmation ni publication.
+Regarde la galerie dans la conversation avant de choisir. Un numéro sélectionne un montage. « go » ouvre les choix. Utilise tes photos ou des originaux inspectés. Vérifie les droits, le consentement et la vie privée pour chaque photo. Aucune donnée personnelle ni citation inventée attribuée à une personne réelle. Tout refus exclut la photo. Avec BarakaSocial, valide le brouillon sans date et l'envoi puis confirme séparément l'association après avoir vu l'aperçu envoyé. Aucune programmation ni publication.
 
 Pour le rendu local, consulte le manifeste et les coordonnées dans [SKILL.md](SKILL.md). Lance `python3 scripts/caption.py items.json new-gallery` depuis le dossier du skill. Vérifie `gallery.html` et les PNG. Raccourcis le texte qui déborde au lieu de le couper.

@@ -13,6 +13,8 @@ Local candidate: copy `skills/linkedin-image-meme-human` from this version into 
 
 ## Use
 
+No proof is requested for an image you supply or a compatible licence. Credits and watermarks stay in place. Even when reuse rights are unknown, you can search, prepare, render normally and select without proof. Before transfer a bold warning accompanies the exact visual. In the same question choose to continue despite uncertainty, change the image or cancel. Attachment to the BarakaSocial draft requires separate approval after the uploaded preview. Nothing goes to LinkedIn. Private previews stay local. For prohibited or incompatible use the skill offers an alternative.
+
 > Use linkedin-image-meme-human for this post: compare three face pairs, joy then surprise. [text]
 
-Native web search or authorized albums, original inspection and human verification of licence or permission with evidence. Unknown rights: private preview only on request. Denied: excluded. No upload if uncertain. With the BarakaSocial connector, approve the undated draft first and association separately after the uploaded preview. Local history only after verified association. Never publishes.
+Native web search or authorized albums, inspection of originals and verification of the same person in both reactions. With the BarakaSocial connector, approve the undated draft first and association separately after the uploaded preview. Local history only after verified association. Never publishes.

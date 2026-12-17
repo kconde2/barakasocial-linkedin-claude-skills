@@ -2,11 +2,13 @@
 name: linkedin-post-analyzer
 description: Analyze a LinkedIn post using the connected BarakaSocial MCP and its current criteria. Explain strengths and specific weaknesses, optionally correct the requested passages or save the diagnostic when explicitly requested. Requires BarakaSocial MCP; never publishes or schedules, and saves a post as a draft only at the end with explicit agreement.
 metadata:
-  version: "0.1.0-preview.37"
+  version: "0.1.0-preview.38"
   author: BarakaSocial
 ---
 
 # LinkedIn Post Analyzer
+
+For image handoffs follow [Image reuse](references/process.md#image-reuse). Pass sources, credits, reuse status and restrictions to Image Finder. Its transfer decision includes the bold warning on the exact visual for unknown rights. Text approval never covers transfer or the separate draft attachment approval after preview.
 
 Use the client's model to evaluate the selected text, then let BarakaSocial calculate the official score. Neither that score nor a multi-agent review predicts reach, retention, or sales.
 

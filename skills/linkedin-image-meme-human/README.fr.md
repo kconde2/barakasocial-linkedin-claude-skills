@@ -13,6 +13,8 @@ Candidate locale : copie le dossier `skills/linkedin-image-meme-human` de cette 
 
 ## Utiliser
 
+Image fournie ou licence compatible : aucun justificatif demandé. Les crédits et filigranes restent en place. Même si les droits sont inconnus, tu peux chercher, préparer, afficher et choisir un rendu normal sans justificatif. Avant le transfert, un avertissement en gras accompagne le visuel exact. Dans la même question, choisis de continuer malgré l'incertitude, de changer d'image ou d'annuler. L'association au brouillon BarakaSocial exige un accord distinct après l'aperçu reçu. Aucun envoi à LinkedIn. Un aperçu privé reste local. Si l'usage est interdit ou incompatible, le skill propose une alternative.
+
 > Utilise linkedin-image-meme-human pour ce post : compare trois paires de visages, joie puis surprise. [texte]
 
-Recherche web native ou albums autorisés, inspection des originaux puis contrôle humain de la licence ou de l'autorisation avec preuve. Droits inconnus : aperçu privé sur demande seulement. Refus : exclusion. Aucun envoi en cas de doute. Avec le connecteur BarakaSocial, il faut ton accord pour le brouillon sans date puis un autre après l'aperçu envoyé pour associer l'image. Historique local seulement après vérification de l'association. Aucune publication.
+Recherche web native ou albums autorisés, inspection des originaux et vérification de la continuité entre les deux réactions. Avec le connecteur BarakaSocial, il faut ton accord pour le brouillon sans date puis un autre après l'aperçu envoyé pour associer l'image. Historique local seulement après vérification de l'association. Aucune publication.

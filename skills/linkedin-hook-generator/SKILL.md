@@ -2,11 +2,13 @@
 name: linkedin-hook-generator
 description: Generate or improve LinkedIn opening lines from a finished post. Judge whether the post is strong enough, ask how many hooks and which types, rank them, then graft the chosen one onto the post. Use for hook requests, not full-post writing.
 metadata:
-  version: "0.1.0-preview.37"
+  version: "0.1.0-preview.38"
   author: BarakaSocial
 ---
 
 # LinkedIn Hook Generator
+
+For image handoffs follow [Image reuse](references/process.md#image-reuse). Pass sources, credits, reuse status and restrictions to Image Finder. Its transfer decision includes the bold warning on the exact visual for unknown rights. Text approval never covers transfer or the separate draft attachment approval after preview.
 
 The opening has one job: make the intended reader understand, in one second, what the post is about and why the next line is worth reading. The post must deliver what its opening promises.
 

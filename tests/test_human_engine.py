@@ -81,7 +81,6 @@ class HumanEngine(unittest.TestCase):
 
     def test_rights_and_private_preview(self):
         self.item.update(rights="unknown", evidence="")
-        self.assertEqual(self.gallery(), [])
         row, = self.gallery("--preview")
         self.assertEqual(row["rights"], "unknown")
         self.assertIn("private preview", self.html.lower())
@@ -94,6 +93,24 @@ class HumanEngine(unittest.TestCase):
         self.assertEqual(self.gallery(), [])
         self.item.update(evidence="Approved", same_person=False)
         self.assertEqual(self.gallery(), [])
+
+    def test_normal_use_without_proof_and_verified_history(self):
+        self.item.pop("evidence")
+        for status in ("supplied", "licensed", "unknown"):
+            self.item["rights"] = status
+            rows = self.gallery()
+            self.assertEqual([r["rights"] for r in rows], [status])
+            self.assertNotIn("Autorisation documentée", self.html)
+            self.assertEqual("non vérifiés" in self.html, status == "unknown")
+        self.assertFalse(self.history.exists())
+        args = ("record", self.out / "report.json", "abc", "--history", self.history, "--post", "draft-test")
+        path = self.out / rows[0]["file"]
+        data = path.read_bytes()
+        path.write_bytes(data + b"changed")
+        self.cli(*args, success=False)
+        path.write_bytes(data)
+        self.cli(*args)
+        self.assertEqual(json.loads(self.history.read_text())[0]["post"], "draft-test")
 
     def test_horizontal_and_explicit_reversed_boxes(self):
         self.item.update(layout="horizontal", file=str(self.base / "wide.png"))

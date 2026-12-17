@@ -81,6 +81,8 @@ Les étapes d'un skill verrouillé, leur ordre, celles qui reviennent à l'auteu
 
 ## Règles d'interaction des skills
 
+Image fournie ou licence compatible : aucun justificatif demandé. Les crédits et filigranes restent en place. Même si les droits sont inconnus, tu peux chercher, préparer, afficher et choisir un rendu normal sans justificatif. Avant le transfert, un avertissement en gras accompagne le visuel exact. Dans la même question, choisis de continuer malgré l'incertitude, de changer d'image ou d'annuler. L'association au brouillon BarakaSocial exige un accord distinct après l'aperçu reçu. Aucun envoi à LinkedIn. Un aperçu privé reste local. Si l'usage est interdit ou incompatible, le skill propose une alternative.
+
 Tous les skills suivent les mêmes règles d'interaction, écrites dans [AGENTS.md](../AGENTS.md) et dans le `references/process.md` de chaque skill :
 
 - **Outil de question natif du client** : `AskUserQuestion` dans Claude Code, `request_user_input_async` ou `request_user_input` dans Codex (quand le mode le permet), `clarify` dans Hermes, sinon l'outil de choix du client ou des options numérotées dans le chat.

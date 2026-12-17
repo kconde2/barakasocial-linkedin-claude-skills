@@ -2,7 +2,7 @@
 name: linkedin-comment-writer
 description: Write one copyable first or additional comment on the author's own LinkedIn post, revise until liked, or draft a reply for copying only. Manage pending comments or publish or schedule one personal comment via BarakaSocial only after separate confirmation of an exact preview.
 metadata:
-  version: "0.1.0-preview.37"
+  version: "0.1.0-preview.38"
   author: BarakaSocial
 ---
 

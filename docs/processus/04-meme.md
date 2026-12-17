@@ -9,7 +9,7 @@ flowchart TD
     Q --> NB["Nombre : 3 par défaut<br/>valable pour chaque source"]
     SRC -- "ProgrammerHumor coché" --> PH["Image Meme ProgrammerHumor<br/>search?q=mots-clés en anglais<br/>mèmes déjà montés"]
     SRC -- "Imgflip coché" --> IF["Image Meme Imgflip<br/>modèles vides<br/>cherchés par mécanisme"]
-    SRC -- "Visages humains" --> HU["Image Meme Human<br/>même personne, deux réactions<br/>preuve et contrôle humain des droits"]
+    SRC -- "Visages humains" --> HU["Image Meme Human<br/>même personne, deux réactions<br/>statut des droits et consentement"]
     SRC -- "Montage légendé" --> CAP["Image Meme Caption<br/>photo puis légende sur fond blanc<br/>ou titre puis deux lignes de contraste"]
     NB -.-> CAP
     CAP --> INS
@@ -32,7 +32,7 @@ flowchart TD
     CK -- défaut --> ED
     CK -- OK --> OUT{"Image prête"}
     OUT -- "lancé par Image Finder" --> RET(["Retour à Image Finder"])
-    OUT -- "lancé seul" --> SAVE["Enregistrer dans BarakaSocial<br/>brouillon + image, avec accord"]
+    OUT -- "lancé seul" --> SAVE["Enregistrer dans BarakaSocial<br/>accord d'envoi puis aperçu et accord d'association"]
     click BACK href "#03-trouver-une-image"
 ```
 
@@ -41,5 +41,6 @@ flowchart TD
 - Les spécialistes cherchent, regardent et classent. Image Meme affiche les tableaux, demande le choix et monte le mème. Ajouter une source = une ligne dans la table de routage et un spécialiste.
 - Tableaux dans la conversation (dans Hermes desktop avec `::preview`). Quand l'hôte ne les affiche qu'à la fin de la réponse : d'abord le tableau, puis la question quand l'utilisateur dit go. Un numéro donné directement est le choix.
 - Classement par découpage dans chaque source. Au montage les cases restent : une phrase courte par case, la chute dans la dernière.
-- Montage légendé : une photo au-dessus d'une légende sur fond blanc ou un titre puis deux lignes avec photos contrastées à gauche et texte à droite. Les sujets peuvent différer. En direct, le spécialiste demande le choix. En mode routé, il rend les aperçus et les preuves à Image Meme pour un seul choix. Pas d'envoi sans droits vérifiés pour chaque photo.
-- Visages humains : recherche par mécanisme et émotions sur le web ou dans les albums autorisés. Choix direct si demandé. Droits inconnus : aperçu privé sur demande, jamais envoyé. Refus : exclusion. Galerie avant les boutons. Après le choix, accord pour le brouillon puis accord distinct après l'aperçu envoyé. Historique local seulement après relecture de l'association.
+- Montage légendé : une photo au-dessus d'une légende sur fond blanc ou un titre puis deux lignes avec photos contrastées à gauche et texte à droite. Les sujets peuvent différer. En direct, le spécialiste demande le choix. En mode routé, il rend les aperçus, les crédits et le statut des droits à Image Meme pour un seul choix.
+- Visages humains : recherche par mécanisme et émotions sur le web ou dans les albums autorisés. Choix direct si demandé. Droits inconnus : rendu normal, avertissement avant transfert. Refus : exclusion. Galerie avant les boutons. Après le choix, accord pour le brouillon puis accord distinct après l'aperçu envoyé. Historique local seulement après relecture de l'association.
+- En direct, en relais ou après retouche : conserver les crédits et le statut des droits. Droits inconnus : avertissement en gras sur le visuel exact et choix dans la demande de transfert. Association au brouillon seulement après accord distinct sur l'aperçu reçu.

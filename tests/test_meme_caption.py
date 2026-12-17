@@ -124,7 +124,19 @@ class Render(unittest.TestCase):
         for change in [dict(evidence=''), dict(privacy_checked=False), dict(rights='denied')]:
             self.render([dict(self.two, photos=[self.photos[0], dict(photo, **change)])], '--preview', ok=False)
         photo['rights'] = 'unknown'
-        self.render([self.two], ok=False)
         self.render([self.two], '--preview')
         self.assertTrue((self.root / 'out/1-private.png').exists())
         self.assertIn('PRIVATE', (self.root / 'out/gallery.html').read_text())
+
+    def test_mixed_rights_are_not_cleared(self):
+        for photo, status in zip(self.photos, ('supplied', 'unknown')):
+            photo.pop('evidence')
+            photo['rights'] = status
+        licensed = dict(self.one, photos=[dict(self.photos[0], rights='licensed')])
+        self.render([self.two, licensed])
+        page = (self.root / 'out/gallery.html').read_text()
+        self.assertIn('Unverified', page)
+        self.assertIn('User supplied', page)
+        self.assertIn('Compatible licence', page)
+        self.assertNotIn('Cleared', page)
+        self.assertTrue((self.root / 'out/1.png').exists())

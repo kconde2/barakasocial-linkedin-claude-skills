@@ -35,7 +35,7 @@ Common to all: vertical 4:5 (1080×1350) by default, readable on mobile, exact t
 | **Hand sketch** | Black ink hand-drawn sketch on white paper, slightly imperfect lines, red marker highlights. | Whiteboard feel, ideas and diagrams |
 | **Pixel art** | Retro 16-bit pixel art, limited palette, crisp pixels, large pixel font. | Developer and gaming nostalgia |
 
-When the user does not name a style, recommend the one that best fits the post and the author's playbook, and show 2 alternatives. Realistic photos must not show a recognizable real person unless the user supplies their own image and rights.
+When the user does not name a style, recommend the one that best fits the post and the author's playbook, and show 2 alternatives. Realistic photos must not show a recognizable real person unless the user supplies their own image and the separate identity and subject consent checks pass.
 
 ## Checks
 

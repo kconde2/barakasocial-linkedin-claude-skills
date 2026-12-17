@@ -90,6 +90,14 @@ def render(path, item, data, private):
     return canvas
 
 
+RIGHTS = {'supplied': 'Image fournie', 'licensed': 'Licence compatible',
+          'unknown': 'Droits non vérifiés', 'cleared': 'Autorisation documentée'}
+
+
+def eligible(rights, evidence):
+    return rights in RIGHTS and (rights != 'cleared' or (isinstance(evidence, str) and bool(evidence.strip())))
+
+
 def gallery(args, history):
     data = load(args.manifest)
     if args.limit < 1 or len(data['captions']) != 2 or not all(t.strip() for t in data['captions']) or len(data['emotion']) != 2:
@@ -106,8 +114,7 @@ def gallery(args, history):
             break
         rights = item.get('rights','unknown')
         evidence = item.get('evidence','')
-        cleared = rights == 'cleared' and isinstance(evidence,str) and bool(evidence.strip())
-        if item.get('same_person') is not True or rights not in ('cleared','unknown') or not (cleared or args.preview):
+        if item.get('same_person') is not True or not eligible(rights, evidence):
             continue
         if not item['source'].strip() or not item['id'].strip():
             continue
@@ -124,7 +131,7 @@ def gallery(args, history):
         if target.is_symlink() or target.resolve() == path.resolve():
             raise ValueError('Use a fresh output directory')
         picture.save(target, quality=95, subsampling=0)
-        row.update(file=filename, rendered=digest(target), rights='cleared' if cleared else 'unknown', evidence=evidence if cleared else '')
+        row.update(file=filename, rendered=digest(target), rights=rights, evidence=evidence if rights == 'cleared' else '')
         rows.append(row)
         buf = io.BytesIO()
         picture.resize((700,700)).save(buf, 'JPEG', quality=89)
@@ -132,7 +139,7 @@ def gallery(args, history):
         source = escape(row['source'])
         if re.match('^https?://',source):
             source = f'<a href="{source}" target="_blank" rel="noreferrer">{source}</a>'
-        label = 'Aperçu privé · private preview' if args.preview else 'Autorisation documentée'
+        label = 'Aperçu privé · private preview' if args.preview else RIGHTS[rights]
         first, last = map(escape,data['captions'])
         reaction = ' → '.join(map(escape,item['emotion']))
         parts.append(f'<tr><td><details><summary><img src="data:image/jpeg;base64,{enc}" alt="{num} · {reaction}"></summary>{source}<br>{escape(row["evidence"])}</details></td><td><b>{num} · {reaction}</b><p>1 · {first}</p><p>2 · Chute : {last}</p><small>{label}</small></td></tr>')
@@ -148,8 +155,9 @@ def record(args, history):
     if report.get('preview') is not False or len(matches) != 1 or not args.post.strip():
         raise ValueError('Normal render and verified post required')
     row = matches[0]
-    if row['rights'] != 'cleared' or not row['evidence'].strip() or digest(args.report.parent/row['file']) != row['rendered']:
-        raise ValueError('Missing clearance or changed file')
+    if (not eligible(row['rights'], row.get('evidence')) or not re.fullmatch(r'V[0-9]+\.jpg', row['file'])
+            or digest(args.report.parent/row['file']) != row['rendered']):
+        raise ValueError('Invalid status or changed file')
     entry = dict(post=args.post, **{k: row[k] for k in ('id','sha256','source','rendered')})
     if entry not in history:
         put(args.history, json.dumps(history+[entry],ensure_ascii=False,indent=2))

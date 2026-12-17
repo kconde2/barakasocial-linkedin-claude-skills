@@ -33,9 +33,26 @@ class HumanIntegration(unittest.TestCase):
                 spec = ROOT / "skills" / name / "scripts/flow.json"
                 steps = json.loads(spec.read_text())["steps"]
                 self.assertIn("aperçu privé", steps["save"]["do"])
-                self.assertIn("preuve", steps["save"]["do"])
+                self.assertIn("sans justificatif", steps["save"]["do"])
                 for gate in ("save", "attach"):
                     self.assertTrue(steps[gate]["consent"])
+
+    def test_reuse_follows_the_transfer_owner(self):
+        folders = list((ROOT / "skills").glob("linkedin-image-*"))
+        folders.append(ROOT / "skills/linkedin-post-writer-from-image")
+        for folder in folders:
+            with self.subTest(skill=folder.name):
+                steps = json.loads((folder / "scripts/flow.json").read_text())["steps"]
+                save = steps["save"]["do"]
+                self.assertIn("**Les droits de réutilisation de cette image n'ont pas pu être vérifiés. Il vous appartient de vérifier que vous pouvez l'utiliser.**", save)
+                for token in ("visuel exact", "continuer malgré l'incertitude", "changer", "annuler",
+                              "sans justificatif", "aperçu privé", "incompatible"):
+                    self.assertIn(token, save)
+                self.assertNotIn("sans preuve des droits", save)
+                self.assertTrue(steps["save"]["consent"] and steps["attach"]["consent"])
+                self.assertIn("aperçu", steps["attach"]["do"])
+                self.assertIn("Image reuse", (folder / "SKILL.md").read_text())
+                self.assertIn("**Les droits de réutilisation de cette image n'ont pas pu être vérifiés. Il vous appartient de vérifier que vous pouvez l'utiliser.**", (folder / "references/process.md").read_text())
 
     def test_direct_and_routed_gates(self):
         engine = SKILL / "scripts/flow.py"

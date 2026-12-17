@@ -49,7 +49,7 @@ flowchart TD
     S6 -- défaut --> FIX["Retouche ciblée"] --> S6
     S6 -- OK --> S7{"7/7 · Étape suivante ?"}
     Z --> S7
-    S7 -- "recommandé" --> SAVE["Enregistrer dans BarakaSocial<br/>brouillon sans date + image<br/>accord explicite puis confirmation de l'image"]
+    S7 -- "recommandé" --> SAVE["Enregistrer dans BarakaSocial<br/>brouillon sans date + image<br/>droits inconnus : avertir avant transfert<br/>accord d'envoi puis aperçu et accord d'association"]
     S7 -- "autre image" --> TYP
     S7 -- "arrêter ici" --> STOP
     SAVE --> PUB(["Publication par l'auteur"])
@@ -62,7 +62,7 @@ flowchart TD
 
 - Flux : verdict → type → spécialiste (Image Photo, Image Meme, Image Infographic ou génération dans Image Finder) → 3 pistes → choix → prompt ou montage → contrôle → enregistrer dans BarakaSocial.
 - Enregistrer : proposé en premier si un connecteur BarakaSocial est disponible. Brouillon sans date, image envoyée puis confirmée par l'utilisateur. Sans connecteur : le texte et le fichier. Le journal visuel n'est plus proposé d'office.
-- Photo contextuelle (`linkedin-image-photo`) : en direct ou via Image Finder. Pas de cases ni de source de mèmes. Montrer les photos et leur contexte avant le choix. En mode routé, rendre le fichier et les preuves à Image Finder sans envoi.
+- Photo contextuelle (`linkedin-image-photo`) : en direct ou via Image Finder. Pas de cases ni de source de mèmes. Montrer les photos et leur contexte avant le choix. En mode routé, rendre le fichier, les crédits et le statut des droits à Image Finder sans envoi.
 - Mème : les sources sont demandées dans le même appel que le type, en bloc à choix multiple marqué « si mème » : ProgrammerHumor (en premier, conseillé), Imgflip, Visages humains et Montage légendé, sans option « les deux ». Le nombre vaut pour chaque source. Image Meme reçoit les sources et ne les redemande pas.
 - Tableau affiché : écrire le fichier ne suffit pas, la réponse porte la directive d'affichage de l'hôte (`::preview` dans Hermes desktop), jamais une liste de grandes images. Quand l'hôte n'affiche le tableau qu'à la fin de la réponse : regarder, puis go, puis choisir.
 - Si l'utilisateur nomme déjà le type (« je veux une infographie »), la question n'est pas reposée.
@@ -70,3 +70,6 @@ flowchart TD
 - Les aperçus : chaque image séparée, en petit, dans un tableau affiché dans le chat. Une image pas encore créée a une miniature maquette (cases dessinées avec leur texte, chute en rouge).
 - Découpage : pour les formats à cases libres, Image Finder compte les temps du post (situation, montée, chute) et choisit les cases sans poser de question. La section `Winning layouts (apply by default)` du playbook privé passe en premier. Une proposition qui s'en écarte est signalée en une ligne. Catalogue partagé : `skills/linkedin-image-finder/references/panels.md`.
 - Le découpage recommandé est transmis à Image Meme et Image Infographic. Les prompts sortent déjà découpés avec le texte exact de chaque case.
+- Image fournie ou licence compatible : aucun justificatif demandé. Les crédits et filigranes restent en place. Même si les droits sont inconnus, tu peux chercher, préparer, afficher et choisir un rendu normal sans justificatif. Avant le transfert, un avertissement en gras accompagne le visuel exact. Dans la même question, choisis de continuer malgré l'incertitude, de changer d'image ou d'annuler. L'association au brouillon BarakaSocial exige un accord distinct après l'aperçu reçu. Aucun envoi à LinkedIn. Un aperçu privé reste local. Si l'usage est interdit ou incompatible, le skill propose une alternative.
+
+**Les droits de réutilisation de cette image n'ont pas pu être vérifiés. Il vous appartient de vérifier que vous pouvez l'utiliser.**

@@ -2,11 +2,13 @@
 name: linkedin-post-writer-sales
 description: Write a LinkedIn sales or opportunity post in 5 beats (a real human story in tension the target reader recognizes, why it is told and what it cost, the turn and the before/after transformation, true proof, the offer with its price and link), from the author's profile and material. Proposes human stories and forms to pick, then one post or the number of versions the author chose (ask "One post or versions?" when the request does not say it), each version in a different voice. Never invents a person, a result, a price or a link. Use when a post must sell an offer or generate opportunities; linkedin-post-writer routes here.
 metadata:
-  version: "0.1.0-preview.37"
+  version: "0.1.0-preview.38"
   author: BarakaSocial
 ---
 
 # LinkedIn Post Writer Sales
+
+For image handoffs follow [Image reuse](references/process.md#image-reuse). Pass sources, credits, reuse status and restrictions to Image Finder. Its transfer decision includes the bold warning on the exact visual for unknown rights. Text approval never covers transfer or the separate draft attachment approval after preview.
 
 A sales post makes the target reader think "that's me", shows them a change they can picture for themselves, proves it with true results, then names the offer that produces it. It stays useful to a reader who never buys. Respond in the user's language.
 

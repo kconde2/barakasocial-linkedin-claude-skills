@@ -24,11 +24,13 @@ Compare existing installations before replacing them. Preserve personal preferen
 
 [Image Finder](../linkedin-image-finder/README.fr.md) décide si ton post a besoin d'une image et de quel type puis confie les mèmes à ce skill. Ce skill confie chaque source à son spécialiste : [Image Meme ProgrammerHumor](../linkedin-image-meme-programmerhumor/README.fr.md) pour les mèmes déjà montés pour les développeurs et [Image Meme Imgflip](../linkedin-image-meme-imgflip/README.fr.md) pour les modèles vides. Si un spécialiste manque, le skill le dit et propose de l'installer.
 
-[Photo contextuelle](../linkedin-image-photo/README.fr.md) est un type dans Image Finder : une vraie photo sans texte ajouté, pas une scène générée. Pour un mème, choisis [Montage légendé](../linkedin-image-meme-caption/README.fr.md) : une photo au-dessus d'une légende sur fond blanc ou un titre puis deux lignes avec photos contrastées à gauche et texte à droite. Les sujets peuvent être différents. Installe le spécialiste de chaque parcours ou utilise-le directement. Si tu nommes le format, la question n'est pas reposée. Vérifie la source et les droits de chaque photo avant tout envoi.
+[Photo contextuelle](../linkedin-image-photo/README.fr.md) est un type dans Image Finder : une vraie photo sans texte ajouté, pas une scène générée. Pour un mème, choisis [Montage légendé](../linkedin-image-meme-caption/README.fr.md) : une photo au-dessus d'une légende sur fond blanc ou un titre puis deux lignes avec photos contrastées à gauche et texte à droite. Les sujets peuvent être différents. Installe le spécialiste de chaque parcours ou utilise-le directement. Si tu nommes le format, la question n'est pas reposée.
 
-[Visages humains](../linkedin-image-meme-human/README.fr.md) compare deux réactions de la même personne. Nomme cette source pour la choisir directement. La galerie précède les boutons. Preuve et contrôle humain des droits obligatoires avant utilisation. Historique local seulement après association vérifiée.
+[Visages humains](../linkedin-image-meme-human/README.fr.md) compare deux réactions de la même personne. Nomme cette source pour la choisir directement. La galerie précède les boutons. Historique local seulement après association vérifiée.
 
 ## Utilisation
+
+Image fournie ou licence compatible : aucun justificatif demandé. Les crédits et filigranes restent en place. Même si les droits sont inconnus, tu peux chercher, préparer, afficher et choisir un rendu normal sans justificatif. Avant le transfert, un avertissement en gras accompagne le visuel exact. Dans la même question, choisis de continuer malgré l'incertitude, de changer d'image ou d'annuler. L'association au brouillon BarakaSocial exige un accord distinct après l'aperçu reçu. Aucun envoi à LinkedIn. Un aperçu privé reste local. Si l'usage est interdit ou incompatible, le skill propose une alternative.
 
 ```text
 Utilise linkedin-image-meme. Sources : ProgrammerHumor et Imgflip, 3 chacune, pour ce post :

@@ -2,11 +2,13 @@
 name: linkedin-post-writer
 description: Write or rework a complete LinkedIn post from notes, an idea, or a draft, or give a verdict on a finished post before any rewrite. Find the angle (with linkedin-angle-finder), then the story, choose a form that carries it (favoring forms the author's own results support), then develop the opening into a readable post while preserving the author's facts and voice. Routes sales and opportunity posts to linkedin-post-writer-sales. Use for full-post writing, not hook-only requests or publishing.
 metadata:
-  version: "0.1.0-preview.37"
+  version: "0.1.0-preview.38"
   author: BarakaSocial
 ---
 
 # LinkedIn Post Writer
+
+For image handoffs follow [Image reuse](references/process.md#image-reuse). Pass sources, credits, reuse status and restrictions to Image Finder. Its transfer decision includes the bold warning on the exact visual for unknown rights. Text approval never covers transfer or the separate draft attachment approval after preview.
 
 Make the reader picture what happens and want to keep reading. Deliver the opening's promise without manufacturing a story.
 

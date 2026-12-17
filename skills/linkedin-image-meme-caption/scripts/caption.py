@@ -85,6 +85,10 @@ def speech_bubble(draw, item, text, custom, preview):
     lettering(draw, text, (x+30, y+24, w-60, h-48), 60, 38, custom)
 
 
+RIGHTS = {"supplied": "User supplied", "licensed": "Compatible licence",
+          "unknown": "Unverified", "cleared": "Cleared by reviewer"}
+
+
 def render(item, base, preview, custom):
     layout = required(item, "layout")
     photos = item.get("photos")
@@ -98,8 +102,8 @@ def render(item, base, preview, custom):
         rights = required(photo, "rights")
         if rights == "cleared":
             required(photo, "evidence")
-        elif rights != "unknown" or not preview:
-            raise ValueError("rights not cleared; only unknown rights allow --preview")
+        elif rights not in RIGHTS:
+            raise ValueError("excluded or invalid rights status")
 
     image = Image.new("RGB", (1200, 1200), "white")
     draw = ImageDraw.Draw(image)
@@ -149,7 +153,8 @@ def gallery(args):
             image, cells = render(item, args.manifest.parent, args.preview, args.font)
             name = f"{i}-private.png" if args.preview else f"{i}.png"
             image.save(Path(tmp) / name)
-            status = "PRIVATE / APERÇU PRIVÉ" if args.preview else "Cleared by reviewer"
+            status = "PRIVATE / APERÇU PRIVÉ" if args.preview else " / ".join(
+                RIGHTS[p["rights"].strip()] for p in item["photos"])
             cells += (status, item.get("why", ""))
             rows.append(f'<tr><td>{i}<td><img src="{name}" alt="{i}">' +
                         ''.join(f'<td>{escape(cell)}' for cell in cells) + '</tr>')
@@ -163,7 +168,7 @@ if __name__ == "__main__":
     parser.add_argument("manifest", type=Path)
     parser.add_argument("out", type=Path, help="new directory under an existing private parent")
     parser.add_argument("--font", help="path to bold TTF")
-    parser.add_argument("--preview", action="store_true", help="mark every image private; allow unknown rights")
+    parser.add_argument("--preview", action="store_true", help="mark every image private; never transfer")
     try:
         gallery(parser.parse_args())
     except (ValueError, OSError, AttributeError, TypeError, Image.DecompressionBombError) as exc:

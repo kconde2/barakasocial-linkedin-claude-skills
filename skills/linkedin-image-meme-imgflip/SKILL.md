@@ -2,11 +2,13 @@
 name: linkedin-image-meme-imgflip
 description: Find blank meme templates on Imgflip that carry a LinkedIn post's mechanism, inspect each template, propose a caption per panel from the post's beats, rank by panel layout and return a proposal table. Search specialist of linkedin-image-meme, which asks the source, shows the tables and captions the chosen template. Use through linkedin-image-meme or directly when the user asks for Imgflip templates.
 metadata:
-  version: "0.1.0-preview.37"
+  version: "0.1.0-preview.38"
   author: BarakaSocial
 ---
 
 # Find blank templates on Imgflip
+
+Follow [Image reuse](references/process.md#image-reuse) in direct, routed and edit modes. Preserve source, credits, restrictions and reuse status per file through handoff. No proof for supplied images or compatible licences. Exclude prohibited or incompatible use and offer an alternative. Unknown rights allow normal rendering and selection without proof, not a clearance claim. Never transfer a private preview. Before transfer show the exact visual with the shared bold warning for unknown rights. Offer continue despite uncertainty, change or cancel in the usual transfer question, not another rights check. After transfer require separate confirmation on the MCP preview and verify the exact draft with `get_post_images`.
 
 This skill is a search specialist of linkedin-image-meme (router of the meme sources). It only searches blank templates on https://imgflip.com/memetemplates, to be captioned from scratch for the post. linkedin-image-meme asks the source and the count, shows the tables, lets the user choose and captions the chosen template. Respond in the user's language.
 

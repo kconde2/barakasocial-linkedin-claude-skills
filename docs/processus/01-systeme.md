@@ -28,7 +28,7 @@ flowchart TD
     IMG --> PHOTO["Photo contextuelle<br/>Image Photo"]
     PHOTO --> ENR
     IMG --> INF["Infographie<br/>Image Infographic"]
-    IMG --> ENR["Enregistrer dans BarakaSocial<br/>brouillon sans date + image<br/>avec accord"]
+    IMG --> ENR["Enregistrer dans BarakaSocial<br/>brouillon sans date + image<br/>accord d'envoi puis accord sur aperçu"]
     MEM --> ENR
     INF --> ENR
     ECR -.->|"facultatif"| COM["Premier commentaire<br/>Comment Writer<br/>une seule question, boucle jusqu'à plaire"]
@@ -57,7 +57,7 @@ flowchart TD
 ```
 
 - Fin de chaque skill : une seule question avec les 2 à 4 étapes suivantes possibles, la recommandée en premier, plus « arrêter ici ». Rien ne s'enchaîne sans le choix de l'utilisateur. Carte partagée : `references/process.md`, identique dans les 22 skills.
-- Enregistrer : seulement avec un connecteur BarakaSocial et l'accord explicite de l'auteur. Brouillon sans date, image associée puis confirmée. Jamais de programmation ni de publication par les skills. Sans connecteur : le texte et le fichier.
+- Enregistrer : seulement avec un connecteur BarakaSocial et l'accord explicite de l'auteur. Brouillon sans date, image associée après confirmation de l'aperçu. Jamais de programmation ni de publication par les skills. Sans connecteur : le texte et le fichier.
 - Onboarding (étape 0) : jamais un préalable. Un skill qui a besoin d'une section manquante la fait remplir sur place puis reprend sa tâche (voir l'onboarding).
 - Profile Optimizer vit à côté du flux : profil (titre, à propos, bannière) appliqué à la main.
 - Skills : `skills/` du dépôt. Playbooks et journal : `~/.config/barakasocial/` (privés).
@@ -69,3 +69,4 @@ flowchart TD
 - Premier commentaire : Comment Writer, facultatif après l'écriture ou l'enregistrement d'un post. Seul le premier commentaire sous son propre post est disponible ; le deuxième commentaire et la réponse à un commentaire viendront plus tard.
 - Comparer un brouillon : Post Compare Top, facultatif au verdict. Il pose le brouillon à côté de 3 à 5 posts publiés de l'auteur de la même famille (sujet, forme, ouverture, posture) avec leurs impressions réelles, vérifie les ingrédients confirmés du playbook d'écriture puis donne une seule correction prioritaire. Aucune prédiction, aucune écriture dans le compte.
 - Préférences : Preferences (Précilia) garde dans le profil les règles de forme que l'auteur choisit (guillemets, tournures, mise en forme), seulement après sa validation, règle par règle. Les skills d'écriture la proposent en suite quand l'auteur dit une préférence ou corrige la forme de leur texte puis appliquent ensuite les règles d'office. Une préférence n'est pas un résultat mesuré : elle ne va jamais dans le playbook.
+- En direct, en relais ou après retouche : conserver les crédits et le statut des droits. Droits inconnus : avertissement en gras sur le visuel exact et choix dans la demande de transfert. Association au brouillon seulement après accord distinct sur l'aperçu reçu.

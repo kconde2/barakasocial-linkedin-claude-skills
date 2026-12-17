@@ -81,7 +81,7 @@ A post already written enters at Verdict (linkedin-post-writer's "finished post 
 | linkedin-image-meme-caption | linkedin-image-meme (routed) or a direct request | Routed: return checked montages, sources and restrictions to linkedin-image-meme for the combined choice. Direct: save post and montage as a draft with explicit consent; first comment (linkedin-comment-writer) once saved; another montage; new search; another image type (linkedin-image-finder); stop |
 | linkedin-image-infographic | linkedin-image-finder or a direct request | Same as linkedin-image-meme |
 | linkedin-image-meme-programmerhumor | linkedin-image-meme (routed), a direct request | Routed: return the proposal table to linkedin-image-meme, which asks the choice and edits the meme. Direct: same as linkedin-image-meme |
-| linkedin-image-meme-human | linkedin-image-meme (routed), a direct request | Routed: return the gallery, report and rights restrictions to linkedin-image-meme. Direct: first comment (linkedin-comment-writer) after saving, another pair, new search, another image type (linkedin-image-finder), stop. Unknown rights stay private. Record local usage only after verified association. |
+| linkedin-image-meme-human | linkedin-image-meme (routed), a direct request | Routed: return the gallery, report and rights restrictions to linkedin-image-meme. Direct: first comment (linkedin-comment-writer) after saving, another pair, new search, another image type (linkedin-image-finder), stop. Apply Image reuse before transfer. Record local usage only after verified association. |
 | linkedin-image-meme-imgflip | linkedin-image-meme (routed), a direct request | Same as linkedin-image-meme-programmerhumor |
 | linkedin-comment-writer | A written or saved post (Post Writer, its specialists, Image Finder), a direct request | First comment, second comment or reply. The "Do you like it?" loop ends the skill. First comment only: save it as the post's first comment in BarakaSocial (fresh explicit agreement) or stop; routed: hand back to the caller |
 | linkedin-performance-review | Published posts with stats of 7 days or more | Find the next topic with the updated playbooks (linkedin-topic-finder); write a post (linkedin-post-writer); rework a weak post as a new draft; stop |
@@ -127,12 +127,26 @@ Whenever a skill shows a post or a version of a post, put the label outside and 
 
 To compare several versions, show them side by side when the client can render an inline HTML view in the conversation (Hermes desktop: write a small HTML file, one card per version in a responsive grid that falls back to one column, each card with its label, the post in a pre-wrapped block and a Copy button that falls back to selecting the text, then put the host's display directive on its own line, `::preview{file="/abs/path.html"}`). Where the view renders only after the reply ends, show the versions first and ask the choice in the next turn. In a terminal client (Claude Code, Codex), keep the code blocks one after the other, or open the same grid as a local HTML page in the browser when permitted and give its path. A single post always goes in a code block (three backticks on their own line before and after; never the word text alone). Whatever the author must read (a post, versions, a comment) goes in the final message of the turn, after the last tool call: in Hermes desktop, text written before a question card is folded into the thinking section and the author does not see it.
 
+## Image reuse
+
+Direct, routed or edited, pass the exact file or stable ID, source, credits, reuse status per component, restrictions and any specialist report and history path through every handoff. A handoff is not consent. The caller that actually transfers the file owns the question.
+
+- Exclude explicit prohibitions and incompatible terms even for supplied material. Offer a different source or an original alternative. Never waive confidentiality, subject consent, identity, context, quote accuracy, inspection or file integrity. Preserve credits and watermarks. A deliberately private preview stays local: never transfer it or strip its mark.
+- Use user-supplied images and compatible licences normally without asking for proof. A public link, credit or consent to transfer is not clearance. For unknown reuse rights, including memes, search, prepare, render normally, show and select without proof. Keep unknown status, never claim `cleared`. One unknown component triggers the warning for the whole visual.
+- Before any external transfer (including staging or sending to an editing service), show the exact visual and name the destination. For unknown rights put the warning in bold next to it in the final chat message, in the author's language, not on the image:
+
+**Les droits de réutilisation de cette image n'ont pas pu être vérifiés. Il vous appartient de vérifier que vous pouvez l'utiliser.**
+
+**Reuse rights for this image could not be verified. It is your responsibility to check whether you can use it.**
+
+In the normal transfer question offer: continue despite uncertainty, change image or cancel. Require an explicit choice to continue after the warning; no extra rights approval. A selection, silence, delegation or bare “go” is not consent. For a change or cancellation do not transfer; cancel any obsolete pending upload. Recheck edits and changed targets, show the new file and renew consent.
+
 ## Save to BarakaSocial
 
 - Offer "save the post (and its image) as a draft in BarakaSocial" only when a BarakaSocial connector (MCP) is available and authorized in this session. Discover its tools and read their current schemas; do not assume names.
 - Act only on the user's explicit agreement to save this exact text and image. A choice made earlier for another step is not agreement to save.
 - Save as a draft without a date (for example `save_post`). Never schedule, never publish, never change a published post: these skills have no publishing step.
-- To attach a local image, use the upload the connector provides (for example `request_post_image_upload`, upload the file, `get_post_image_upload` to show the preview), ask the user to confirm the preview, then confirm with the tool (for example `confirm_post_image`, mode add when the post has no media; replacing an existing image is the user's explicit choice).
+- After transfer consent, use the connector (for example `request_post_image_upload`, upload the file, `get_post_image_upload` to show the preview). End the turn on the MCP preview. Only a separate, fresh yes after that preview authorizes association (`confirm_post_image`, add when empty, explicit add or replace and old-media choice otherwise). Verify the exact file on the intended draft with `get_post_images` before reporting success or recording usage. For Human faces only then run `human.py record` once with the matching normal report ID. Never send media to LinkedIn.
 - Report what was actually saved: draft id or link when returned, image attached or not. If a call fails, say so and do not retry blindly.
 - Without a connector, give the final text in a copyable block and the image file (path or download), and say nothing was saved.
 

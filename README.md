@@ -78,6 +78,8 @@ Image skills share the `linkedin-image-*` prefix: Image Finder decides whether a
 
 Image Meme routes in turn to its source specialists: Image Meme ProgrammerHumor (ready-made memes already captioned for developers), Image Meme Imgflip (blank templates), Image Meme Human (Human faces) and Image Meme Caption (Captioned montage). You tick the sources in one multiple-choice question (ProgrammerHumor first, Imgflip, Human faces and Captioned montage), with no separate "both" option, and the number of proposals applies to each source: ProgrammerHumor and Imgflip with 3 give two tables of 3. A meme already used in your campaign or series is never proposed again.
 
+No proof is requested for an image you supply or a compatible licence. Credits and watermarks stay in place. Even when reuse rights are unknown, you can search, prepare, render normally and select without proof. Before transfer a bold warning accompanies the exact visual. In the same question choose to continue despite uncertainty, change the image or cancel. Attachment to the BarakaSocial draft requires separate approval after the uploaded preview. Nothing goes to LinkedIn. Private previews stay local. For prohibited or incompatible use the skill offers an alternative.
+
 ## Installation
 
 1. Open the page of the skill you want.

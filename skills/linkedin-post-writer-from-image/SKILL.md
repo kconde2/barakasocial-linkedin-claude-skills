@@ -2,11 +2,13 @@
 name: linkedin-post-writer-from-image
 description: Write a LinkedIn post starting from an image the author already has (meme, screenshot, photo, drawing). Reads the image and its mechanism, checks its origin, links it to the author, proposes 3 angles, asks at most one question for true material, then writes 3 versions where the text tells what the image does not show. Specialist of linkedin-post-writer; never invents a memory, never describes the image in the text.
 metadata:
-  version: "0.1.0-preview.37"
+  version: "0.1.0-preview.38"
   author: BarakaSocial
 ---
 
 # LinkedIn Post Writer From Image
+
+Follow [Image reuse](references/process.md#image-reuse) in direct, routed and edit modes. Preserve source, credits, restrictions and reuse status per file through handoff. No proof for supplied images or compatible licences. Exclude prohibited or incompatible use and offer an alternative. Unknown rights allow normal rendering and selection without proof, not a clearance claim. Never transfer a private preview. Before transfer show the exact visual with the shared bold warning for unknown rights. Offer continue despite uncertainty, change or cancel in the usual transfer question, not another rights check. After transfer require separate confirmation on the MCP preview and verify the exact draft with `get_post_images`.
 
 Here the image is fixed and the text adapts to it, the reverse of the usual path (post first, then linkedin-image-finder). Respond in the user's language.
 
@@ -54,7 +56,7 @@ Actually view the image. Describe in a few lines: characters and their expressio
 
 ## 2. Check the image
 
-Say where it seems to come from (known meme, screenshot of someone's post, stock or personal photo), keep its credits and watermarks, and flag in one line: a real person's face (celebrity or private person), a screenshot showing other people's names or posts, text that may hurt a group. Do not block a common meme; let the author decide (one question block per decision: keep the image, credit the original author, reuse or change the original angle).
+Say where it seems to come from (known meme, screenshot of someone's post, stock or personal photo), keep its credits and watermarks, and flag in one line: a real person's face (celebrity or private person), a screenshot showing other people's names or posts, text that may hurt a group. Do not block a common meme for unknown reuse rights alone. Exclude privacy violations, misleading identities and fabricated quotes. For optional credits only, respect the choice of placement; let the author decide (one question block per decision: keep the image, credit the original author, reuse or change the original angle).
 
 When the image comes from someone else's post, look for that original post (reverse search, the watermark, the handle in the image, or ask the author where they found it). Use it to credit its author (by default in the first comment, with the author's agreement) and to see the angle already taken: pick another one, or take it up and say so. Never copy the original post's text.
 

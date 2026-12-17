@@ -84,6 +84,8 @@ A locked skill's steps, their order, which ones belong to the author (`author`),
 
 ## Interaction rules for skills
 
+No proof is requested for an image you supply or a compatible licence. Credits and watermarks stay in place. Even when reuse rights are unknown, you can search, prepare, render normally and select without proof. Before transfer a bold warning accompanies the exact visual. In the same question choose to continue despite uncertainty, change the image or cancel. Attachment to the BarakaSocial draft requires separate approval after the uploaded preview. Nothing goes to LinkedIn. Private previews stay local. For prohibited or incompatible use the skill offers an alternative.
+
 Every skill follows the same interaction rules, written in [AGENTS.md](../AGENTS.md) and in each skill's `references/process.md`:
 
 - **Native question tool of the client**: `AskUserQuestion` in Claude Code, `request_user_input_async` or `request_user_input` in Codex (when the mode allows it), `clarify` in Hermes, otherwise the client's own choice tool or numbered options in chat.

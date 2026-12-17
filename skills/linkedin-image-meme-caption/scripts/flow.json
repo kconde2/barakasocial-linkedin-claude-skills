@@ -17,7 +17,7 @@
     },
     "rights": {
       "label": "droits",
-      "do": "vérifier pour chaque photo les droits et preuves pour cet usage ; doute : aperçu privé sur demande uniquement ; refus : exclure",
+      "do": "Inspecter la source, le contexte, les personnes, la confidentialité et les crédits. Écarter les usages interdits ou incompatibles et les images trompeuses. Image fournie ou licence compatible : usage normal. Droits inconnus : préparation, rendu normal et choix sans justificatif, sans prétendre à une autorisation.",
       "skippable": false
     },
     "gallery": {
@@ -44,12 +44,12 @@
     },
     "verify": {
       "label": "contrôle de l'image",
-      "do": "revérifier la preuve et l'image choisie, montrer le PNG final et finir le tour ; aucun envoi si aperçu privé, doute ou correction en attente ; toute modification repasse par la galerie",
+      "do": "revérifier le statut et l'image choisie, montrer le PNG final et finir le tour ; aucun envoi si aperçu privé ou correction en attente ; toute modification repasse par la galerie",
       "skippable": false
     },
     "save": {
       "label": "enregistrement",
-      "do": "demander avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant ; une réponse directe (numéro, nom, choix) vaut réponse, ne pas redemander ; sans outil natif, une question courte à options numérotées (l'image validée vient d'être montrée ; Montage légendé : sans preuve des droits vérifiée manuellement ou pour un aperçu privé, ne jamais proposer ni préparer l'envoi) : enregistrer le post et cette image en brouillon dans BarakaSocial (recommandé si un connecteur est disponible et autorisé), un autre modèle ou un autre texte (boucle vers galerie, choix ou recherche), s'arrêter là (flow.py stop) ; seulement sur un oui donné après cette question (cité avec --answer) : brouillon sans date, jamais programmé ni publié ; si un brouillon existe déjà (id transmis par l'appelant ou enregistré plus tôt), ne pas en créer un autre : y envoyer l'image ; envoyer l'image par l'upload du connecteur, montrer l'aperçu et finir le tour sur « Regardez l'aperçu, puis dites oui pour l'associer » ; refus : sauter avec sa réponse citée ; pas de connecteur BarakaSocial : sauter sans citation avec la raison « pas de connecteur », remettre le texte et le fichier (ou le prompt) et dire que rien n'est enregistré",
+      "do": "Avant tout transfert du visuel exact affiché : image fournie ou licence compatible et droits inconnus sans justificatif ; garder les crédits ; usage interdit ou incompatible : écarter et proposer une alternative ; jamais d'aperçu privé. Droits inconnus : afficher en gras à côté du visuel : **Les droits de réutilisation de cette image n'ont pas pu être vérifiés. Il vous appartient de vérifier que vous pouvez l'utiliser.** Dans la question normale d'envoi : continuer malgré l'incertitude, changer ou annuler. Seul le choix explicite de continuer permet le transfert, sans validation supplémentaire des droits. demander avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant ; une réponse directe (numéro, nom, choix) vaut réponse, ne pas redemander ; sans outil natif, une question courte à options numérotées (l'image validée vient d'être montrée ; Montage légendé : mêmes règles de transfert) : enregistrer le post et cette image en brouillon dans BarakaSocial (recommandé si un connecteur est disponible et autorisé), un autre modèle ou un autre texte (boucle vers galerie, choix ou recherche), s'arrêter là (flow.py stop) ; seulement sur un oui donné après cette question (cité avec --answer) : brouillon sans date, jamais programmé ni publié ; si un brouillon existe déjà (id transmis par l'appelant ou enregistré plus tôt), ne pas en créer un autre : y envoyer l'image ; envoyer l'image par l'upload du connecteur, montrer l'aperçu et finir le tour sur « Regardez l'aperçu, puis dites oui pour l'associer » ; refus : sauter avec sa réponse citée ; pas de connecteur BarakaSocial : sauter sans citation avec la raison « pas de connecteur », remettre le texte et le fichier (ou le prompt) et dire que rien n'est enregistré",
       "skippable": true,
       "author": true,
       "consent": true,
@@ -100,7 +100,7 @@
     },
     "handback": {
       "label": "retour au routeur",
-      "do": "rendre galerie, numéros, fichiers, sources, preuves et restrictions à linkedin-image-meme qui affiche avant la carte ; aucune écriture distante",
+      "do": "rendre galerie, numéros, fichiers, sources, statut et restrictions à linkedin-image-meme qui affiche avant la carte ; aucune écriture distante ; transmettre avec chaque visuel les sources, crédits, statut des droits et restrictions, même après retouche",
       "skippable": false
     }
   },

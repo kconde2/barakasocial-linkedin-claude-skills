@@ -30,6 +30,8 @@ Conserve mes préférences personnelles et ma configuration MCP.
 <a id="use"></a>
 ## Utiliser le skill
 
+Image fournie ou licence compatible : aucun justificatif demandé. Les crédits et filigranes restent en place. Même si les droits sont inconnus, tu peux chercher, préparer, afficher et choisir un rendu normal sans justificatif. Avant le transfert, un avertissement en gras accompagne le visuel exact. Dans la même question, choisis de continuer malgré l'incertitude, de changer d'image ou d'annuler. L'association au brouillon BarakaSocial exige un accord distinct après l'aperçu reçu. Aucun envoi à LinkedIn. Un aperçu privé reste local. Si l'usage est interdit ou incompatible, le skill propose une alternative.
+
 ```text
 Utilise linkedin-post-writer-from-image.
 Fais un post à partir de ce mème. [image]

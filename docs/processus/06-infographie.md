@@ -22,7 +22,7 @@ flowchart TD
     CK -- défaut --> PR
     CK -- OK --> J{"Étape suivante"}
     J -- "lancé par Image Finder" --> RET(["Retour à Image Finder"])
-    J -- "lancé seul" --> SAVE["Enregistrer dans BarakaSocial<br/>brouillon + image, avec accord"]
+    J -- "lancé seul" --> SAVE["Enregistrer dans BarakaSocial<br/>accord d'envoi puis aperçu et accord d'association"]
     click BACK href "#03-trouver-une-image"
 ```
 
@@ -30,3 +30,4 @@ flowchart TD
 - Seulement les chiffres et faits du post ou fournis avec une source. Toujours générée, jamais copiée.
 - Chaque infographie finit par une chute en gros en bas, dans la dernière case.
 - Le découpage suit les temps du post et la section `Winning layouts` du playbook privé, sans question en plus.
+- En direct, en relais ou après retouche : conserver les crédits et le statut des droits. Droits inconnus : avertissement en gras sur le visuel exact et choix dans la demande de transfert. Association au brouillon seulement après accord distinct sur l'aperçu reçu.

@@ -21,7 +21,7 @@ flowchart TD
     AD -- "traduire, chute en rouge, recadrer" --> ED["Retouche comme Image Meme<br/>crédits gardés, contrôle en taille réelle"] --> NEXT
     NEXT{"Étape suivante ?<br/>une question, la recommandée en premier"}
     NEXT -- "analyse officielle" --> AN([Post Analyzer])
-    NEXT -- enregistrer --> SAVE(["Brouillon BarakaSocial + image<br/>avec accord, sans date"])
+    NEXT -- enregistrer --> SAVE(["Brouillon BarakaSocial + image<br/>sans date, accord d'envoi puis accord sur aperçu"])
     NEXT -- "phrase à emporter" --> TK([Takeaway Line])
     NEXT -- "arrêter ici" --> STOP([Fin])
     click A href "#02-ecrire-un-post"
@@ -31,7 +31,7 @@ flowchart TD
 Les 7 étapes :
 
 1. Lire l'image : la regarder vraiment, décrire personnages, textes, découpage et son mécanisme. Ne jamais décrire ce qu'on ne voit pas.
-2. Vérifier l'image : d'où elle semble venir, crédits et filigranes gardés. Un vrai visage, des noms de tiers ou un texte blessant sont signalés en une ligne ; un mème courant n'est pas bloqué. Si l'image vient du post de quelqu'un d'autre, le skill cherche ce post (recherche inversée, filigrane, pseudo ou question à l'auteur) pour créditer son auteur (en premier commentaire par défaut, avec l'accord de l'auteur) et voir l'angle déjà pris.
+2. Vérifier l'image : d'où elle semble venir, crédits et filigranes gardés. Un vrai visage, des noms de tiers ou un texte blessant sont signalés en une ligne ; les droits inconnus seuls ne bloquent pas un mème courant. Si l'image vient du post de quelqu'un d'autre, le skill cherche ce post (recherche inversée, filigrane, pseudo ou question à l'auteur) pour créditer son auteur (en premier commentaire par défaut, avec l'accord de l'auteur) et voir l'angle déjà pris.
 3. Relier à l'auteur : le pourquoi est écrit dans la fiche, sur sa ligne, marqué dit ou à deviner. Le produit ou l'offre n'est jamais le pourquoi.
 4. Trois angles : trois lectures de la même image (ce qu'elle montre, ce que diraient les personnes représentées, un hommage à ces personnes, ce que l'auteur y répond), le conseillé en premier.
 5. Une question de matière vraie : une seule, facultative, dans le même appel que les angles, avec l'option « non, écris-le en observation ». Un vécu devient un fait raconté au passé ; un « non » garde le post en observation. Jamais de scène, citation, chiffre ni date inventés.
@@ -40,3 +40,4 @@ Les 7 étapes :
 
 - Post de vente construit sur une image : Post Writer From Image l'écrit en gardant les 5 temps de Post Writer Sales en tête.
 - Fin : analyse officielle, enregistrement en brouillon avec l'image (accord explicite, sans date) ou phrase à emporter, la recommandée en premier, plus « arrêter ici ».
+- En direct, en relais ou après retouche : conserver les crédits et le statut des droits. Droits inconnus : avertissement en gras sur le visuel exact et choix dans la demande de transfert. Association au brouillon seulement après accord distinct sur l'aperçu reçu.

@@ -12,12 +12,12 @@
     },
     "rights": {
       "label": "sources et droits",
-      "do": "Inspecter chaque original. Vérifier la source, le crédit, la preuve des droits pour cet usage, les personnes et la confidentialité. Exclure les images douteuses ou trompeuses.",
+      "do": "Inspecter la source, le contexte, les personnes, la confidentialité et les crédits. Écarter les usages interdits ou incompatibles et les images trompeuses. Image fournie ou licence compatible : usage normal. Droits inconnus : préparation, rendu normal et choix sans justificatif, sans prétendre à une autorisation.",
       "skippable": false
     },
     "gallery": {
       "label": "galerie",
-      "do": "Afficher dans la conversation une vignette par ligne avec numéro, lien au texte, source, crédit et preuve des droits. Sans résultat, expliquer la limite. Finir le tour sur « Regardez, puis dites go ou donnez votre choix ».",
+      "do": "Afficher dans la conversation une vignette par ligne avec numéro, lien au texte, source, crédit et statut des droits. Sans résultat, expliquer la limite. Finir le tour sur « Regardez, puis dites go ou donnez votre choix ».",
       "skippable": false
     },
     "choice": {
@@ -34,7 +34,7 @@
     },
     "save": {
       "label": "envoi",
-      "do": "Accord explicite après la question pour envoyer cette photo au brouillon BarakaSocial désigné ou créer un brouillon sans date et y envoyer la photo. Jamais de publication ni de programmation. Montrer l'aperçu reçu et finir le tour. Sauter sur refus ou sans connecteur autorisé ou fichier validé.",
+      "do": "Avant tout transfert du visuel exact affiché : image fournie ou licence compatible et droits inconnus sans justificatif ; garder les crédits ; usage interdit ou incompatible : écarter et proposer une alternative ; jamais d'aperçu privé. Droits inconnus : afficher en gras à côté du visuel : **Les droits de réutilisation de cette image n'ont pas pu être vérifiés. Il vous appartient de vérifier que vous pouvez l'utiliser.** Dans la question normale d'envoi : continuer malgré l'incertitude, changer ou annuler. Seul le choix explicite de continuer permet le transfert, sans validation supplémentaire des droits. Accord explicite après la question pour envoyer cette photo au brouillon BarakaSocial désigné ou créer un brouillon sans date et y envoyer la photo. Jamais de publication ni de programmation. Montrer l'aperçu reçu et finir le tour. Sauter sur refus ou sans connecteur autorisé ou fichier validé.",
       "author": true,
       "consent": true,
       "skippable": true,
@@ -42,7 +42,7 @@
     },
     "attach": {
       "label": "association",
-      "do": "Nouvel accord explicite après l'aperçu pour associer cette photo au brouillon. Remplacement sur choix explicite uniquement. Vérifier par relecture. Sauter sur refus ou sans envoi.",
+      "do": "Nouvel accord explicite après l'aperçu pour associer cette photo au brouillon. Remplacement sur choix explicite uniquement. Vérifier par relecture. Sauter sur refus ou sans envoi. ; vérifier avec get_post_images sur le brouillon exact avant tout historique",
       "author": true,
       "consent": true,
       "skippable": true,
@@ -62,7 +62,7 @@
     },
     "handback": {
       "label": "retour au routeur",
-      "do": "Rendre à linkedin-image-finder le fichier vérifié avec preuves et crédit ou la raison de l'absence de photo. Aucun envoi ni association ici.",
+      "do": "Rendre à linkedin-image-finder le fichier vérifié avec statut et crédit ou la raison de l'absence de photo. Aucun envoi ni association ici. ; transmettre avec chaque visuel les sources, crédits, statut des droits et restrictions, même après retouche",
       "skippable": false
     }
   },

@@ -24,11 +24,13 @@ Compare existing installations before replacing them. Preserve personal preferen
 
 [Image Finder](../linkedin-image-finder/README.md) decides whether your post needs an image and which type, then hands memes over to this skill. This skill routes each source to its specialist: [Image Meme ProgrammerHumor](../linkedin-image-meme-programmerhumor/README.md) for ready-made memes already captioned for developers and [Image Meme Imgflip](../linkedin-image-meme-imgflip/README.md) for blank templates. When a specialist is missing, the skill says so and offers to install it.
 
-[Contextual photo](../linkedin-image-photo/README.md) is an image type in Image Finder: a real photograph with no added text, not a generated scene. For a meme, choose [Captioned montage](../linkedin-image-meme-caption/README.md): one photo above a caption on white, or a title over two rows with contrasting photos on the left and text on the right. The subjects can differ. Install the matching specialist for each route or use it directly. Naming the format skips that question. Check the source and permission for each photo before upload.
+[Contextual photo](../linkedin-image-photo/README.md) is an image type in Image Finder: a real photograph with no added text, not a generated scene. For a meme, choose [Captioned montage](../linkedin-image-meme-caption/README.md): one photo above a caption on white, or a title over two rows with contrasting photos on the left and text on the right. The subjects can differ. Install the matching specialist for each route or use it directly. Naming the format skips that question.
 
-[Human faces](../linkedin-image-meme-human/README.md) compares two reactions of the same person. Name this source to select it directly. The gallery precedes the buttons. Evidence and human verification of rights are required before use. Local history only after verified association.
+[Human faces](../linkedin-image-meme-human/README.md) compares two reactions of the same person. Name this source to select it directly. The gallery precedes the buttons. Local history only after verified association.
 
 ## Usage
+
+No proof is requested for an image you supply or a compatible licence. Credits and watermarks stay in place. Even when reuse rights are unknown, you can search, prepare, render normally and select without proof. Before transfer a bold warning accompanies the exact visual. In the same question choose to continue despite uncertainty, change the image or cancel. Attachment to the BarakaSocial draft requires separate approval after the uploaded preview. Nothing goes to LinkedIn. Private previews stay local. For prohibited or incompatible use the skill offers an alternative.
 
 ```text
 Use linkedin-image-meme. Sources: ProgrammerHumor and Imgflip, 3 each, for this post:

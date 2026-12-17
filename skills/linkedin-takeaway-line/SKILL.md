@@ -2,11 +2,13 @@
 name: linkedin-takeaway-line
 description: Check whether a finished LinkedIn post holds a takeaway line (a line the reader can remember and quote out of context), give an honest verdict, and when useful propose a few candidates built only from the post's material, each with where to insert it, for the user to pick. Adds or replaces one line, never rewrites the post. Use after writing a post, not for openings or full rewrites.
 metadata:
-  version: "0.1.0-preview.37"
+  version: "0.1.0-preview.38"
   author: BarakaSocial
 ---
 
 # LinkedIn Takeaway Line
+
+For image handoffs follow [Image reuse](references/process.md#image-reuse). Pass sources, credits, reuse status and restrictions to Image Finder. Its transfer decision includes the bold warning on the exact visual for unknown rights. Text approval never covers transfer or the separate draft attachment approval after preview.
 
 A takeaway line is a sentence the reader can carry away and repeat without the rest of the post: a formula, a punchline, a sticky line. It helps a post that already holds up. It never saves a weak subject. Respond in the user's language.
 

@@ -32,6 +32,8 @@ It is a source specialist of [Image Meme](../linkedin-image-meme/README.md), its
 <a id="use"></a>
 ## Use the skill
 
+No proof is requested for an image you supply or a compatible licence. Credits and watermarks stay in place. Even when reuse rights are unknown, you can search, prepare, render normally and select without proof. Before transfer a bold warning accompanies the exact visual. In the same question choose to continue despite uncertainty, change the image or cancel. Attachment to the BarakaSocial draft requires separate approval after the uploaded preview. Nothing goes to LinkedIn. Private previews stay local. For prohibited or incompatible use the skill offers an alternative.
+
 ```text
 Use linkedin-image-meme for this post. Source: Imgflip.
 [paste your post]

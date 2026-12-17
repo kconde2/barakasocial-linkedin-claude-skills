@@ -78,6 +78,8 @@ Les skills d'image partagent le préfixe `linkedin-image-*` : Image Finder déci
 
 Image Meme aiguille à son tour vers ses spécialistes de source : Image Meme ProgrammerHumor (mèmes déjà montés pour les développeurs), Image Meme Imgflip (modèles vides), Image Meme Human (Visages humains) et Image Meme Caption (Montage légendé). Tu coches les sources dans une seule question à choix multiple (ProgrammerHumor en premier, Imgflip, Visages humains et Montage légendé), sans option « les deux » à part. Le nombre de propositions vaut pour chaque source : ProgrammerHumor et Imgflip avec 3 donnent deux tableaux de 3. Un mème déjà utilisé dans ta campagne ou ta série n'est jamais reproposé.
 
+Image fournie ou licence compatible : aucun justificatif demandé. Les crédits et filigranes restent en place. Même si les droits sont inconnus, tu peux chercher, préparer, afficher et choisir un rendu normal sans justificatif. Avant le transfert, un avertissement en gras accompagne le visuel exact. Dans la même question, choisis de continuer malgré l'incertitude, de changer d'image ou d'annuler. L'association au brouillon BarakaSocial exige un accord distinct après l'aperçu reçu. Aucun envoi à LinkedIn. Un aperçu privé reste local. Si l'usage est interdit ou incompatible, le skill propose une alternative.
+
 ## Installation
 
 1. Ouvre la fiche du skill qui t'intéresse.
