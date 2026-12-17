@@ -268,9 +268,26 @@
             "scripts/skill_updates.py": "d994f9b92a752db860b2bc9f510592bfa43aeb8c004d3b50dd2f66c571590c7a"
           },
           "notes": "Version alignée sur les autres skills, sans changement de comportement."
+        },
+        "0.1.0-preview.37": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.37/linkedin-image-finder.zip",
+          "sha256": "d6d238f03920477ec89e8275136d1a346173d74d6b443499ca3ba2d82a08d055",
+          "files": {
+            "SKILL.md": "cc4797adc3ae01596c44e6b32c03e302e02b4339092780a7133c7650f8fa39a6",
+            "references/flow-map.md": "0e91803e2ec4f7ff73083c2bb2a9625c5ae2475065deb23eaac710c9a0d1d440",
+            "references/panels.md": "27747a73340844dfcb71e7cc751ef27e0b4e1004d0c1ec915415749612eefcab",
+            "references/playbook.md": "7f1015259f7319cef02a5b597d05c8285a7e4cedb741e8b83225ba4d19f3e967",
+            "references/process.md": "d86554d4b4b2bb899feaa6ac6cd1e27478795eaea00de65ff392d075c0a0b1e2",
+            "references/styles.md": "3872dd75eaa308861720c56573f940ad5abd449504582850f11ab05f9c6e51b8",
+            "references/updates.md": "df555becdba45ad2e71da48e24bab495d11a8f9c5cdeed35ae64ce3fc00dd15d",
+            "scripts/flow.json": "ddde5349fc0d6b8811bca76a8daf08cd784884bbb26becf9e8cebb5ba1ff1d23",
+            "scripts/flow.py": "45739fecd830e5c1d9a83c2c079314ddcad0f34203c29f711df87da74e9f5237",
+            "scripts/skill_updates.py": "d994f9b92a752db860b2bc9f510592bfa43aeb8c004d3b50dd2f66c571590c7a"
+          },
+          "notes": "Ajoute Photo contextuelle aux types et Montage légendé aux sources de mèmes avec Visages humains."
         }
       },
-      "latest": "0.1.0-preview.34"
+      "latest": "0.1.0-preview.37"
     },
     "linkedin-meme-finder": {
       "releases": {

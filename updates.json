@@ -2,7 +2,7 @@
   "schema_version": 1,
   "skills": {
     "linkedin-topic-finder": {
-      "latest": "0.1.0-preview.34",
+      "latest": "0.1.0-preview.37",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-topic-finder.zip",
@@ -191,11 +191,24 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Version alignée sur les autres skills, sans changement de comportement."
+        },
+        "0.1.0-preview.37": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.37/linkedin-topic-finder.zip",
+          "sha256": "4b733aee3fc121b121158a4dbae51262376108ea5665c45ddb817662cc49cede",
+          "files": {
+            "SKILL.md": "24a6f3d5d64da601cb992e1f55ff21a76d9361e54ce565be74b52b0a57a58ebe",
+            "references/personalization.md": "81ea9f3782d230000c766b575f39ea4185b324382214de81e3714048ad56f486",
+            "references/process.md": "d86554d4b4b2bb899feaa6ac6cd1e27478795eaea00de65ff392d075c0a0b1e2",
+            "references/profile-schema.md": "4d3689b66437193290b3a7f6873419e2a347e198659733669172d6373d89da79",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Carte du processus mise à jour avec Photo contextuelle et Montage légendé, à installer séparément."
         }
       }
     },
     "linkedin-hook-generator": {
-      "latest": "0.1.0-preview.34",
+      "latest": "0.1.0-preview.37",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-hook-generator.zip",
@@ -453,11 +466,29 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Version alignée sur les autres skills, sans changement de comportement."
+        },
+        "0.1.0-preview.37": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.37/linkedin-hook-generator.zip",
+          "sha256": "860096c1571af77983a0beb06c7bad46427d68326ef5c2c132b060c1e59ca912",
+          "files": {
+            "SKILL.md": "21b85f85181d010605a79a9f80eedeeb3566b7089a0e3d70cb7ca5e2cbf2cc85",
+            "references/flow-map.md": "33bbe38d25cf87b578aca9fc7456350656a868998b26ff43c467d18113076f5d",
+            "references/personalization.md": "81ea9f3782d230000c766b575f39ea4185b324382214de81e3714048ad56f486",
+            "references/process.md": "d86554d4b4b2bb899feaa6ac6cd1e27478795eaea00de65ff392d075c0a0b1e2",
+            "references/profile-schema.md": "4d3689b66437193290b3a7f6873419e2a347e198659733669172d6373d89da79",
+            "references/reviewer.md": "16d2360f398f45df89d17dc97ba917bfd387e8ba387deb2fc7488df3e54cd157",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/check_post.py": "b48e480d0da613647b7e249058d9ed126e7640d741c8ef97b1bfc4c2777a06f0",
+            "scripts/flow.json": "c6c0111b298dc7e422255202d9c0fd89424932e96875f5c70a182a8e71a88a6b",
+            "scripts/flow.py": "45739fecd830e5c1d9a83c2c079314ddcad0f34203c29f711df87da74e9f5237",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Carte du processus mise à jour avec Photo contextuelle et Montage légendé, à installer séparément."
         }
       }
     },
     "linkedin-post-writer": {
-      "latest": "0.1.0-preview.34",
+      "latest": "0.1.0-preview.37",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-post-writer.zip",
@@ -764,11 +795,31 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Version alignée sur les autres skills, sans changement de comportement."
+        },
+        "0.1.0-preview.37": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.37/linkedin-post-writer.zip",
+          "sha256": "1f6bf492f209e926ff61ff3fe9d5decec839df74448339e07f5dfca7bad656d3",
+          "files": {
+            "SKILL.md": "ee2bfb190918855f73bcb2ddc92c6f680785b01ac9cbf6ecaef00820442eef78",
+            "references/flow-map.md": "26c20956b0da5c9f31771f40226282479ff5e259b238e100f9efe84b76a45f2e",
+            "references/forms.md": "ade696d6b2378dab31799d019c6c4764ab05959fb67f3ebbbc9114662578bb9f",
+            "references/personalization.md": "81ea9f3782d230000c766b575f39ea4185b324382214de81e3714048ad56f486",
+            "references/process.md": "d86554d4b4b2bb899feaa6ac6cd1e27478795eaea00de65ff392d075c0a0b1e2",
+            "references/profile-schema.md": "4d3689b66437193290b3a7f6873419e2a347e198659733669172d6373d89da79",
+            "references/reviewer.md": "95f97d0d03bfc0d443fce8662c6e34220fc420102afa26da1263a122808a662a",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "references/voices.md": "97c08b60bf5b70bf3fe1aeed9eb48d1cba7d83d4b665821bd50d9430072a9f57",
+            "scripts/check_post.py": "b48e480d0da613647b7e249058d9ed126e7640d741c8ef97b1bfc4c2777a06f0",
+            "scripts/flow.json": "5caa0a7bd26be67a814945de4400306d2ed0fbd9760b698bdf894e2a6abdaf5c",
+            "scripts/flow.py": "45739fecd830e5c1d9a83c2c079314ddcad0f34203c29f711df87da74e9f5237",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "La forme suit les faits sans changer votre voix. Le dialogue peut revenir sans inventer de répliques. Carte des nouveaux visuels mise à jour."
         }
       }
     },
     "linkedin-post-analyzer": {
-      "latest": "0.1.0-preview.34",
+      "latest": "0.1.0-preview.37",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-post-analyzer.zip",
@@ -1041,11 +1092,29 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Version alignée sur les autres skills, sans changement de comportement."
+        },
+        "0.1.0-preview.37": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.37/linkedin-post-analyzer.zip",
+          "sha256": "4d16766a1b439caf896ef02faff8639cfae2e02b315337e1dafb056c93dc65a7",
+          "files": {
+            "SKILL.md": "4eeb6af7f2994d453cc77503a2c55d5317d5a4e7c7308c92974bf289c1414222",
+            "references/flow-map.md": "f35fb53330185654802ec4afd5ef86a8480ccb3b9d6280f8313e51800548ab89",
+            "references/personalization.md": "81ea9f3782d230000c766b575f39ea4185b324382214de81e3714048ad56f486",
+            "references/process.md": "d86554d4b4b2bb899feaa6ac6cd1e27478795eaea00de65ff392d075c0a0b1e2",
+            "references/profile-schema.md": "4d3689b66437193290b3a7f6873419e2a347e198659733669172d6373d89da79",
+            "references/reviewer.md": "2ed0bdc27e1824153ab837dd0f3e751be8852d97c3aa1e6f39843d8609da7ed1",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/check_post.py": "b48e480d0da613647b7e249058d9ed126e7640d741c8ef97b1bfc4c2777a06f0",
+            "scripts/flow.json": "25b74cbfacfc221afbfa55dddd9a325b87d605aebf22c403288b2bc23a7799e7",
+            "scripts/flow.py": "45739fecd830e5c1d9a83c2c079314ddcad0f34203c29f711df87da74e9f5237",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Carte du processus mise à jour avec Photo contextuelle et Montage légendé, à installer séparément."
         }
       }
     },
     "linkedin-profile-optimizer": {
-      "latest": "0.1.0-preview.34",
+      "latest": "0.1.0-preview.37",
       "releases": {
         "0.1.0-preview.10": {
           "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.10/linkedin-profile-optimizer.zip",
@@ -1295,6 +1364,24 @@
             "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
           },
           "notes": "Version alignée sur les autres skills, sans changement de comportement."
+        },
+        "0.1.0-preview.37": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.37/linkedin-profile-optimizer.zip",
+          "sha256": "092582bcd511c0acc143c739a51c46085ee11855a9a3902b82d9fe504541a479",
+          "files": {
+            "SKILL.md": "fa6cabeddb550ab0e951d8921e4370f11fdca488a5b7e415a27564da361c0000",
+            "references/flow-map.md": "88f2f80fee4b6c6cd02d69f28c7be1c199cf5eb99520a9ba80b179523c5e71c6",
+            "references/personalization.md": "81ea9f3782d230000c766b575f39ea4185b324382214de81e3714048ad56f486",
+            "references/process.md": "d86554d4b4b2bb899feaa6ac6cd1e27478795eaea00de65ff392d075c0a0b1e2",
+            "references/profile-schema.md": "4d3689b66437193290b3a7f6873419e2a347e198659733669172d6373d89da79",
+            "references/reviewer.md": "a9db74016dcd1d7d90816e486778632db10ad1877434ef0b2e7354d01f5a7ac2",
+            "references/updates.md": "f7a4af76603d77b3a54b973ced1676718f69440b2ffeef9a10f3542dca4e09c3",
+            "scripts/check_post.py": "b48e480d0da613647b7e249058d9ed126e7640d741c8ef97b1bfc4c2777a06f0",
+            "scripts/flow.json": "f20a278b1fe46401b9d960dd30c0b2d97215e49586039992fe9644c0a00b48c2",
+            "scripts/flow.py": "45739fecd830e5c1d9a83c2c079314ddcad0f34203c29f711df87da74e9f5237",
+            "scripts/skill_updates.py": "a7d3bed5c390636a5a11a9036323bb65c27fcffe18c94f0cd15616e32edb9a4b"
+          },
+          "notes": "Carte du processus mise à jour avec Photo contextuelle et Montage légendé, à installer séparément."
         }
       }
     }
