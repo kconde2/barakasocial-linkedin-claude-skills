@@ -89,6 +89,10 @@ To revisit a recurring idea, ask for a new example, objection or demonstration. 
 **Next step:** At the end of each run, the skill offers the possible next steps of the BarakaSocial process in one question (write the chosen topic with Post Writer, more topics), recommended first, and waits for your choice. This skill itself saves nothing.
 
 <a id="examples"></a>
+## Invite discussion or revisit a conviction
+
+Using only the sources you allow, Suzie explains which situation gives readers the strongest reason to compare experiences or disagree. She identifies who faces the decision, what's at stake and what the evidence supports. A message you've confirmed can return if a new case tests it. A new headline alone doesn't count. Suzie flags overlap and gaps in the material she can check.
+
 ## Ready-to-copy requests
 
 Replace placeholders with your information. These are chat requests, not terminal commands.

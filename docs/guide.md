@@ -110,6 +110,8 @@ Do not invent the client's response or the outcome.
 
 It asks whether you want one post or variants only when that choice is missing. It keeps an opening you already selected. Otherwise, it uses `linkedin-hook-generator` when available, selects an opening, and continues writing. It discloses actual use outside the post. Without that skill, it writes the opening itself.
 
+Post Writer keeps your voice and recommends a structure based on the facts you provide. It can suggest dialogue twice in a row if the exchange makes the point, without inventing quotes.
+
 When the material would produce a generic text, it explains what is missing and offers relevant options: add real details, use a shorter form, or set the topic aside. The author chooses the tone. A version that remains limited is presented as a draft to enrich. It never saves, analyzes through a paid service, schedules, or publishes.
 
 ### Write a sales post
@@ -141,7 +143,11 @@ Use linkedin-comment-writer. Write the first comment for this post: [post].
 
 ## Find an image
 
-[linkedin-image-finder](../skills/linkedin-image-finder/README.md) checks that the post is ready, recommends an image type, then routes memes to [linkedin-image-meme](../skills/linkedin-image-meme/README.md) and infographics to [linkedin-image-infographic](../skills/linkedin-image-infographic/README.md). For a meme, you tick the sources in one multiple-choice question: ProgrammerHumor (ready-made developer memes, first) and Imgflip (blank templates). The number of proposals applies to each source. Image Meme then runs [linkedin-image-meme-programmerhumor](../skills/linkedin-image-meme-programmerhumor/README.md) and [linkedin-image-meme-imgflip](../skills/linkedin-image-meme-imgflip/README.md) and shows one table per source in the chat. When the agent displays the table only at the end of its reply, it lets you look, then waits for your go or your number.
+[linkedin-image-finder](../skills/linkedin-image-finder/README.md) checks that the post is ready, recommends an image type, then routes real photos to [Contextual photo](../skills/linkedin-image-photo/README.md), memes to [linkedin-image-meme](../skills/linkedin-image-meme/README.md) and infographics to [linkedin-image-infographic](../skills/linkedin-image-infographic/README.md). For a meme, you tick the sources in one multiple-choice question: ProgrammerHumor (ready-made developer memes, first), Imgflip (blank templates), Human faces and Captioned montage. The number of proposals applies to each source. Image Meme runs the selected specialists: [linkedin-image-meme-programmerhumor](../skills/linkedin-image-meme-programmerhumor/README.md), [linkedin-image-meme-human](../skills/linkedin-image-meme-human/README.md), [linkedin-image-meme-caption](../skills/linkedin-image-meme-caption/README.md) and [linkedin-image-meme-imgflip](../skills/linkedin-image-meme-imgflip/README.md) and shows one table per source in the chat. When the agent displays the table only at the end of its reply, it lets you look, then waits for your go or your number.
+
+[Contextual photo](../skills/linkedin-image-photo/README.md) is an image type in Image Finder: a real photograph with no added text, not a generated scene. For a meme, choose [Captioned montage](../skills/linkedin-image-meme-caption/README.md): one photo above a caption on white, or a title over two rows with contrasting photos on the left and text on the right. The subjects can differ. Install the matching specialist for each route or use it directly. Naming the format skips that question. Check the source and permission for each photo before upload.
+
+[Human faces](../skills/linkedin-image-meme-human/README.md) compares two reactions of the same person. Name this source to select it directly. The gallery precedes the buttons. Evidence and human verification of rights are required before use. Local history only after verified association.
 
 ```text
 Use linkedin-image-finder for this post. I want a meme, ProgrammerHumor and Imgflip, 3 each:
@@ -252,9 +258,9 @@ The profile holds useful summaries, not entire client exchanges. Proposed topics
 
 ## Update
 
-All 19 skills check for updates themselves. At most once every 48 hours, when a skill is used in a client that allows Python, network access and local files, it reads the official catalog and offers a newer version once, after your task (Update or Later). Nothing is replaced without your approval: the archive and every file are verified, the previous version is backed up and your private profile stays untouched. Three catalogs share the work, each with its own cache: `updates.json` (Topic Finder, Hook Generator, Post Writer, Post Analyzer, Profile Optimizer), `image-updates.json` (Image Finder) and `more-updates.json` (the 13 others).
+All 22 skills check for updates themselves. At most once every 48 hours, when a skill is used in a client that allows Python, network access and local files, it reads the official catalog and offers a newer version once, after your task (Update or Later). Nothing is replaced without your approval: the archive and every file are verified, the previous version is backed up and your private profile stays untouched. Three catalogs share the work, each with its own cache: `updates.json` (Topic Finder, Hook Generator, Post Writer, Post Analyzer, Profile Optimizer), `image-updates.json` (Image Finder) and `more-updates.json` (the 16 others).
 
-The 13 others (Angle Finder, Comment Writer, Image Infographic, Image Meme, Image Meme Imgflip, Image Meme ProgrammerHumor, Onboarding, Performance Review, Post Compare Top, Post Writer From Image, Post Writer Sales, Preferences and Takeaway Line) get this checker in the first release after preview.33. A skill cannot acquire the checker by itself: if you installed one of them at preview.33 or earlier, reinstall it once by hand from that release's ZIP (or with the prompt below), then it offers its next updates itself.
+The 16 others (Angle Finder, Comment Writer, Image Infographic, Image Meme, Image Meme Caption, Image Meme Human, Image Meme Imgflip, Image Meme ProgrammerHumor, Image Photo, Onboarding, Performance Review, Post Compare Top, Post Writer From Image, Post Writer Sales, Preferences and Takeaway Line) use the checker from `more-updates.json`. A skill cannot acquire the checker by itself: if you installed one of them at preview.33 or earlier, reinstall it once by hand from a release with the checker (or with the prompt below), then it offers its next updates itself.
 
 To update by hand, or in a client without the checker, in Claude Code:
 

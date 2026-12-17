@@ -10,6 +10,12 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = {"scripts/skill_updates.py", "scripts/flow.py", "scripts/flow.json", "scripts/check_post.py"}
 
 
+RENDERERS = {
+    "linkedin-image-meme-human": "scripts/human.py",
+    "linkedin-image-meme-caption": "scripts/caption.py",
+}
+
+
 def package_skill(name, destination):
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name):
         raise ValueError("Invalid skill name")
@@ -25,7 +31,13 @@ def package_skill(name, destination):
     files = sorted(p for p in source.rglob("*") if p.is_file() and "__pycache__" not in p.relative_to(source).parts)
     if any(p.is_symlink() for p in [source, *source.rglob("*")]):
         raise ValueError("Symlinks are not packaged")
-    if any(p.name.startswith(".") or (p.suffix not in {".md", ".yaml"} and p.relative_to(source).as_posix() not in SCRIPTS) for p in files):
+    allowed = SCRIPTS
+    if name in RENDERERS:
+        renderer = RENDERERS[name]
+        allowed = SCRIPTS | {renderer}
+        if source / renderer not in files:
+            raise ValueError(f"Missing renderer for {name}: {renderer}")
+    if any(p.name.startswith(".") or (p.suffix not in {".md", ".yaml"} and p.relative_to(source).as_posix() not in allowed) for p in files):
         raise ValueError("Unexpected file in skill package")
     # Repository landing pages are for readers, not installed skill instructions.
     files = [p for p in files if p.relative_to(source).as_posix() not in {"README.md", "README.fr.md"}]

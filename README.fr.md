@@ -4,7 +4,7 @@
 
 Ton équipe éditoriale LinkedIn, dans Claude, Codex ou Hermes.
 
-19 skills qui travaillent comme une rédaction : chacun a son rôle, suit ses étapes et passe le relais au suivant.
+22 skills qui travaillent comme une rédaction : chacun a son rôle, suit ses étapes et passe le relais au suivant.
 
 Chaque skill est un agent spécialisé de l'équipe : ton assistant prend son rôle quand la tâche l'exige.
 
@@ -18,7 +18,7 @@ Chaque membre de l'équipe est un skill. Son nom technique ne change pas.
 
 | Membre | Rôle | Skill |
 | --- | --- | --- |
-| **Suzie · Sujets** | La chercheuse de sujets | [`linkedin-topic-finder`](skills/linkedin-topic-finder/README.fr.md) |
+| **Suzie · Sujets** | T'aide à choisir un sujet de discussion ou à réexaminer une conviction à partir de faits nouveaux | [`linkedin-topic-finder`](skills/linkedin-topic-finder/README.fr.md) |
 | **Angèle · Angles** | La chercheuse d'angles, qui tourne ta matière dans tous les sens | [`linkedin-angle-finder`](skills/linkedin-angle-finder/README.fr.md) |
 | **Rémi · Rédacteur** | Le rédacteur | [`linkedin-post-writer`](skills/linkedin-post-writer/README.fr.md) |
 | **Vincent · Rédacteur - Vente** | Écrit les posts de vente | [`linkedin-post-writer-sales`](skills/linkedin-post-writer-sales/README.fr.md) |
@@ -30,7 +30,10 @@ Chaque membre de l'équipe est un skill. Son nom technique ne change pas.
 | **Iris · Visuels** | La directrice artistique | [`linkedin-image-finder`](skills/linkedin-image-finder/README.fr.md) |
 | **Mehdi · Visuels - Mèmes** | Choisit et retouche les mèmes | [`linkedin-image-meme`](skills/linkedin-image-meme/README.fr.md) |
 | **Philippe · Visuels - Imgflip** | Cherche des modèles de mèmes sur Imgflip | [`linkedin-image-meme-imgflip`](skills/linkedin-image-meme-imgflip/README.fr.md) |
+| **Violette · Visuels - Visages humains** | Compare deux réactions de la même personne | [`linkedin-image-meme-human`](skills/linkedin-image-meme-human/README.fr.md) |
 | **Hugo · Visuels - ProgrammerHumor** | Cherche des mèmes de développeurs | [`linkedin-image-meme-programmerhumor`](skills/linkedin-image-meme-programmerhumor/README.fr.md) |
+| **Félix · Visuels - Photos** | Trouve des photos réelles sans texte ajouté | [`linkedin-image-photo`](skills/linkedin-image-photo/README.fr.md) |
+| **Léo · Visuels - Montage légendé** | Associe des photos réelles aux mots de ton post | [`linkedin-image-meme-caption`](skills/linkedin-image-meme-caption/README.fr.md) |
 | **Inès · Visuels - Infographies** | Crée les infographies | [`linkedin-image-infographic`](skills/linkedin-image-infographic/README.fr.md) |
 | **Côme · Commentaires** | Le community manager | [`linkedin-comment-writer`](skills/linkedin-comment-writer/README.fr.md) |
 | **Anaïs · Analyste** | L'analyste des résultats | [`linkedin-performance-review`](skills/linkedin-performance-review/README.fr.md) |
@@ -60,17 +63,20 @@ Ouvre la fiche d'un skill pour retrouver sa description, son installation et un 
 | Trouver et monter un mème | [Image Meme](skills/linkedin-image-meme/README.fr.md) | [Installer](skills/linkedin-image-meme/README.fr.md#install) | Pas nécessaire |
 | Trouver des mèmes déjà montés pour les développeurs sur ProgrammerHumor | [Image Meme ProgrammerHumor](skills/linkedin-image-meme-programmerhumor/README.fr.md) | [Installer](skills/linkedin-image-meme-programmerhumor/README.fr.md#install) | Pas nécessaire |
 | Trouver des modèles de mèmes vides sur Imgflip | [Image Meme Imgflip](skills/linkedin-image-meme-imgflip/README.fr.md) | [Installer](skills/linkedin-image-meme-imgflip/README.fr.md#install) | Pas nécessaire |
+| Comparer des visages avec droits vérifiés | [Image Meme Human](skills/linkedin-image-meme-human/README.fr.md) | [Installer](skills/linkedin-image-meme-human/README.fr.md#install) | Pas nécessaire |
+| Trouver une photo contextuelle sans légende | [Image Photo](skills/linkedin-image-photo/README.fr.md) | [Installer](skills/linkedin-image-photo/README.fr.md#install) | Pas nécessaire |
+| Créer un montage légendé avec une ou deux photos | [Image Meme Caption](skills/linkedin-image-meme-caption/README.fr.md) | [Installer](skills/linkedin-image-meme-caption/README.fr.md#install) | Pas nécessaire |
 | Transformer les faits de mon post en infographie | [Image Infographic](skills/linkedin-image-infographic/README.fr.md) | [Installer](skills/linkedin-image-infographic/README.fr.md#install) | Pas nécessaire |
 | Voir ce qui a marché dans mes derniers posts | [Performance Review](skills/linkedin-performance-review/README.fr.md) | [Installer](skills/linkedin-performance-review/README.fr.md#install) | Nécessaire, avec le connecteur MCP |
 | Que les skills retiennent mes préférences d'écriture (guillemets, tournures, mise en forme), seulement quand je les valide | [Preferences](skills/linkedin-preferences/README.fr.md) | [Installer](skills/linkedin-preferences/README.fr.md#install) | Pas nécessaire |
 
 L'analyse utilise les critères actuels et le calcul du score de BarakaSocial. Une note ne prédit pas la portée. Aucun de ces skills ne publie de post.
 
-Post Writer est le point d'entrée de l'écriture. Pour un nouveau post sans angle choisi, il demande d'abord à Angle Finder 5 à 6 angles vraiment différents (chacun ouvre sa propre discussion), tu en choisis un, puis il trouve l'histoire et la forme. Il confie les posts de vente et d'opportunité à Post Writer Sales (5 temps : une histoire humaine vraie en tension, le pourquoi, la transformation, des preuves vraies, l'offre avec son prix et son lien), confie les posts construits sur une image que tu as déjà à Post Writer From Image (le texte raconte ce que l'image ne montre pas) et écrit les autres lui-même.
+Post Writer est le point d'entrée de l'écriture. Pour un nouveau post sans angle choisi, il demande d'abord à Angle Finder 5 à 6 angles vraiment différents (chacun ouvre sa propre discussion), tu en choisis un, puis il trouve l'histoire et la forme. Il garde ta voix et recommande une structure adaptée aux faits. Il confie les posts de vente et d'opportunité à Post Writer Sales (5 temps : une histoire humaine vraie en tension, le pourquoi, la transformation, des preuves vraies, l'offre avec son prix et son lien), confie les posts construits sur une image que tu as déjà à Post Writer From Image (le texte raconte ce que l'image ne montre pas) et écrit les autres lui-même.
 
-Les skills d'image partagent le préfixe `linkedin-image-*` : Image Finder décide si un post a besoin d'une image et de quel type puis confie les mèmes à Image Meme et les infographies à Image Infographic. **Meme Finder s'appelle désormais Image Meme** (`linkedin-image-meme`) : installe-le puis supprime l'ancien dossier `linkedin-meme-finder`.
+Les skills d'image partagent le préfixe `linkedin-image-*` : Image Finder décide si un post a besoin d'une image et de quel type puis confie les photos réelles sans légende à Image Photo, les mèmes à Image Meme et les infographies à Image Infographic. **Meme Finder s'appelle désormais Image Meme** (`linkedin-image-meme`) : installe-le puis supprime l'ancien dossier `linkedin-meme-finder`.
 
-Image Meme aiguille à son tour vers ses spécialistes de source : Image Meme ProgrammerHumor (mèmes déjà montés pour les développeurs) et Image Meme Imgflip (modèles vides). Tu coches les sources dans une seule question à choix multiple (ProgrammerHumor en premier, Imgflip), sans option « les deux » à part. Le nombre de propositions vaut pour chaque source : ProgrammerHumor et Imgflip avec 3 donnent deux tableaux de 3. Un mème déjà utilisé dans ta campagne ou ta série n'est jamais reproposé.
+Image Meme aiguille à son tour vers ses spécialistes de source : Image Meme ProgrammerHumor (mèmes déjà montés pour les développeurs), Image Meme Imgflip (modèles vides), Image Meme Human (Visages humains) et Image Meme Caption (Montage légendé). Tu coches les sources dans une seule question à choix multiple (ProgrammerHumor en premier, Imgflip, Visages humains et Montage légendé), sans option « les deux » à part. Le nombre de propositions vaut pour chaque source : ProgrammerHumor et Imgflip avec 3 donnent deux tableaux de 3. Un mème déjà utilisé dans ta campagne ou ta série n'est jamais reproposé.
 
 ## Installation
 
@@ -90,11 +96,11 @@ Indique ton public, ton ton et tes préférences. L'assistant demande seulement 
 
 ## Workflows verrouillés
 
-18 skills suivent un workflow fixe : les étapes de chaque mode, leur ordre, les étapes qui te reviennent et les boucles que tu peux demander sont écrites dans le `scripts/flow.json` du skill. Le `scripts/flow.py` du skill sert de garde-fou : il refuse une étape tant que les précédentes ne sont pas faites ou sautées avec une raison, exige tes propres mots pour tes choix et un oui donné après la question pour enregistrer ou associer une image, puis affiche la ligne « Étape n/N » que l'assistant montre à chaque étape. Topic Finder n'est pas verrouillé. Voir [tous les workflows en diagramme](docs/processus/flows/README.md) : une carte du système par étape, puis un diagramme d'états par skill. Chaque skill verrouillé embarque aussi sa propre carte dans `references/flow-map.md`, pour que l'assistant sache où il en est et ce qui peut venir après.
+21 skills suivent un workflow fixe : les étapes de chaque mode, leur ordre, les étapes qui te reviennent et les boucles que tu peux demander sont écrites dans le `scripts/flow.json` du skill. Le `scripts/flow.py` du skill sert de garde-fou : il refuse une étape tant que les précédentes ne sont pas faites ou sautées avec une raison, exige tes propres mots pour tes choix et un oui donné après la question pour enregistrer ou associer une image, puis affiche la ligne « Étape n/N » que l'assistant montre à chaque étape. Topic Finder n'est pas verrouillé. Voir [tous les workflows en diagramme](docs/processus/flows/README.md) : une carte du système par étape, puis un diagramme d'états par skill. Chaque skill verrouillé embarque aussi sa propre carte dans `references/flow-map.md`, pour que l'assistant sache où il en est et ce qui peut venir après.
 
 ## Mises à jour
 
-Les 19 skills vérifient eux-mêmes leurs mises à jour : une fois toutes les 48 heures au plus, quand un skill est utilisé dans un client qui autorise Python, le réseau et les fichiers locaux, il lit le catalogue officiel et propose une nouvelle version une seule fois, après ta tâche (Mettre à jour ou Plus tard). Rien n'est remplacé sans ton accord ; l'installation est vérifiée et l'ancienne version sauvegardée. Les 13 autres skills (Angle Finder, Comment Writer, Image Infographic, Image Meme, Image Meme Imgflip, Image Meme ProgrammerHumor, Onboarding, Performance Review, Post Compare Top, Post Writer From Image, Post Writer Sales, Preferences et Takeaway Line) reçoivent ce contrôle dans la première version publiée après la preview.33 : si tu as installé l'un d'eux en preview.33 ou avant, réinstalle-le une fois à la main puis il te proposera lui-même les suivantes. [Détails](docs/guide.fr.md#mettre-à-jour)
+Les 22 skills vérifient eux-mêmes leurs mises à jour : une fois toutes les 48 heures au plus, quand un skill est utilisé dans un client qui autorise Python, le réseau et les fichiers locaux, il lit le catalogue officiel et propose une nouvelle version une seule fois, après ta tâche (Mettre à jour ou Plus tard). Rien n'est remplacé sans ton accord ; l'installation est vérifiée et l'ancienne version sauvegardée. Les 16 autres skills (Angle Finder, Comment Writer, Image Infographic, Image Meme, Image Meme Caption, Image Meme Human, Image Meme Imgflip, Image Meme ProgrammerHumor, Image Photo, Onboarding, Performance Review, Post Compare Top, Post Writer From Image, Post Writer Sales, Preferences et Takeaway Line) utilisent le contrôle de `more-updates.json` : si tu as installé l'un d'eux en preview.33 ou avant, réinstalle-le une fois à la main puis il te proposera lui-même les suivantes. [Détails](docs/guide.fr.md#mettre-à-jour)
 
 ## Documentation
 

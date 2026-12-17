@@ -21,7 +21,8 @@ CATALOG_URL = "https://raw.githubusercontent.com/kconde2/barakasocial-linkedin-c
 # reject a whole catalog that names a skill outside their allowlist. This helper only installs the skills
 # below and ignores entries for other names, so later skills can join more-updates.json without breaking it.
 SKILLS = ("linkedin-angle-finder", "linkedin-comment-writer", "linkedin-image-infographic",
-          "linkedin-image-meme", "linkedin-image-meme-imgflip", "linkedin-image-meme-programmerhumor",
+          "linkedin-image-meme", "linkedin-image-meme-caption", "linkedin-image-meme-human",
+          "linkedin-image-meme-imgflip", "linkedin-image-meme-programmerhumor", "linkedin-image-photo",
           "linkedin-onboarding", "linkedin-performance-review", "linkedin-post-compare-top",
           "linkedin-post-writer-from-image", "linkedin-post-writer-sales", "linkedin-preferences",
           "linkedin-takeaway-line")

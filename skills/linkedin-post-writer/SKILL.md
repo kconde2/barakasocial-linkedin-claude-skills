@@ -2,7 +2,7 @@
 name: linkedin-post-writer
 description: Write or rework a complete LinkedIn post from notes, an idea, or a draft, or give a verdict on a finished post before any rewrite. Find the angle (with linkedin-angle-finder), then the story, choose a form that carries it (favoring forms the author's own results support), then develop the opening into a readable post while preserving the author's facts and voice. Routes sales and opportunity posts to linkedin-post-writer-sales. Use for full-post writing, not hook-only requests or publishing.
 metadata:
-  version: "0.1.0-preview.34"
+  version: "0.1.0-preview.37"
   author: BarakaSocial
 ---
 
@@ -115,11 +115,13 @@ Before writing a new post or rewriting a weak one, state the story in one senten
 
 ## Choose the form
 
+Keep the author's voice whatever the structure. Choose the form that best fits the concrete material in this post. Don't reuse a familiar structure by reflex or switch forms just for variety. Recommend dialogue again if the exchange itself makes the point, even if the previous post used dialogue. Never invent quotes.
+
 Offer a story with a late reveal as a form to test when the supplied material already contains a concrete result or human consequence worth saving for the ending. A short teaser can make the opening's question precise, with or without parentheses; parentheses are optional, not part of the form. If there is no distinct payoff, give the result upfront rather than manufacturing suspense.
 
 The form is how the story is told; it serves the story, never the reverse. Show 3 to 5 forms from [the form catalogue](references/forms.md) that fit the recommended story, then say in one line which one you would use and why. Make what carries the story visible: time becomes timestamps, an exchange becomes lines of dialogue, a number becomes a calculation.
 
-Read the author's private writing playbook if available (`~/.config/barakasocial/writing-playbook.md` by default, or the path the user chose; never package or publish it). Prefer forms and topics it marks as confirmed by the author's results, and mention its warnings when the post runs into one (for example a topic that consistently underperforms for this author). Treat hypotheses as hints, not rules. Now and then, about one post in five, suggest a form marked "to test" so new forms can prove themselves. A missing playbook is normal: use the catalogue alone.
+Read the author's private writing playbook if available (`~/.config/barakasocial/writing-playbook.md` by default, or the path the user chose; never package or publish it). Prefer forms and topics it marks as confirmed by the author's results, and mention its warnings when the post runs into one (for example a topic that consistently underperforms for this author). Treat hypotheses as hints, not rules. Suggest a form marked "to test" only when it fits the material. A missing playbook is normal: use the catalogue alone.
 
 ## Choose the voice and compare versions
 

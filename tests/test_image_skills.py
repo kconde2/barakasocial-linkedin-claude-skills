@@ -76,7 +76,7 @@ class ImageSkillsTest(unittest.TestCase):
 
     def test_image_finder_routes_by_type_to_renamed_specialists(self):
         text=(ROOT/'skills/linkedin-image-finder/SKILL.md').read_text()
-        for needle in ('../linkedin-image-meme/SKILL.md','../linkedin-image-infographic/SKILL.md','Generated image','No image','proven only'):
+        for needle in ('../linkedin-image-photo/SKILL.md','../linkedin-image-meme/SKILL.md','../linkedin-image-infographic/SKILL.md','Generated image','No image','proven only'):
             self.assertIn(needle,text)
         styles=(ROOT/'skills/linkedin-image-finder/references/styles.md').read_text()
         self.assertIn('route to linkedin-image-meme',styles)
@@ -91,6 +91,37 @@ class ImageSkillsTest(unittest.TestCase):
                 # Allowed only next to a migration note.
                 self.assertTrue('Image Meme' in text or 'linkedin-image-meme' in text, rel)
                 self.assertNotIn('../linkedin-meme-finder/',text,rel)
+
+class PhotoRoutingTest(unittest.TestCase):
+    def test_photo_is_a_type_and_caption_is_a_meme_source(self):
+        import json
+        for router, gate, route in (("finder", "type", "proposals"), ("meme", "sources", "search")):
+            folder = ROOT / "skills" / f"linkedin-image-{router}"
+            steps = json.loads((folder / "scripts/flow.json").read_text())["steps"]
+            text = (folder / "SKILL.md").read_text()
+            self.assertIn("Montage légendé", steps[gate]["do"])
+            self.assertIn("choix multiple", steps[gate]["do"])
+            self.assertIn("../linkedin-image-meme-caption/SKILL.md", text)
+            self.assertIn("routed", steps[route]["do"])
+            for gate_id in ("save", "attach"):
+                self.assertTrue(steps[gate_id]["consent"])
+                self.assertIn("Montage légendé", steps[gate_id]["do"])
+                self.assertIn("aperçu privé", steps[gate_id]["do"])
+                if router == "finder":
+                    self.assertIn("Photo contextuelle", steps[gate_id]["do"])
+            if router == "finder":
+                self.assertIn("Photo contextuelle", steps[gate]["do"])
+                self.assertIn("../linkedin-image-photo", steps[route]["do"])
+                self.assertIn("../linkedin-image-meme", steps[route]["do"])
+            else:
+                self.assertNotIn("Photo contextuelle", steps[gate]["do"])
+                self.assertIn("../linkedin-image-meme-caption", steps[route]["do"])
+                self.assertIn("different subjects", text)
+            for page in ("README.md", "README.fr.md"):
+                for name in ("linkedin-image-photo", "linkedin-image-meme-caption"):
+                    self.assertIn(f"skills/{name}/{page}#install", (ROOT / page).read_text())
+                    self.assertIn(f"../{name}/{page}", (folder / page).read_text())
+
 
 class ImageInfographicTest(unittest.TestCase):
     NAME='linkedin-image-infographic'
@@ -137,9 +168,9 @@ class WinningLayoutsTest(unittest.TestCase):
             if name!='linkedin-image-meme':
                 self.assertIn('real punchline',text,name)
         # The meme specialists quote the post's sentence carrying the punchline in the Why column.
-        for name in ('linkedin-image-meme-programmerhumor','linkedin-image-meme-imgflip'):
+        for name in ('linkedin-image-meme-programmerhumor','linkedin-image-meme-imgflip','linkedin-image-meme-human'):
             self.assertIn("the post's sentence that carries the punchline",(ROOT/'skills'/name/'SKILL.md').read_text(),name)
-    def test_meme_ranks_by_layout_on_both_sources(self):
+    def test_meme_ranks_by_layout_on_variable_layout_sources(self):
         # Image Meme routes the sources; each source specialist ranks by layout.
         for name in ('linkedin-image-meme-programmerhumor','linkedin-image-meme-imgflip'):
             text=(ROOT/'skills'/name/'SKILL.md').read_text()

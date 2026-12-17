@@ -1,6 +1,6 @@
 # Workflows verrouillés
 
-18 skills suivent un workflow fixe, décrit dans leur `scripts/flow.json` et imposé par leur `scripts/flow.py` : l'agent démarre un mode, valide chaque étape dans l'ordre, cite les mots de l'auteur aux étapes qui lui reviennent et ne revient en arrière que par une boucle déclarée. Ces pages sont générées par `scripts/build_flow_diagrams.py` ; `tests/test_flow_diagrams.py` échoue si un diagramme ne correspond plus au code.
+21 skills suivent un workflow fixe, décrit dans leur `scripts/flow.json` et imposé par leur `scripts/flow.py` : l'agent démarre un mode, valide chaque étape dans l'ordre, cite les mots de l'auteur aux étapes qui lui reviennent et ne revient en arrière que par une boucle déclarée. Ces pages sont générées par `scripts/build_flow_diagrams.py` ; `tests/test_flow_diagrams.py` échoue si un diagramme ne correspond plus au code.
 
 Topic Finder n'est pas verrouillé.
 
@@ -36,15 +36,26 @@ stateDiagram-v2
         state "Image Meme" as k_image_meme
         state "Image Meme Programmerhumor" as k_image_meme_programmerhumor
         state "Image Meme Imgflip" as k_image_meme_imgflip
+        state "Image Meme Human" as k_image_meme_human
+        state "Image Meme Caption" as k_image_meme_caption
+        state "Image Photo" as k_image_photo
         state "Image Infographic" as k_image_infographic
         k_image_finder --> k_image_meme
+        k_image_finder --> k_image_photo
         k_image_finder --> k_image_infographic
         k_image_meme --> k_image_finder
+        k_image_meme --> k_image_meme_caption
         k_image_meme --> k_image_meme_programmerhumor
+        k_image_meme --> k_image_meme_human
         k_image_meme --> k_image_meme_imgflip
+        k_image_photo --> k_image_finder
+        k_image_meme_caption --> k_image_finder
+        k_image_meme_caption --> k_image_meme
         k_image_infographic --> k_image_finder
         k_image_meme_programmerhumor --> k_image_finder
         k_image_meme_programmerhumor --> k_image_meme
+        k_image_meme_human --> k_image_finder
+        k_image_meme_human --> k_image_meme
         k_image_meme_imgflip --> k_image_finder
         k_image_meme_imgflip --> k_image_meme
     }
@@ -94,7 +105,8 @@ Légende (diagramme d'états UML) : le grand cadre est le skill, ses étapes ded
 | [linkedin-angle-finder](linkedin-angle-finder.md) | `routed` | angles appelés par un autre skill (retour à l'appelant) | 8 |
 | [linkedin-comment-writer](linkedin-comment-writer.md) | `first` | premier commentaire | 9 |
 | [linkedin-comment-writer](linkedin-comment-writer.md) | `routed` | premier commentaire (appelé par un autre skill) | 10 |
-| [linkedin-comment-writer](linkedin-comment-writer.md) | `second` | deuxième commentaire | 6 |
+| [linkedin-comment-writer](linkedin-comment-writer.md) | `second` | deuxième commentaire | 11 |
+| [linkedin-comment-writer](linkedin-comment-writer.md) | `manage` | commentaire en attente | 6 |
 | [linkedin-comment-writer](linkedin-comment-writer.md) | `reply` | réponse à un commentaire | 6 |
 | [linkedin-hook-generator](linkedin-hook-generator.md) | `full` | accroches | 14 |
 | [linkedin-image-finder](linkedin-image-finder.md) | `full` | trouver une image pour un post | 13 |
@@ -104,10 +116,16 @@ Légende (diagramme d'états UML) : le grand cadre est le skill, ses étapes ded
 | [linkedin-image-meme](linkedin-image-meme.md) | `direct` | mème, appel direct | 10 |
 | [linkedin-image-meme](linkedin-image-meme.md) | `routed` | mème, routé par linkedin-image-finder | 7 |
 | [linkedin-image-meme](linkedin-image-meme.md) | `edit` | édition d'un mème déjà choisi par l'appelant | 3 |
+| [linkedin-image-meme-caption](linkedin-image-meme-caption.md) | `routed` | Montage légendé pour Image Meme | 7 |
+| [linkedin-image-meme-caption](linkedin-image-meme-caption.md) | `direct` | Montage légendé en direct | 13 |
+| [linkedin-image-meme-human](linkedin-image-meme-human.md) | `routed` | Visages humains pour Image Meme | 7 |
+| [linkedin-image-meme-human](linkedin-image-meme-human.md) | `direct` | Visages humains en direct | 13 |
 | [linkedin-image-meme-imgflip](linkedin-image-meme-imgflip.md) | `routed` | recherche Imgflip pour linkedin-image-meme | 6 |
 | [linkedin-image-meme-imgflip](linkedin-image-meme-imgflip.md) | `direct` | recherche Imgflip, appel direct | 12 |
 | [linkedin-image-meme-programmerhumor](linkedin-image-meme-programmerhumor.md) | `routed` | recherche ProgrammerHumor pour linkedin-image-meme | 6 |
 | [linkedin-image-meme-programmerhumor](linkedin-image-meme-programmerhumor.md) | `direct` | recherche ProgrammerHumor, appel direct | 12 |
+| [linkedin-image-photo](linkedin-image-photo.md) | `direct` | photo, appel direct | 9 |
+| [linkedin-image-photo](linkedin-image-photo.md) | `routed` | photo, routée par linkedin-image-finder | 7 |
 | [linkedin-onboarding](linkedin-onboarding.md) | `full` | onboarding complet | 10 |
 | [linkedin-onboarding](linkedin-onboarding.md) | `jit` | juste à temps (une section) | 8 |
 | [linkedin-performance-review](linkedin-performance-review.md) | `review` | revue de ce qui a marché | 8 |

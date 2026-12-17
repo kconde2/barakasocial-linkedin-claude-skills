@@ -31,7 +31,10 @@ Comment = linkedin-comment-writer, optional after Write or Save:
 Image = linkedin-image-finder, which routes by image type:
    meme ──> linkedin-image-meme, which routes by source (multiple choice, count per source):
                ProgrammerHumor ──> linkedin-image-meme-programmerhumor (ready-made developer memes)
+               Human faces ──> linkedin-image-meme-human (two reactions, verified permissions)
                Imgflip ──> linkedin-image-meme-imgflip (blank templates)
+               Captioned montage ──> linkedin-image-meme-caption (one photo over a caption on white, two contrasting rows under a title, or a scene with a speech bubble)
+   contextual photo ──> linkedin-image-photo (real photo, no added text)
    infographic ──> linkedin-image-infographic
    generated image ──> stays in linkedin-image-finder
 
@@ -48,7 +51,7 @@ Preferences = linkedin-preferences (any time, direct or routed from a writing sk
 | Angle | linkedin-angle-finder (direct, or routed from linkedin-post-writer before the story) | A chosen angle with its brief: material with provenance, target emotion, open question, reader action, author position, gaps |
 | Write | linkedin-post-writer (entry point and router), then linkedin-post-writer-sales for sales and opportunity posts or linkedin-post-writer-from-image for a post built on an image the author has (Post Writer writes the opening itself); linkedin-takeaway-line (optional, routed) | A finished post |
 | Verdict | linkedin-post-analyzer (official score), or the quick verdict of linkedin-post-writer or step 0 of linkedin-image-finder; linkedin-post-compare-top (optional: the draft against the author's best posts of the same family) | Ready, or one targeted fix |
-| Image | linkedin-image-finder, then linkedin-image-meme (which runs linkedin-image-meme-programmerhumor and linkedin-image-meme-imgflip), linkedin-image-infographic or a generated image | A checked image, or a reasoned "no image" |
+| Image | linkedin-image-finder, then linkedin-image-meme (which runs linkedin-image-meme-programmerhumor, linkedin-image-meme-imgflip, linkedin-image-meme-human and linkedin-image-meme-caption), linkedin-image-photo, linkedin-image-infographic or a generated image | A checked image, or a reasoned "no image" |
 | Save to BarakaSocial | Any skill, through the BarakaSocial connector (see below) | A draft with its image, no date |
 | Comment (optional) | linkedin-comment-writer, after Write or Save | A first comment, a second comment or a reply, liked by the author; only the first comment is saved, with agreement |
 | Publication | The author, outside these skills | A published post |
@@ -74,8 +77,11 @@ A post already written enters at Verdict (linkedin-post-writer's "finished post 
 | linkedin-post-compare-top | A draft (BarakaSocial postId or pasted text), the verdict of linkedin-post-writer, linkedin-post-analyzer | Routed: hand the tables, the verdict and the priority fix back to the caller. Direct: apply the fix (linkedin-post-writer, fix or refine mode, with the post, the chosen fix and the postId; the post is updated only after a fresh yes); give the missing fact (the fix is rebuilt with it); official analysis (linkedin-post-analyzer, routed); stop |
 | linkedin-image-finder | A ready post (routed from a writer with the draft id, or direct) | Routed: attach to the caller's draft after the author's yes, then hand back. Direct: image checked: save post and image as draft (recommended); other image; stop. No image: save the post as draft, an image anyway, or stop. Once saved: first comment (linkedin-comment-writer). Weak post: back to linkedin-post-writer |
 | linkedin-image-meme | linkedin-image-finder, linkedin-post-writer-from-image (edit mode) or a direct request | Runs the source specialists ticked by the user, then edits the chosen meme; edit mode only retouches a given image and hands it back. Routed: return the image to linkedin-image-finder. Direct: save post and image as draft (recommended); another image type (linkedin-image-finder); stop |
+| linkedin-image-photo | linkedin-image-finder (routed) or a direct request | Routed: return the chosen uncaptioned photograph, provenance and restrictions or the author's exit to linkedin-image-finder. Direct: save post and photo as a draft with explicit consent; first comment (linkedin-comment-writer) once saved; another photo; another image type (linkedin-image-finder); stop |
+| linkedin-image-meme-caption | linkedin-image-meme (routed) or a direct request | Routed: return checked montages, sources and restrictions to linkedin-image-meme for the combined choice. Direct: save post and montage as a draft with explicit consent; first comment (linkedin-comment-writer) once saved; another montage; new search; another image type (linkedin-image-finder); stop |
 | linkedin-image-infographic | linkedin-image-finder or a direct request | Same as linkedin-image-meme |
 | linkedin-image-meme-programmerhumor | linkedin-image-meme (routed), a direct request | Routed: return the proposal table to linkedin-image-meme, which asks the choice and edits the meme. Direct: same as linkedin-image-meme |
+| linkedin-image-meme-human | linkedin-image-meme (routed), a direct request | Routed: return the gallery, report and rights restrictions to linkedin-image-meme. Direct: first comment (linkedin-comment-writer) after saving, another pair, new search, another image type (linkedin-image-finder), stop. Unknown rights stay private. Record local usage only after verified association. |
 | linkedin-image-meme-imgflip | linkedin-image-meme (routed), a direct request | Same as linkedin-image-meme-programmerhumor |
 | linkedin-comment-writer | A written or saved post (Post Writer, its specialists, Image Finder), a direct request | First comment, second comment or reply. The "Do you like it?" loop ends the skill. First comment only: save it as the post's first comment in BarakaSocial (fresh explicit agreement) or stop; routed: hand back to the caller |
 | linkedin-performance-review | Published posts with stats of 7 days or more | Find the next topic with the updated playbooks (linkedin-topic-finder); write a post (linkedin-post-writer); rework a weak post as a new draft; stop |

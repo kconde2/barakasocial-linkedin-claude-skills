@@ -79,6 +79,8 @@ class FlowDiagramsTest(unittest.TestCase):
         edges = builder.system_edges(builder.flows())
         self.assertIn(("linkedin-post-compare-top", "linkedin-post-writer", "Appliquer la correction (Post Writer)"), edges)
         self.assertIn(("linkedin-image-finder", "linkedin-image-meme", ""), edges)
+        self.assertIn(("linkedin-image-finder", "linkedin-image-photo", ""), edges)
+        self.assertIn(("linkedin-image-meme", "linkedin-image-meme-caption", ""), edges)
         self.assertNotIn(("linkedin-image-infographic", "linkedin-image-meme", ""), edges)   # "Same as" is not a transition
 
     def test_each_locked_skill_ships_its_generated_map_and_points_to_it(self):

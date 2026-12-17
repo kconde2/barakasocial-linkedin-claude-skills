@@ -2,7 +2,7 @@
 name: linkedin-topic-finder
 description: Find concrete LinkedIn topics and angles from an intention, a broad theme, notes, or past posts. Help define an editorial direction when needed or propose complementary topics for a campaign. Use before writing when the user wants subjects or angles, not for a local text edit.
 metadata:
-  version: "0.1.0-preview.34"
+  version: "0.1.0-preview.37"
   author: BarakaSocial
 ---
 
@@ -70,6 +70,12 @@ Keep the levels distinct:
 
 To help apply a treatment, ask for the missing substance, not a full questionnaire. For a belief: what has the reader actually said, what would the author qualify or challenge, and what supports that challenge? For a demonstration: what can actually be shown and with which limits? A supposed misconception is a hypothesis until supported. Distinguish phrases heard from readers from vocabulary the author prefers; distinguish a reader's reported feelings from inferred emotions. Audience presence in first-degree connections is a distribution question, not a writing prerequisite; never infer it from connection counts.
 
+## Recurring convictions
+
+A recurring conviction is a message confirmed by the author, not a theme inferred from frequent mentions. Treat an inferred position as a proposal. To revisit a conviction, name what stays constant and how a new situation, decision or proof tests it, including where it might fail.
+
+Compare the substance with accessible drafts, scheduled posts and published work, not just keywords. The same scene and conclusion with a different hook or format is a duplicate. For example, retelling a missed deadline adds little; a decision about whether to accept a rush order could test the same principle about realistic commitments. Flag missing evidence or gaps in coverage rather than claiming novelty. Use roles, not personal data.
+
 Return to a recurring idea through a new example, question, objection, demonstration or limitation. Compare only with accessible prior content. Do not mechanically reject every related topic as a duplicate, multiply the same point under different formats, or claim complete novelty without the history. There is no fixed repetition frequency or guaranteed reach advantage.
 
 Use existing profile fields without a new mandatory schema: recurring themes can use optional `editorial.pillars`, an explicitly stated or proposed viewpoint can use `editorial.author_perspectives` with its basis and source. Subthemes may stay readable labels, such as “AI / AI-assisted development”. A campaign purpose or this post's purpose remains in conversation unless separately requested for persistence. Keep shared reference files unchanged; follow their save and identity rules.
@@ -103,6 +109,19 @@ Use the response to guide what you look for:
 | Inquire / buy | A relevant offer, demonstration, evidence, objection, or next step the author can actually provide. |
 
 Curiosity, identification, contrast, surprise, fairness, and relief are possible ways to present supported material. Contrarian is an angle, not a compulsory emotion: establish the belief being questioned and the grounds for disagreeing. Do not manufacture enemies, fear, outrage, or a false consensus to attract reactions. Emotional stakes can be quiet; humor, discovery, and useful explanation do not require suffering or conflict.
+
+## Rank for discussion
+
+For engagement requests, first look for concrete situations in the supplied material and authorized sources, before choosing a hook or format. Stay within the agreed scope. If the stakes are thin, look for a better situation rather than louder wording.
+
+Compare candidates internally, giving priority to the requested response:
+
+- Who recognizes the moment? Who makes the commitment, who bears the cost and what could each lose or gain? Why does the decision matter now? Who else faces the same choice beyond this particular tool or trade?
+- Where do real interests clash? Test fairness against a specific practice or double standard; never invent an enemy. What question remains open, and what is the strongest defensible case for disagreeing? If there is no real opposition, say so rather than forcing a debate.
+- Which colleague might receive a share, and why? What personal experience, exception or decision might a reader describe in a comment? These are possibilities, not predictions or invented quotes.
+- Check the original evidence and its limits. When authorized history is available, compare substantive replies and shares on comparable posts with different outcomes. Treat patterns as clues, not causes. Missing history is not a negative signal.
+
+Keep the requested shortlist and format. Recommend the best supported fit and briefly explain why it beats the alternatives for this audience, naming any decisive gap. No virality score, extra questionnaire or automatic drafting.
 
 ## Find material before polishing the opening
 

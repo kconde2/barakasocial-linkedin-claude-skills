@@ -1,0 +1,81 @@
+{
+  "steps": {
+    "inputs": {
+      "label": "contexte",
+      "do": "Reprendre le texte et les choix transmis sans redemander. Identifier le détail à montrer. Pour les décisions manquantes, source et nombre en blocs séparés dans la même question native.",
+      "skippable": false
+    },
+    "search": {
+      "label": "recherche",
+      "do": "Photos réelles sans légende ajoutée : lieu, objet, personne, document ou ambiance. Recherche native sans données privées ou photos autorisées uniquement. Écarter les clichés génériques.",
+      "skippable": false
+    },
+    "rights": {
+      "label": "sources et droits",
+      "do": "Inspecter chaque original. Vérifier la source, le crédit, la preuve des droits pour cet usage, les personnes et la confidentialité. Exclure les images douteuses ou trompeuses.",
+      "skippable": false
+    },
+    "gallery": {
+      "label": "galerie",
+      "do": "Afficher dans la conversation une vignette par ligne avec numéro, lien au texte, source, crédit et preuve des droits. Sans résultat, expliquer la limite. Finir le tour sur « Regardez, puis dites go ou donnez votre choix ».",
+      "skippable": false
+    },
+    "choice": {
+      "label": "choix",
+      "do": "Après affichage : numéro, nouvelle recherche, sa propre photo, autre type ou arrêt. Go ouvre la carte sans rien choisir : clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible, sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message. Sans outil natif, options numérotées dans le chat. Attendre la réponse.",
+      "author": true,
+      "consent": true,
+      "skippable": false
+    },
+    "verify": {
+      "label": "contrôle",
+      "do": "Vérifier et montrer le fichier choisi, son contexte, ses droits et son crédit. Sauter seulement sans photo retenue.",
+      "skippable": true
+    },
+    "save": {
+      "label": "envoi",
+      "do": "Accord explicite après la question pour envoyer cette photo au brouillon BarakaSocial désigné ou créer un brouillon sans date et y envoyer la photo. Jamais de publication ni de programmation. Montrer l'aperçu reçu et finir le tour. Sauter sur refus ou sans connecteur autorisé ou fichier validé.",
+      "author": true,
+      "consent": true,
+      "skippable": true,
+      "autoskip": true
+    },
+    "attach": {
+      "label": "association",
+      "do": "Nouvel accord explicite après l'aperçu pour associer cette photo au brouillon. Remplacement sur choix explicite uniquement. Vérifier par relecture. Sauter sur refus ou sans envoi.",
+      "author": true,
+      "consent": true,
+      "skippable": true,
+      "autoskip": true
+    },
+    "next": {
+      "label": "suite",
+      "do": "Proposer les suites pertinentes avec flow.py offer, arrêt en dernier. Premier commentaire uniquement si le post est enregistré. Go ouvre la carte. Attendre le choix puis utiliser flow.py done next --choice <id> --answer <réponse>.",
+      "author": true,
+      "skippable": false,
+      "choices": {
+        "comment": {"label": "Premier commentaire (Comment Writer)", "handoff": "linkedin-comment-writer", "handoff_mode": "first", "pass": "le post et l'id du brouillon"},
+        "other": {"label": "Une autre photo", "loop": "search"},
+        "type": {"label": "Un autre type d'image (Image Finder)", "handoff": "linkedin-image-finder", "handoff_mode": "full", "pass": "le post et les choix déjà faits"},
+        "stop": {"label": "Arrêter ici", "stop": true}
+      }
+    },
+    "handback": {
+      "label": "retour au routeur",
+      "do": "Rendre à linkedin-image-finder le fichier vérifié avec preuves et crédit ou la raison de l'absence de photo. Aucun envoi ni association ici.",
+      "skippable": false
+    }
+  },
+  "modes": {
+    "direct": {
+      "label": "photo, appel direct",
+      "steps": ["inputs", "search", "rights", "gallery", "choice", "verify", "save", "attach", "next"],
+      "loops": {"choice": ["search"], "verify": ["search"], "save": ["search"], "attach": ["search"], "next": ["search"]}
+    },
+    "routed": {
+      "label": "photo, routée par linkedin-image-finder",
+      "steps": ["inputs", "search", "rights", "gallery", "choice", "verify", "handback"],
+      "loops": {"choice": ["search"], "verify": ["search"], "handback": ["search"]}
+    }
+  }
+}

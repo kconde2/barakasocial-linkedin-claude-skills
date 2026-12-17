@@ -40,7 +40,7 @@ Utilise linkedin-comment-writer.
 | Parcours | État |
 | --- | --- |
 | Premier commentaire sous ton propre post (par défaut) | Disponible |
-| Deuxième commentaire sous ton propre post | Disponible : une suite, ce que les commentaires ont fait ressortir ou une précision. À copier, jamais enregistré |
+| Commentaire supplémentaire sous ton propre post | Une suite, une précision ou une source. À copier ou à gérer avec BarakaSocial |
 | Réponse au commentaire de quelqu'un | Disponible : tu colles le commentaire, le skill détecte son type (question, accord, nuance, blague, critique hostile) et te le fait confirmer. À copier, jamais enregistrée |
 
 Sans parcours précisé, le skill demande d'abord « Que veux-tu faire ? ».
@@ -65,9 +65,11 @@ Sans parcours précisé, le skill demande d'abord « Que veux-tu faire ? ».
 - Le relecteur ne demande jamais de changer pour le style ou le ton les lignes que tu as écrites ou validées, seulement pour un problème factuel.
 - Une histoire sérieuse n'est jamais racontée sur un ton moqueur.
 - Le lien annoncé va sur sa propre ligne. Aucun autre lien, pas de hashtag ni d'appel à commenter.
-- Aucun souvenir, personne, citation, chiffre ni résultat inventé. Rien n'est jamais publié ni programmé.
+- Aucun souvenir, personne, citation, chiffre ni résultat inventé. Le skill ne publie jamais le post lui-même.
 
-**Étape suivante :** la boucle « Il te plaît ? » termine le skill. Une fois le commentaire validé, il propose de l'enregistrer comme premier commentaire du post dans BarakaSocial (seulement avec ton accord explicite) ou d'arrêter ici.
+**Avec le connecteur compatible :** avant publication, le premier commentaire reste un simple enregistrement dans le post avec ton accord. Pour les commentaires supplémentaires de ton profil personnel, le skill liste les commentaires gérés avant de rédiger. Tu peux modifier un commentaire en attente, déplacer son envoi ou l'annuler sans réécriture. Une annulation ne supprime rien sur LinkedIn.
+
+Avant publication, choisis un délai de 1 à 20 160 minutes après la publication réelle. Après publication, choisis l'envoi immédiat ou une date future avec fuseau horaire. Pour chaque action, vérifie le profil, le post, l'action, le texte exact et l'horaire. Il faut un accord distinct dans les 10 minutes suivant cet aperçu. Le skill relit ensuite la liste sans relancer en cas de doute. Tu peux toujours copier ou arrêter, même sans connecteur.
 
 <a id="examples"></a>
 ## Demandes à copier

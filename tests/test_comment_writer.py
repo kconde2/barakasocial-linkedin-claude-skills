@@ -1,6 +1,8 @@
 """linkedin-comment-writer: first-comment flow, one question, one comment, loop until liked, shared copies, outside catalogues."""
+import os
 from pathlib import Path
 import re
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -55,10 +57,13 @@ class CommentWriterTest(unittest.TestCase):
                        "A reply is never saved to BarakaSocial"):
             self.assertIn(needle, reply)
 
-    def test_second_comment_is_never_saved(self):
-        second = section(self.skill, "## Second comment")
-        self.assertIn("BarakaSocial stores only the first comment", second)
-        self.assertIn("never save a second comment there", second)
+    def test_managed_comment_contract(self):
+        managed = section(self.skill, "## Managed actions")
+        for field in ("prepare_own_post_comment", "after_publication", "delayMinutes",
+                      "scheduledAt", "commentId", "editable", "confirmationToken",
+                      "10 minutes", "confirmed", "copy only"):
+            self.assertIn(field, managed)
+        self.assertLess(managed.index("apply_own_post_comment"), managed.rindex("list_own_post_comments"))
 
     def test_announced_link_is_mandatory_and_never_invented(self):
         read = section(self.skill, "### 1. Read the post")
@@ -134,6 +139,110 @@ class CommentWriterTest(unittest.TestCase):
             french = path.read_text()
             self.assertNotIn("\u2019", french)
             self.assertIsNone(re.search(r", (et|ou|ni|mais|donc|or|car) ", french), path)
+
+
+class CommentFlowTest(unittest.TestCase):
+    def setUp(self):
+        state = tempfile.TemporaryDirectory()
+        self.addCleanup(state.cleanup)
+        self.env = dict(os.environ, BARAKASOCIAL_FLOW_DIR=state.name)
+
+    def flow(self, *args, refused=False):
+        result = subprocess.run([sys.executable, str(SKILL / 'scripts/flow.py'), *args],
+                                env=self.env, text=True, capture_output=True)
+        if refused:
+            self.assertNotEqual(result.returncode, 0, args)
+            self.assertIn('GATE:', result.stderr)
+            return result.stderr
+        self.assertEqual(result.returncode, 0, result.stderr)
+        return result.stdout
+
+    def answer(self, step, text, *args):
+        self.flow('author', text)
+        return self.flow('done', step, '--answer', text, *args)
+
+    def draft(self):
+        for step in ('write', 'check', 'review'):
+            self.flow('done', step)
+        return self.answer('like', 'Le texte me plaît')
+
+    def test_first_and_routed_keep_separate_save(self):
+        for mode in ('first', 'routed'):
+            self.flow('start', mode)
+            self.flow('done', 'read')
+            for step in ('replace', 'link'):
+                self.flow('skip', step, '--reason', 'absent')
+            self.answer('angle', 'Une nuance')
+            self.draft()
+            self.flow('done', 'save', '--answer', 'Le texte me plaît', refused=True)
+            end = self.answer('save', 'Enregistre le premier commentaire')
+            if mode == 'routed':
+                end = self.flow('done', 'handback')
+            self.assertIn('terminé', end)
+
+    def test_reply_ends_at_like(self):
+        self.flow('start', 'reply')
+        self.flow('done', 'read')
+        self.answer('ctype', 'Une question')
+        self.assertIn('terminé', self.draft())
+        self.flow('done', 'prepare', refused=True)
+
+    def test_actions_require_latest_preview_and_fresh_choice(self):
+        for action in ('schedule', 'publish', 'update', 'cancel'):
+            with self.subTest(action=action):
+                writing = action in ('schedule', 'publish')
+                self.flow('start', 'second' if writing else 'manage')
+                self.flow('done', 'read')
+                if writing:
+                    self.flow('done', 'follow', '--answer', 'Une source', refused=True)
+                self.flow('done', 'list')
+                if writing:
+                    self.answer('follow', 'Une source')
+                    self.draft()
+                self.flow('offer', 'copy', action)
+                self.answer('action', action, '--choice', action)
+                self.flow('author', 'Accord prématuré')
+                self.flow('done', 'prepare')
+                self.flow('author', 'Avant la question')
+                self.flow('offer', 'copy', 'apply')
+                self.flow('skip', 'confirm', '--reason', 'inutile', refused=True)
+                args = ('done', 'confirm', '--choice', 'apply', '--answer')
+                self.assertIn('since this question', self.flow(*args, 'Accord prématuré', refused=True))
+                self.assertIn('since this question', self.flow(*args, 'Avant la question', refused=True))
+                self.flow('author', 'go')
+                self.flow(*args, 'go', refused=True)
+                self.flow('done', 'verify', refused=True)
+                self.answer('confirm', 'Je confirme cette action', '--choice', 'apply')
+                self.assertIn('terminé', self.flow('done', 'verify'))
+
+    def test_change_invalidates_preview_then_refusal_stops(self):
+        self.flow('start', 'manage')
+        self.flow('done', 'read')
+        self.flow('done', 'list')
+        self.flow('offer', 'publish', refused=True)
+        for timing in ('15 minutes', '60 minutes'):
+            self.flow('offer', 'copy', 'update')
+            self.answer('action', timing, '--choice', 'update')
+            self.flow('done', 'prepare')
+            self.flow('offer', 'copy', 'apply')
+            if timing == '15 minutes':
+                self.flow('author', 'Changer le délai')
+                self.flow('back', 'action', '--answer', 'Changer le délai')
+                self.flow('done', 'confirm', '--choice', 'apply', '--answer', timing, refused=True)
+        self.answer('confirm', 'Arrêter ici', '--choice', 'stop')
+        self.flow('stop', '--reason', 'Refus')
+        self.flow('done', 'verify', refused=True)
+
+    def test_copy_only_stops_before_prepare(self):
+        self.flow('start', 'second')
+        self.flow('done', 'read')
+        self.flow('done', 'list')
+        self.answer('follow', 'Une précision')
+        self.draft()
+        self.flow('offer', 'copy')
+        self.answer('action', 'Copier', '--choice', 'copy')
+        self.flow('stop', '--reason', 'Copie seule')
+        self.flow('done', 'prepare', refused=True)
 
 
 if __name__ == "__main__":

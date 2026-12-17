@@ -13,12 +13,12 @@ The [analyzer cases](../tests/analyzer-manual-cases.md) cover MCP availability, 
 The repository stays simple:
 
 ```text
-skills/<skill>/SKILL.md                   Installable instructions (19 skills)
+skills/<skill>/SKILL.md                   Installable instructions (22 skills)
 skills/*/references/process.md           Shared process map and interaction rules, identical in every skill
 skills/*/references/personalization.md   Shared personalization guidance
 skills/*/references/profile-schema.md    Shared private profile schema: sections, objectives and required sections, onboarding progress (identical in the 12 skills that read the profile)
-skills/linkedin-image-*/references/panels.md   Shared panel layouts, identical in the 5 image skills (finder, meme, its 2 source specialists, infographic)
-skills/*/scripts/flow.json               Locked workflow of a skill: steps, modes, loops (18 skills)
+skills/linkedin-image-*/references/panels.md   Shared panel layouts, identical in image skills that use the shared panel catalogue
+skills/*/scripts/flow.json               Locked workflow of a skill: steps, modes, loops (21 skills)
 skills/*/scripts/flow.py                 Workflow gate, byte-identical in every locked skill
 skills/*/scripts/check_post.py           Mechanical post checks (typography, layout, French narration tense), identical in the 8 skills that write text (with references/reviewer.md)
 docs/processus/                          Process diagrams and atlas (scripts/build_process_atlas.py)
@@ -32,6 +32,8 @@ public-skills.json                       Published version of each skill, read b
 ```
 
 Check the packaging and rebuild the ZIP with Python 3:
+
+To exercise the Human faces and Captioned montage renderer tests, use Python 3.9+ with Pillow. Check both modes with test images: no association without two separate approvals, no history without readback. Never put manifests, photos, evidence or history inside skill folders.
 
 ```sh
 python3 -m unittest discover -s tests -p 'test_*.py'
@@ -51,6 +53,9 @@ python3 scripts/package_skill.py linkedin-image-finder
 python3 scripts/package_skill.py linkedin-image-meme
 python3 scripts/package_skill.py linkedin-image-meme-programmerhumor
 python3 scripts/package_skill.py linkedin-image-meme-imgflip
+python3 scripts/package_skill.py linkedin-image-meme-human
+python3 scripts/package_skill.py linkedin-image-meme-caption
+python3 scripts/package_skill.py linkedin-image-photo
 python3 scripts/package_skill.py linkedin-image-infographic
 python3 scripts/package_skill.py linkedin-onboarding
 ```
@@ -88,7 +93,7 @@ Every skill follows the same interaction rules, written in [AGENTS.md](../AGENTS
 - **Next step at the end of each run**: 2 to 4 steps of the shared process written at the end of the final message, recommended first, plus "stop here". A number or the user's words is the pick; "go" opens the native question card with exactly those steps. No action outside the listed steps.
 - **Where the work stands**: every step line printed by `flow.py` carries the trail of the mode (✓ done, – skipped, ● current, ○ to do), shown at the top of each reply.
 - **Changing or adding a skill**: update `references/process.md` in one skill folder, copy it to all the others (the tests check the copies are identical), update the process diagrams in `docs/processus/`, rebuild the atlas with `python3 scripts/build_process_atlas.py` and update both READMEs.
-- **Naming of specialists**: a router's specialist takes the router's name plus its specialty. Image Finder routes to `linkedin-image-meme` and `linkedin-image-infographic`, and Image Meme routes its sources to `linkedin-image-meme-programmerhumor` and `linkedin-image-meme-imgflip`; Post Writer routes to `linkedin-post-writer-<specialty>` (`linkedin-post-writer-sales` and `linkedin-post-writer-from-image` today; later `-story`, `-opinion`, `-calcul`). The router keeps an extensible routing table, passes the material and every choice already made, looks for the sibling `../<specialist>/SKILL.md` first and, when the specialist is missing, says so and offers to install it.
+- **Naming of specialists**: a router's specialist takes the router's name plus its specialty. Image Finder routes to `linkedin-image-meme`, `linkedin-image-photo` and `linkedin-image-infographic`, and Image Meme routes its sources to `linkedin-image-meme-programmerhumor`, `linkedin-image-meme-imgflip`, `linkedin-image-meme-human` and `linkedin-image-meme-caption`; Post Writer routes to `linkedin-post-writer-<specialty>` (`linkedin-post-writer-sales` and `linkedin-post-writer-from-image` today; later `-story`, `-opinion`, `-calcul`). The router keeps an extensible routing table, passes the material and every choice already made, looks for the sibling `../<specialist>/SKILL.md` first and, when the specialist is missing, says so and offers to install it.
 
 ## Update helper distribution
 
@@ -98,7 +103,7 @@ Every skill ships a Python standard-library helper as `scripts/skill_updates.py`
 | --- | --- | --- | --- | --- |
 | Legacy | `scripts/skill_updates.py` | `updates.json` | `~/.cache/barakasocial/skill-updates` | the first five skills |
 | Visual | `scripts/image_skill_updates.py` | `image-updates.json` | `~/.cache/barakasocial/image-skill-updates` | Image Finder (and the old name Meme Finder) |
-| More | `scripts/more_skill_updates.py` | `more-updates.json` | `~/.cache/barakasocial/more-skill-updates` | the 13 others |
+| More | `scripts/more_skill_updates.py` | `more-updates.json` | `~/.cache/barakasocial/more-skill-updates` | the 16 others |
 
 Never add a name to `updates.json` or `image-updates.json`: installed clients of those families would stop seeing any update. The More helper skips names it does not know, so a new skill joins `more-updates.json` by adding its name to `SKILLS` in `scripts/more_skill_updates.py` (then the same copy in every skill of the family, and `MORE_UPDATES` in `tests/workflow_lock.py`). Keep each skill's copy identical to its family's source helper. Run python3 -m unittest discover -s tests -p 'test_*.py' before packaging.
 

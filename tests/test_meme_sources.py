@@ -1,4 +1,4 @@
-"""Image Meme routes the meme sources to two specialists: ProgrammerHumor and Imgflip."""
+"""Image Meme routes the meme sources to four specialists: ProgrammerHumor, Imgflip, Human faces and Captioned montage."""
 from pathlib import Path
 import re
 import sys
@@ -12,7 +12,8 @@ from package_skill import package_skill
 from workflow_lock import archive_names
 
 ROUTER = "linkedin-image-meme"
-SPECIALISTS = ("linkedin-image-meme-programmerhumor", "linkedin-image-meme-imgflip")
+SPECIALISTS = ("linkedin-image-meme-programmerhumor", "linkedin-image-meme-imgflip", "linkedin-image-meme-human")
+ALL_SOURCES = (*SPECIALISTS, "linkedin-image-meme-caption")
 SHARED = ("panels.md", "process.md")
 # No other product of the maintainer than BarakaSocial, no post id, no personal figure.
 PRIVATE = (re.compile(r"Baraka(?!Social)[A-Z]\w+"), re.compile(r"\b\d{5,}\b"), re.compile(r"\bTJM\b"),
@@ -37,7 +38,7 @@ class MemeSourcesTest(unittest.TestCase):
 
     def test_router_lists_its_specialists(self):
         text = read(ROUTER)
-        for name in SPECIALISTS:
+        for name in ALL_SOURCES:
             self.assertIn(f"| {name} |", text)
         self.assertIn("../<specialist>/SKILL.md", text)
         self.assertIn("If a specialist is missing, say so and offer to install it", text)
@@ -79,13 +80,14 @@ class MemeSourcesTest(unittest.TestCase):
             self.assertIn("more than one very common classic per table", text, name)
 
     def test_specialists_search_only_their_source_and_hand_back(self):
-        ph, imgflip = (read(name) for name in SPECIALISTS)
+        ph, imgflip, human = (read(name) for name in SPECIALISTS)
         self.assertIn("programmerhumor.io/search?q=", ph)
         self.assertNotIn("imgflip.com/memetemplates", ph)
         self.assertIn("imgflip.com/memetemplates", imgflip)
         self.assertIn("no Imgflip API", imgflip)
         self.assertIn("political, sexual", ph)
-        for text in (ph, imgflip):
+        self.assertIn("native web tools and authorized albums", human)
+        for text in (ph, imgflip, human):
             self.assertIn("The router displays the table and asks", text)
             self.assertIn("## Next step", text)
             self.assertIn("references/process.md", text)
@@ -108,13 +110,22 @@ class MemeSourcesTest(unittest.TestCase):
                 second = package_skill(name, Path(folder) / "b.zip")
                 self.assertEqual(first.read_bytes(), second.read_bytes())
                 with zipfile.ZipFile(first) as bundle:
-                    self.assertEqual(bundle.namelist(),
-                                     archive_names(name, ["SKILL.md"] + [f"references/{ref}" for ref in SHARED]))
+                    files = ["SKILL.md"] + [f"references/{ref}" for ref in SHARED]
+                    if name == "linkedin-image-meme-human":
+                        files.extend(["references/reaction-pairs.md", "scripts/human.py"])
+                    self.assertEqual(bundle.namelist(), archive_names(name, files))
+
+    def test_caption_renderer_is_scoped_to_its_own_archive(self):
+        from package_skill import RENDERERS, SCRIPTS
+        renderer = "scripts/caption.py"
+        self.assertNotIn(renderer, SCRIPTS)
+        self.assertEqual([name for name, script in RENDERERS.items() if script == renderer],
+                         ["linkedin-image-meme-caption"])
 
     def test_stay_out_of_catalogues_until_published(self):
         for catalogue in ("updates.json", "image-updates.json"):
             text = (ROOT / catalogue).read_text()
-            for name in SPECIALISTS:
+            for name in ALL_SOURCES:
                 self.assertNotIn(name, text, catalogue)
 
     def test_readmes_linked_and_french_typography(self):
@@ -132,7 +143,7 @@ class MemeSourcesTest(unittest.TestCase):
 
     def test_process_doc_shows_the_routing(self):
         doc = (ROOT / "docs/processus/04-meme.md").read_text()
-        for needle in ("```mermaid", "Image Meme ProgrammerHumor", "Image Meme Imgflip", "choix multiple",
+        for needle in ("```mermaid", "Image Meme ProgrammerHumor", "Image Meme Imgflip", "Image Meme Caption", "choix multiple",
                        "valable pour chaque source", "#03-trouver-une-image"):
             self.assertIn(needle, doc)
 

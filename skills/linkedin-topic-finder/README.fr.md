@@ -90,6 +90,10 @@ Pour revenir sur une grande idée, demande un nouvel exemple, une objection ou u
 **Étape suivante :** À la fin de chaque exécution, le skill propose en une question les étapes suivantes possibles du processus BarakaSocial (rédiger le sujet choisi avec Post Writer, d'autres sujets), la recommandée en premier, puis attend ton choix. Ce skill n'enregistre rien lui-même.
 
 <a id="examples"></a>
+## Ouvrir la discussion ou revenir sur une conviction
+
+À partir des seules sources que tu autorises, Suzie explique quelle situation donne le plus de raisons de confronter ses expériences ou ses avis. Elle précise qui doit décider, ce qui est en jeu et ce que les faits permettent de dire. Tu peux reprendre un message que tu as confirmé si un cas nouveau le met à l'épreuve. Un autre titre ne suffit pas. Suzie signale les doublons et les lacunes dans les éléments qu'elle peut vérifier.
+
 ## Demandes prêtes à copier
 
 Remplace les éléments entre crochets. Ce sont des demandes dans le chat, pas des commandes de terminal.

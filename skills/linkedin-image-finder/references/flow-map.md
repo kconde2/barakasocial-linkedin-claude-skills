@@ -4,8 +4,8 @@ Generated from `scripts/flow.json` and the shared `references/process.md` (do no
 
 ## Where this skill sits
 
-Next steps of the other skills that lead here: `linkedin-post-writer`, `linkedin-post-writer-sales`, `linkedin-post-analyzer`, `linkedin-image-meme`, `linkedin-image-infographic`, `linkedin-image-meme-programmerhumor`, `linkedin-image-meme-imgflip`.
-Next steps from here: `linkedin-comment-writer` (Premier commentaire (Comment Writer)), `linkedin-post-writer`, `linkedin-image-meme`, `linkedin-image-infographic`.
+Next steps of the other skills that lead here: `linkedin-post-writer`, `linkedin-post-writer-sales`, `linkedin-post-analyzer`, `linkedin-image-meme`, `linkedin-image-photo`, `linkedin-image-meme-caption`, `linkedin-image-infographic`, `linkedin-image-meme-programmerhumor`, `linkedin-image-meme-human`, `linkedin-image-meme-imgflip`.
+Next steps from here: `linkedin-comment-writer` (Premier commentaire (Comment Writer)), `linkedin-post-writer`, `linkedin-image-meme`, `linkedin-image-photo`, `linkedin-image-infographic`.
 
 Legend (French, as shown to the author): Légende (diagramme d'états UML) : le grand cadre est le skill, ses étapes dedans dans l'ordre · cadre en pointillés : étape que l'agent peut sauter en disant pourquoi, les autres sont obligatoires · 👤 étape de l'auteur (l'agent pose la question puis attend sa réponse) · 📌 matière réelle exigée (qui, quoi, quand) · flèche « boucle » : retour vers une étape antérieure que l'auteur peut demander · losange : question de suite posée à l'auteur, une flèche par suite déclarée (vers un autre skill, un retour ou l'arrêt) · ● début, ◉ fin.
 

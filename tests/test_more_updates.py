@@ -1,4 +1,4 @@
-"""Third update family: more-updates.json for the 13 skills outside updates.json and image-updates.json.
+"""Third update family: more-updates.json for the 16 skills outside updates.json and image-updates.json.
 
 Published helpers of the two older families raise "Unknown skill in catalog" for any name outside their
 allowlist, which makes the whole catalog unavailable to them. So these skills never enter those catalogs:
@@ -48,9 +48,9 @@ def record(name, version, files, notes="Note"):
 
 
 class FamilyTest(unittest.TestCase):
-    def test_family_is_the_thirteen_skills_and_disjoint_from_older_families(self):
+    def test_family_is_the_sixteen_skills_and_disjoint_from_older_families(self):
         self.assertEqual(more.SKILLS, MORE_UPDATES)
-        self.assertEqual(len(more.SKILLS), 13)
+        self.assertEqual(len(more.SKILLS), 16)
         self.assertFalse(set(more.SKILLS) & set(legacy.SKILLS))
         self.assertFalse(set(more.SKILLS) & set(IMAGE_PUBLISHED_ALLOWLIST))
         every = {p.name for p in (ROOT / "skills").iterdir() if (p / "SKILL.md").exists()}

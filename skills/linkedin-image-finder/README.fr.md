@@ -4,15 +4,15 @@
 
 [Catalogue](../../README.md) · [Français](README.fr.md) · [English](README.md)
 
-Vérifier que le post est prêt, décider s'il lui faut une image et de quel type (mème, infographie, image générée) puis passer la main au bon spécialiste ou proposer des pistes générées et donner le prompt.
+Vérifier que le post est prêt, décider s'il lui faut une image et de quel type (Photo contextuelle, mème, infographie, image générée) puis passer la main au bon spécialiste ou proposer des pistes générées et donner le prompt.
 
 <a id="install"></a>
 ## Installation
 
 ```text
-Installe linkedin-image-finder, linkedin-image-meme, linkedin-image-meme-programmerhumor, linkedin-image-meme-imgflip et linkedin-image-infographic
+Installe linkedin-image-finder, linkedin-image-photo, linkedin-image-meme, linkedin-image-meme-programmerhumor, linkedin-image-meme-caption, linkedin-image-meme-human, linkedin-image-meme-imgflip et linkedin-image-infographic
 Repository: https://github.com/kconde2/barakasocial-linkedin-claude-skills
-Folders: skills/linkedin-image-finder, skills/linkedin-image-meme, skills/linkedin-image-meme-programmerhumor, skills/linkedin-image-meme-imgflip and skills/linkedin-image-infographic
+Folders: skills/linkedin-image-finder, skills/linkedin-image-photo, skills/linkedin-image-meme, skills/linkedin-image-meme-programmerhumor, skills/linkedin-image-meme-caption, skills/linkedin-image-meme-human, skills/linkedin-image-meme-imgflip and skills/linkedin-image-infographic
 Copy each complete folder, including references/ and scripts/.
 If linkedin-meme-finder is installed, delete that old folder after installing linkedin-image-meme.
 Compare existing installations before replacing them. Preserve personal preferences.
@@ -20,7 +20,11 @@ Compare existing installations before replacing them. Preserve personal preferen
 
 [ZIP preview.34](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.34/linkedin-image-finder.zip)
 
-Image Finder confie chaque type d'image à son spécialiste : [Image Meme](../linkedin-image-meme/README.fr.md) pour les mèmes (ex-Meme Finder : supprime l'ancien dossier `linkedin-meme-finder` après l'avoir installé) et [Image Infographic](../linkedin-image-infographic/README.fr.md) pour les infographies. Pour un mème, les sources sont demandées dans le même appel que le type, en bloc à choix multiple : ProgrammerHumor (mèmes déjà montés pour les développeurs, conseillé, en premier) et Imgflip (modèles vides), sans option « les deux » à part. Le nombre de propositions vaut pour chaque source cochée. Image Meme lance ensuite [Image Meme ProgrammerHumor](../linkedin-image-meme-programmerhumor/README.fr.md) et [Image Meme Imgflip](../linkedin-image-meme-imgflip/README.fr.md). [Performance Review](../linkedin-performance-review/README.fr.md) construit le playbook privé que ce skill lit.
+Image Finder confie chaque type d'image à son spécialiste : [Image Photo](../linkedin-image-photo/README.fr.md) pour les photos réelles, [Image Meme](../linkedin-image-meme/README.fr.md) pour les mèmes (ex-Meme Finder : supprime l'ancien dossier `linkedin-meme-finder` après l'avoir installé) et [Image Infographic](../linkedin-image-infographic/README.fr.md) pour les infographies. Pour un mème, les sources sont demandées dans le même appel que le type, en bloc à choix multiple : ProgrammerHumor (mèmes déjà montés pour les développeurs, conseillé, en premier), Imgflip (modèles vides), Visages humains et Montage légendé, sans option « les deux » à part. Le nombre de propositions vaut pour chaque source cochée. Image Meme lance les spécialistes choisis : [Image Meme ProgrammerHumor](../linkedin-image-meme-programmerhumor/README.fr.md), [Image Meme Human](../linkedin-image-meme-human/README.fr.md), [Image Meme Caption](../linkedin-image-meme-caption/README.fr.md) et [Image Meme Imgflip](../linkedin-image-meme-imgflip/README.fr.md). [Performance Review](../linkedin-performance-review/README.fr.md) construit le playbook privé que ce skill lit.
+
+[Photo contextuelle](../linkedin-image-photo/README.fr.md) est un type dans Image Finder : une vraie photo sans texte ajouté, pas une scène générée. Pour un mème, choisis [Montage légendé](../linkedin-image-meme-caption/README.fr.md) : une photo au-dessus d'une légende sur fond blanc ou un titre puis deux lignes avec photos contrastées à gauche et texte à droite. Les sujets peuvent être différents. Installe le spécialiste de chaque parcours ou utilise-le directement. Si tu nommes le format, la question n'est pas reposée. Vérifie la source et les droits de chaque photo avant tout envoi.
+
+[Visages humains](../linkedin-image-meme-human/README.fr.md) compare deux réactions de la même personne. Nomme cette source pour la choisir directement. La galerie précède les boutons. Preuve et contrôle humain des droits obligatoires avant utilisation. Historique local seulement après association vérifiée.
 
 ## Utilisation
 
@@ -29,7 +33,7 @@ Utilise linkedin-image-finder pour ce post :
 [coller le post]
 ```
 
-Le skill vérifie d'abord le post : un post faible se corrige avant toute image et certains posts n'en ont pas besoin. Il conseille ensuite un type d'image avec sa raison et te laisse choisir : mème (Image Meme), infographie (Image Infographic), image générée (fausse photo, cases, scène, faux écran, gérée ici), mélange ou pas d'image. Chaque type donne trois pistes par défaut. Le tableau des propositions s'affiche dans la conversation (dans Hermes desktop avec sa directive d'aperçu, jamais une liste de grandes images). Quand ton agent ne l'affiche qu'à la fin de sa réponse, le skill te demande de regarder puis de dire go ou de répondre par un numéro et pose la question seulement ensuite. Pour une image générée il écrit le prompt final et la génère si ton agent sait le faire, sinon il te donne le prompt à utiliser dans un autre outil.
+Le skill vérifie d'abord le post : un post faible se corrige avant toute image et certains posts n'en ont pas besoin. Il conseille ensuite un type d'image avec sa raison et te laisse choisir : Photo contextuelle (Image Photo), mème (Image Meme), infographie (Image Infographic), image générée (fausse photo, cases, scène, faux écran, gérée ici), mélange ou pas d'image. Chaque type donne trois pistes par défaut. Le tableau des propositions s'affiche dans la conversation (dans Hermes desktop avec sa directive d'aperçu, jamais une liste de grandes images). Quand ton agent ne l'affiche qu'à la fin de sa réponse, le skill te demande de regarder puis de dire go ou de répondre par un numéro et pose la question seulement ensuite. Pour une image générée il écrit le prompt final et la génère si ton agent sait le faire, sinon il te donne le prompt à utiliser dans un autre outil.
 
 Le skill choisit aussi le découpage de l'image en cases (3 cases empilées, grille 2×2, texte en haut + réaction en dessous…) en comptant les temps du post, avec la chute dans la dernière case. Si ton playbook privé contient une section `Winning layouts (apply by default)`, il applique ces lignes sans te redemander et signale en une ligne toute proposition qui s'en écarte. Tu peux toujours demander autre chose. Les propositions arrivent toujours dans un tableau : miniature (ou maquette rapide si l'image n'existe pas encore), découpage, texte exact de chaque case, case de la chute et raison.
 

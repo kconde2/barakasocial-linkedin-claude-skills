@@ -11,12 +11,12 @@ Les [cas de recette de l'analyse](../tests/analyzer-manual-cases.md) couvrent l'
 Les fichiers restent simples :
 
 ```text
-skills/<skill>/SKILL.md                   Instructions installables (19 skills)
+skills/<skill>/SKILL.md                   Instructions installables (22 skills)
 skills/*/references/process.md           Carte du processus et règles d'interaction, identique dans chaque skill
 skills/*/references/personalization.md   Personnalisation commune
 skills/*/references/profile-schema.md    Schéma du profil privé partagé : sections, objectifs et sections exigées, avancement de l'onboarding (identique dans les 12 skills qui lisent le profil)
-skills/linkedin-image-*/references/panels.md   Découpages en cases, copie identique dans les 5 skills d'image (finder, meme, ses 2 spécialistes de source, infographic)
-skills/*/scripts/flow.json               Workflow verrouillé d'un skill : étapes, modes, boucles (18 skills)
+skills/linkedin-image-*/references/panels.md   Découpages en cases, copie identique dans les skills d'image qui utilisent le catalogue de cases
+skills/*/scripts/flow.json               Workflow verrouillé d'un skill : étapes, modes, boucles (21 skills)
 skills/*/scripts/flow.py                 Garde-fou du workflow, identique octet pour octet dans chaque skill verrouillé
 skills/*/scripts/check_post.py           Contrôles mécaniques d'un post (typographie, mise en forme, temps du récit en français), identique dans les 8 skills qui écrivent du texte (avec references/reviewer.md)
 docs/processus/                          Schémas du processus et atlas (scripts/build_process_atlas.py)
@@ -30,6 +30,8 @@ public-skills.json                       Version publiée de chaque skill, lue p
 ```
 
 Pour vérifier le packaging et reconstruire le ZIP avec Python 3 :
+
+Pour exécuter les tests des moteurs Visages humains et Montage légendé, utilise Python 3.9+ avec Pillow. Vérifie les deux modes avec des images de test : aucune association sans deux accords distincts, aucun historique sans relecture. Ne place jamais de manifeste, photo, preuve ou historique dans les dossiers des skills.
 
 ```sh
 python3 -m unittest discover -s tests -p 'test_*.py'
@@ -49,6 +51,9 @@ python3 scripts/package_skill.py linkedin-image-finder
 python3 scripts/package_skill.py linkedin-image-meme
 python3 scripts/package_skill.py linkedin-image-meme-programmerhumor
 python3 scripts/package_skill.py linkedin-image-meme-imgflip
+python3 scripts/package_skill.py linkedin-image-meme-human
+python3 scripts/package_skill.py linkedin-image-meme-caption
+python3 scripts/package_skill.py linkedin-image-photo
 python3 scripts/package_skill.py linkedin-image-infographic
 python3 scripts/package_skill.py linkedin-onboarding
 ```
@@ -61,7 +66,7 @@ Les [cas du Topic Finder](../tests/topic-finder-manual-cases.md) couvrent les r�
 
 ## Modifier un workflow verrouillé
 
-Les étapes d'un skill verrouillé, leur ordre, celles qui reviennent à l'auteur (`author`), qui demandent un oui frais (`consent`), qui peuvent être sautées (`skippable`, `autoskip`) ou qui exigent une matière réelle (`material`), les boucles de chaque mode et les suites déclarées de sa dernière étape de l'auteur (`choices` : `handoff` vers un autre skill avec `handoff_mode` et `returns`, `loop` vers une étape antérieure, ou `stop` ; proposées avec `flow.py offer`, choisies avec `flow.py done <étape> --choice`) sont dans son `scripts/flow.json`. `scripts/flow.py` est le même moteur dans chaque skill verrouillé : ne jamais modifier une seule copie.
+Les étapes d'un skill verrouillé, leur ordre, celles qui reviennent à l'auteur (`author`), qui demandent un oui frais (`consent`), qui peuvent être sautées (`skippable`, `autoskip`) ou qui exigent une matière réelle (`material`), les boucles de chaque mode et les suites déclarées de sa dernière étape de l'auteur (`choices` : `handoff` vers un autre skill avec `handoff_mode` et `returns`, `loop` vers une étape antérieure ou `stop` ; proposées avec `flow.py offer`, choisies avec `flow.py done <étape> --choice`) sont dans son `scripts/flow.json`. `scripts/flow.py` est le même moteur dans chaque skill verrouillé : ne jamais modifier une seule copie.
 
 1. Modifier `skills/<skill>/scripts/flow.json` (et la section `## Workflow lock` de son SKILL.md quand les modes, étapes ou boucles qu'elle cite changent). Une boucle revient vers une étape antérieure du même mode.
 2. Régénérer les diagrammes puis l'atlas :
@@ -85,7 +90,7 @@ Tous les skills suivent les mêmes règles d'interaction, écrites dans [AGENTS.
 - **Étape suivante à la fin de chaque exécution** : 2 à 4 étapes du processus partagé écrites à la fin du message final, la recommandée en premier, plus « arrêter ici ». Un numéro ou les mots de l'utilisateur valent choix ; « go » ouvre la carte de question native avec exactement ces étapes. Aucune action hors de cette liste.
 - **Où en est le travail** : chaque ligne d'étape imprimée par `flow.py` porte le fil du mode (✓ fait, – sauté, ● en cours, ○ à venir), montré en tête de chaque réponse.
 - **Modifier ou ajouter un skill** : mettre à jour `references/process.md` dans un dossier de skill, le copier dans tous les autres (les tests vérifient que les copies sont identiques), mettre à jour les schémas de `docs/processus/`, régénérer l'atlas avec `python3 scripts/build_process_atlas.py` et mettre à jour les deux README.
-- **Nom des spécialistes** : le spécialiste d'un aiguilleur reprend le nom du parent suivi de sa spécialité. Image Finder confie à `linkedin-image-meme` et `linkedin-image-infographic` et Image Meme confie ses sources à `linkedin-image-meme-programmerhumor` et `linkedin-image-meme-imgflip` ; Post Writer confie à `linkedin-post-writer-<spécialité>` (`linkedin-post-writer-sales` et `linkedin-post-writer-from-image` aujourd'hui, plus tard `-story`, `-opinion`, `-calcul`). L'aiguilleur garde une table de routage extensible, transmet la matière et tous les choix déjà faits, cherche d'abord le dossier frère `../<spécialiste>/SKILL.md` et, si le spécialiste manque, le dit et propose de l'installer.
+- **Nom des spécialistes** : le spécialiste d'un aiguilleur reprend le nom du parent suivi de sa spécialité. Image Finder confie à `linkedin-image-meme`, `linkedin-image-photo` et `linkedin-image-infographic` et Image Meme confie ses sources à `linkedin-image-meme-programmerhumor`, `linkedin-image-meme-imgflip`, `linkedin-image-meme-human` et `linkedin-image-meme-caption` ; Post Writer confie à `linkedin-post-writer-<spécialité>` (`linkedin-post-writer-sales` et `linkedin-post-writer-from-image` aujourd'hui, plus tard `-story`, `-opinion`, `-calcul`). L'aiguilleur garde une table de routage extensible, transmet la matière et tous les choix déjà faits, cherche d'abord le dossier frère `../<spécialiste>/SKILL.md` et, si le spécialiste manque, le dit et propose de l'installer.
 
 ## Distribution du script de mise à jour
 
@@ -95,7 +100,7 @@ Chaque skill embarque un script Python sans dépendance (`scripts/skill_updates.
 | --- | --- | --- | --- | --- |
 | Historique | `scripts/skill_updates.py` | `updates.json` | `~/.cache/barakasocial/skill-updates` | les cinq premiers skills |
 | Visuels | `scripts/image_skill_updates.py` | `image-updates.json` | `~/.cache/barakasocial/image-skill-updates` | Image Finder (et l'ancien nom Meme Finder) |
-| Autres | `scripts/more_skill_updates.py` | `more-updates.json` | `~/.cache/barakasocial/more-skill-updates` | les 13 autres |
+| Autres | `scripts/more_skill_updates.py` | `more-updates.json` | `~/.cache/barakasocial/more-skill-updates` | les 16 autres |
 
 N'ajoute jamais un nom à `updates.json` ni à `image-updates.json` : les installations de ces familles ne verraient plus aucune mise à jour. Le script de la famille Autres ignore les noms qu'il ne connaît pas : un nouveau skill rejoint `more-updates.json` en ajoutant son nom à `SKILLS` dans `scripts/more_skill_updates.py` (puis la même copie dans chaque skill de la famille et `MORE_UPDATES` dans `tests/workflow_lock.py`). Chaque copie reste identique au script source de sa famille. `scripts/build_more_update_catalog.py` refuse un ZIP sans ce script.
 

@@ -8,7 +8,8 @@ SKILLS = (
     "linkedin-image-finder", "linkedin-image-meme", "linkedin-image-infographic", "linkedin-onboarding",
     "linkedin-post-writer-sales", "linkedin-image-meme-programmerhumor", "linkedin-image-meme-imgflip",
     "linkedin-post-writer-from-image", "linkedin-comment-writer", "linkedin-angle-finder",
-    "linkedin-post-compare-top", "linkedin-preferences",
+    "linkedin-image-photo", "linkedin-image-meme-caption",
+    "linkedin-post-compare-top", "linkedin-preferences", "linkedin-image-meme-human",
 )
 SOURCE = ROOT / "skills/linkedin-post-writer/references/process.md"
 

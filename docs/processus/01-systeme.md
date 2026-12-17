@@ -7,7 +7,7 @@ Les données font foi : posts publiés, stats et images. Les skills portent la m
 ```mermaid
 flowchart TD
     ONB["0. Onboarding<br/>profil par sections<br/>reprise possible"] -.-> SUJ
-    SUJ["Sujet<br/>Topic Finder"] --> ANG["Angle<br/>Angle Finder<br/>5 à 6 angles vraiment différents"]
+    SUJ["Sujet<br/>Topic Finder<br/>Comparer les situations pour ouvrir la discussion"] --> ANG["Angle<br/>Angle Finder<br/>5 à 6 angles vraiment différents"]
     MAT(["Matière déjà là<br/>actu, notes, histoire"]) --> ANG
     ANG --> ECR
     ECR -. "nouveau post sans angle choisi" .-> ANG
@@ -24,7 +24,9 @@ flowchart TD
     BEN -. "correction prioritaire" .-> ECR
     BIL -.->|"lignes confirmées"| BEN
     VER -- prêt --> IMG["Trouver une image<br/>Image Finder"]
-    IMG --> MEM["Mème<br/>Image Meme<br/>ProgrammerHumor · Imgflip"]
+    IMG --> MEM["Mème<br/>Image Meme<br/>ProgrammerHumor · Imgflip · Visages humains · Montage légendé"]
+    IMG --> PHOTO["Photo contextuelle<br/>Image Photo"]
+    PHOTO --> ENR
     IMG --> INF["Infographie<br/>Image Infographic"]
     IMG --> ENR["Enregistrer dans BarakaSocial<br/>brouillon sans date + image<br/>avec accord"]
     MEM --> ENR
@@ -54,14 +56,15 @@ flowchart TD
     click PRF href "#13-retenir-une-preference" "Ouvrir le processus"
 ```
 
-- Fin de chaque skill : une seule question avec les 2 à 4 étapes suivantes possibles, la recommandée en premier, plus « arrêter ici ». Rien ne s'enchaîne sans le choix de l'utilisateur. Carte partagée : `references/process.md`, identique dans les 19 skills.
+- Fin de chaque skill : une seule question avec les 2 à 4 étapes suivantes possibles, la recommandée en premier, plus « arrêter ici ». Rien ne s'enchaîne sans le choix de l'utilisateur. Carte partagée : `references/process.md`, identique dans les 22 skills.
 - Enregistrer : seulement avec un connecteur BarakaSocial et l'accord explicite de l'auteur. Brouillon sans date, image associée puis confirmée. Jamais de programmation ni de publication par les skills. Sans connecteur : le texte et le fichier.
 - Onboarding (étape 0) : jamais un préalable. Un skill qui a besoin d'une section manquante la fait remplir sur place puis reprend sa tâche (voir l'onboarding).
 - Profile Optimizer vit à côté du flux : profil (titre, à propos, bannière) appliqué à la main.
 - Skills : `skills/` du dépôt. Playbooks et journal : `~/.config/barakasocial/` (privés).
 - Règle : un skill par étape, un fichier par variante (formes, styles, variantes d'infographie).
-- Skills d'image : préfixe `linkedin-image-*`. Image Finder aiguille, Image Meme et Image Infographic sont les spécialistes. Image Meme aiguille à son tour vers ses spécialistes de source : Image Meme ProgrammerHumor et Image Meme Imgflip.
+- Skills d'image : préfixe `linkedin-image-*`. Image Finder aiguille, Image Photo, Image Meme et Image Infographic sont les spécialistes. Image Meme aiguille à son tour vers ses spécialistes de source : Image Meme ProgrammerHumor, Image Meme Imgflip, Image Meme Human et Image Meme Caption.
 - Écriture : Post Writer aiguille selon le type de post. Les posts de vente et d'opportunité vont à Post Writer Sales (5 temps), les posts construits sur une image que l'auteur a déjà vont à Post Writer From Image, les autres restent dans Post Writer. D'autres spécialistes (histoire, opinion, calcul) pourront s'ajouter à la table de routage.
+- Sujet : pour ouvrir la discussion, Topic Finder compare les enjeux et les désaccords réels à partir des sources autorisées. Pour reprendre une conviction confirmée, il cherche une situation, une décision ou une preuve nouvelle et signale les doublons et les éléments manquants.
 - Angle : Angle Finder part d'une matière déjà là et propose 5 à 6 angles vraiment différents (chacun ouvre sa propre discussion), avec l'émotion visée, la question ouverte et l'action du lecteur. Post Writer l'appelle pour un nouveau post sans angle choisi puis écrit l'histoire et la forme de l'angle choisi. Topic Finder trouve de quoi parler, Angle Finder tourne une matière donnée dans tous les sens.
 - Premier commentaire : Comment Writer, facultatif après l'écriture ou l'enregistrement d'un post. Seul le premier commentaire sous son propre post est disponible ; le deuxième commentaire et la réponse à un commentaire viendront plus tard.
 - Comparer un brouillon : Post Compare Top, facultatif au verdict. Il pose le brouillon à côté de 3 à 5 posts publiés de l'auteur de la même famille (sujet, forme, ouverture, posture) avec leurs impressions réelles, vérifie les ingrédients confirmés du playbook d'écriture puis donne une seule correction prioritaire. Aucune prédiction, aucune écriture dans le compte.

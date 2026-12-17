@@ -40,7 +40,7 @@ Write the first comment for this post: [post]
 | Flow | Status |
 | --- | --- |
 | First comment under your own post (default) | Available |
-| Second comment under your own post | Available: a follow-up, what the comments brought out, or a precision. To copy, never saved |
+| Additional comment under your own post | A follow-up, clarification or source. Copy it or manage it with BarakaSocial |
 | Reply to someone's comment | Available: you paste the comment, the skill detects its type (question, agreement, nuance, joke, hostile criticism) and asks you to confirm it. To copy, never saved |
 
 Without a named flow, the skill first asks "What do you want to do?".
@@ -65,9 +65,11 @@ Without a named flow, the skill first asks "What do you want to do?".
 - The reviewer never asks to change the lines you wrote or validated for style or tone, only for a factual problem.
 - A serious story is never told in a joking tone.
 - The announced link goes in on its own line. No other link, no hashtags, no engagement bait.
-- No invented memory, person, quote, figure or result. Nothing is ever published or scheduled.
+- No invented memory, person, quote, figure or result. The skill never publishes the post itself.
 
-**Next step:** the "Do you like it?" loop ends the skill. Once you like the comment, it offers to save it as the post's first comment in BarakaSocial (only with your explicit agreement) or to stop here.
+**With a compatible connector:** before publication, the first comment is still just saved with the post with your consent. For additional comments on your personal profile, the skill lists managed comments before drafting. You can edit a pending comment, reschedule it or cancel it without rewriting. Cancellation deletes nothing on LinkedIn.
+
+Before publication, choose a delay of 1 to 20,160 minutes after actual publication. After publication, choose immediate delivery or a future date with a time zone. For each action, check the profile, post, action, exact text and timing. Separate approval is required within 10 minutes of that preview. The skill checks the list afterwards and never retries on uncertainty. You can always copy or stop, even without the connector.
 
 <a id="examples"></a>
 ## Ready-to-copy requests
