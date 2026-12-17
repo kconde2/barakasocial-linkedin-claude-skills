@@ -17,7 +17,7 @@ Copy the complete folder.
 Compare existing installations before replacing them. Preserve personal preferences.
 ```
 
-[ZIP preview.37](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.37/linkedin-performance-review.zip)
+[ZIP preview.38](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.38/linkedin-performance-review.zip)
 
 Works with [Image Finder](../linkedin-image-finder/README.md), which reads the playbook.
 
