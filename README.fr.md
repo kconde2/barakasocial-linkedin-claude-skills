@@ -4,7 +4,7 @@
 
 Ton équipe éditoriale LinkedIn, dans Claude, Codex ou Hermes.
 
-22 skills qui travaillent comme une rédaction : chacun a son rôle, suit ses étapes et passe le relais au suivant.
+25 skills qui travaillent comme une rédaction : chacun a son rôle, suit ses étapes et passe le relais au suivant.
 
 Chaque skill est un agent spécialisé de l'équipe : ton assistant prend son rôle quand la tâche l'exige.
 
@@ -35,7 +35,10 @@ Chaque membre de l'équipe est un skill. Son nom technique ne change pas.
 | **Félix · Visuels - Photos** | Trouve des photos réelles sans texte ajouté | [`linkedin-image-photo`](skills/linkedin-image-photo/README.fr.md) |
 | **Léo · Visuels - Montage légendé** | Associe des photos réelles aux mots de ton post | [`linkedin-image-meme-caption`](skills/linkedin-image-meme-caption/README.fr.md) |
 | **Inès · Visuels - Infographies** | Crée les infographies | [`linkedin-image-infographic`](skills/linkedin-image-infographic/README.fr.md) |
-| **Côme · Commentaires** | Le community manager | [`linkedin-comment-writer`](skills/linkedin-comment-writer/README.fr.md) |
+| **Côme · Commentaires** | Choisir le bon spécialiste du commentaire | [`linkedin-comment-writer`](skills/linkedin-comment-writer/README.fr.md) |
+| **Mona · Commentaires - Mes publications** | Ajouter ou gérer un commentaire sous mon post | [`linkedin-comment-writer-own`](skills/linkedin-comment-writer-own/README.fr.md) |
+| **Rita · Commentaires - Réponses** | Répondre à une personne sous mon post ou celui d'un tiers | [`linkedin-comment-writer-reply`](skills/linkedin-comment-writer-reply/README.fr.md) |
+| **Oscar · Commentaires - Autres publications** | Commenter le post de quelqu'un d'autre | [`linkedin-comment-writer-external`](skills/linkedin-comment-writer-external/README.fr.md) |
 | **Anaïs · Analyste** | L'analyste des résultats | [`linkedin-performance-review`](skills/linkedin-performance-review/README.fr.md) |
 | **Prosper · Profil** | Le conseiller de profil | [`linkedin-profile-optimizer`](skills/linkedin-profile-optimizer/README.fr.md) |
 | **Alice · Accueil** | L'accueil, qui apprend à te connaître | [`linkedin-onboarding`](skills/linkedin-onboarding/README.fr.md) |
@@ -54,7 +57,10 @@ Ouvre la fiche d'un skill pour retrouver sa description, son installation et un 
 | Transformer mes notes en post complet | [Post Writer](skills/linkedin-post-writer/README.fr.md) | [Installer](skills/linkedin-post-writer/README.fr.md#install) | Pas nécessaire |
 | Vendre mon offre dans un post : une histoire vraie, le changement, la preuve puis le prix et le lien | [Post Writer Sales](skills/linkedin-post-writer-sales/README.fr.md) | [Installer](skills/linkedin-post-writer-sales/README.fr.md#install) | Pas nécessaire |
 | Écrire un post à partir d'une image que j'ai déjà (mème, capture, photo) | [Post Writer From Image](skills/linkedin-post-writer-from-image/README.fr.md) | [Installer](skills/linkedin-post-writer-from-image/README.fr.md#install) | Pas nécessaire |
-| Écrire le premier commentaire sous mon propre post | [Comment Writer](skills/linkedin-comment-writer/README.fr.md) | [Installer](skills/linkedin-comment-writer/README.fr.md#install) | Pas nécessaire |
+| Choisir le bon spécialiste du commentaire | [Comment Writer](skills/linkedin-comment-writer/README.fr.md) | [Installer](skills/linkedin-comment-writer/README.fr.md#install) | Pas nécessaire |
+| Ajouter ou gérer un commentaire sous mon post | [Comment Writer Own](skills/linkedin-comment-writer-own/README.fr.md) | [Installer](skills/linkedin-comment-writer-own/README.fr.md#install) | Pour gérer |
+| Répondre à une personne sous mon post ou celui d'un tiers | [Comment Writer Reply](skills/linkedin-comment-writer-reply/README.fr.md) | [Installer](skills/linkedin-comment-writer-reply/README.fr.md#install) | Pas nécessaire |
+| Commenter le post de quelqu'un d'autre | [Comment Writer External](skills/linkedin-comment-writer-external/README.fr.md) | [Installer](skills/linkedin-comment-writer-external/README.fr.md#install) | Pas nécessaire |
 | Ajouter à un post terminé une phrase que le lecteur retient | [Takeaway Line](skills/linkedin-takeaway-line/README.fr.md) | [Installer](skills/linkedin-takeaway-line/README.fr.md#install) | Pas nécessaire |
 | Comprendre quoi améliorer dans un brouillon | [Post Analyzer](skills/linkedin-post-analyzer/README.fr.md) | [Installer](skills/linkedin-post-analyzer/README.fr.md#install) | Nécessaire, avec le connecteur MCP |
 | Savoir où en est mon brouillon face à mes meilleurs posts du même type | [Post Compare Top](skills/linkedin-post-compare-top/README.fr.md) | [Installer](skills/linkedin-post-compare-top/README.fr.md#install) | Conseillé, avec le connecteur MCP |
@@ -98,11 +104,11 @@ Indique ton public, ton ton et tes préférences. L'assistant demande seulement 
 
 ## Workflows verrouillés
 
-21 skills suivent un workflow fixe : les étapes de chaque mode, leur ordre, les étapes qui te reviennent et les boucles que tu peux demander sont écrites dans le `scripts/flow.json` du skill. Le `scripts/flow.py` du skill sert de garde-fou : il refuse une étape tant que les précédentes ne sont pas faites ou sautées avec une raison, exige tes propres mots pour tes choix et un oui donné après la question pour enregistrer ou associer une image, puis affiche la ligne « Étape n/N » que l'assistant montre à chaque étape. Topic Finder n'est pas verrouillé. Voir [tous les workflows en diagramme](docs/processus/flows/README.md) : une carte du système par étape, puis un diagramme d'états par skill. Chaque skill verrouillé embarque aussi sa propre carte dans `references/flow-map.md`, pour que l'assistant sache où il en est et ce qui peut venir après.
+24 skills suivent un workflow fixe : les étapes de chaque mode, leur ordre, les étapes qui te reviennent et les boucles que tu peux demander sont écrites dans le `scripts/flow.json` du skill. Le `scripts/flow.py` du skill sert de garde-fou : il refuse une étape tant que les précédentes ne sont pas faites ou sautées avec une raison, exige tes propres mots pour tes choix et un oui donné après la question pour enregistrer ou associer une image, puis affiche la ligne « Étape n/N » que l'assistant montre à chaque étape. Topic Finder n'est pas verrouillé. Voir [tous les workflows en diagramme](docs/processus/flows/README.md) : une carte du système par étape, puis un diagramme d'états par skill. Chaque skill verrouillé embarque aussi sa propre carte dans `references/flow-map.md`, pour que l'assistant sache où il en est et ce qui peut venir après.
 
 ## Mises à jour
 
-Les 22 skills vérifient eux-mêmes leurs mises à jour : une fois toutes les 48 heures au plus, quand un skill est utilisé dans un client qui autorise Python, le réseau et les fichiers locaux, il lit le catalogue officiel et propose une nouvelle version une seule fois, après ta tâche (Mettre à jour ou Plus tard). Rien n'est remplacé sans ton accord ; l'installation est vérifiée et l'ancienne version sauvegardée. Les 16 autres skills (Angle Finder, Comment Writer, Image Infographic, Image Meme, Image Meme Caption, Image Meme Human, Image Meme Imgflip, Image Meme ProgrammerHumor, Image Photo, Onboarding, Performance Review, Post Compare Top, Post Writer From Image, Post Writer Sales, Preferences et Takeaway Line) utilisent le contrôle de `more-updates.json` : si tu as installé l'un d'eux en preview.33 ou avant, réinstalle-le une fois à la main puis il te proposera lui-même les suivantes. [Détails](docs/guide.fr.md#mettre-à-jour)
+Les 25 skills vérifient eux-mêmes leurs mises à jour : une fois toutes les 48 heures au plus, quand un skill est utilisé dans un client qui autorise Python, le réseau et les fichiers locaux, il lit le catalogue officiel et propose une nouvelle version une seule fois, après ta tâche (Mettre à jour ou Plus tard). Rien n'est remplacé sans ton accord ; l'installation est vérifiée et l'ancienne version sauvegardée. Les 19 autres skills (Angle Finder, Comment Writer, Comment Writer External, Comment Writer Own, Comment Writer Reply, Image Infographic, Image Meme, Image Meme Caption, Image Meme Human, Image Meme Imgflip, Image Meme ProgrammerHumor, Image Photo, Onboarding, Performance Review, Post Compare Top, Post Writer From Image, Post Writer Sales, Preferences et Takeaway Line) utilisent le contrôle de `more-updates.json` : si tu as installé l'un d'eux en preview.33 ou avant, réinstalle-le une fois à la main puis il te proposera lui-même les suivantes. [Détails](docs/guide.fr.md#mettre-à-jour)
 
 ## Documentation
 

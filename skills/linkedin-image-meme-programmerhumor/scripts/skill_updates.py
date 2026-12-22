@@ -20,7 +20,9 @@ CATALOG_URL = "https://raw.githubusercontent.com/kconde2/barakasocial-linkedin-c
 # Third family. updates.json and image-updates.json stay untouched: published helpers of those families
 # reject a whole catalog that names a skill outside their allowlist. This helper only installs the skills
 # below and ignores entries for other names, so later skills can join more-updates.json without breaking it.
-SKILLS = ("linkedin-angle-finder", "linkedin-comment-writer", "linkedin-image-infographic",
+SKILLS = ("linkedin-angle-finder", "linkedin-comment-writer",
+          "linkedin-comment-writer-external", "linkedin-comment-writer-own", "linkedin-comment-writer-reply",
+          "linkedin-image-infographic",
           "linkedin-image-meme", "linkedin-image-meme-caption", "linkedin-image-meme-human",
           "linkedin-image-meme-imgflip", "linkedin-image-meme-programmerhumor", "linkedin-image-photo",
           "linkedin-onboarding", "linkedin-performance-review", "linkedin-post-compare-top",

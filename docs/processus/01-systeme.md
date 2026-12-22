@@ -31,7 +31,7 @@ flowchart TD
     IMG --> ENR["Enregistrer dans BarakaSocial<br/>brouillon sans date + image<br/>accord d'envoi puis accord sur aperçu"]
     MEM --> ENR
     INF --> ENR
-    ECR -.->|"facultatif"| COM["Premier commentaire<br/>Comment Writer<br/>une seule question, boucle jusqu'à plaire"]
+    ECR -.->|"facultatif"| COM["Commentaires<br/>Côme : Mona, Rita ou Oscar"]
     ENR -.->|"facultatif"| COM
     ENR --> PUB(["Publication<br/>par l'auteur"])
     PUB --> BIL["Bilan<br/>Performance Review"]
@@ -66,7 +66,7 @@ flowchart TD
 - Écriture : Post Writer aiguille selon le type de post. Les posts de vente et d'opportunité vont à Post Writer Sales (5 temps), les posts construits sur une image que l'auteur a déjà vont à Post Writer From Image, les autres restent dans Post Writer. D'autres spécialistes (histoire, opinion, calcul) pourront s'ajouter à la table de routage.
 - Sujet : pour ouvrir la discussion, Topic Finder compare les enjeux et les désaccords réels à partir des sources autorisées. Pour reprendre une conviction confirmée, il cherche une situation, une décision ou une preuve nouvelle et signale les doublons et les éléments manquants.
 - Angle : Angle Finder part d'une matière déjà là et propose 5 à 6 angles vraiment différents (chacun ouvre sa propre discussion), avec l'émotion visée, la question ouverte et l'action du lecteur. Post Writer l'appelle pour un nouveau post sans angle choisi puis écrit l'histoire et la forme de l'angle choisi. Topic Finder trouve de quoi parler, Angle Finder tourne une matière donnée dans tous les sens.
-- Premier commentaire : Comment Writer, facultatif après l'écriture ou l'enregistrement d'un post. Seul le premier commentaire sous son propre post est disponible ; le deuxième commentaire et la réponse à un commentaire viendront plus tard.
+- Commentaires : Côme oriente vers Mona (mes publications), Rita (réponses) ou Oscar (autres publications). Seule Mona peut agir dans BarakaSocial avec accord distinct.
 - Comparer un brouillon : Post Compare Top, facultatif au verdict. Il pose le brouillon à côté de 3 à 5 posts publiés de l'auteur de la même famille (sujet, forme, ouverture, posture) avec leurs impressions réelles, vérifie les ingrédients confirmés du playbook d'écriture puis donne une seule correction prioritaire. Aucune prédiction, aucune écriture dans le compte.
 - Préférences : Preferences (Précilia) garde dans le profil les règles de forme que l'auteur choisit (guillemets, tournures, mise en forme), seulement après sa validation, règle par règle. Les skills d'écriture la proposent en suite quand l'auteur dit une préférence ou corrige la forme de leur texte puis appliquent ensuite les règles d'office. Une préférence n'est pas un résultat mesuré : elle ne va jamais dans le playbook.
 - En direct, en relais ou après retouche : conserver les crédits et le statut des droits. Droits inconnus : avertissement en gras sur le visuel exact et choix dans la demande de transfert. Association au brouillon seulement après accord distinct sur l'aperçu reçu.

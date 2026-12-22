@@ -1,0 +1,55 @@
+{
+  "steps": {
+    "read": {
+      "label": "lecture",
+      "do": "Lire le texte fourni du post tiers sans recherche.",
+      "skippable": false
+    },
+    "write": {
+      "label": "commentaire",
+      "do": "1 à 8 lignes. Nuance, vécu réel, désaccord, prolongement, question, humour, ironie sérieuse ou soutien précis. Ni flatterie ni promotion.",
+      "skippable": false
+    },
+    "check": {
+      "label": "contrôle",
+      "do": "Contrôle local scripts/check_post.py puis correction et nouvelle relecture.",
+      "skippable": false
+    },
+    "review": {
+      "label": "relecture",
+      "do": "relecture du contrat (references/reviewer.md) par un sous-agent si possible, en lui passant les lignes écrites ou validées par l'auteur dans la conversation (jamais à changer pour le style ou le ton, seulement un problème factuel), sinon soi-même avec la même liste ; afficher seulement après « disposition: show », sinon corriger et relire",
+      "skippable": false
+    },
+    "like": {
+      "label": "il vous plaît ?",
+      "do": "afficher le commentaire (carte Copier via ::preview dans Hermes, bloc de code text en terminal, rien d'autre dedans), finir le tour sur le commentaire avec, dans le chat et non dans une carte qui le masquerait : « Il vous plaît ? Oui, c'est ça / Ajuster (dites ce qui ne va pas) / Autre angle » ; citer la réponse (--answer) ; ajuster : flow.py back write, changer seulement ce que l'auteur nomme et réafficher le commentaire entier ; autre angle : flow.py back angle ; boucler jusqu'à « oui » ; jamais prétendre un changement sans le montrer",
+      "skippable": false,
+      "author": true
+    },
+    "angle": {
+      "label": "angle",
+      "do": "Partir d'un passage précis et choisir un seul apport. Ne demander que les faits indispensables manquants.",
+      "skippable": false
+    }
+  },
+  "modes": {
+    "external": {
+      "strict": true,
+      "label": "autre publication",
+      "steps": [
+        "read",
+        "angle",
+        "write",
+        "check",
+        "review",
+        "like"
+      ],
+      "loops": {
+        "like": [
+          "write",
+          "angle"
+        ]
+      }
+    }
+  }
+}

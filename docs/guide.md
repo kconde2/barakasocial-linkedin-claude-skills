@@ -135,10 +135,22 @@ Use linkedin-post-writer. Write a post from this image: [image].
 
 ### Write the first comment
 
-Once the post is written or saved, [linkedin-comment-writer](../skills/linkedin-comment-writer/README.md) writes the first comment under your own post. It reads the post (and asks for the link when the post announces one "in the comments"), then asks one question: the angle (what the post does not say, recommended; a funny story, funny tone; a funny story told seriously) and, optionally, a true memory. Without one, the comment stays an observation, never an invented anecdote. It shows one comment ready to copy, asks whether you like it and reworks it until you do. It saves it as the post's first comment in BarakaSocial only with your explicit agreement. It also writes a second comment under your post, or a reply to someone's comment: you paste the comment, it detects its type (question, agreement, nuance, joke, hostile criticism) and asks you to confirm it. Those two are copied, not saved.
+“My post today” refers to the personal LinkedIn profile and the account time zone. The skill checks the publication date across all pages. If several posts match, it asks which one. The personal `postNumber` is distinct from the public link, UUID and destination.
+
+Your post: text, an unambiguous accessible earlier exchange or a connected BarakaSocial ID. Any write requires ID verification. Third-party posts require supplied text, including text already in accessible context. A link is not enough. No LinkedIn or BarakaSocial lookup.
+
+[Côme · Comments](../skills/linkedin-comment-writer/README.md) : Côme preserves context and hands off. An ID identifies the post, not whether to add a comment or reply. Only the intent is requested. Include a received comment and Rita takes over. A first comment requested by a writer or Image Finder returns to the original caller.
+
+[Mona · Comments - My posts](../skills/linkedin-comment-writer-own/README.md) : Mona extends your post without repeating it and asks for a promised link if missing. A story needs true material. Before publication, saving the first comment requires separate consent. For additions or pending items, Mona lists existing comments first. On a personal profile she can schedule, publish on a published post, edit or cancel a pending send. Each action needs an exact preview and fresh approval, followed by verification. Offline: copy only, no management.
+
+[Rita · Comments - Replies](../skills/linkedin-comment-writer-reply/README.md) : Rita answers a person in 1 to 4 lines. Supply the actual incoming comment as well as the post. The author's first comment is not a substitute. She adapts to a question, testimony, objection or joke. Copy only.
+
+[Oscar · Comments - Other posts](../skills/linkedin-comment-writer-external/README.md) : Oscar builds on one specific passage in 1 to 8 lines with nuance, real experience, reasoned disagreement, an extension, a question, humour, deadpan irony or precise support. No generic praise or promotion. Copy only.
+
+Also install the relevant specialist: [Mona](../skills/linkedin-comment-writer-own/README.md#install), [Rita](../skills/linkedin-comment-writer-reply/README.md#install), [Oscar](../skills/linkedin-comment-writer-external/README.md#install). Updating Côme does not install them.
 
 ```text
-Use linkedin-comment-writer. Write the first comment for this post: [post].
+linkedin-comment-writer : Post #42, Lea wrote: “What about the 30 days?”
 ```
 
 ## Find an image
@@ -262,9 +274,9 @@ The profile holds useful summaries, not entire client exchanges. Proposed topics
 
 ## Update
 
-All 22 skills check for updates themselves. At most once every 48 hours, when a skill is used in a client that allows Python, network access and local files, it reads the official catalog and offers a newer version once, after your task (Update or Later). Nothing is replaced without your approval: the archive and every file are verified, the previous version is backed up and your private profile stays untouched. Three catalogs share the work, each with its own cache: `updates.json` (Topic Finder, Hook Generator, Post Writer, Post Analyzer, Profile Optimizer), `image-updates.json` (Image Finder) and `more-updates.json` (the 16 others).
+All 25 skills check for updates themselves. At most once every 48 hours, when a skill is used in a client that allows Python, network access and local files, it reads the official catalog and offers a newer version once, after your task (Update or Later). Nothing is replaced without your approval: the archive and every file are verified, the previous version is backed up and your private profile stays untouched. Three catalogs share the work, each with its own cache: `updates.json` (Topic Finder, Hook Generator, Post Writer, Post Analyzer, Profile Optimizer), `image-updates.json` (Image Finder) and `more-updates.json` (the 19 others).
 
-The 16 others (Angle Finder, Comment Writer, Image Infographic, Image Meme, Image Meme Caption, Image Meme Human, Image Meme Imgflip, Image Meme ProgrammerHumor, Image Photo, Onboarding, Performance Review, Post Compare Top, Post Writer From Image, Post Writer Sales, Preferences and Takeaway Line) use the checker from `more-updates.json`. A skill cannot acquire the checker by itself: if you installed one of them at preview.33 or earlier, reinstall it once by hand from a release with the checker (or with the prompt below), then it offers its next updates itself.
+The 19 others (Angle Finder, Comment Writer, Comment Writer External, Comment Writer Own, Comment Writer Reply, Image Infographic, Image Meme, Image Meme Caption, Image Meme Human, Image Meme Imgflip, Image Meme ProgrammerHumor, Image Photo, Onboarding, Performance Review, Post Compare Top, Post Writer From Image, Post Writer Sales, Preferences and Takeaway Line) use the checker from `more-updates.json`. A skill cannot acquire the checker by itself: if you installed one of them at preview.33 or earlier, reinstall it once by hand from a release with the checker (or with the prompt below), then it offers its next updates itself.
 
 To update by hand, or in a client without the checker, in Claude Code:
 

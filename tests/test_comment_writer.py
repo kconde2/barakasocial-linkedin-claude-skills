@@ -30,29 +30,26 @@ def section(text, title):
 
 class CommentWriterTest(unittest.TestCase):
     def setUp(self):
-        self.skill = (SKILL / "SKILL.md").read_text()
+        self.skill = (SKILL.with_name(NAME + '-own') / 'SKILL.md').read_text()
 
     def test_exists_with_ordered_steps(self):
-        self.assertIn(f"name: {NAME}", self.skill)
+        self.assertIn(f"name: {NAME}-own", self.skill)
         self.assertRegex(self.skill, r'version: "0\.1\.0-preview\.(2[3-9]|[3-9][0-9])"')
         positions = [self.skill.index(step) for step in STEPS]
         self.assertEqual(positions, sorted(positions))
 
-    def test_three_flows_available_and_asked_first(self):
-        flows = section(self.skill, "## Flows")
-        self.assertIn("| **First comment** (default) |", flows)
-        self.assertEqual(flows.count("| Available |"), 3)
-        for flow in ("| **Second comment** |", "| **Reply to a comment** |"):
-            self.assertIn(flow, flows)
-        self.assertIn('"What do you want to do?"', flows)
-        self.assertIn("Skip it when the request already says it", flows)
-        self.assertIn("## Second comment", self.skill)
-        self.assertIn("## Reply to a comment", self.skill)
+    def test_router_only_dispatches(self):
+        router = (SKILL / 'SKILL.md').read_text()
+        for suffix in ('own', 'reply', 'external'):
+            self.assertIn(NAME + '-' + suffix, router)
+        for tool in ('update_post', 'apply_own_post_comment', 'prepare_own_post_comment'):
+            for suffix in ('', '-reply', '-external'):
+                self.assertNotIn(tool, (SKILL.with_name(NAME + suffix) / 'SKILL.md').read_text())
 
     def test_reply_needs_the_pasted_comment_and_a_confirmed_type(self):
-        reply = section(self.skill, "## Reply to a comment")
+        reply = section((SKILL.with_name(NAME + '-reply') / 'SKILL.md').read_text(), "## Reply to a comment")
         for needle in ("BarakaSocial does not read LinkedIn comments", "never imagine it",
-                       "ask the author to confirm it", "**Question**", "**Agreement or testimony**",
+                       "only if ambiguous", "**Question**", "**Agreement or testimony**",
                        "**Disagreement, nuance or objection**", "**Joke**", "**Hostile criticism**",
                        "A reply is never saved to BarakaSocial"):
             self.assertIn(needle, reply)
@@ -142,13 +139,15 @@ class CommentWriterTest(unittest.TestCase):
 
 
 class CommentFlowTest(unittest.TestCase):
+    suffix = "-own"
+
     def setUp(self):
         state = tempfile.TemporaryDirectory()
         self.addCleanup(state.cleanup)
         self.env = dict(os.environ, BARAKASOCIAL_FLOW_DIR=state.name)
 
     def flow(self, *args, refused=False):
-        result = subprocess.run([sys.executable, str(SKILL / 'scripts/flow.py'), *args],
+        result = subprocess.run([sys.executable, str(SKILL.with_name(NAME + self.suffix) / 'scripts/flow.py'), *args],
                                 env=self.env, text=True, capture_output=True)
         if refused:
             self.assertNotEqual(result.returncode, 0, args)
@@ -169,7 +168,7 @@ class CommentFlowTest(unittest.TestCase):
     def test_first_and_routed_keep_separate_save(self):
         for mode in ('first', 'routed'):
             self.flow('start', mode)
-            self.flow('done', 'read')
+            self.flow('done', 'read', '--note', 'verified')
             for step in ('replace', 'link'):
                 self.flow('skip', step, '--reason', 'absent')
             self.answer('angle', 'Une nuance')
@@ -181,8 +180,9 @@ class CommentFlowTest(unittest.TestCase):
             self.assertIn('terminé', end)
 
     def test_reply_ends_at_like(self):
+        self.suffix = '-reply'
         self.flow('start', 'reply')
-        self.flow('done', 'read')
+        self.flow('done', 'read', '--note', 'verified')
         self.answer('ctype', 'Une question')
         self.assertIn('terminé', self.draft())
         self.flow('done', 'prepare', refused=True)
@@ -192,10 +192,10 @@ class CommentFlowTest(unittest.TestCase):
             with self.subTest(action=action):
                 writing = action in ('schedule', 'publish')
                 self.flow('start', 'second' if writing else 'manage')
-                self.flow('done', 'read')
+                self.flow('done', 'read', '--note', 'verified')
                 if writing:
                     self.flow('done', 'follow', '--answer', 'Une source', refused=True)
-                self.flow('done', 'list')
+                self.flow('done', 'list', '--note', 'listed')
                 if writing:
                     self.answer('follow', 'Une source')
                     self.draft()
@@ -217,8 +217,8 @@ class CommentFlowTest(unittest.TestCase):
 
     def test_change_invalidates_preview_then_refusal_stops(self):
         self.flow('start', 'manage')
-        self.flow('done', 'read')
-        self.flow('done', 'list')
+        self.flow('done', 'read', '--note', 'verified')
+        self.flow('done', 'list', '--note', 'listed')
         self.flow('offer', 'publish', refused=True)
         for timing in ('15 minutes', '60 minutes'):
             self.flow('offer', 'copy', 'update')
@@ -235,14 +235,96 @@ class CommentFlowTest(unittest.TestCase):
 
     def test_copy_only_stops_before_prepare(self):
         self.flow('start', 'second')
-        self.flow('done', 'read')
-        self.flow('done', 'list')
+        self.flow('done', 'read', '--note', 'verified')
+        self.flow('done', 'list', '--note', 'listed')
         self.answer('follow', 'Une précision')
         self.draft()
         self.flow('offer', 'copy')
         self.answer('action', 'Copier', '--choice', 'copy')
         self.flow('stop', '--reason', 'Copie seule')
         self.flow('done', 'prepare', refused=True)
+
+
+    def test_historical_modes_only_relay(self):
+        self.suffix = ''
+        for mode in ('first', 'second', 'routed', 'manage', 'reply', 'external'):
+            self.flow('start', mode)
+            self.flow('done', 'save', refused=True)
+            target = mode if mode in ('reply', 'external') else 'own'
+            self.assertIn(NAME + '-' + target, self.flow('done', 'route'))
+
+    def test_external_rechecks_without_write_access(self):
+        self.suffix = '-external'
+        self.flow('start', 'manage', refused=True)
+        self.flow('start', 'external')
+        self.flow('done', 'read', '--note', 'verified')
+        self.flow('done', 'angle')
+        for step in ('write', 'check', 'review'):
+            self.flow('done', step)
+        self.flow('author', 'Plus court')
+        self.flow('back', 'write', '--answer', 'Plus court')
+        self.flow('done', 'like', '--answer', 'Plus court', refused=True)
+        self.assertIn('terminé', self.draft())
+        self.flow('done', 'save', refused=True)
+
+    def test_offline_first_cannot_save_or_reuse_old_like(self):
+        self.flow('start', 'first')
+        self.flow('author', 'Ça me plaît')
+        self.flow('done', 'read', '--note', 'offline')
+        for key in ('replace', 'link'):
+            self.flow('skip', key, '--reason', 'absent')
+        self.answer('angle', 'Une nuance')
+        for step in ('write', 'check', 'review'):
+            self.flow('done', step)
+        self.flow('done', 'like', '--answer', 'Ça me plaît', refused=True)
+        self.answer('like', 'Le texte me plaît')
+        self.flow('author', 'Enregistre le premier commentaire')
+        self.flow('done', 'save', '--answer', 'Enregistre le premier commentaire', refused=True)
+
+    def test_unverified_listing_cannot_prepare(self):
+        self.flow('start', 'manage')
+        self.flow('done', 'read', '--note', 'verified')
+        self.flow('done', 'list', '--note', 'offline')
+        self.flow('offer', 'update', refused=True)
+
+    def test_expired_preview(self):
+        import json
+        self.flow('start', 'manage')
+        self.flow('done', 'read', '--note', 'verified')
+        self.flow('done', 'list', '--note', 'listed')
+        self.flow('offer', 'cancel')
+        self.answer('action', 'Annuler', '--choice', 'cancel')
+        self.flow('done', 'prepare')
+        self.flow('offer', 'copy', 'apply')
+        path = Path(self.env['BARAKASOCIAL_FLOW_DIR']) / (NAME + '-own.json')
+        state = json.loads(path.read_text())
+        state['steps']['prepare']['at'] -= 601
+        path.write_text(json.dumps(state))
+        self.flow('author', 'Je confirme')
+        self.flow('done', 'confirm', '--choice', 'apply', '--answer', 'Je confirme', refused=True)
+
+    def test_copy_is_terminal_without_manual_stop(self):
+        self.flow('start', 'manage')
+        self.flow('done', 'read', '--note', 'verified')
+        self.flow('done', 'list', '--note', 'listed')
+        self.flow('offer', 'copy', 'update')
+        self.answer('action', 'Copier', '--choice', 'copy')
+        self.flow('done', 'prepare', refused=True)
+
+    def test_confirmation_must_not_be_replayed_or_negated(self):
+        self.flow('start', 'manage')
+        self.flow('done', 'read', '--note', 'verified')
+        self.flow('done', 'list', '--note', 'listed')
+        self.flow('offer', 'cancel')
+        self.answer('action', 'Annuler', '--choice', 'cancel')
+        self.flow('done', 'prepare')
+        self.flow('offer', 'copy', 'apply')
+        self.flow('author', 'non')
+        self.flow('done', 'confirm', '--choice', 'apply', '--answer', 'non', refused=True)
+        self.answer('confirm', 'Je confirme', '--choice', 'apply')
+        self.flow('done', 'confirm', '--choice', 'apply', '--answer', 'Je confirme', refused=True)
+        self.flow('author', 'Changer')
+        self.flow('back', 'action', '--answer', 'Changer', refused=True)
 
 
 if __name__ == "__main__":

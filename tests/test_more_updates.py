@@ -1,4 +1,4 @@
-"""Third update family: more-updates.json for the 16 skills outside updates.json and image-updates.json.
+"""Third update family: more-updates.json for the 19 skills outside updates.json and image-updates.json.
 
 Published helpers of the two older families raise "Unknown skill in catalog" for any name outside their
 allowlist, which makes the whole catalog unavailable to them. So these skills never enter those catalogs:
@@ -10,6 +10,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,9 +49,9 @@ def record(name, version, files, notes="Note"):
 
 
 class FamilyTest(unittest.TestCase):
-    def test_family_is_the_sixteen_skills_and_disjoint_from_older_families(self):
+    def test_family_is_the_nineteen_skills_and_disjoint_from_older_families(self):
         self.assertEqual(more.SKILLS, MORE_UPDATES)
-        self.assertEqual(len(more.SKILLS), 16)
+        self.assertEqual(len(more.SKILLS), 19)
         self.assertFalse(set(more.SKILLS) & set(legacy.SKILLS))
         self.assertFalse(set(more.SKILLS) & set(IMAGE_PUBLISHED_ALLOWLIST))
         every = {p.name for p in (ROOT / "skills").iterdir() if (p / "SKILL.md").exists()}
@@ -152,6 +153,28 @@ class CatalogTest(unittest.TestCase):
             more.validate_catalog(catalog)
         with self.assertRaises(ValueError):
             more.validate_catalog({"schema_version": 2, "skills": {}})
+
+    def test_preview_38_allowlist_reads_candidate_and_verifies_router_zip(self):
+        previous = json.loads((ROOT / 'more-updates.json').read_text())
+        old_names = tuple(name for name, item in previous['skills'].items()
+                          if '0.1.0-preview.38' in item['releases'])
+        self.assertEqual(len(old_names), 16)
+        with tempfile.TemporaryDirectory() as folder:
+            archives = Path(folder)
+            for name in more.SKILLS:
+                package_skill(name, archives / f'{name}.zip')
+            candidate = more_builder.build(previous, archives)
+            # .39 only extends the helper's allowlist. Simulate an existing .38 reader.
+            with patch.object(more, 'SKILLS', old_names):
+                more.validate_catalog(candidate)
+                name = 'linkedin-comment-writer'
+                item = candidate['skills'][name]
+                latest = item['latest']
+                more.unpack((archives / f'{name}.zip').read_bytes(), name, latest,
+                            item['releases'][latest], archives / 'checked')
+                for suffix in ('own', 'reply', 'external'):
+                    with self.assertRaises(ValueError):
+                        more.read_identity(ROOT / 'skills' / (name + '-' + suffix))
 
     def test_candidate_lists_every_family_skill_with_its_helper(self):
         with tempfile.TemporaryDirectory() as folder:

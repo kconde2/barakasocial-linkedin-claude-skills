@@ -148,6 +148,8 @@ def main():
     ap.add_argument("--when", default="")
     a = ap.parse_args()
 
+    if any(m.get("strict") for m in FLOW["modes"].values()) and a.id != DEFAULT_ID:
+        sys.exit("GATE: use this skill's own state, not the caller's id.")
     if a.cmd == "start":
         if a.arg not in FLOW["modes"]:
             sys.exit(f"GATE: unknown mode '{a.arg}'. Modes: {', '.join(FLOW['modes'])}")
@@ -155,7 +157,7 @@ def main():
         author = []
         if prev.exists():
             old = json.loads(prev.read_text())
-            if time.time() - old.get("started", 0) < 6 * 3600:
+            if not FLOW["modes"][a.arg].get("strict") and time.time() - old.get("started", 0) < 6 * 3600:
                 author = old.get("author", [])
         state = {"id": a.id, "mode": a.arg, "started": time.time(), "steps": {}, "stopped": None,
                  "author": author, "sources": [], "cursor": len(author)}
@@ -183,10 +185,12 @@ def main():
         print(f"Source enregistrée ({len(state['sources'])}).")
         return
 
-    if state.get("stopped"):
+    if state.get("stopped") and not (a.cmd == "stop" and FLOW["modes"][state["mode"]].get("strict")):
         sys.exit(f"GATE: flow stopped ({state['stopped']}). Start a new one.")
     steps = FLOW["modes"][state["mode"]]["steps"]
 
+    mode = FLOW["modes"][state["mode"]]
+    strict = mode.get("strict")
     if a.cmd == "status":
         for s in steps:
             st = state["steps"].get(s)
@@ -202,6 +206,9 @@ def main():
         if not choices:
             sys.exit(f"GATE: the current step '{label(cur) if cur else '-'}' declares no choices to offer.")
         offered = [c for c in [a.arg, *a.more] if c]
+        for key, expected in mode.get("offer_requires", {}).items():
+            if state["steps"].get(key, {}).get("note") != expected and set(offered) - {"copy", "stop"}:
+                sys.exit(f"GATE: {key} unverified; copy or stop only.")
         unknown = [c for c in offered if c not in choices]
         if unknown or not offered:
             sys.exit(f"GATE: unknown or missing choice(s) {', '.join(unknown) or '-'}. Declared for "
@@ -231,7 +238,7 @@ def main():
         loops = FLOW["modes"][state["mode"]].get("loops", {})
         last = next((s for s in reversed(steps) if s in state["steps"]), None)
         cur = next((s for s in steps if s not in state["steps"]), None)
-        here = cur if cur in loops else last
+        here = cur if strict or cur in loops else last
         allowed = loops.get(here, [])
         if a.arg not in allowed:
             sys.exit(
@@ -245,6 +252,7 @@ def main():
         cut = steps.index(a.arg)
         for s in steps[cut:]:
             state["steps"].pop(s, None)
+        state.pop("offered", None)
         state.setdefault("loops", []).append({"from": here, "to": a.arg, "answer": a.answer, "at": time.time()})
         state["cursor"] = len(state.get("author", []))
         save(state)
@@ -270,6 +278,8 @@ def main():
             + ", ".join(label(s) for s in missing)
             + ". Do them in order, or skip with flow.py skip <step> --reason and tell the author."
         )
+    if strict and step in state["steps"]:
+        sys.exit("GATE: already recorded; use a declared loop or a new run.")
     rule = FLOW["steps"][step]
     rec = {"at": time.time(), "note": a.note}
 
@@ -309,6 +319,8 @@ def main():
                      f"native question card now with exactly the offered choices ({', '.join(offered)}), "
                      f"recommended first, end your turn and quote the author's pick.")
         spec = rule["choices"][pick]
+        if strict and (pick == "copy" or spec.get("stop")):
+            state["stopped"] = spec["label"]
         state.setdefault("choices", []).append({"step": step, "choice": pick, "answer": a.answer, "at": time.time()})
         if spec.get("loop"):
             target = spec["loop"]
@@ -347,8 +359,17 @@ def main():
         rec["answer"] = a.answer
         rec["choice"] = pick
     elif rule.get("author"):
-        quoted(state, a.answer, f"'{label(step)}'", since=state.get("cursor", 0) if rule.get("consent") else 0)
+        fresh = rule.get("consent") or (strict and step == "like")
+        quoted(state, a.answer, f"'{label(step)}'", since=state.get("cursor", 0) if fresh else 0)
         rec["answer"] = a.answer
+    if strict and rule.get("consent") and not state.get("stopped"):
+        if a.answer != state["author"][-1] or norm(a.answer) not in mode["approvals"]:
+            sys.exit("GATE: quote the full latest explicit approval, otherwise stop or ask again.")
+        if mode.get("expires") and not 0 <= time.time() - state["steps"][mode["expires"]]["at"] < 600:
+            sys.exit("GATE: preview expired; restart with a fresh listing and confirmation.")
+        for key, expected in mode.get("save_requires", {}).items():
+            if state["steps"][key]["note"] != expected:
+                sys.exit("GATE: unverified target; skip saving.")
     if rule.get("material"):
         for field in ("who", "what", "when"):
             v = getattr(a, field)
@@ -366,7 +387,9 @@ def main():
     state["cursor"] = len(state.get("author", []))
     save(state)
     print(line(state, step, "✓"))
-    print(line(state))
+    if mode.get("relay"):
+        print(f"Relais : {mode['relay']} ({state['mode']})")
+    print(f"Flow arrêté : {state['stopped']}." if state.get("stopped") else line(state))
 
 
 if __name__ == "__main__":

@@ -145,6 +145,10 @@ def diagram(flow, mode, name="skill"):
                 lines.append(f"    suite --> skill : {text} (retour à {index}. {edge_text(flow['steps'][choice['loop']]['label'])})")
             else:
                 lines.append(f"    suite --> [*] : {text}")
+    elif spec.get("relay"):
+        target = skill_id(spec["relay"])
+        lines.append(f'    state "{short(spec["relay"])} · {mode}" as {target}')
+        lines.append(f"    skill --> {target} : relais")
     else:
         lines.append("    skill --> [*]")
     optional = [node_id(s_) for s_ in steps if flow["steps"][s_].get("skippable", True)]

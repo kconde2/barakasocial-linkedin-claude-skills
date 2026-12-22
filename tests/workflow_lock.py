@@ -9,6 +9,9 @@ references/reviewer.md. test_flow_diagrams.py checks these lists against the fil
 LOCKED = (
     "linkedin-angle-finder",
     "linkedin-comment-writer",
+    "linkedin-comment-writer-external",
+    "linkedin-comment-writer-own",
+    "linkedin-comment-writer-reply",
     "linkedin-hook-generator",
     "linkedin-image-finder",
     "linkedin-image-infographic",
@@ -31,7 +34,9 @@ LOCKED = (
 )
 
 WITH_TEXT_CHECK = (
-    "linkedin-comment-writer",
+    "linkedin-comment-writer-external",
+    "linkedin-comment-writer-own",
+    "linkedin-comment-writer-reply",
     "linkedin-hook-generator",
     "linkedin-post-analyzer",
     "linkedin-post-writer",
@@ -51,6 +56,8 @@ def lock_files(name):
         files += ["references/flow-map.md", "scripts/flow.json", "scripts/flow.py"]
     if name in WITH_TEXT_CHECK:
         files += ["references/reviewer.md", "scripts/check_post.py"]
+    if name.startswith("linkedin-comment-writer"):
+        files += ["scripts/comments.py"]
     return files
 
 
@@ -59,6 +66,9 @@ def lock_files(name):
 MORE_UPDATES = (
     "linkedin-angle-finder",
     "linkedin-comment-writer",
+    "linkedin-comment-writer-external",
+    "linkedin-comment-writer-own",
+    "linkedin-comment-writer-reply",
     "linkedin-image-infographic",
     "linkedin-image-meme",
     "linkedin-image-meme-caption",

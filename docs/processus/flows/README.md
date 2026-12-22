@@ -1,6 +1,6 @@
 # Workflows verrouillés
 
-21 skills suivent un workflow fixe, décrit dans leur `scripts/flow.json` et imposé par leur `scripts/flow.py` : l'agent démarre un mode, valide chaque étape dans l'ordre, cite les mots de l'auteur aux étapes qui lui reviennent et ne revient en arrière que par une boucle déclarée. Ces pages sont générées par `scripts/build_flow_diagrams.py` ; `tests/test_flow_diagrams.py` échoue si un diagramme ne correspond plus au code.
+24 skills suivent un workflow fixe, décrit dans leur `scripts/flow.json` et imposé par leur `scripts/flow.py` : l'agent démarre un mode, valide chaque étape dans l'ordre, cite les mots de l'auteur aux étapes qui lui reviennent et ne revient en arrière que par une boucle déclarée. Ces pages sont générées par `scripts/build_flow_diagrams.py` ; `tests/test_flow_diagrams.py` échoue si un diagramme ne correspond plus au code.
 
 Topic Finder n'est pas verrouillé.
 
@@ -59,7 +59,15 @@ stateDiagram-v2
         k_image_meme_imgflip --> k_image_finder
         k_image_meme_imgflip --> k_image_meme
     }
-    state "Commentaire · Comment Writer" as g6
+    state "Commentaire" as g6 {
+        state "Comment Writer" as k_comment_writer
+        state "Comment Writer Own" as k_comment_writer_own
+        state "Comment Writer Reply" as k_comment_writer_reply
+        state "Comment Writer External" as k_comment_writer_external
+        k_comment_writer --> k_comment_writer_own
+        k_comment_writer --> k_comment_writer_reply
+        k_comment_writer --> k_comment_writer_external
+    }
     state "Revue · Performance Review" as g7
     state "Profil · Profile Optimizer" as g8
     state "Hors parcours" as g9 {
@@ -103,11 +111,18 @@ Légende (diagramme d'états UML) : le grand cadre est le skill, ses étapes ded
 | --- | --- | --- | --- |
 | [linkedin-angle-finder](linkedin-angle-finder.md) | `direct` | angles d'une matière | 8 |
 | [linkedin-angle-finder](linkedin-angle-finder.md) | `routed` | angles appelés par un autre skill (retour à l'appelant) | 8 |
-| [linkedin-comment-writer](linkedin-comment-writer.md) | `first` | premier commentaire | 9 |
-| [linkedin-comment-writer](linkedin-comment-writer.md) | `routed` | premier commentaire (appelé par un autre skill) | 10 |
-| [linkedin-comment-writer](linkedin-comment-writer.md) | `second` | deuxième commentaire | 11 |
-| [linkedin-comment-writer](linkedin-comment-writer.md) | `manage` | commentaire en attente | 6 |
-| [linkedin-comment-writer](linkedin-comment-writer.md) | `reply` | réponse à un commentaire | 6 |
+| [linkedin-comment-writer](linkedin-comment-writer.md) | `external` | autre publication | 1 |
+| [linkedin-comment-writer](linkedin-comment-writer.md) | `first` | premier commentaire | 1 |
+| [linkedin-comment-writer](linkedin-comment-writer.md) | `routed` | premier commentaire (appelé par un autre skill) | 1 |
+| [linkedin-comment-writer](linkedin-comment-writer.md) | `second` | deuxième commentaire | 1 |
+| [linkedin-comment-writer](linkedin-comment-writer.md) | `manage` | commentaire en attente | 1 |
+| [linkedin-comment-writer](linkedin-comment-writer.md) | `reply` | réponse à un commentaire | 1 |
+| [linkedin-comment-writer-external](linkedin-comment-writer-external.md) | `external` | autre publication | 6 |
+| [linkedin-comment-writer-own](linkedin-comment-writer-own.md) | `first` | premier commentaire | 9 |
+| [linkedin-comment-writer-own](linkedin-comment-writer-own.md) | `routed` | premier commentaire (appelé par un autre skill) | 10 |
+| [linkedin-comment-writer-own](linkedin-comment-writer-own.md) | `second` | deuxième commentaire | 11 |
+| [linkedin-comment-writer-own](linkedin-comment-writer-own.md) | `manage` | commentaire en attente | 6 |
+| [linkedin-comment-writer-reply](linkedin-comment-writer-reply.md) | `reply` | réponse à un commentaire | 6 |
 | [linkedin-hook-generator](linkedin-hook-generator.md) | `full` | accroches | 14 |
 | [linkedin-image-finder](linkedin-image-finder.md) | `full` | trouver une image pour un post | 13 |
 | [linkedin-image-finder](linkedin-image-finder.md) | `routed` | image pour un post déjà relu, appelée par une autre skill | 11 |

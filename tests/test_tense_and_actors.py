@@ -41,7 +41,7 @@ class TenseAndActorsTest(unittest.TestCase):
 
     def test_every_writing_skill_and_reviewer_drops_the_plus_que_parfait(self):
         for skill in ("linkedin-post-writer", "linkedin-post-writer-sales", "linkedin-post-writer-from-image",
-                      "linkedin-comment-writer"):
+                      "linkedin-comment-writer-external", "linkedin-comment-writer-own", "linkedin-comment-writer-reply"):
             with self.subTest(skill=skill):
                 self.assertIn("plus-que-parfait", read(skill))
                 self.assertNotIn("told in the past tense", read(skill))

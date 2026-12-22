@@ -26,7 +26,9 @@ Compare top = linkedin-post-compare-top, optional at Verdict (direct, or routed 
    a draft ──> 3 to 5 of the author's best published posts of the same family + confirmed playbook ingredients ──> one-sentence verdict and one priority fix
 
 Comment = linkedin-comment-writer, optional after Write or Save:
-   first comment, second comment or reply to a comment on the author's own post ──> linkedin-comment-writer
+   first, routed, second or manage ──> linkedin-comment-writer-own
+   reply to someone under either post ──> linkedin-comment-writer-reply
+   top-level contribution on a supplied third-party post ──> linkedin-comment-writer-external
 
 Image = linkedin-image-finder, which routes by image type:
    meme ──> linkedin-image-meme, which routes by source (multiple choice, count per source):
@@ -53,7 +55,7 @@ Preferences = linkedin-preferences (any time, direct or routed from a writing sk
 | Verdict | linkedin-post-analyzer (official score), or the quick verdict of linkedin-post-writer or step 0 of linkedin-image-finder; linkedin-post-compare-top (optional: the draft against the author's best posts of the same family) | Ready, or one targeted fix |
 | Image | linkedin-image-finder, then linkedin-image-meme (which runs linkedin-image-meme-programmerhumor, linkedin-image-meme-imgflip, linkedin-image-meme-human and linkedin-image-meme-caption), linkedin-image-photo, linkedin-image-infographic or a generated image | A checked image, or a reasoned "no image" |
 | Save to BarakaSocial | Any skill, through the BarakaSocial connector (see below) | A draft with its image, no date |
-| Comment (optional) | linkedin-comment-writer, after Write or Save | A first comment, a second comment or a reply, liked by the author; only the first comment is saved, with agreement |
+| Comment (optional) | linkedin-comment-writer, linkedin-comment-writer-own, linkedin-comment-writer-reply, linkedin-comment-writer-external | One contribution or a managed action. Only the own specialist can write a personal comment with separate consent. |
 | Publication | The author, outside these skills | A published post |
 | Review | linkedin-performance-review | Approved playbook updates that feed Write and Image |
 | Profile | linkedin-profile-optimizer | Headline, About, banner to apply by hand |
@@ -83,7 +85,10 @@ A post already written enters at Verdict (linkedin-post-writer's "finished post 
 | linkedin-image-meme-programmerhumor | linkedin-image-meme (routed), a direct request | Routed: return the proposal table to linkedin-image-meme, which asks the choice and edits the meme. Direct: same as linkedin-image-meme |
 | linkedin-image-meme-human | linkedin-image-meme (routed), a direct request | Routed: return the gallery, report and rights restrictions to linkedin-image-meme. Direct: first comment (linkedin-comment-writer) after saving, another pair, new search, another image type (linkedin-image-finder), stop. Apply Image reuse before transfer. Record local usage only after verified association. |
 | linkedin-image-meme-imgflip | linkedin-image-meme (routed), a direct request | Same as linkedin-image-meme-programmerhumor |
-| linkedin-comment-writer | A written or saved post (Post Writer, its specialists, Image Finder), a direct request | First comment, second comment or reply. The "Do you like it?" loop ends the skill. First comment only: save it as the post's first comment in BarakaSocial (fresh explicit agreement) or stop; routed: hand back to the caller |
+| linkedin-comment-writer | Writers, Image Finder or direct | Route to linkedin-comment-writer-own, linkedin-comment-writer-reply or linkedin-comment-writer-external with the target, original caller and decisions, never consent. |
+| linkedin-comment-writer-own | linkedin-comment-writer or direct | First comment: copy or save before publication with fresh agreement. Routed: always return to the original caller. Additional or pending: copy, stop or one verified managed action after separate preview approval. |
+| linkedin-comment-writer-reply | linkedin-comment-writer or direct | Real incoming comment under either post. Revise until liked, copy only and stop. |
+| linkedin-comment-writer-external | linkedin-comment-writer or direct | Supplied third-party post text only. Revise until liked, copy only and stop. |
 | linkedin-performance-review | Published posts with stats of 7 days or more | Find the next topic with the updated playbooks (linkedin-topic-finder); write a post (linkedin-post-writer); rework a weak post as a new draft; stop |
 | linkedin-profile-optimizer | A profile, a goal | Write a post that supports the new positioning (linkedin-topic-finder or linkedin-post-writer); stop |
 | linkedin-preferences | A direct request, or the "remember" next step of linkedin-post-writer, linkedin-post-writer-sales, linkedin-post-writer-from-image, linkedin-hook-generator, linkedin-takeaway-line, linkedin-post-analyzer, linkedin-post-compare-top or linkedin-profile-optimizer | Routed: hand back what was written, refused or left. Direct: apply the new rules to the current post (linkedin-post-writer, refine); another preference; stop |
@@ -145,7 +150,7 @@ In the normal transfer question offer: continue despite uncertainty, change imag
 
 - Offer "save the post (and its image) as a draft in BarakaSocial" only when a BarakaSocial connector (MCP) is available and authorized in this session. Discover its tools and read their current schemas; do not assume names.
 - Act only on the user's explicit agreement to save this exact text and image. A choice made earlier for another step is not agreement to save.
-- Save as a draft without a date (for example `save_post`). Never schedule, never publish, never change a published post: these skills have no publishing step.
+- Save as a draft without a date (for example `save_post`). Never schedule, never publish, never change a published post: these skills have no post publishing step. Only the own-comment specialist may apply one separately confirmed personal comment as described in its managed workflow.
 - After transfer consent, use the connector (for example `request_post_image_upload`, upload the file, `get_post_image_upload` to show the preview). End the turn on the MCP preview. Only a separate, fresh yes after that preview authorizes association (`confirm_post_image`, add when empty, explicit add or replace and old-media choice otherwise). Verify the exact file on the intended draft with `get_post_images` before reporting success or recording usage. For Human faces only then run `human.py record` once with the matching normal report ID. Never send media to LinkedIn.
 - Report what was actually saved: draft id or link when returned, image attached or not. If a call fails, say so and do not retry blindly.
 - Without a connector, give the final text in a copyable block and the image file (path or download), and say nothing was saved.

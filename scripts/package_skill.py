@@ -32,6 +32,11 @@ def package_skill(name, destination):
     if any(p.is_symlink() for p in [source, *source.rglob("*")]):
         raise ValueError("Symlinks are not packaged")
     allowed = SCRIPTS
+    if name in {"linkedin-comment-writer", "linkedin-comment-writer-own",
+                "linkedin-comment-writer-external", "linkedin-comment-writer-reply"}:
+        allowed = SCRIPTS | {"scripts/comments.py"}
+        if source / "scripts/comments.py" not in files:
+            raise ValueError(f"Missing comment resolver for {name}")
     if name in RENDERERS:
         renderer = RENDERERS[name]
         allowed = SCRIPTS | {renderer}

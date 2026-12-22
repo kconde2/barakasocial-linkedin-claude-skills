@@ -4,7 +4,7 @@
 
 Your LinkedIn editorial team, in Claude, Codex or Hermes.
 
-22 skills that work like a newsroom: each one has its role, follows its steps and hands over to the next.
+25 skills that work like a newsroom: each one has its role, follows its steps and hands over to the next.
 
 Each skill is a specialist of the team: your assistant takes on its role when the task calls for it.
 
@@ -35,7 +35,10 @@ Each team member is a skill. Its technical name does not change.
 | **Félix · Visuals - Photos** | Finds real photos without added text | [`linkedin-image-photo`](skills/linkedin-image-photo/README.md) |
 | **Léo · Visuals - Captioned montage** | Pairs real photos with the words of your post | [`linkedin-image-meme-caption`](skills/linkedin-image-meme-caption/README.md) |
 | **Inès · Visuals - Infographics** | Creates the infographics | [`linkedin-image-infographic`](skills/linkedin-image-infographic/README.md) |
-| **Côme · Comments** | The community manager | [`linkedin-comment-writer`](skills/linkedin-comment-writer/README.md) |
+| **Côme · Comments** | Find the right comment specialist | [`linkedin-comment-writer`](skills/linkedin-comment-writer/README.md) |
+| **Mona · Comments - My posts** | Add or manage a comment under my own post | [`linkedin-comment-writer-own`](skills/linkedin-comment-writer-own/README.md) |
+| **Rita · Comments - Replies** | Reply to someone under my post or someone else's | [`linkedin-comment-writer-reply`](skills/linkedin-comment-writer-reply/README.md) |
+| **Oscar · Comments - Other posts** | Comment on someone else's post | [`linkedin-comment-writer-external`](skills/linkedin-comment-writer-external/README.md) |
 | **Anaïs · Analyst** | The results analyst | [`linkedin-performance-review`](skills/linkedin-performance-review/README.md) |
 | **Prosper · Profile** | The profile advisor | [`linkedin-profile-optimizer`](skills/linkedin-profile-optimizer/README.md) |
 | **Alice · Welcome** | The welcome desk, who gets to know you | [`linkedin-onboarding`](skills/linkedin-onboarding/README.md) |
@@ -54,7 +57,10 @@ Open a skill's page for its description, installation instructions and usage exa
 | Turn notes into a complete post | [Post Writer](skills/linkedin-post-writer/README.md) | [Install](skills/linkedin-post-writer/README.md#install) | Not required |
 | Sell my offer in a post: a real story, the change, proof, then price and link | [Post Writer Sales](skills/linkedin-post-writer-sales/README.md) | [Install](skills/linkedin-post-writer-sales/README.md#install) | Not required |
 | Write a post from an image I already have (meme, screenshot, photo) | [Post Writer From Image](skills/linkedin-post-writer-from-image/README.md) | [Install](skills/linkedin-post-writer-from-image/README.md#install) | Not required |
-| Write the first comment under my own post | [Comment Writer](skills/linkedin-comment-writer/README.md) | [Install](skills/linkedin-comment-writer/README.md#install) | Not required |
+| Find the right comment specialist | [Comment Writer](skills/linkedin-comment-writer/README.md) | [Install](skills/linkedin-comment-writer/README.md#install) | Not required |
+| Add or manage a comment under my own post | [Comment Writer Own](skills/linkedin-comment-writer-own/README.md) | [Install](skills/linkedin-comment-writer-own/README.md#install) | For management |
+| Reply to someone under my post or someone else's | [Comment Writer Reply](skills/linkedin-comment-writer-reply/README.md) | [Install](skills/linkedin-comment-writer-reply/README.md#install) | Not required |
+| Comment on someone else's post | [Comment Writer External](skills/linkedin-comment-writer-external/README.md) | [Install](skills/linkedin-comment-writer-external/README.md#install) | Not required |
 | Add a line readers remember to a finished post | [Takeaway Line](skills/linkedin-takeaway-line/README.md) | [Install](skills/linkedin-takeaway-line/README.md#install) | Not required |
 | Understand what to improve in a draft | [Post Analyzer](skills/linkedin-post-analyzer/README.md) | [Install](skills/linkedin-post-analyzer/README.md#install) | Required, with the MCP connector |
 | Know where my draft stands against my best posts of the same type | [Post Compare Top](skills/linkedin-post-compare-top/README.md) | [Install](skills/linkedin-post-compare-top/README.md#install) | Recommended, with the MCP connector |
@@ -98,11 +104,11 @@ Tell the assistant your audience, tone and preferences. It asks only for what is
 
 ## Locked workflows
 
-21 skills follow a fixed workflow: the steps of each mode, their order, the steps that belong to you and the loops you can ask for are written in the skill's `scripts/flow.json`. The skill's `scripts/flow.py` acts as a gate: it refuses a step while the earlier ones are neither done nor skipped with a reason, needs your own words for your choices and a yes given after the question for saving or attaching, and prints the line "Étape n/N" that the assistant shows at each step. Topic Finder is not locked. See [every workflow as a diagram](docs/processus/flows/README.md): a system map by stage, then one state diagram per skill. Each locked skill also ships its own map in `references/flow-map.md`, so the assistant can check where it is and what can come next.
+24 skills follow a fixed workflow: the steps of each mode, their order, the steps that belong to you and the loops you can ask for are written in the skill's `scripts/flow.json`. The skill's `scripts/flow.py` acts as a gate: it refuses a step while the earlier ones are neither done nor skipped with a reason, needs your own words for your choices and a yes given after the question for saving or attaching, and prints the line "Étape n/N" that the assistant shows at each step. Topic Finder is not locked. See [every workflow as a diagram](docs/processus/flows/README.md): a system map by stage, then one state diagram per skill. Each locked skill also ships its own map in `references/flow-map.md`, so the assistant can check where it is and what can come next.
 
 ## Updates
 
-All 22 skills check for updates themselves: at most once every 48 hours, when a skill is used in a client that allows Python, network access and local files, it reads the official catalog and offers a newer version once, after your task (Update or Later). Nothing is replaced without your yes; the installation is verified and the previous version is backed up. The 16 other skills (Angle Finder, Comment Writer, Image Infographic, Image Meme, Image Meme Caption, Image Meme Human, Image Meme Imgflip, Image Meme ProgrammerHumor, Image Photo, Onboarding, Performance Review, Post Compare Top, Post Writer From Image, Post Writer Sales, Preferences and Takeaway Line) use the checker from `more-updates.json`: if you installed one of them at preview.33 or earlier, reinstall it once by hand, then it offers its next updates itself. [Details](docs/guide.md#update)
+All 25 skills check for updates themselves: at most once every 48 hours, when a skill is used in a client that allows Python, network access and local files, it reads the official catalog and offers a newer version once, after your task (Update or Later). Nothing is replaced without your yes; the installation is verified and the previous version is backed up. The 19 other skills (Angle Finder, Comment Writer, Comment Writer External, Comment Writer Own, Comment Writer Reply, Image Infographic, Image Meme, Image Meme Caption, Image Meme Human, Image Meme Imgflip, Image Meme ProgrammerHumor, Image Photo, Onboarding, Performance Review, Post Compare Top, Post Writer From Image, Post Writer Sales, Preferences and Takeaway Line) use the checker from `more-updates.json`: if you installed one of them at preview.33 or earlier, reinstall it once by hand, then it offers its next updates itself. [Details](docs/guide.md#update)
 
 ## Documentation
 

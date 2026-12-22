@@ -2,7 +2,7 @@
 name: linkedin-image-meme-caption
 description: Create a captioned montage (Montage légendé) for a LinkedIn post from real photos. Choose a large payoff below one photo, a titled two-row contrast or a scene with one speech bubble. Standalone or search specialist of linkedin-image-meme.
 metadata:
-  version: "0.1.0-preview.38"
+  version: "0.1.0-preview.39"
   author: BarakaSocial
 ---
 

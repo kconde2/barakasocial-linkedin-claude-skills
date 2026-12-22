@@ -2,7 +2,7 @@
 name: linkedin-image-meme-human
 description: Find and compare two reactions of the same person for a LinkedIn meme. Use directly for human faces or through Image Meme. Inspect originals and permissions before preparing square local captioned comparisons. No publishing.
 metadata:
-  version: "0.1.0-preview.38"
+  version: "0.1.0-preview.39"
   author: BarakaSocial
 ---
 

@@ -1,4 +1,4 @@
-# Reviewer contract
+# Reviewer contract: own post
 
 Fresh eyes on the versions before the author sees them. When the client can run a sub-agent, give it this file, the author's material, the choices made (mode, story, form, brief) and the texts; it reads only these, edits nothing and returns the format below. Without a sub-agent, run the same list yourself, honestly, before showing anything.
 
@@ -13,7 +13,7 @@ Always pass the reviewer the lines the author wrote or explicitly validated in t
 5. **Who acts and tense.** A real person acts; a lived action is told as if it were happening now, in French in the passé composé or the narrative present, never in the plus-que-parfait (« j'avais commenté ») or the passé simple; the imparfait only for setting and habits; the lesson is in the present; no abstract advice to the reader.
 6. **Mechanics.** `scripts/check_post.py` returned OK for every text.
 
-7. **Comment.** One comment, one idea, short; no summary of the post, no "great post"; a story only from the author's true material; a reply addresses that person; the announced link is present when the post promises it.
+7. **Comment.** One comment, one idea, short; no summary of the post, no "great post"; a story only from the author's true material; 1 to 5 short lines extending the post without duplicating an existing comment; a pending rewrite preserves the chosen target and changes only the requested detail; the announced link is present when the post promises it.
 
 8. **Emotion.** The comment makes the reader feel one thing (recognition, a laugh, surprise) from true material; a comment that only explains or reassures is `flat`: quote it and give a direction from the author's material, never an invented fact or feeling.
 

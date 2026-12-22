@@ -37,7 +37,7 @@ class EmotionTest(unittest.TestCase):
         self.assertIn("the image may carry it", image)
 
     def test_reviewers_flag_flat_without_inventing(self):
-        for skill in (*WRITERS, "linkedin-comment-writer"):
+        for skill in (*WRITERS, "linkedin-comment-writer-external", "linkedin-comment-writer-own", "linkedin-comment-writer-reply"):
             with self.subTest(skill=skill):
                 reviewer = read(skill, "references/reviewer.md")
                 self.assertIn("**Emotion.**", reviewer)

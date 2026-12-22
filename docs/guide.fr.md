@@ -128,10 +128,22 @@ Utilise linkedin-post-writer. Fais un post à partir de cette image : [image].
 
 ### Écrire le premier commentaire
 
-Une fois le post écrit ou enregistré, [linkedin-comment-writer](../skills/linkedin-comment-writer/README.fr.md) écrit le premier commentaire sous ton propre post. Il lit le post (et demande le lien quand le post en annonce un « en commentaire ») puis pose une seule question : l'angle (ce que le post ne dit pas, conseillé ; une histoire drôle au ton drôle ; une histoire drôle racontée sérieusement) et, en option, un souvenir vrai. Sans souvenir, le commentaire reste une observation, jamais une anecdote inventée. Il affiche un seul commentaire prêt à copier, demande s'il te plaît et le retravaille jusqu'à ce qu'il te plaise. Il ne l'enregistre comme premier commentaire du post dans BarakaSocial qu'avec ton accord explicite. Il écrit aussi un deuxième commentaire sous ton post ou la réponse au commentaire de quelqu'un : tu colles le commentaire, il détecte son type (question, accord, nuance, blague, critique hostile) et te le fait confirmer. Ces deux-là se copient, ils ne sont pas enregistrés.
+« Mon post d'aujourd'hui » désigne une publication du profil LinkedIn personnel dans le fuseau du compte. Le skill vérifie la date de publication sur toutes les pages. S'il y a plusieurs résultats, il te demande lequel. Le numéro personnel `postNumber` est distinct du lien public, de l'UUID et de la destination.
+
+Ton post : texte, référence claire à un échange accessible ou identifiant BarakaSocial avec connexion. Toute écriture exige une vérification de l'identifiant. Post tiers : texte fourni obligatoire, y compris dans un échange déjà accessible. Un lien ne suffit pas. Aucune recherche sur LinkedIn ou dans BarakaSocial.
+
+[Côme · Commentaires](../skills/linkedin-comment-writer/README.fr.md) : Côme garde le contexte et passe la main. Un identifiant seul désigne le post sans dire si tu veux ajouter un commentaire ou répondre. Il ne te demande que l'intention. Si tu fournis aussi un commentaire reçu, il passe à Rita. Après une demande de premier commentaire depuis la rédaction ou le choix d'image, le résultat revient au skill de départ.
+
+[Mona · Commentaires - Mes publications](../skills/linkedin-comment-writer-own/README.fr.md) : Mona complète ton post sans le répéter. Elle demande le lien annoncé s'il manque. Une histoire reste vraie ou devient une observation. Avant publication, elle peut enregistrer le premier commentaire après un accord distinct. Pour un ajout ou une entrée en attente, elle lit d'abord la liste. Sur ton profil personnel, elle peut programmer, publier sur un post publié, modifier ou annuler un envoi en attente. Un aperçu exact et un nouvel accord par action sont obligatoires. Elle relit le résultat. Sans connexion, copie seule et aucune gestion.
+
+[Rita · Commentaires - Réponses](../skills/linkedin-comment-writer-reply/README.fr.md) : Rita répond à une personne en 1 à 4 lignes. Donne le texte exact du commentaire reçu en plus du post. Le premier commentaire de l'auteur ne le remplace pas. Question, témoignage, objection ou plaisanterie : elle adapte le ton à l'échange. Copie seule.
+
+[Oscar · Commentaires - Autres publications](../skills/linkedin-comment-writer-external/README.fr.md) : Oscar part d'un passage précis et ajoute en 1 à 8 lignes une nuance, un vécu réel, un désaccord motivé, un prolongement, une question, de l'humour, une ironie sérieuse ou un soutien précis. Ni flatterie générique ni promotion. Copie seule.
+
+Installe aussi le spécialiste voulu : [Mona](../skills/linkedin-comment-writer-own/README.fr.md#install), [Rita](../skills/linkedin-comment-writer-reply/README.fr.md#install), [Oscar](../skills/linkedin-comment-writer-external/README.fr.md#install). La mise à jour de Côme ne les installe pas.
 
 ```text
-Utilise linkedin-comment-writer. Écris le premier commentaire de ce post : [post].
+linkedin-comment-writer : Post #42, Léa écrit : « Et les 30 jours ? »
 ```
 
 ## Trouver une image
@@ -255,9 +267,9 @@ Ce profil contient des résumés utiles, pas une copie complète de tes échange
 
 ## Mettre à jour
 
-Les 22 skills vérifient eux-mêmes leurs mises à jour. Une fois toutes les 48 heures au plus, quand un skill est utilisé dans un client qui autorise Python, le réseau et les fichiers locaux, il lit le catalogue officiel et propose une nouvelle version une seule fois, après ta tâche (Mettre à jour ou Plus tard). Rien n'est remplacé sans ton accord : l'archive et chaque fichier sont vérifiés, l'ancienne version est sauvegardée et ton profil privé reste intact. Trois catalogues se partagent le travail, chacun avec son propre cache : `updates.json` (Topic Finder, Hook Generator, Post Writer, Post Analyzer, Profile Optimizer), `image-updates.json` (Image Finder) et `more-updates.json` (les 16 autres).
+Les 25 skills vérifient eux-mêmes leurs mises à jour. Une fois toutes les 48 heures au plus, quand un skill est utilisé dans un client qui autorise Python, le réseau et les fichiers locaux, il lit le catalogue officiel et propose une nouvelle version une seule fois, après ta tâche (Mettre à jour ou Plus tard). Rien n'est remplacé sans ton accord : l'archive et chaque fichier sont vérifiés, l'ancienne version est sauvegardée et ton profil privé reste intact. Trois catalogues se partagent le travail, chacun avec son propre cache : `updates.json` (Topic Finder, Hook Generator, Post Writer, Post Analyzer, Profile Optimizer), `image-updates.json` (Image Finder) et `more-updates.json` (les 19 autres).
 
-Les 16 autres (Angle Finder, Comment Writer, Image Infographic, Image Meme, Image Meme Caption, Image Meme Human, Image Meme Imgflip, Image Meme ProgrammerHumor, Image Photo, Onboarding, Performance Review, Post Compare Top, Post Writer From Image, Post Writer Sales, Preferences et Takeaway Line) utilisent le contrôle de `more-updates.json`. Un skill ne peut pas l'acquérir tout seul : si tu as installé l'un d'eux en preview.33 ou avant, réinstalle-le une fois à la main depuis un ZIP qui le contient (ou avec la demande ci-dessous) puis il te proposera lui-même les suivantes.
+Les 19 autres (Angle Finder, Comment Writer, Comment Writer External, Comment Writer Own, Comment Writer Reply, Image Infographic, Image Meme, Image Meme Caption, Image Meme Human, Image Meme Imgflip, Image Meme ProgrammerHumor, Image Photo, Onboarding, Performance Review, Post Compare Top, Post Writer From Image, Post Writer Sales, Preferences et Takeaway Line) utilisent le contrôle de `more-updates.json`. Un skill ne peut pas l'acquérir tout seul : si tu as installé l'un d'eux en preview.33 ou avant, réinstalle-le une fois à la main depuis un ZIP qui le contient (ou avec la demande ci-dessous) puis il te proposera lui-même les suivantes.
 
 Pour mettre à jour à la main ou dans un client sans ce contrôle, dans Claude Code :
 
