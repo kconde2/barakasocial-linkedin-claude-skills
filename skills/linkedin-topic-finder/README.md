@@ -1,5 +1,7 @@
 # LinkedIn Topic Finder
 
+A story tells what happens directly. Dialogue, conflict and twists are optional.
+
 **Suzie · Topics**, the topic finder of your [editorial team](../../README.md#your-editorial-team).
 
 [← All skills](../../README.md) · [Français](README.fr.md)

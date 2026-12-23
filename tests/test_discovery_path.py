@@ -8,6 +8,16 @@ SKILL = ROOT / "skills/linkedin-post-writer"
 
 
 class DiscoveryPathTest(unittest.TestCase):
+    def test_story_is_not_a_request_to_invent_a_plot(self):
+        writer = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        reviewer = (SKILL / "references/reviewer.md").read_text(encoding="utf-8")
+        steps = json.loads((SKILL / "scripts/flow.json").read_text(encoding="utf-8"))["steps"]
+        self.assertIn("Tell what happens directly", writer)
+        self.assertIn("without knowing the ending", reviewer)
+        self.assertIn("sans retournement obligatoire", steps["story"]["do"])
+        self.assertNotIn("pas de réponse dès la 2e ligne", steps["versions"]["do"])
+        self.assertNotIn("jusqu'à la chute", steps["brief"]["do"])
+
     def test_write_reads_opening_and_next_paragraph_together(self):
         text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
         for needle in ("Read the opening and the paragraph that follows it together", "rests on a discovery",

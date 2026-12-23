@@ -35,7 +35,7 @@ Use linkedin-angle-finder.
 Here is my material: [news with its source, notes or story]. Find the angles before I write.
 ```
 
-**What an angle is.** What the post is really about: the discussion it opens and the punchline it ends on. Two angles are different only if the post would open another discussion and end on another punchline. Telling the same point as a joke, a dialogue or a timeline is not another angle: that is the form and the voice, chosen later by Post Writer.
+**What an angle is.** The discussion a post opens. Different angles can share an ending. Changing the voice or form alone does not change the angle.
 
 **What you get:** two tables. First the possible angles, which your material supports, one row per angle:
 
@@ -44,7 +44,7 @@ Here is my material: [news with its source, notes or story]. Find the angles bef
 | Angle | Its short name |
 | What the post is really about | One sentence |
 | Target emotion | Laughter, recognition, pride, anger, compassion, curiosity, surprise or another strong emotion from the [levers catalogue](references/leviers.md) (in French), and the fact of your material it comes from |
-| Open question | What the reader understands at once but only sees answered at the payoff (what keeps them reading) |
+| Open question | What the material illuminates, without forced suspense |
 | Reader action | Share, comment or disagree, and what the comment might say |
 | Risk or missing fact | For example your own lived scene, or your position on the debate; `stronger with: <fact>` when one more fact would strengthen it |
 
@@ -59,7 +59,7 @@ Then one recommended angle with its reason in one line. You choose with your cli
 - The emotion comes from a fact, a scene, a figure or a line someone said in your material. Never an invented outrage or enemy.
 - Every fact keeps its provenance: sourced (with its reference), lived by you, your position, or an inference marked as such. No invented scene, figure or quote.
 - A stance you have not confirmed is marked "to validate" and is never written as your view.
-- Understood in 1 second is not resolved in 1 second: no ambiguous wording ("at the same price" can mean the day rate or the total), and the open question stays open until the payoff. Both are only proven on the written text; the angle makes them possible.
+- Make the situation clear immediately. An early answer works when the rest adds something.
 - Fewer than 5 angles when your material honestly supports fewer, never padding.
 - Your material goes through every family of the [levers catalogue](references/leviers.md) (strong emotion, curiosity, surprise, relevance, value, proof, identity, conflict or opinion). A lever that only tells the same point another way is not an angle.
 - Your private writing playbook (`~/.config/barakasocial/writing-playbook.md`) is read, never changed, to prefer the mechanisms that work for you. Its warnings override the levers catalogue.

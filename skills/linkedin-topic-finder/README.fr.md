@@ -1,5 +1,7 @@
 # LinkedIn Topic Finder
 
+Une histoire raconte directement ce qui se passe. Aucun dialogue, conflit ou retournement n'est obligatoire.
+
 **Suzie · Sujets**, la chercheuse de sujets de ton [équipe éditoriale](../../README.fr.md#ton-équipe-éditoriale).
 
 [← Tous les skills](../../README.fr.md) · [English](README.md)

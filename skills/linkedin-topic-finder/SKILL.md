@@ -2,7 +2,7 @@
 name: linkedin-topic-finder
 description: Find concrete LinkedIn topics and angles from an intention, a broad theme, notes, or past posts. Help define an editorial direction when needed or propose complementary topics for a campaign. Use before writing when the user wants subjects or angles, not for a local text edit.
 metadata:
-  version: "0.1.0-preview.39"
+  version: "0.1.0-preview.40"
   author: BarakaSocial
 ---
 
@@ -124,6 +124,8 @@ Compare candidates internally, giving priority to the requested response:
 Keep the requested shortlist and format. Recommend the best supported fit and briefly explain why it beats the alternatives for this audience, naming any decisive gap. No virality score, extra questionnaire or automatic drafting.
 
 ## Find material before polishing the opening
+
+For a story, start with what happens, not a scenario built to prove a message. Pass on the actual sequence and provenance. Do not invent an ending, dialogue or character to fill a gap. A request for a story alone is not consent to fiction. An explicitly chosen illustration can be identified in the brief and framed clearly without a stock conditional opener.
 
 Reuse the author's supplied past experiences, observations, exact phrases, questions, resources, and existing work. If more material is needed, ask for a recent or older moment, inspect explicitly supplied resources, or use available authorized research. Search external sources when useful and permitted; keep their links, dates where relevant, and limits. Do not imply browsing or account access happened when it did not.
 

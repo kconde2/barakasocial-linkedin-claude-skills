@@ -1,5 +1,7 @@
 # LinkedIn Post Analyzer
 
+A story tells what happens directly. Dialogue, conflict and twists are optional.
+
 **Rachel · Reviewer**, the reviewer of your [editorial team](../../README.md#your-editorial-team), who says whether a post is ready.
 
 [← All skills](../../README.md) · [Français](README.fr.md)

@@ -1,5 +1,7 @@
 # LinkedIn Post Analyzer
 
+Une histoire raconte directement ce qui se passe. Aucun dialogue, conflit ou retournement n'est obligatoire.
+
 **Rachel · Relectrice**, la relectrice de ton [équipe éditoriale](../../README.fr.md#ton-équipe-éditoriale), qui dit si c'est prêt.
 
 [← Tous les skills](../../README.fr.md) · [English](README.md)

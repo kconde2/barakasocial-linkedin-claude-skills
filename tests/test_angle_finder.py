@@ -59,7 +59,7 @@ class AngleFinderSkillTest(unittest.TestCase):
 
     def test_an_angle_is_a_discussion_not_a_way_of_telling(self):
         angles = section(self.skill, "## 2. Find the angles")
-        self.assertIn("open a different discussion and end on a different punchline", angles)
+        self.assertIn("open a different discussion, even with the same ending", angles)
         self.assertIn("are not angles", angles)
         self.assertIn("form and voice steps", angles)
         self.assertIn("Telling angle 1 as a dialogue or as a joke is the same angle", angles)
@@ -107,7 +107,7 @@ class AngleFinderSkillTest(unittest.TestCase):
     def test_one_second_rule_separates_understood_and_resolved(self):
         angles = section(self.skill, "## 2. Find the angles")
         for needle in ("*Understood immediately*", "*Resolved immediately*", "no ambiguous wording",
-                       "until the payoff", "only proven on the written text"):
+                       "no obligation to delay the answer", "only proven on the written text"):
             self.assertIn(needle, angles)
 
     def test_stance_angles_need_the_author_position(self):
@@ -267,18 +267,18 @@ class WriterWiringTest(unittest.TestCase):
         angle = section(self.writer, "## Find the angle")
         for needle in ("linkedin-angle-finder", "`routed`", "../linkedin-angle-finder/SKILL.md",
                        "If the skill is missing, say so and offer to install it", "5 to 6 distinct angles",
-                       "different discussion and end on a different punchline", "quoting the author's words"):
+                       "different discussion, even with the same ending", "quoting the author's words"):
             self.assertIn(needle, angle)
         self.assertIn("state the story for the chosen angle", section(self.writer, "## Find the story"))
 
     def test_one_second_readability_in_writer_and_reviewer(self):
         write = section(self.writer, "## Write")
         self.assertIn("understood on first reading", write)
-        self.assertIn("Keep the open question open until the payoff", write)
+        self.assertIn("Never delay an answer to create suspense", write)
         reviewer = (MASTER / "reviewer.md").read_text(encoding="utf-8")
         self.assertIn("**Understood in 1 second.**", reviewer)
         self.assertIn("no ambiguous wording", reviewer)
-        self.assertIn("stays open until the payoff", reviewer)
+        self.assertIn("No minimum reveal position", reviewer)
 
 
 class AngleFinderPackagingTest(unittest.TestCase):

@@ -12,6 +12,10 @@ from package_skill import ROOT
 DEFAULT_NOTES = "Contrôle partagé des mises à jour toutes les 48 heures. Installation après accord avec vérification et sauvegarde."
 # Notes for new releases only; existing release records are never rewritten.
 RELEASE_NOTES = {
+    ("linkedin-post-writer", "0.1.0-preview.40"): "Récit naturel sans imposer de chute. Relecture des dialogues et des enchaînements.",
+    ("linkedin-angle-finder", "0.1.0-preview.40"): "Deux angles peuvent aboutir à la même fin.",
+    ("linkedin-topic-finder", "0.1.0-preview.40"): "Partir des situations sans inventer de scénario.",
+    ("linkedin-post-analyzer", "0.1.0-preview.40"): "Distinguer émotion et dramatisation sans changer le barème.",
     ("linkedin-angle-finder", "0.1.0-preview.39"): "Parcours partagé des commentaires : orientation vers Mona, Rita ou Oscar.",
     ("linkedin-comment-writer", "0.1.0-preview.39"): "Côme oriente les commentaires. Installer séparément Mona, Rita ou Oscar selon le besoin.",
     ("linkedin-comment-writer-external", "0.1.0-preview.39"): "Oscar rédige un commentaire à copier sur le texte fourni du post d'un tiers.",

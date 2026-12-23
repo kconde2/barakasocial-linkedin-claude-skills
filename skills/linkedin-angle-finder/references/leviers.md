@@ -2,7 +2,7 @@
 
 À l'étape « trouver les angles », passer la matière dans chaque famille de leviers.
 Un levier qui donne seulement une autre manière de raconter le même point n'est pas un angle.
-Deux angles restent distincts seulement s'ils ouvrent une autre discussion et finissent sur une autre chute.
+Deux angles restent distincts seulement s'ils ouvrent une autre discussion même si la fin est identique.
 Un levier ne crée aucun fait : il s'appuie sur un fait de la matière, avec sa provenance.
 Les avertissements du playbook de l'auteur l'emportent sur ce catalogue.
 

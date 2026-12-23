@@ -2,7 +2,7 @@
 name: linkedin-post-analyzer
 description: Analyze a LinkedIn post using the connected BarakaSocial MCP and its current criteria. Explain strengths and specific weaknesses, optionally correct the requested passages or save the diagnostic when explicitly requested. Requires BarakaSocial MCP; never publishes or schedules, and saves a post as a draft only at the end with explicit agreement.
 metadata:
-  version: "0.1.0-preview.39"
+  version: "0.1.0-preview.40"
   author: BarakaSocial
 ---
 
@@ -99,9 +99,11 @@ Beside the why, check two more signals, under the same rules (client commentary,
 - **Abstract, nobody acts:** ideas and advice without a single real person doing something concrete. Do not flag a raw money calculation.
 - **Advice to the reader:** the reader receives abstract advice ("you must...", "stop doing..."). Do not flag a "you" placed in a situation ("You walk into a store..."), and do not hunt every "you".
 
-For each, quote the passage and suggest a direction: tell a real event in the passé composé or the narrative present, as if it were happening now (from the author's material, never invented), let someone act, then draw the lesson in the present. Do not flag tense alone, the number of action verbs or images.
+For each, quote the passage and suggest a direction: tell a real event in the passé composé or the narrative present, as if it were happening now (from the author's material, never invented), let someone act, leave the lesson implicit when clear or draw it in the present. Do not flag tense alone, the number of action verbs or images.
 
 ## Emotion
+
+For stories, distinguish recognition from dramatization. A quiet action or discovery can carry strong emotion. Check whether each decision and line of dialogue makes sense independently of the ending. Flag a staged question or a redundant explanation, not the absence of conflict, suspense or a punchline. Do not reward invented stakes or change the official rubric.
 
 Report the emotion as a separate signal next to the official score: which emotion the reader feels, how strong (strong, weak or absent), and where it comes from (the quoted passage or the image, and who or what stands opposite when there is one). It is the client's commentary: never send it for calculation unless the current tool schema has a field for it, never let it change the score. A post that only explains, lists or reassures, or (by default) leans on generic hope or motivation, is flagged `flat` with the quoted passage and a direction drawn from the author's material (a scene, a line someone said, a figure, what stands opposite), never an invented fact or feeling; a flat post is not ready. By default, emotion does not save a post about the author's own tool or with an external link: say so instead of pushing for more emotion. These two are defaults to test: the author's playbook overrides them when it confirms otherwise. Read the author's private writing playbook when it exists for the emotional mechanisms confirmed for this author, and point to 2 to 4 of the author's own validated posts with the same mechanism when available (mechanics, never wording).
 

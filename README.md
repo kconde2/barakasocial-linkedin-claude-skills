@@ -1,5 +1,7 @@
 # Claude Skills for LinkedIn · BarakaSocial
 
+A story tells what happens directly. Dialogue, conflict and twists are optional.
+
 **English** | [Français](README.fr.md)
 
 Your LinkedIn editorial team, in Claude, Codex or Hermes.

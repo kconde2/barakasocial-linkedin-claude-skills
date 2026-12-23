@@ -8,14 +8,15 @@ The author's private writing playbook says which forms are confirmed by their ow
 
 | Form | The story | How it is built |
 | --- | --- | --- |
-| **Someone brings me a problem** | Someone arrives with an issue; the author sees what is wrong | Who arrives and with what → what the author sees → what they do or refuse → punchline |
-| **The line and the comeback** | Someone says a line; the author answers the opposite | The line → the comeback → the other's reaction → why → punchline |
+| **Natural account** | A situation unfolds without staging | Follow actions and consequences in their natural order. The last meaningful action can be the ending. |
+| **Someone brings me a problem** | Someone arrives with an issue; the author sees what is wrong | Who arrives and with what → what the author sees → what they do or refuse |
+| **The line and the comeback** | Someone says a line; the author answers the opposite | The line → the comeback → the other's reaction → why |
 | **The calculation that breaks the number** | A number everyone believes, then the real calculation | The number → what it forgets → the right calculation → conclusion |
-| **Pure dialogue** | The reader hears the conversation without a narrator | Short lines that escalate → a few lines on what it shows → punchline |
+| **Pure dialogue** | The reader hears the conversation without a narrator | Keep only the exchange that matters |
 | **The confession** | "I did it", then what it cost | The mistake → the scene → what the author understood → what they do now |
 | **The refusal** | The author said no where most say yes | The request → the no → the pressure or doubt → what happened → the rule kept |
 | **The absurd everyday scene** | A situation every reader knows, pushed to the ridiculous | A precise moment → escalating actions (timestamps help) → the laugh → back to reality → the turn |
-| **The news, told from the reader's side** | A known fact retold from the reader's daily life | The fact → the link with the reader's day → punchline |
+| **The news, told from the reader's side** | A known fact retold from the reader's daily life | The fact → the link with the reader's day |
 | **Two opposite profiles** | Same starting point, opposite outcomes | Profile A → profile B → the one difference → consequence |
 | **The life moment** | A precise moment of the author's path | The moment → what followed → what it says today |
 

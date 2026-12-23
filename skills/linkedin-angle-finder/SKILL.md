@@ -2,13 +2,13 @@
 name: linkedin-angle-finder
 description: Turn material the author already has (news, notes, a story, a draft, a chosen topic) in every direction and propose 5 to 6 genuinely different angles (plus up to 3 strong angles to unlock with one missing fact), each opening its own discussion, with its target emotion, the open question that holds reading and the reader action it invites; recommend one and let the author choose. Use when material exists and the author wants angles before writing. Not for finding what to talk about (linkedin-topic-finder) nor for writing the post (linkedin-post-writer).
 metadata:
-  version: "0.1.0-preview.39"
+  version: "0.1.0-preview.40"
   author: BarakaSocial
 ---
 
 # LinkedIn Angle Finder
 
-The same material can hold several posts. An angle is what the post is really about: the discussion it opens and the punchline it ends on. This skill takes material that already exists and finds the angles it honestly supports, before any writing. Respond in the user's language.
+The same material can hold several posts. An angle is what the post is really about: the discussion it opens, not a punchline to engineer. This skill takes material that already exists and finds the angles it honestly supports, before any writing. Respond in the user's language.
 
 Distinct from linkedin-topic-finder, which finds what to talk about from an intention, a theme or a goal. Here the material is given: turn it in every direction.
 
@@ -65,13 +65,13 @@ Turn the material in every direction: who wins, who loses, who is left out, what
 
 An angle to unlock is never written while its fact is missing. Once the author supplies the fact, the angle joins the possible angles and can be chosen. Show no angle whose missing fact nobody can supply (what a third party felt or thought).
 
-**Distinct means a different discussion.** Two angles are distinct only if the post would open a different discussion and end on a different punchline. Different ways to tell the same point (form, voice, a joke, a timeline, a dialogue) are not angles: they belong to the writer's form and voice steps.
+**Distinct means a different discussion.** Two angles are distinct only if the post would open a different discussion, even with the same ending. Different ways to tell the same point (form, voice, a joke, a timeline, a dialogue) are not angles: they belong to the writer's form and voice steps.
 
 **Example (synthetic).** News: an accountant at a small firm moves to a 4-day week on full pay; the boss says part of the AI gains should go back to the workers. Distinct angles: (1) the billing dilemma: what does a freelancer invoice when AI makes them deliver faster? (2) only 5 out of 20: why only some employees get the freed time; (3) the employee is better off than the freelancer here; (4) the freelancer waits for nobody: work fewer days if each day is worth more (the day-rate calculation); (5) we refill the time we just saved (tickets, meetings); (6) contrarian, to validate: the gain belongs to the client. Telling angle 1 as a dialogue or as a joke is the same angle.
 
 **Emotion from facts.** Each angle targets one emotion from this list: laughter, recognition, pride, anger, compassion, curiosity, surprise, nostalgia, fear or worry, hope or inspiration, indignation, relief, FOMO (fear of missing out), shame or embarrassment, empathy, admiration, jealousy or envy, frustration, excitement. It must arise from a fact in the material (a scene, a figure, a line someone said, a loss), never invented. Never manufacture outrage, an enemy or a false consensus.
 
-**Understood in 1 second, resolved later.** Separate two things. *Understood immediately*: the reader gets who does what and what it changes on first reading, with no re-reading and no ambiguous wording (for example "at the same price" can mean the day rate or the total). *Resolved immediately*: the open question must stay open until the payoff, which is what holds reading (dwell time). A good angle allows both. These two criteria are only proven on the written text; the angle only makes them possible.
+**Understood in 1 second, resolved when natural.** Separate two things. *Understood immediately*: the reader gets who does what and what it changes on first reading, with no re-reading and no ambiguous wording (for example "at the same price" can mean the day rate or the total). *Resolved immediately*: there is no obligation to delay the answer. An early answer can lead to consequences or evidence. The open question guides the writer, not a character planted to ask it. These two criteria are only proven on the written text; the angle only makes them possible.
 
 **Reader action.** Name what the reader would want to do: share (to whom, why), comment (what the comment might say) or give an opposing opinion.
 
@@ -81,10 +81,10 @@ An angle to unlock is never written while its fact is missing. Once the author s
 
 Before showing anything, check every angle against these rules and fix or drop the ones that fail:
 
-1. Two angles that would open the same discussion or end on the same punchline are merged; keep the stronger.
+1. Two angles that would open the same discussion are merged; keep the stronger.
 2. Every emotion comes from a fact in the material, named in the row.
 3. Every fact used has its provenance; nothing invented; external figures attributed.
-4. The open question is understood on first reading and is not answered by the opening itself.
+4. The open question is understood on first reading and can be answered upfront if what follows adds substance.
 5. Stance angles without the author's confirmed position are marked to validate.
 6. The central missing fact, if any, is shown in the risk column.
 7. An angle to unlock that opens the same discussion as a possible angle is not added: note "stronger with: <fact>" on the possible angle's row instead.
@@ -123,7 +123,7 @@ Write a short brief for the writer, one line each:
 - **Material** with provenance (sourced fact, author experience, author position, inference).
 - **Chosen angle**: what the post is really about, in one sentence; main angle and angles used as contrast or proof, when combined.
 - **Target emotion** and the fact it comes from.
-- **Open question** that holds reading, and the payoff that answers it.
+- **Open question** as an editorial lens and what the material reveals, if anything.
 - **Reader action**: share, comment or oppose, and the comment it might bring.
 - **Author position**: quoted, or "none needed", or "to validate".
 - **Gaps**: the missing facts the writer must ask for, never invent; for an unlocked angle, the fact the author supplied, quoted.

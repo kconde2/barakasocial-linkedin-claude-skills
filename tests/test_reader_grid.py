@@ -18,7 +18,8 @@ class ReaderGridTest(unittest.TestCase):
         text = (WRITER / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("Write against the reader grid", text)
         self.assertIn("a group named in general stays abstract", text)
-        self.assertIn("if the second line answers it, reading stops there", text)
+        self.assertNotIn("if the second line answers it, reading stops there", text)
+        self.assertIn("A direct answer can open the post", text)
         self.assertIn("Under the versions, show the reader grid", text)
 
     def test_reviewer_checks_dwell_and_reader_action_and_returns_the_grid(self):

@@ -35,7 +35,7 @@ Utilise linkedin-angle-finder.
 Voici ma matière : [actu avec sa source, notes ou histoire]. Trouve les angles avant que j'écrive.
 ```
 
-**Ce qu'est un angle.** Ce dont parle vraiment le post : la discussion qu'il ouvre et la chute sur laquelle il finit. Deux angles sont différents seulement si le post ouvrirait une autre discussion et finirait sur une autre chute. Raconter le même point en blague, en dialogue ou en chronologie n'est pas un autre angle : c'est la forme et la voix, choisies ensuite par Post Writer.
+**Ce qu'est un angle.** La discussion qu'ouvre le post. Deux angles peuvent mener à la même fin. Changer de ton ou de forme ne suffit pas à changer d'angle.
 
 **Ce que tu obtiens :** deux tableaux. D'abord les angles possibles, que ta matière soutient, une ligne par angle :
 
@@ -44,7 +44,7 @@ Voici ma matière : [actu avec sa source, notes ou histoire]. Trouve les angles 
 | Angle | Son nom court |
 | De quoi parle vraiment le post | Une phrase |
 | Émotion visée | Rire, reconnaissance, fierté, colère, compassion, curiosité, surprise ou une autre émotion forte du [catalogue de leviers](references/leviers.md) ; avec le fait de ta matière dont elle vient |
-| Question ouverte | Ce que le lecteur comprend tout de suite mais ne voit résolu qu'à la chute (ce qui le fait lire jusqu'au bout) |
+| Question ouverte | La question que la matière éclaire sans imposer de suspense |
 | Action du lecteur | Partager, commenter ou contredire ; avec ce que pourrait dire le commentaire |
 | Risque ou fait manquant | Par exemple ta propre scène vécue ou ta position sur le débat ; `plus fort avec : <fait>` quand un fait en plus le renforcerait |
 
@@ -59,7 +59,7 @@ Puis un angle recommandé avec sa raison en une ligne. Tu choisis avec les bouto
 - L'émotion vient d'un fait, d'une scène, d'un chiffre ou d'une phrase dite dans ta matière. Jamais d'indignation ni d'ennemi inventés.
 - Chaque fait garde sa provenance : sourcé (avec sa référence), vécu par toi, ta position ou une inférence marquée comme telle. Aucune scène, aucun chiffre, aucune citation inventés.
 - Une prise de position que tu n'as pas confirmée est marquée « à valider » et n'est jamais écrite comme ton avis.
-- Compris en 1 seconde n'est pas résolu en 1 seconde : aucune formule ambiguë (« au même prix » peut vouloir dire le prix par jour ou le total) et la question ouverte reste ouverte jusqu'à la chute. Les deux ne se prouvent que sur le texte écrit : l'angle les rend possibles.
+- Le lecteur comprend la situation immédiatement. La réponse peut venir dès le début si la suite apporte quelque chose.
 - Moins de 5 angles quand ta matière en soutient honnêtement moins, jamais de remplissage.
 - Ta matière passe dans chaque famille du [catalogue de leviers](references/leviers.md) (émotion forte, curiosité, surprise, pertinence, valeur, preuve, identité, conflit ou opinion). Un levier qui raconte seulement le même point autrement n'est pas un angle.
 - Ton playbook d'écriture privé (`~/.config/barakasocial/writing-playbook.md`) est lu sans être modifié, pour préférer les mécanismes qui marchent pour toi. Ses avertissements l'emportent sur le catalogue de leviers.
