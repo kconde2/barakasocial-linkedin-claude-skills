@@ -1,5 +1,19 @@
 # Post depuis une image
 
+Le skill part de ce que tu apportes, même sans idée. Si ton intention est claire, il la reprend. Si toi seul peux la préciser, il te pose une question liée à ta situation. Le brief interne contient le sujet et l'intention ainsi que les faits et ton point de vue quand ils sont connus. Si tu demandes un texte, tu obtiens un seul post par défaut. Les variantes et le parcours guidé restent disponibles sur demande. Aucun enregistrement ni transfert sans accord.
+
+```mermaid
+flowchart LR
+  A[Entrée] --> B{Intention claire ?}
+  B -->|Oui| C[Sujet et intention]
+  B -->|Non| D[Question ou pistes]
+  D --> B
+  C -->|Rédaction demandée| E[Texte et contrôles]
+  C -->|Sujet seul| F[Choix du sujet]
+```
+
+## Parcours détaillé sur demande
+
 Skill : Post Writer From Image. Écrit un post à partir d'une image que l'auteur a déjà (mème, capture, photo, dessin). Ici l'image est fixe et le texte s'adapte, l'inverse du chemin habituel (post puis Image Finder). Arrive depuis Post Writer (aiguillage) ou sur demande directe. Lit le profil (qui je suis, cible, voix) et les playbooks.
 
 ```mermaid

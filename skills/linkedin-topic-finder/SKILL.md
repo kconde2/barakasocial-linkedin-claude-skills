@@ -2,7 +2,7 @@
 name: linkedin-topic-finder
 description: Find concrete LinkedIn topics and angles from an intention, a broad theme, notes, or past posts. Help define an editorial direction when needed or propose complementary topics for a campaign. Use before writing when the user wants subjects or angles, not for a local text edit.
 metadata:
-  version: "0.1.0-preview.40"
+  version: "0.1.0-preview.41"
   author: BarakaSocial
 ---
 
@@ -12,13 +12,17 @@ Find something worth saying to a particular reader, supported by material the au
 
 Read [shared personalization](references/personalization.md) to reuse the selected author's context or handle requested setup. Do not require a profile file, MCP, or strategy questionnaire before helping.
 
+## Default: conversational discovery
+
+Use [the common discovery rules](references/discovery.md) before the optional guided search. A bare invocation, no idea or vague request starts with concrete relevant possibilities when context exists. Ask only for a missing decision that changes the result. Do not make the author choose a workflow. For clear writing intent, pass the common brief directly to the writer. Use the detailed settings below only for an explicitly guided search; optional enrichment is never a prerequisite.
+
 ## Updates
 
 Follow [the shared update workflow](references/updates.md) at invocation when client capabilities permit. Checks are shared across the five skills for 48 hours. Never block the requested work or replace files without the user's approval.
 
 ## Ask before starting a guided search
 
-When the user invokes the skill by itself (for example, `/linkedin-topic-finder`) or asks to be guided, open a guided search. Ask what they want to work on this time, even if you already know their audience, posts or campaigns. Offer these starting points if none has been chosen:
+When the user explicitly asks to be guided, open a guided search. Offer these starting points if none has been chosen:
 
 1. Explore from scratch.
 2. Start from a theme, an existing topic, notes or an experience.
@@ -170,7 +174,7 @@ For a requested campaign, connect complementary subjects to the same goal and au
 ## Continue without losing the decisions
 
 After topic proposals, wait for selection unless the user has asked you to choose and continue. Selection alone does not authorize drafting. For a writing request, pass the chosen topic to `linkedin-post-writer` if available, preserving:
-
+Optional context to carry only when known:
 - purpose of this post, reader/context, desired response and reader benefit;
 - chosen theme/subtheme, treatment and any confirmed recurring idea, without inventing missing choices;
 - topic, angle, why the reader would read it now, question addressed, supported contribution and supportable promise;

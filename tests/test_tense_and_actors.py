@@ -4,13 +4,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def read(skill):
-    return (ROOT / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
+def read(skill, rel="SKILL.md"):
+    return (ROOT / "skills" / skill / rel).read_text(encoding="utf-8")
 
 
 class TenseAndActorsTest(unittest.TestCase):
     def test_writer_tells_the_action_as_if_it_were_happening_now_then_the_lesson(self):
-        text = read("linkedin-post-writer")
+        text = read("linkedin-post-writer", "references/guided.md")
         self.assertIn("## Tense and who acts", text)
         self.assertIn("narrate the action as if it were happening now", text)
         self.assertIn("the tense built on the present, the equivalent of the English present perfect", text)

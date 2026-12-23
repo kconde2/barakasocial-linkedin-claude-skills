@@ -24,7 +24,7 @@ PRIVATE = (re.compile(r"Baraka(?!Social)[A-Z]\w+"), re.compile(r"\b\d{5,}\b"), r
 class PostSalesTest(unittest.TestCase):
     def setUp(self):
         self.skill = (SKILL / "SKILL.md").read_text()
-        self.writer = (WRITER / "SKILL.md").read_text()
+        self.writer = (WRITER / "SKILL.md").read_text() + (WRITER / "references/guided.md").read_text()
         self.beats = self.skill.split("## The 5 beats", 1)[1].split("\n## ", 1)[0]
 
     def test_five_beats_in_order(self):

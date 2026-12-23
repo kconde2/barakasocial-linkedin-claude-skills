@@ -1,5 +1,7 @@
 # Claude Skills for LinkedIn · BarakaSocial
 
+> **Discovery**: Start with any material or no idea. A clear intent carries forward. If only you can clarify it, expect one question about your situation. The internal brief contains the subject and intent plus known facts and your stated position when available. When you request writing, you get one draft by default. Variants and guided writing remain available on request. No saving or transfer without consent.
+
 A story tells what happens directly. Dialogue, conflict and twists are optional.
 
 **English** | [Français](README.fr.md)

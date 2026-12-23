@@ -1,5 +1,7 @@
 # Claude Skills for LinkedIn · BarakaSocial
 
+> **Découverte** : Le skill part de ce que tu apportes, même sans idée. Si ton intention est claire, il la reprend. Si toi seul peux la préciser, il te pose une question liée à ta situation. Le brief interne contient le sujet et l'intention ainsi que les faits et ton point de vue quand ils sont connus. Si tu demandes un texte, tu obtiens un seul post par défaut. Les variantes et le parcours guidé restent disponibles sur demande. Aucun enregistrement ni transfert sans accord.
+
 Une histoire raconte directement ce qui se passe. Aucun dialogue, conflit ou retournement n'est obligatoire.
 
 [English](README.md) | **Français**

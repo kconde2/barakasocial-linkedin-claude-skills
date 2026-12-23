@@ -2,7 +2,7 @@
 name: linkedin-comment-writer-own
 description: Write the first or an additional top-level comment on my own LinkedIn post, or manage one pending personal comment with separate BarakaSocial approval. Never reply to a person or comment on another post.
 metadata:
-  version: "0.1.0-preview.39"
+  version: "0.1.0-preview.41"
   author: BarakaSocial
 ---
 

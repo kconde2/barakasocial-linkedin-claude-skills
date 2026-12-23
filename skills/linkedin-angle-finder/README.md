@@ -1,5 +1,7 @@
 # LinkedIn Angle Finder
 
+> **Discovery**: Start with any material or no idea. A clear intent carries forward. If only you can clarify it, expect one question about your situation. The internal brief contains the subject and intent plus known facts and your stated position when available.
+
 **Angèle · Angles**, the angle finder of your [editorial team](../../README.md#your-editorial-team).
 
 [← All skills](../../README.md) · [Français](README.fr.md)

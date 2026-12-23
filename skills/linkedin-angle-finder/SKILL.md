@@ -2,7 +2,7 @@
 name: linkedin-angle-finder
 description: Turn material the author already has (news, notes, a story, a draft, a chosen topic) in every direction and propose 5 to 6 genuinely different angles (plus up to 3 strong angles to unlock with one missing fact), each opening its own discussion, with its target emotion, the open question that holds reading and the reader action it invites; recommend one and let the author choose. Use when material exists and the author wants angles before writing. Not for finding what to talk about (linkedin-topic-finder) nor for writing the post (linkedin-post-writer).
 metadata:
-  version: "0.1.0-preview.40"
+  version: "0.1.0-preview.41"
   author: BarakaSocial
 ---
 
@@ -11,6 +11,10 @@ metadata:
 The same material can hold several posts. An angle is what the post is really about: the discussion it opens, not a punchline to engineer. This skill takes material that already exists and finds the angles it honestly supports, before any writing. Respond in the user's language.
 
 Distinct from linkedin-topic-finder, which finds what to talk about from an intention, a theme or a goal. Here the material is given: turn it in every direction.
+
+## Scope
+
+Use [the common discovery rules](references/discovery.md). Explore angles when asked or when genuinely different readings would help. If a caller already has a clear subject and intent and wants writing rather than alternatives, return the common brief directly before starting an angle flow. Do not reopen a settled choice.
 
 ## Updates
 
@@ -118,7 +122,7 @@ When the chosen angle is a stance marked to validate, ask one question: does the
 
 ## 7. Angle brief
 
-Write a short brief for the writer, one line each:
+Return the common subject and intent. Include only known supporting details from this list:
 
 - **Material** with provenance (sourced fact, author experience, author position, inference).
 - **Chosen angle**: what the post is really about, in one sentence; main angle and angles used as contrast or proof, when combined.

@@ -1,5 +1,7 @@
 # LinkedIn Post Writer
 
+> **Découverte** : Le skill part de ce que tu apportes, même sans idée. Si ton intention est claire, il la reprend. Si toi seul peux la préciser, il te pose une question liée à ta situation. Le brief interne contient le sujet et l'intention ainsi que les faits et ton point de vue quand ils sont connus. Si tu demandes un texte, tu obtiens un seul post par défaut. Les variantes et le parcours guidé restent disponibles sur demande. Aucun enregistrement ni transfert sans accord.
+
 **Rémi · Rédacteur**, le rédacteur de ton [équipe éditoriale](../../README.fr.md#ton-équipe-éditoriale).
 
 [← Tous les skills](../../README.fr.md) · [English](README.md)

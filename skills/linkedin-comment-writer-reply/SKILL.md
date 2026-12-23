@@ -2,7 +2,7 @@
 name: linkedin-comment-writer-reply
 description: Reply to one real incoming LinkedIn comment under my post or another author's supplied post in 1 to 4 lines. Copy only.
 metadata:
-  version: "0.1.0-preview.39"
+  version: "0.1.0-preview.41"
   author: BarakaSocial
 ---
 

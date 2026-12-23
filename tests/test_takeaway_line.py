@@ -38,7 +38,7 @@ class TakeawayLineTest(unittest.TestCase):
             self.assertNotIn(NAME, (ROOT / catalogue).read_text())
 
     def test_post_writer_only_flags_and_points_here(self):
-        text = (ROOT / "skills/linkedin-post-writer/SKILL.md").read_text()
+        text = (ROOT / "skills/linkedin-post-writer/references/guided.md").read_text()
         section = text.split("## Takeaway line", 1)[1].split("\n\n", 2)[1]
         self.assertIn(NAME, section)
         self.assertNotIn("propose 3 candidates", section)

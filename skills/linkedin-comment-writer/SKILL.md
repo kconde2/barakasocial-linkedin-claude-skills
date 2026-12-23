@@ -2,7 +2,7 @@
 name: linkedin-comment-writer
 description: Route LinkedIn comments to the personal post, reply or external post specialist. Preserve first, routed, second, manage and reply calls and the original caller. No writing or publication here.
 metadata:
-  version: "0.1.0-preview.39"
+  version: "0.1.0-preview.41"
   author: BarakaSocial
 ---
 

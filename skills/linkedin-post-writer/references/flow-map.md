@@ -289,3 +289,67 @@ Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py do
 - `compare` · Comparer à mes meilleurs posts (Post Compare Top) : passe la main à `linkedin-post-compare-top` (routed), qui rend la main ici
 - `remember` · Retenir une préférence (Préférences) : passe la main à `linkedin-preferences` (routed), qui rend la main ici
 - `stop` · Arrêter ici : fin du parcours
+
+## Mode `compose` · rédaction directe (7 steps)
+
+```mermaid
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Post Writer · compose" as skill {
+        state "1. sujet et intention" as s_discover
+        state "2. rédaction" as s_draft
+        state "3. contrôle" as s_check
+        state "👤 4. avant l'enregistrement" as s_finish
+        state "👤 5. enregistrement" as s_save
+        state "👤 6. image" as s_image
+        state "👤 7. suite" as s_next
+        [*] --> s_discover
+        s_discover --> s_draft
+        s_draft --> s_check
+        s_check --> s_finish
+        s_finish --> s_save
+        s_save --> s_image
+        s_image --> s_next
+        s_finish --> s_draft : boucle
+        s_finish --> s_discover : boucle
+        s_save --> s_finish : boucle
+        s_save --> s_draft : boucle
+        s_save --> s_discover : boucle
+        s_image --> s_finish : boucle
+        s_image --> s_draft : boucle
+        s_image --> s_discover : boucle
+        s_next --> s_finish : boucle
+        s_next --> s_draft : boucle
+        s_next --> s_discover : boucle
+        s_next --> [*]
+    }
+    [*] --> skill
+    state suite <<choice>>
+    skill --> suite : 👤 suite
+    state "Comment Writer · routed" as k_comment_writer
+    suite --> k_comment_writer : Premier commentaire (Comment Writer)
+    k_comment_writer --> suite : retour
+    state "Post Analyzer · routed" as k_post_analyzer
+    suite --> k_post_analyzer : Analyse officielle (Post Analyzer)
+    k_post_analyzer --> suite : retour
+    state "Takeaway Line · routed" as k_takeaway_line
+    suite --> k_takeaway_line : Phrase à emporter (Takeaway Line)
+    k_takeaway_line --> suite : retour
+    state "Post Compare Top · routed" as k_post_compare_top
+    suite --> k_post_compare_top : Comparer à mes meilleurs posts (Post Compare Top)
+    k_post_compare_top --> suite : retour
+    state "Preferences · routed" as k_preferences
+    suite --> k_preferences : Retenir une préférence (Préférences)
+    k_preferences --> suite : retour
+    suite --> [*] : Arrêter ici
+    class s_finish,s_save optional
+```
+
+Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py done --choice`) :
+
+- `comment` · Premier commentaire (Comment Writer) : passe la main à `linkedin-comment-writer` (routed), qui rend la main ici
+- `analyze` · Analyse officielle (Post Analyzer) : passe la main à `linkedin-post-analyzer` (routed), qui rend la main ici
+- `takeaway` · Phrase à emporter (Takeaway Line) : passe la main à `linkedin-takeaway-line` (routed), qui rend la main ici
+- `compare` · Comparer à mes meilleurs posts (Post Compare Top) : passe la main à `linkedin-post-compare-top` (routed), qui rend la main ici
+- `remember` · Retenir une préférence (Préférences) : passe la main à `linkedin-preferences` (routed), qui rend la main ici
+- `stop` · Arrêter ici : fin du parcours

@@ -1,8 +1,8 @@
 ---
 name: linkedin-post-writer-from-image
-description: Write a LinkedIn post starting from an image the author already has (meme, screenshot, photo, drawing). Reads the image and its mechanism, checks its origin, links it to the author, proposes 3 angles, asks at most one question for true material, then writes 3 versions where the text tells what the image does not show. Specialist of linkedin-post-writer; never invents a memory, never describes the image in the text.
+description: Write a LinkedIn post from an image the author supplies. Verify origin, distinguish observation from intent and use the common writer. One draft by default, guided alternatives on request. Never invent memories.
 metadata:
-  version: "0.1.0-preview.39"
+  version: "0.1.0-preview.41"
   author: BarakaSocial
 ---
 
@@ -13,6 +13,10 @@ Follow [Image reuse](references/process.md#image-reuse) in direct, routed and ed
 Here the image is fixed and the text adapts to it, the reverse of the usual path (post first, then linkedin-image-finder). Respond in the user's language.
 
 This skill is a specialist of linkedin-post-writer, which routes "write a post from this image" requests here. It can also be used alone.
+
+## Default: `compose`
+
+Read [the common discovery and writing rules](references/discovery.md) first. Use `compose` for new posts and full rewrites unless the author explicitly requests guided construction (`full`). Respect the specialist routing and existing edit/verdict modes where applicable. Do not run both modes. Keep the same flow across answers. At `discover`, wait if intent is missing; for ideas only use Topic Finder rather than starting a draft. At `draft`, use the common writer, not the guided creative steps. After `check`, show the text and wait. If only text was requested, first stop with `flow.py stop --reason "text delivered"`. Otherwise resume at the displayed step. Resolve which variant only if necessary before a follow-up. For revisions use `back draft --answer` or `back discover --answer` with the actual request. Keep all save, media, rights and consent gates. Never treat a request for text as consent.
 
 ## Updates
 
@@ -26,15 +30,15 @@ Follow [the shared update workflow](references/updates.md) at invocation when cl
 
 This skill runs a fixed workflow enforced by a script. Do not improvise another one.
 
-1. **Start the flow**: `python3 <skill-dir>/scripts/flow.py start full` (`<skill-dir>` is this file's folder; the flow id defaults to this skill's folder name, so the caller's flow is kept). Mode `full`, the only one: read the image, check it, credit and flags, why, angles, brief, versions, check, review, choice, adapt the image?, retouch, retouch approved, before saving, save, attach the image, next. A follow-up message in the same conversation is still this skill: keep the flow, or start a new one for a new post.
+1. **Start the flow**: `python3 <skill-dir>/scripts/flow.py start compose` (`<skill-dir>` is this file's folder; the flow id defaults to this skill's folder name, so the caller's flow is kept). Only for guided requests use `flow.py start full` instead: read the image, check it, credit and flags, why, angles, brief, versions, check, review, choice, adapt the image?, retouch, retouch approved, before saving, save, attach the image, next. A follow-up message in the same conversation is still this skill: keep the flow, or start a new one for a new post.
 2. **Record every author message** with `flow.py author "<message>"` as soon as you read it (the request itself included). When routed from linkedin-post-writer, first record here the author messages that already carry their choices, so those steps can be done by quoting them instead of asking again. Steps that belong to the author (credit and flags, angles, choice, adapt, retouch approved, before saving, save, attach, next) need a quote of their words (`--answer`); save and attach only accept a quote given after the question was asked. This flow has no who/what/when material step: true material comes only from the author's answer to the optional material question, never invented. When the author has not answered yet, ask, end your turn and wait. Never pass your own recommendation as their answer.
 3. **At every step**, run `flow.py done <step>` (or `flow.py skip <step> --reason "..."` and tell the author the reason) and **show the line it prints** at the top of your reply, for example `Étape 7/17 · versions`. The script refuses a step whose earlier steps are neither done nor skipped.
-4. **Before showing any text**, run `scripts/check_post.py` on it (and `lint_post` when BarakaSocial is connected), then the reviewer contract in [references/reviewer.md](references/reviewer.md), passing it the lines the author wrote or explicitly validated in this conversation (it never asks to change them for style or tone, only flags a factual problem); show only after `disposition: show`.
+4. Run `scripts/check_post.py` and connected `lint_post` before showing text. In `full` only, apply the reviewer contract in [references/reviewer.md](references/reviewer.md), passing it the lines the author wrote or explicitly validated in this conversation (it never asks to change them for style or tone, only flags a factual problem); show only after `disposition: show`.
 5. If the script cannot run (no shell), say so in one line before continuing, keep the same steps in the same order and still print the step line yourself.
 
 **Showing text to publish:** in the final message, each post, line or comment goes inside a code block (three backticks on their own lines), never as plain paragraphs and never only in an earlier message of the turn.
 
-**Loops** (the author asks for another angle, other voices, to combine or modify a version, to retouch the image again, or to go back to the text or the image from the save, attach or next step): run `flow.py back <step> --answer "<the author's words>"`. It resets that step and every later one, so check, review and save run again before anything is shown or saved (an existing draft is updated only after a fresh yes). When a skill called from the next step hands back (analysis, first comment, takeaway line), do not run `flow.py back next` (the script refuses a loop to the same step): `next` stays open until the author's final choice, so just ask the remaining next steps again; mark `next` done only on "stop here" or a skill started without handback. A skill called from an earlier step (before saving) hands back to that step, which then continues. Only the loops declared in flow.json are allowed.
+**Guided mode only.** **Loops** (the author asks for another angle, other voices, to combine or modify a version, to retouch the image again, or to go back to the text or the image from the save, attach or next step): run `flow.py back <step> --answer "<the author's words>"`. It resets that step and every later one, so check, review and save run again before anything is shown or saved (an existing draft is updated only after a fresh yes). When a skill called from the next step hands back (analysis, first comment, takeaway line), do not run `flow.py back next` (the script refuses a loop to the same step): `next` stays open until the author's final choice, so just ask the remaining next steps again; mark `next` done only on "stop here" or a skill started without handback. A skill called from an earlier step (before saving) hands back to that step, which then continues. Only the loops declared in flow.json are allowed.
 
 **Display rule.** Whatever the author must read (a post, versions, a comment, tables, previews) ends the turn: put it in the final message, after the last tool call, followed by one line inviting a reply ("Regardez, puis dites go ou donnez votre choix"); in Hermes desktop, text written before a question card is folded away. The native question card (`clarify`, `AskUserQuestion`, `request_user_input` or `request_user_input_async`) then opens the next turn, unless the author already answered in their reply. Use the native card directly only when nothing has to be read right before it. One question block per independent decision.
 
@@ -59,6 +63,8 @@ Actually view the image. Describe in a few lines: characters and their expressio
 Say where it seems to come from (known meme, screenshot of someone's post, stock or personal photo), keep its credits and watermarks, and flag in one line: a real person's face (celebrity or private person), a screenshot showing other people's names or posts, text that may hurt a group. Do not block a common meme for unknown reuse rights alone. Exclude privacy violations, misleading identities and fabricated quotes. For optional credits only, respect the choice of placement; let the author decide (one question block per decision: keep the image, credit the original author, reuse or change the original angle).
 
 When the image comes from someone else's post, look for that original post (reverse search, the watermark, the handle in the image, or ask the author where they found it). Use it to credit its author (by default in the first comment, with the author's agreement) and to see the angle already taken: pick another one, or take it up and say so. Never copy the original post's text.
+
+## In compose, proceed to discovery.md after image checks and resume at section 7 for follow-up. Sections 3 through 6 are guided only.
 
 ## 3. Link it to the author
 

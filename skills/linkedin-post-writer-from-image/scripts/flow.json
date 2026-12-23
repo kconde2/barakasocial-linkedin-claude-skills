@@ -74,7 +74,7 @@
     },
     "finish": {
       "label": "avant l'enregistrement",
-      "do": "afficher le texte retenu s'il n'est pas déjà à l'écran (bloc de code) ; signaler en une ligne s'il n'a aucune phrase à emporter au milieu ou à la fin (l'ouverture ne compte pas), sans l'ajouter soi-même ; puis une carte : passer à l'enregistrement (recommandé si rien ne manque), ajuster encore (flow.py back versions), phrase à emporter (linkedin-takeaway-line, si signalée), analyse officielle (linkedin-post-analyzer), arrêter ; avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message ; sinon une question courte numérotée) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant (sauf si l'auteur a déjà répondu) ; citer le choix (--answer) ; un skill choisi tourne en mode routé avec son propre flow et rend la main ici sans poser d'enregistrement ni d'image ; s'il a modifié le texte, le montrer, puis done ici ; « passer à l'enregistrement » : done en citant",
+      "do": "afficher le texte retenu s'il n'est pas déjà à l'écran (bloc de code) ; signaler en une ligne s'il n'a aucune phrase à emporter au milieu ou à la fin (l'ouverture ne compte pas), sans l'ajouter soi-même ; puis une carte : passer à l'enregistrement (recommandé si rien ne manque), ajuster encore (flow.py back draft en compose, sinon versions), phrase à emporter (linkedin-takeaway-line, si signalée), analyse officielle (linkedin-post-analyzer), arrêter ; avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message ; sinon une question courte numérotée) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant (sauf si l'auteur a déjà répondu) ; citer le choix (--answer) ; un skill choisi tourne en mode routé avec son propre flow et rend la main ici sans poser d'enregistrement ni d'image ; s'il a modifié le texte, le montrer, puis done ici ; « passer à l'enregistrement » : done en citant",
       "skippable": true,
       "author": true
     },
@@ -139,6 +139,16 @@
       "do": "si la demande de l'auteur dit déjà un post, des versions ou un nombre : done en citant ses mots ; une fiche du sujet seule ne compte pas (elle ne vient pas de l'auteur) : elle donne la recommandation mais demander quand même ; sinon demander « Un post ou des versions ? » dans un bloc à part, qui peut partir dans le même appel que la question précédente, avec l'outil de question natif (clarify dans Hermes, AskUserQuestion dans Claude Code, request_user_input dans Codex quand il est disponible (il attend la réponse ; ne pas le croire absent parce que la session est en mode Default), sinon request_user_input_async en recopiant la question et ses options numérotées dans le dernier message ; sinon une question courte numérotée) ; si un contenu à lire précède, finir le tour sur le contenu avec « Regardez, puis dites go ou donnez votre choix » et poser la carte au tour suivant (sauf si l'auteur a déjà répondu) ; ne jamais supposer 3 ; des versions sans nombre : annoncer 3",
       "skippable": false,
       "author": true
+    },
+    "discover": {
+      "label": "sujet et intention",
+      "do": "suivre references/discovery.md ; réutiliser les décisions. Si nécessaire explorer ou poser une question et attendre. Avancer seulement pour une rédaction demandée avec sujet et intention clairs. Résumer dans --note sans données sensibles",
+      "skippable": false
+    },
+    "draft": {
+      "label": "rédaction",
+      "do": "suivre le rédacteur commun de references/discovery.md avec le profil et les exemples disponibles. Un texte par défaut. Ne pas demander de forme ni de nombre",
+      "skippable": false
     }
   },
   "modes": {
@@ -198,6 +208,63 @@
           "finish",
           "adapt",
           "versions"
+        ]
+      }
+    },
+    "compose": {
+      "label": "rédaction directe depuis une image",
+      "steps": [
+        "read",
+        "verify",
+        "credit",
+        "discover",
+        "draft",
+        "check",
+        "adapt",
+        "edit",
+        "edit_ok",
+        "finish",
+        "save",
+        "attach",
+        "next"
+      ],
+      "loops": {
+        "adapt": [
+          "draft",
+          "discover"
+        ],
+        "edit": [
+          "draft",
+          "discover"
+        ],
+        "edit_ok": [
+          "edit",
+          "adapt",
+          "draft",
+          "discover"
+        ],
+        "finish": [
+          "adapt",
+          "draft",
+          "discover"
+        ],
+        "save": [
+          "finish",
+          "adapt",
+          "draft",
+          "discover"
+        ],
+        "attach": [
+          "edit",
+          "adapt",
+          "draft",
+          "discover"
+        ],
+        "next": [
+          "finish",
+          "adapt",
+          "draft",
+          "discover"
         ]
       }
     }

@@ -47,12 +47,12 @@ class NoOwnerDataTest(unittest.TestCase):
 
 class DefaultsYieldToPlaybookTest(unittest.TestCase):
     def test_post_writer_layout_is_a_neutral_default(self):
-        text = read("linkedin-post-writer/SKILL.md")
+        text = read("linkedin-post-writer/references/guided.md")
         self.assertIn("**Layout (default layout, adjusted by the author's playbook or preferences when they state another one):**", text)
         self.assertIn("at most two short linked sentences on one line, never three", text)
 
     def test_post_writer_measured_preferences_are_defaults(self):
-        text = read("linkedin-post-writer/SKILL.md")
+        text = read("linkedin-post-writer/references/guided.md")
         self.assertEqual(text.count("This is a default to test; the author's private playbook overrides it when it states otherwise."), 2)
         self.assertIn("by default, prefer someone else when the material offers one", text)
         self.assertIn("are defaults to test: when the playbook confirms otherwise for this author, it overrides them", text)

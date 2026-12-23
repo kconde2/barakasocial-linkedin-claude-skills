@@ -15,7 +15,7 @@ spec.loader.exec_module(checker)
 
 class ReaderGridTest(unittest.TestCase):
     def test_writer_writes_against_the_grid(self):
-        text = (WRITER / "SKILL.md").read_text(encoding="utf-8")
+        text = (WRITER / "references/guided.md").read_text(encoding="utf-8")
         self.assertIn("Write against the reader grid", text)
         self.assertIn("a group named in general stays abstract", text)
         self.assertNotIn("if the second line answers it, reading stops there", text)

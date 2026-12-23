@@ -1,5 +1,19 @@
 # Écrire un post
 
+Le skill part de ce que tu apportes, même sans idée. Si ton intention est claire, il la reprend. Si toi seul peux la préciser, il te pose une question liée à ta situation. Le brief interne contient le sujet et l'intention ainsi que les faits et ton point de vue quand ils sont connus. Si tu demandes un texte, tu obtiens un seul post par défaut. Les variantes et le parcours guidé restent disponibles sur demande. Aucun enregistrement ni transfert sans accord.
+
+```mermaid
+flowchart LR
+  A[Entrée] --> B{Intention claire ?}
+  B -->|Oui| C[Sujet et intention]
+  B -->|Non| D[Question ou pistes]
+  D --> B
+  C -->|Rédaction demandée| E[Texte et contrôles]
+  C -->|Sujet seul| F[Choix du sujet]
+```
+
+## Parcours détaillé sur demande
+
 Skills : Post Writer (aiguilleur, histoire, forme, écriture), Angle Finder (angle, avant l'histoire), Post Writer Sales (posts de vente), Post Writer From Image (post à partir d'une image), Hook Generator (accroche), Takeaway Line (phrase à emporter, facultatif), Post Analyzer (verdict), Post Compare Top (brouillon comparé aux meilleurs posts de l'auteur, facultatif). Lit le playbook d'écriture.
 
 ```mermaid

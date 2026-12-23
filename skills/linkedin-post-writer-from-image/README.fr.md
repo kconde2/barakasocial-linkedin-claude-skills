@@ -1,5 +1,7 @@
 # LinkedIn Post Writer From Image
 
+> **Découverte** : Le skill part de ce que tu apportes, même sans idée. Si ton intention est claire, il la reprend. Si toi seul peux la préciser, il te pose une question liée à ta situation. Le brief interne contient le sujet et l'intention ainsi que les faits et ton point de vue quand ils sont connus. Si tu demandes un texte, tu obtiens un seul post par défaut. Les variantes et le parcours guidé restent disponibles sur demande. Aucun enregistrement ni transfert sans accord.
+
 **Imane · Rédactrice - Image** écrit un post à partir d'une image dans ton [équipe éditoriale](../../README.fr.md#ton-équipe-éditoriale).
 
 [← Tous les skills](../../README.fr.md) · [English](README.md)
@@ -37,7 +39,7 @@ Utilise linkedin-post-writer-from-image.
 Fais un post à partir de ce mème. [image]
 ```
 
-**Les 7 étapes :**
+**Sur demande : les 7 étapes du parcours guidé**
 
 | Étape | Ce qu'elle fait |
 | --- | --- |

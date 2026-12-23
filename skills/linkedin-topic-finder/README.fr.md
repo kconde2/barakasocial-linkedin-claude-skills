@@ -1,5 +1,7 @@
 # LinkedIn Topic Finder
 
+> **Découverte** : Le skill part de ce que tu apportes, même sans idée. Si ton intention est claire, il la reprend. Si toi seul peux la préciser, il te pose une question liée à ta situation. Le brief interne contient le sujet et l'intention ainsi que les faits et ton point de vue quand ils sont connus.
+
 Une histoire raconte directement ce qui se passe. Aucun dialogue, conflit ou retournement n'est obligatoire.
 
 **Suzie · Sujets**, la chercheuse de sujets de ton [équipe éditoriale](../../README.fr.md#ton-équipe-éditoriale).

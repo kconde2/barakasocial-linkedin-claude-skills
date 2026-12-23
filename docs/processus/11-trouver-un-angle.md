@@ -1,5 +1,19 @@
 # Trouver un angle
 
+Le skill part de ce que tu apportes, même sans idée. Si ton intention est claire, il la reprend. Si toi seul peux la préciser, il te pose une question liée à ta situation. Le brief interne contient le sujet et l'intention ainsi que les faits et ton point de vue quand ils sont connus. Si tu demandes un texte, tu obtiens un seul post par défaut. Les variantes et le parcours guidé restent disponibles sur demande. Aucun enregistrement ni transfert sans accord.
+
+```mermaid
+flowchart LR
+  A[Entrée] --> B{Intention claire ?}
+  B -->|Oui| C[Sujet et intention]
+  B -->|Non| D[Question ou pistes]
+  D --> B
+  C -->|Rédaction demandée| E[Texte et contrôles]
+  C -->|Sujet seul| F[Choix du sujet]
+```
+
+## Parcours détaillé sur demande
+
 Skill : Angle Finder. Part d'une matière déjà là (actu, notes, histoire, brouillon, sujet choisi) et la tourne dans tous les sens pour trouver les angles vraiment différents qu'elle permet, avant toute écriture. Appelé par Post Writer pour un nouveau post sans angle choisi (mode routé) ou directement. Lit le profil (qui je suis, cible, positions de l'auteur) et le playbook d'écriture en lecture seule.
 
 ```mermaid

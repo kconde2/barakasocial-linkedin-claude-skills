@@ -15,7 +15,7 @@ def read(skill, rel="SKILL.md"):
 
 class EmotionTest(unittest.TestCase):
     def test_writer_puts_the_emotion_in_the_brief(self):
-        text = read("linkedin-post-writer")
+        text = read("linkedin-post-writer", "references/guided.md")
         self.assertIn("## The emotion at the centre", text)
         self.assertIn("the target emotion the reader should feel", text)
         self.assertIn("who or what stands opposite (a person, a camp, a belief)", text)

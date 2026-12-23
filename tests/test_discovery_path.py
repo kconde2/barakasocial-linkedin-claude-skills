@@ -9,7 +9,7 @@ SKILL = ROOT / "skills/linkedin-post-writer"
 
 class DiscoveryPathTest(unittest.TestCase):
     def test_story_is_not_a_request_to_invent_a_plot(self):
-        writer = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        writer = (SKILL / "references/guided.md").read_text(encoding="utf-8")
         reviewer = (SKILL / "references/reviewer.md").read_text(encoding="utf-8")
         steps = json.loads((SKILL / "scripts/flow.json").read_text(encoding="utf-8"))["steps"]
         self.assertIn("Tell what happens directly", writer)
@@ -19,7 +19,7 @@ class DiscoveryPathTest(unittest.TestCase):
         self.assertNotIn("jusqu'à la chute", steps["brief"]["do"])
 
     def test_write_reads_opening_and_next_paragraph_together(self):
-        text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        text = (SKILL / "references/guided.md").read_text(encoding="utf-8")
         for needle in ("Read the opening and the paragraph that follows it together", "rests on a discovery",
                        "Do not pack the surprising fact, its cause and what the person does about it into the opening",
                        "may give the result upfront", "move up only what opens the question"):

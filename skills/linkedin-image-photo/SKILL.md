@@ -3,7 +3,7 @@ name: linkedin-image-photo
 description: >-
   Find a real contextual photo for a LinkedIn post without captions. Compare photos of a place, object, person, document or atmosphere from native search or user-authorized files. Check provenance, usage rights and confidentiality before showing an inline gallery. Use directly or from linkedin-image-finder.
 metadata:
-  version: "0.1.0-preview.39"
+  version: "0.1.0-preview.41"
   author: BarakaSocial
 ---
 

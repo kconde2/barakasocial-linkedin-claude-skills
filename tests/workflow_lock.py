@@ -93,4 +93,8 @@ def update_files(name):
 
 def archive_names(name, files):
     """Expected sorted ZIP entries: the skill's own files plus its workflow lock and update files."""
+    if name in ('linkedin-topic-finder', 'linkedin-angle-finder', 'linkedin-post-writer', 'linkedin-post-writer-from-image'):
+        files = [*files, 'references/discovery.md']
+    if name == 'linkedin-post-writer':
+        files = [*files, 'references/guided.md']
     return sorted(f"{name}/{path}" for path in [*files, *lock_files(name), *update_files(name)])

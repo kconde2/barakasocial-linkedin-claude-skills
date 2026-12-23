@@ -260,7 +260,7 @@ class AngleFinderUnlockPathTest(unittest.TestCase):
 
 class WriterWiringTest(unittest.TestCase):
     def setUp(self):
-        self.writer = (WRITER / "SKILL.md").read_text(encoding="utf-8")
+        self.writer = (WRITER / "SKILL.md").read_text(encoding="utf-8") + (WRITER / "references/guided.md").read_text()
 
     def test_find_the_angle_section_before_the_story(self):
         self.assertLess(self.writer.index("## Find the angle"), self.writer.index("## Find the story"))

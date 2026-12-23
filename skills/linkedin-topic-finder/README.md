@@ -1,5 +1,7 @@
 # LinkedIn Topic Finder
 
+> **Discovery**: Start with any material or no idea. A clear intent carries forward. If only you can clarify it, expect one question about your situation. The internal brief contains the subject and intent plus known facts and your stated position when available.
+
 A story tells what happens directly. Dialogue, conflict and twists are optional.
 
 **Suzie · Topics**, the topic finder of your [editorial team](../../README.md#your-editorial-team).

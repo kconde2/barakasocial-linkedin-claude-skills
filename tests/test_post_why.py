@@ -5,13 +5,13 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
 
 
-def read(skill):
-    return (SKILLS / skill / "SKILL.md").read_text(encoding="utf-8")
+def read(skill, rel="SKILL.md"):
+    return (SKILLS / skill / rel).read_text(encoding="utf-8")
 
 
 class PostWhyTest(unittest.TestCase):
     def test_writer_finds_the_why_or_asks_one_optional_question(self):
-        text = read("linkedin-post-writer")
+        text = read("linkedin-post-writer", "references/guided.md")
         self.assertIn("## The why (why me, why this)", text)
         self.assertIn("What made you think of this? Did you live it, see it or hear it?", text)
         self.assertIn("none, write without it", text)
@@ -20,7 +20,7 @@ class PostWhyTest(unittest.TestCase):
         self.assertIn("A raw calculation or a hard figure can stand in for the why", text)
 
     def test_why_now_is_optional(self):
-        self.assertIn("only when one exists, why now", read("linkedin-post-writer"))
+        self.assertIn("only when one exists, why now", read("linkedin-post-writer", "references/guided.md"))
         sales = read("linkedin-post-writer-sales")
         self.assertIn("only when one exists, why now", sales)
         self.assertIn("why tell it now only if a current fact exists", sales)
@@ -46,7 +46,7 @@ class PostWhyTest(unittest.TestCase):
             self.assertNotIn("\u2014", text, skill)
 
     def test_why_may_stay_implicit(self):
-        writer = read("linkedin-post-writer")
+        writer = read("linkedin-post-writer", "references/guided.md")
         self.assertIn("Always write the why in the brief, on its own line, marked said or implicit", writer)
         self.assertIn("do not force an explicit why", writer)
         self.assertIn("the why (the scene, said or implicit)", read("linkedin-post-writer-sales"))

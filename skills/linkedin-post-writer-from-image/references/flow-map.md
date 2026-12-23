@@ -99,3 +99,87 @@ Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py do
 - `takeaway` · Phrase à emporter (Takeaway Line) : passe la main à `linkedin-takeaway-line` (routed), qui rend la main ici
 - `remember` · Retenir une préférence (Préférences) : passe la main à `linkedin-preferences` (routed), qui rend la main ici
 - `stop` · Arrêter ici : fin du parcours
+
+## Mode `compose` · rédaction directe depuis une image (13 steps)
+
+```mermaid
+stateDiagram-v2
+    classDef optional stroke-dasharray:5 4
+    state "Post Writer From Image · compose" as skill {
+        state "1. lecture de l'image" as s_read
+        state "2. vérification de l'image" as s_verify
+        state "👤 3. crédit et signalements" as s_credit
+        state "4. sujet et intention" as s_discover
+        state "5. rédaction" as s_draft
+        state "6. contrôle" as s_check
+        state "👤 7. adapter l'image ?" as s_adapt
+        state "8. retouche" as s_edit
+        state "👤 9. retouche validée" as s_edit_ok
+        state "👤 10. avant l'enregistrement" as s_finish
+        state "👤 11. enregistrement" as s_save
+        state "👤 12. association de l'image" as s_attach
+        state "👤 13. suite" as s_next
+        [*] --> s_read
+        s_read --> s_verify
+        s_verify --> s_credit
+        s_credit --> s_discover
+        s_discover --> s_draft
+        s_draft --> s_check
+        s_check --> s_adapt
+        s_adapt --> s_edit
+        s_edit --> s_edit_ok
+        s_edit_ok --> s_finish
+        s_finish --> s_save
+        s_save --> s_attach
+        s_attach --> s_next
+        s_adapt --> s_draft : boucle
+        s_adapt --> s_discover : boucle
+        s_edit --> s_draft : boucle
+        s_edit --> s_discover : boucle
+        s_edit_ok --> s_edit : boucle
+        s_edit_ok --> s_adapt : boucle
+        s_edit_ok --> s_draft : boucle
+        s_edit_ok --> s_discover : boucle
+        s_finish --> s_adapt : boucle
+        s_finish --> s_draft : boucle
+        s_finish --> s_discover : boucle
+        s_save --> s_finish : boucle
+        s_save --> s_adapt : boucle
+        s_save --> s_draft : boucle
+        s_save --> s_discover : boucle
+        s_attach --> s_edit : boucle
+        s_attach --> s_adapt : boucle
+        s_attach --> s_draft : boucle
+        s_attach --> s_discover : boucle
+        s_next --> s_finish : boucle
+        s_next --> s_adapt : boucle
+        s_next --> s_draft : boucle
+        s_next --> s_discover : boucle
+        s_next --> [*]
+    }
+    [*] --> skill
+    state suite <<choice>>
+    skill --> suite : 👤 suite
+    state "Comment Writer · routed" as k_comment_writer
+    suite --> k_comment_writer : Premier commentaire (Comment Writer)
+    k_comment_writer --> suite : retour
+    state "Post Analyzer · routed" as k_post_analyzer
+    suite --> k_post_analyzer : Analyse officielle (Post Analyzer)
+    k_post_analyzer --> suite : retour
+    state "Takeaway Line · routed" as k_takeaway_line
+    suite --> k_takeaway_line : Phrase à emporter (Takeaway Line)
+    k_takeaway_line --> suite : retour
+    state "Preferences · routed" as k_preferences
+    suite --> k_preferences : Retenir une préférence (Préférences)
+    k_preferences --> suite : retour
+    suite --> [*] : Arrêter ici
+    class s_credit,s_edit,s_edit_ok,s_finish,s_save,s_attach optional
+```
+
+Suites déclarées (👤 suite, vérifiées par `flow.py offer` puis `flow.py done --choice`) :
+
+- `comment` · Premier commentaire (Comment Writer) : passe la main à `linkedin-comment-writer` (routed), qui rend la main ici
+- `analyze` · Analyse officielle (Post Analyzer) : passe la main à `linkedin-post-analyzer` (routed), qui rend la main ici
+- `takeaway` · Phrase à emporter (Takeaway Line) : passe la main à `linkedin-takeaway-line` (routed), qui rend la main ici
+- `remember` · Retenir une préférence (Préférences) : passe la main à `linkedin-preferences` (routed), qui rend la main ici
+- `stop` · Arrêter ici : fin du parcours

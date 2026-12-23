@@ -1,5 +1,7 @@
 # LinkedIn Post Writer From Image
 
+> **Discovery**: Start with any material or no idea. A clear intent carries forward. If only you can clarify it, expect one question about your situation. The internal brief contains the subject and intent plus known facts and your stated position when available. When you request writing, you get one draft by default. Variants and guided writing remain available on request. No saving or transfer without consent.
+
 **Imane · Writer - Image** writes a post from an image in your [editorial team](../../README.md#your-editorial-team).
 
 [← All skills](../../README.md) · [Français](README.fr.md)
@@ -37,7 +39,7 @@ Use linkedin-post-writer-from-image.
 Write a post from this meme. [image]
 ```
 
-**The 7 steps:**
+**On request: the 7 guided steps**
 
 | Step | What it does |
 | --- | --- |

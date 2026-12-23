@@ -157,7 +157,9 @@ Légende (diagramme d'états UML) : le grand cadre est le skill, ses étapes ded
 | [linkedin-post-writer](linkedin-post-writer.md) | `fix` | correction ciblée | 7 |
 | [linkedin-post-writer](linkedin-post-writer.md) | `refine` | affinage du texte de l'auteur | 9 |
 | [linkedin-post-writer](linkedin-post-writer.md) | `full` | parcours complet | 17 |
+| [linkedin-post-writer](linkedin-post-writer.md) | `compose` | rédaction directe | 7 |
 | [linkedin-post-writer-from-image](linkedin-post-writer-from-image.md) | `full` | post à partir d'une image | 18 |
+| [linkedin-post-writer-from-image](linkedin-post-writer-from-image.md) | `compose` | rédaction directe depuis une image | 13 |
 | [linkedin-post-writer-sales](linkedin-post-writer-sales.md) | `full` | post de vente | 17 |
 | [linkedin-post-writer-sales](linkedin-post-writer-sales.md) | `verdict` | verdict sur un post de vente écrit | 6 |
 | [linkedin-post-writer-sales](linkedin-post-writer-sales.md) | `edit` | correction d'un post de vente | 8 |
