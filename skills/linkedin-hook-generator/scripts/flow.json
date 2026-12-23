@@ -30,7 +30,7 @@
     },
     "check": {
       "label": "contrôle",
-      "do": "pour chaque accroche : comprise en une seconde ; qui (le lecteur visé se reconnaît ou quelqu'un est en face) ; promesse (ce qu'on gagne à lire la suite) tenue par la suite ; spécifique au post ; tension ou enjeu présent ; retirer ou réécrire celles qui échouent ; lancer scripts/check_post.py sur chaque accroche (et lint_post si BarakaSocial est connecté) ; corriger tout défaut avant d'afficher",
+      "do": "pour chaque accroche : comprise en une seconde ; qui (le lecteur visé se reconnaît ou quelqu'un est en face) ; promesse (ce qu'on gagne à lire la suite) tenue par la suite ; spécifique au post ; tension ou enjeu présent ; retirer ou réécrire celles qui échouent ; lancer scripts/check_post.py --hook sur chaque accroche (et lint_post si BarakaSocial est connecté) ; corriger tout défaut avant d'afficher",
       "skippable": false
     },
     "review": {
@@ -52,7 +52,7 @@
     },
     "graft": {
       "label": "greffe",
-      "do": "remplacer seulement l'accroche, ajuster si besoin la transition vers la suite (une ou deux lignes, signalées), le reste du post intact mot pour mot ; respecter la mise en forme de l'auteur ; lancer scripts/check_post.py sur le post entier puis la relecture ; afficher le post complet dans un bloc de code dans le message final et finir sur « Regardez, puis dites go ou donnez votre choix »",
+      "do": "remplacer seulement l'accroche, ajuster si besoin la transition vers la suite (une ou deux lignes, signalées), le reste du post intact mot pour mot ; respecter la mise en forme de l'auteur ; lancer scripts/check_post.py --hook sur le post entier puis la relecture ; afficher le post complet dans un bloc de code dans le message final et finir sur « Regardez, puis dites go ou donnez votre choix »",
       "skippable": false
     },
     "graft_ok": {

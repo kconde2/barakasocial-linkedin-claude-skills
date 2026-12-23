@@ -86,7 +86,7 @@
     },
     "check": {
       "label": "contrôle",
-      "do": "lancer scripts/check_post.py sur chaque texte (et lint_post si BarakaSocial est connecté) ; corriger tout défaut avant d'afficher",
+      "do": "lancer scripts/check_post.py --hook sur chaque texte (et lint_post si BarakaSocial est connecté) ; corriger tout défaut avant d'afficher",
       "skippable": false
     },
     "review": {
