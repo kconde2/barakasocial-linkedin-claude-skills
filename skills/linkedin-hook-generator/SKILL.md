@@ -2,7 +2,7 @@
 name: linkedin-hook-generator
 description: Generate or improve LinkedIn opening lines from a finished post. Judge whether the post is strong enough, ask how many hooks and which types, rank them, then graft the chosen one onto the post. Use for hook requests, not full-post writing.
 metadata:
-  version: "0.1.0-preview.39"
+  version: "0.1.0-preview.40"
   author: BarakaSocial
 ---
 
@@ -77,9 +77,13 @@ Always ask, in one native card with one block per decision, unless the request a
 Defaults to test, used only when the author's playbook says nothing (its confirmed ranking replaces them):
 - By default, put first a lived scene with someone opposite, told in the past (« Une recruteuse m'a dit… »), when the post contains one.
 - By default, mark a contrarian alone or a flat statement as risky: it often reads as an opinion without proof. Drop the mark when the author's playbook confirms these types work for them.
-- Impose no word limit; check instead that the hook is understood in one second.
+- Impose no word limit: the hook is understood in one second and fits in the visible part (below).
 - Never force a type the material does not hold, never invent a fact, quote, emotion or drama. Several hooks may share a type when the material supports no other.
 - Use digits for counts, durations, amounts and comparisons (2 appels, 6 mois). Preserve exact quotations and the author's voice; in French, favor the passé composé for the fact and keep chronology.
+
+**What shows before "see more".** Aim for an opening that fits in about 3 visible lines, blank lines included: one sentence that wraps or up to 3 short lines kept together, then a blank line. Without an image, more text may show: keep the essential in those 3 lines anyway. LinkedIn publishes no threshold and the display varies: call it an estimate, never a rule of the network. Run `scripts/check_post.py --hook` to see the visible part on phone and desktop. Shorten without removing a fact the reader needs, and leave the author's validated lines as they are unless they agree.
+
+**LinkedIn only.** These rules and estimates are for LinkedIn. When the target is Facebook, Instagram or another network, say in one line that this skill is not adapted to it, before writing or judging, and never present the result as adapted. When the destination is unknown, assume LinkedIn.
 
 ## 5. Check and review (`check`, `review`)
 

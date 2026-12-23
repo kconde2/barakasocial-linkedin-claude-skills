@@ -83,6 +83,12 @@ Capture the author's stated objective before prioritizing recommendations. For e
 
 After an uncertain submission, verify with available read tools before retrying. `get_post_analysis` may help, but an old or mismatched diagnostic proves nothing about this attempt. If verification is impossible, report uncertainty and stop without resubmitting.
 
+## The visible opening
+
+Quote what is likely visible before "see more", from `scripts/check_post.py --hook` when a shell is available. Say whether the opening fits in about 3 visible lines, blank lines included, and what the reader misses if it does not. Without an image, more text may show: the essential still belongs in those 3 lines. LinkedIn publishes no threshold: call it an estimate. This is the client's commentary, not a BarakaSocial criterion: it never changes the score.
+
+**LinkedIn only.** These rules and estimates are for LinkedIn. When the target is Facebook, Instagram or another network, say in one line that this skill is not adapted to it, before writing or judging, and never present the result as adapted. When the destination is unknown, assume LinkedIn.
+
 ## The why
 
 Readers ask "why is this person telling me this?". Beside the diagnostic, check two signals. They are the client's commentary, not BarakaSocial criteria: never add them to the evaluation sent for calculation, never let them change the score, and report them as warnings, never blocking.

@@ -143,6 +143,10 @@ By default, let the user pick: first the angle, then the story, then the form, u
 
 ## Choose the opening
 
+**What shows before "see more".** Aim for an opening that fits in about 3 visible lines, blank lines included: one sentence that wraps or up to 3 short lines kept together, then a blank line. Without an image, more text may show: keep the essential in those 3 lines anyway. LinkedIn publishes no threshold and the display varies: call it an estimate, never a rule of the network. Run `scripts/check_post.py --hook` to see the visible part on phone and desktop. Shorten without removing a fact the reader needs, and leave the author's validated lines as they are unless they agree.
+
+**LinkedIn only.** These rules and estimates are for LinkedIn. When the target is Facebook, Instagram or another network, say in one line that this skill is not adapted to it, before writing or judging, and never present the result as adapted. When the destination is unknown, assume LinkedIn.
+
 Keep an opening the user has already selected. If its promise requires a missing fact, flag the conflict instead of silently changing the choice or inventing the fact.
 
 Otherwise, write the opening yourself, directly from the material, as part of the writing step: no separate hook skill, no hidden selection among unshown candidates. Choose a concrete scene, contrast, consequence, opinion, or useful question already supported by the material, rather than vague suspense. Give each version its own distinct opening where the facts allow it, and adapt each body and ending to its opening.

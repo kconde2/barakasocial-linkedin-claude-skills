@@ -7,13 +7,23 @@ French the narration tense: plus-que-parfait or passé simple for the action, an
 a story told in the imparfait);
 facts and invented memories are the reviewer's job (references/reviewer.md).
 
-Usage: check_post.py [file] [--lang fr|en]
+With --hook (LinkedIn posts only, not comments or profiles) it also prints what
+is likely visible before "see more" and flags an opening block that does not fit.
+
+Usage: check_post.py [file] [--lang fr|en] [--hook]
 """
 import re
 import sys
+import textwrap
 
 CONJ = r"(et|ou|ni|mais|donc|or|car)"
 MAX_LINE = 160        # default: a line this long reads as a dense block on a phone
+
+# What shows before "see more" on LinkedIn. LinkedIn publishes no threshold for organic
+# posts: these are working estimates, not official limits. Blank lines take a line.
+HOOK_LINES = 3
+PHONE_WIDTH = 45
+DESKTOP_WIDTH = 70
 
 
 # Tenses (French). The action is told in the passé composé or the narrative present,
@@ -142,11 +152,45 @@ def check(text, lang="fr"):
     return out
 
 
+def visual_lines(text, width):
+    """The lines a reader sees once the text wraps; a blank line counts as one."""
+    out = []
+    for l in text.strip().splitlines():
+        out.extend(textwrap.wrap(l.strip(), width, break_on_hyphens=False) or [""])
+    return out
+
+
+def visible_hook(text, width):
+    lines = visual_lines(text, width)[:HOOK_LINES]
+    while lines and not lines[-1]:
+        lines.pop()
+    return lines
+
+
+def hook_findings(text):
+    block = re.split(r"\n[ \t]*\n", text.strip(), maxsplit=1)[0]
+    n = len(visual_lines(block, PHONE_WIDTH))
+    if n <= HOOK_LINES:
+        return []
+    return [f"accroche : le premier bloc prend environ {n} lignes sur téléphone, {HOOK_LINES} visibles avant "
+            "« voir plus » (estimation) ; le resserrer ou mettre une ligne vide après l'essentiel"]
+
+
+def hook_preview(text):
+    out = []
+    for name, width in (("téléphone", PHONE_WIDTH), ("ordinateur", DESKTOP_WIDTH)):
+        out.append(f"visible avant « voir plus », {name} (estimation) : " + " / ".join(l or "(ligne vide)" for l in visible_hook(text, width)))
+    return out
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     lang = "en" if "--lang" in sys.argv and sys.argv[sys.argv.index("--lang") + 1] == "en" else "fr"
     text = open(args[0], encoding="utf-8").read() if args else sys.stdin.read()
     findings = check(text, lang)
+    if "--hook" in sys.argv and text.strip():
+        findings += hook_findings(text)
+        print("\n".join(hook_preview(text)))
     if findings:
         print("\n".join(findings))
         sys.exit(1)

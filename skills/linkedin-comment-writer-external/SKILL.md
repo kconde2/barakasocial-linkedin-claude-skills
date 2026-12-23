@@ -2,7 +2,7 @@
 name: linkedin-comment-writer-external
 description: Write a top-level 1 to 8 line contribution to someone else's supplied LinkedIn post. Copy only; not a reply.
 metadata:
-  version: "0.1.0-preview.39"
+  version: "0.1.0-preview.40"
   author: BarakaSocial
 ---
 
