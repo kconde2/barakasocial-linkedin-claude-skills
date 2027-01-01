@@ -15,7 +15,7 @@ Works directly without Côme.
 
 Copy the complete `skills/linkedin-comment-writer-external` folder from this repository into personal skills, including `SKILL.md`, `scripts/` and `references/`. Check existing files before replacing them.
 
-Once released: [ZIP preview.39](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.39/linkedin-comment-writer-external.zip).
+Once released: [ZIP preview.42](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.42/linkedin-comment-writer-external.zip).
 
 <a id="use"></a>
 ## Use

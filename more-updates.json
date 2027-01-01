@@ -70,9 +70,27 @@
             "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
           },
           "notes": "Parcours partagé des commentaires : orientation vers Mona, Rita ou Oscar."
+        },
+        "0.1.0-preview.42": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.42/linkedin-angle-finder.zip",
+          "sha256": "ae1b0bf37d4b26dde1ed35e14b7d678b364a0bbecf61aa71c282687731aca047",
+          "files": {
+            "SKILL.md": "177853245886a18973dd5c607f5eddceee902361f6e0abcaf1a250cdba67d268",
+            "references/discovery.md": "60f35ced4ce37cda4b3ad18c1680226a75fa21d57382e809b50eb637265d304c",
+            "references/flow-map.md": "3a42eaf26385ac28e72e7901d879b377518a9604f901f840b3eb3907ce7f5135",
+            "references/leviers.md": "c078b1fa081f3ebe32965f82f2cafc3f9b22ebd2844d7b6ca0737d07f8b739f8",
+            "references/personalization.md": "81ea9f3782d230000c766b575f39ea4185b324382214de81e3714048ad56f486",
+            "references/process.md": "0f61a733b7e635cc0d2733ff52ec1a961aa4f046b232d54e815be3c5cdb8c35f",
+            "references/profile-schema.md": "4d3689b66437193290b3a7f6873419e2a347e198659733669172d6373d89da79",
+            "references/updates.md": "80070792d9183fa2c4a86a5afdf39834f00ad856be6d5720ada9a126c7bbaf2f",
+            "scripts/flow.json": "a085ffa2576dc9d9c9ca1717da6840d6cf8db95b28e7040c1deb12bbea632202",
+            "scripts/flow.py": "1a7b4b16305a857f7949435cee5f03c24a0a720896b4d21288b9808dc2d24a67",
+            "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
+          },
+          "notes": "Choix conservés dans la conversation. Ajout direct sur demande explicite si compatible, sinon confirmation après dépôt."
         }
       },
-      "latest": "0.1.0-preview.39"
+      "latest": "0.1.0-preview.42"
     },
     "linkedin-comment-writer": {
       "releases": {
@@ -146,9 +164,26 @@
             "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
           },
           "notes": "Côme oriente les commentaires. Installer séparément Mona, Rita ou Oscar selon le besoin."
+        },
+        "0.1.0-preview.42": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.42/linkedin-comment-writer.zip",
+          "sha256": "567c9b7e22d77fb9c3edb1ec8a7dc8bbb4b86f943e6ce1c36223be16fd9cf015",
+          "files": {
+            "SKILL.md": "f9c4db146e0a0c10d4c8cc1cefea498a7d3423c11b307b6572c4ef469135be4b",
+            "references/flow-map.md": "70fba87004b5e943f77e10dc24ecc29649954c31eefc589dea6f8a24ea53b9f5",
+            "references/personalization.md": "81ea9f3782d230000c766b575f39ea4185b324382214de81e3714048ad56f486",
+            "references/process.md": "0f61a733b7e635cc0d2733ff52ec1a961aa4f046b232d54e815be3c5cdb8c35f",
+            "references/profile-schema.md": "4d3689b66437193290b3a7f6873419e2a347e198659733669172d6373d89da79",
+            "references/updates.md": "80070792d9183fa2c4a86a5afdf39834f00ad856be6d5720ada9a126c7bbaf2f",
+            "scripts/comments.py": "358140a94dd20b4547aa8c78b572f831903574ab2023af5f3ab7333586a66d9e",
+            "scripts/flow.json": "d086995a2a95ba3156571431ce0558404ae517676bf78040b2cdc4bd58f41888",
+            "scripts/flow.py": "1a7b4b16305a857f7949435cee5f03c24a0a720896b4d21288b9808dc2d24a67",
+            "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
+          },
+          "notes": "Choix conservés dans la conversation. Ajout direct sur demande explicite si compatible, sinon confirmation après dépôt."
         }
       },
-      "latest": "0.1.0-preview.39"
+      "latest": "0.1.0-preview.42"
     },
     "linkedin-image-infographic": {
       "releases": {
@@ -219,9 +254,26 @@
             "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
           },
           "notes": "Parcours partagé des commentaires : orientation vers Mona, Rita ou Oscar."
+        },
+        "0.1.0-preview.42": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.42/linkedin-image-infographic.zip",
+          "sha256": "4de5efbbf1d1b2c3a850094faa61bde1af2f413db88485571a0fd7c694f25452",
+          "files": {
+            "SKILL.md": "2240b138e80d7f0ed25f08f86a138cb169cbc530cf2cd285c88b15c5fd1f97eb",
+            "references/flow-map.md": "5fdd96c4305bf9b20be8a90fbc3a918187dc90c6a8efd4f9b14acb8cd293e11f",
+            "references/panels.md": "27747a73340844dfcb71e7cc751ef27e0b4e1004d0c1ec915415749612eefcab",
+            "references/playbook.md": "7f1015259f7319cef02a5b597d05c8285a7e4cedb741e8b83225ba4d19f3e967",
+            "references/process.md": "0f61a733b7e635cc0d2733ff52ec1a961aa4f046b232d54e815be3c5cdb8c35f",
+            "references/updates.md": "80070792d9183fa2c4a86a5afdf39834f00ad856be6d5720ada9a126c7bbaf2f",
+            "references/variants.md": "6c743b4aa8bc2075fa3ba25597f0b9e96a01ea747f18f4e9995f22aa2cd8aaec",
+            "scripts/flow.json": "41c87351ed6ac585f4aacb1af32947f5d5f21f045e9f22b8780282f12cfa3f38",
+            "scripts/flow.py": "1a7b4b16305a857f7949435cee5f03c24a0a720896b4d21288b9808dc2d24a67",
+            "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
+          },
+          "notes": "Choix conservés dans la conversation. Ajout direct sur demande explicite si compatible, sinon confirmation après dépôt."
         }
       },
-      "latest": "0.1.0-preview.39"
+      "latest": "0.1.0-preview.42"
     },
     "linkedin-image-meme": {
       "releases": {
@@ -284,9 +336,24 @@
             "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
           },
           "notes": "Parcours partagé des commentaires : orientation vers Mona, Rita ou Oscar."
+        },
+        "0.1.0-preview.42": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.42/linkedin-image-meme.zip",
+          "sha256": "90f49d5a3156d693f9d5ca8bb71b303ec86b9958c367a11e4401597bc79dd25d",
+          "files": {
+            "SKILL.md": "69e2550ab8d21b434728d9e5674593f87f64b38e87218e2bd2695057d6b9da05",
+            "references/flow-map.md": "178c6a53a7d4a880f1e67ef22723341a2b8020b006654c9cf978661c97a3b559",
+            "references/panels.md": "27747a73340844dfcb71e7cc751ef27e0b4e1004d0c1ec915415749612eefcab",
+            "references/process.md": "0f61a733b7e635cc0d2733ff52ec1a961aa4f046b232d54e815be3c5cdb8c35f",
+            "references/updates.md": "80070792d9183fa2c4a86a5afdf39834f00ad856be6d5720ada9a126c7bbaf2f",
+            "scripts/flow.json": "99f184f2f9b40e548a1ea64cf7963c48a9fc62bd6ba6a4ee98d949d25a4ac785",
+            "scripts/flow.py": "1a7b4b16305a857f7949435cee5f03c24a0a720896b4d21288b9808dc2d24a67",
+            "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
+          },
+          "notes": "Choix conservés dans la conversation. Ajout direct sur demande explicite si compatible, sinon confirmation après dépôt."
         }
       },
-      "latest": "0.1.0-preview.39"
+      "latest": "0.1.0-preview.42"
     },
     "linkedin-image-meme-imgflip": {
       "releases": {
@@ -349,9 +416,24 @@
             "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
           },
           "notes": "Parcours partagé des commentaires : orientation vers Mona, Rita ou Oscar."
+        },
+        "0.1.0-preview.42": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.42/linkedin-image-meme-imgflip.zip",
+          "sha256": "e53201ef0859f16964e79265652abf155011ec9f8bb7d13600116471a7fc41dc",
+          "files": {
+            "SKILL.md": "31e2f2378f26c32ad94f43bf0bd2fcebe874ecd6bf3ab4bd71c0f4bf46e42aa5",
+            "references/flow-map.md": "2d7965fc6b268984ae7a5f59b3adb9e2d36675879638287882a626fcebf3fac3",
+            "references/panels.md": "27747a73340844dfcb71e7cc751ef27e0b4e1004d0c1ec915415749612eefcab",
+            "references/process.md": "0f61a733b7e635cc0d2733ff52ec1a961aa4f046b232d54e815be3c5cdb8c35f",
+            "references/updates.md": "80070792d9183fa2c4a86a5afdf39834f00ad856be6d5720ada9a126c7bbaf2f",
+            "scripts/flow.json": "cddcd5383e1a18a6ac03e160215cf81334b2afe0d0d8ab4550981b2a40fe9d55",
+            "scripts/flow.py": "1a7b4b16305a857f7949435cee5f03c24a0a720896b4d21288b9808dc2d24a67",
+            "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
+          },
+          "notes": "Choix conservés dans la conversation. Ajout direct sur demande explicite si compatible, sinon confirmation après dépôt."
         }
       },
-      "latest": "0.1.0-preview.39"
+      "latest": "0.1.0-preview.42"
     },
     "linkedin-image-meme-programmerhumor": {
       "releases": {
@@ -414,9 +496,24 @@
             "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
           },
           "notes": "Parcours partagé des commentaires : orientation vers Mona, Rita ou Oscar."
+        },
+        "0.1.0-preview.42": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.42/linkedin-image-meme-programmerhumor.zip",
+          "sha256": "74ab4add03c2d56910de9ae38fb12505bb13f365d6dfc0464af13b14c701a935",
+          "files": {
+            "SKILL.md": "bf9ea7b835b688c736f6980cd04ef5571354b14aaca2e51038841b27f17e1f47",
+            "references/flow-map.md": "55c2434c26a6f9596781a348df9f8cddf8657314908f671748cbee7e8bc840b6",
+            "references/panels.md": "27747a73340844dfcb71e7cc751ef27e0b4e1004d0c1ec915415749612eefcab",
+            "references/process.md": "0f61a733b7e635cc0d2733ff52ec1a961aa4f046b232d54e815be3c5cdb8c35f",
+            "references/updates.md": "80070792d9183fa2c4a86a5afdf39834f00ad856be6d5720ada9a126c7bbaf2f",
+            "scripts/flow.json": "c42341ca048206fc4f4e8ae0267fdf97d511c4b926e939e12edf459e4c7e219e",
+            "scripts/flow.py": "1a7b4b16305a857f7949435cee5f03c24a0a720896b4d21288b9808dc2d24a67",
+            "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
+          },
+          "notes": "Choix conservés dans la conversation. Ajout direct sur demande explicite si compatible, sinon confirmation après dépôt."
         }
       },
-      "latest": "0.1.0-preview.39"
+      "latest": "0.1.0-preview.42"
     },
     "linkedin-onboarding": {
       "releases": {
@@ -483,9 +580,25 @@
             "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
           },
           "notes": "Parcours partagé des commentaires : orientation vers Mona, Rita ou Oscar."
+        },
+        "0.1.0-preview.42": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.42/linkedin-onboarding.zip",
+          "sha256": "b77b6253a0dbfcec287cef3cbedf5c7632040df767bb6450eccbf3f346193edb",
+          "files": {
+            "SKILL.md": "862dcd8d74cf0e94a30691f4e5d0f05d6dbacb904a8ad1d5f06c8eca585f775a",
+            "references/flow-map.md": "0a632e4f24e355b1f3fdd34d68eeea2180cddbe766c7ec5cc873d98e2c0c3ff8",
+            "references/personalization.md": "81ea9f3782d230000c766b575f39ea4185b324382214de81e3714048ad56f486",
+            "references/process.md": "0f61a733b7e635cc0d2733ff52ec1a961aa4f046b232d54e815be3c5cdb8c35f",
+            "references/profile-schema.md": "4d3689b66437193290b3a7f6873419e2a347e198659733669172d6373d89da79",
+            "references/updates.md": "80070792d9183fa2c4a86a5afdf39834f00ad856be6d5720ada9a126c7bbaf2f",
+            "scripts/flow.json": "fcddd11066cb0bc61e514ce755ae2298890ecb837d1c5500640d30684660504b",
+            "scripts/flow.py": "1a7b4b16305a857f7949435cee5f03c24a0a720896b4d21288b9808dc2d24a67",
+            "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
+          },
+          "notes": "Choix conservés dans la conversation. Ajout direct sur demande explicite si compatible, sinon confirmation après dépôt."
         }
       },
-      "latest": "0.1.0-preview.39"
+      "latest": "0.1.0-preview.42"
     },
     "linkedin-performance-review": {
       "releases": {
@@ -544,9 +657,23 @@
             "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
           },
           "notes": "Parcours partagé des commentaires : orientation vers Mona, Rita ou Oscar."
+        },
+        "0.1.0-preview.42": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.42/linkedin-performance-review.zip",
+          "sha256": "527bd55a7ef0da2c13261228a2aa5b333a0e0449cae02780369d5cd219ff3d93",
+          "files": {
+            "SKILL.md": "090d871526ba81a40d8ad939167c9de34c4f3665cb6ab8fe68afb42055554364",
+            "references/flow-map.md": "af38e4a760278191081ad5bfe90ddd173f7f06878750af26c5cf92e4ce06648b",
+            "references/process.md": "0f61a733b7e635cc0d2733ff52ec1a961aa4f046b232d54e815be3c5cdb8c35f",
+            "references/updates.md": "80070792d9183fa2c4a86a5afdf39834f00ad856be6d5720ada9a126c7bbaf2f",
+            "scripts/flow.json": "9ad07ec91b7b68b38a00fbb98a3db2ff2db6780f87281f1e54cc162f6ea7469c",
+            "scripts/flow.py": "1a7b4b16305a857f7949435cee5f03c24a0a720896b4d21288b9808dc2d24a67",
+            "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
+          },
+          "notes": "Choix conservés dans la conversation. Ajout direct sur demande explicite si compatible, sinon confirmation après dépôt."
         }
       },
-      "latest": "0.1.0-preview.39"
+      "latest": "0.1.0-preview.42"
     },
     "linkedin-post-compare-top": {
       "releases": {
@@ -613,9 +740,25 @@
             "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
           },
           "notes": "Parcours partagé des commentaires : orientation vers Mona, Rita ou Oscar."
+        },
+        "0.1.0-preview.42": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.42/linkedin-post-compare-top.zip",
+          "sha256": "14ef7fb12fd9094142b83f0a4c1415dba447d460eff1adfb6ad24d4f363ce4bb",
+          "files": {
+            "SKILL.md": "f9bd490c4dfb0afd0f939a1622ccfcf12dcbec0e903fd9387bf14916fd0f0d82",
+            "references/flow-map.md": "9360a4a2e3b469f3f895d890521cc0af47e875d5dedb3a011ac0b7f41358415f",
+            "references/personalization.md": "81ea9f3782d230000c766b575f39ea4185b324382214de81e3714048ad56f486",
+            "references/process.md": "0f61a733b7e635cc0d2733ff52ec1a961aa4f046b232d54e815be3c5cdb8c35f",
+            "references/profile-schema.md": "4d3689b66437193290b3a7f6873419e2a347e198659733669172d6373d89da79",
+            "references/updates.md": "80070792d9183fa2c4a86a5afdf39834f00ad856be6d5720ada9a126c7bbaf2f",
+            "scripts/flow.json": "43468014ec9de0058ceb688b12ce37b891728f75d18c7bb2d204024ea31c6c3c",
+            "scripts/flow.py": "1a7b4b16305a857f7949435cee5f03c24a0a720896b4d21288b9808dc2d24a67",
+            "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
+          },
+          "notes": "Choix conservés dans la conversation. Ajout direct sur demande explicite si compatible, sinon confirmation après dépôt."
         }
       },
-      "latest": "0.1.0-preview.39"
+      "latest": "0.1.0-preview.42"
     },
     "linkedin-post-writer-from-image": {
       "releases": {
@@ -690,9 +833,28 @@
             "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
           },
           "notes": "Parcours partagé des commentaires : orientation vers Mona, Rita ou Oscar."
+        },
+        "0.1.0-preview.42": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.42/linkedin-post-writer-from-image.zip",
+          "sha256": "dc1556202949e5fdbbe669566fab8824ce267129ce2fd4ee1a390814d9a90fa4",
+          "files": {
+            "SKILL.md": "4d4e965464a2d17da9fe53afd1ec234bdba2044999edb286c664501bfcd6bb1c",
+            "references/discovery.md": "60f35ced4ce37cda4b3ad18c1680226a75fa21d57382e809b50eb637265d304c",
+            "references/flow-map.md": "1cf1a83e8d7344a28a45385aa9891cc0c436af813c150f29833fa7e92cb19a23",
+            "references/personalization.md": "81ea9f3782d230000c766b575f39ea4185b324382214de81e3714048ad56f486",
+            "references/process.md": "0f61a733b7e635cc0d2733ff52ec1a961aa4f046b232d54e815be3c5cdb8c35f",
+            "references/profile-schema.md": "4d3689b66437193290b3a7f6873419e2a347e198659733669172d6373d89da79",
+            "references/reviewer.md": "a4b2a6484fae37a88f81ccb3b3dec59a6e20cfc4757ceb20cdb6b36fec4f6252",
+            "references/updates.md": "80070792d9183fa2c4a86a5afdf39834f00ad856be6d5720ada9a126c7bbaf2f",
+            "scripts/check_post.py": "b48e480d0da613647b7e249058d9ed126e7640d741c8ef97b1bfc4c2777a06f0",
+            "scripts/flow.json": "d3e92c9730f8378a54f04e16c2e1a325c7a34e1a29dc813cee66a27ee95bce24",
+            "scripts/flow.py": "1a7b4b16305a857f7949435cee5f03c24a0a720896b4d21288b9808dc2d24a67",
+            "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
+          },
+          "notes": "Choix conservés dans la conversation. Ajout direct sur demande explicite si compatible, sinon confirmation après dépôt."
         }
       },
-      "latest": "0.1.0-preview.39"
+      "latest": "0.1.0-preview.42"
     },
     "linkedin-post-writer-sales": {
       "releases": {
@@ -771,9 +933,28 @@
             "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
           },
           "notes": "Parcours partagé des commentaires : orientation vers Mona, Rita ou Oscar."
+        },
+        "0.1.0-preview.42": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.42/linkedin-post-writer-sales.zip",
+          "sha256": "40e49e83eb70341a3ccc98b2284f57572fc336450b23c9c2adc2df98efec373d",
+          "files": {
+            "SKILL.md": "287f45a6317431965a08dd22ae3b332b68ed73d644cc781324db2b73e321d6d1",
+            "references/flow-map.md": "079ef7fe1c9cb4658dbcdc14bafc1a1429910d224dd52de7469ba7b6ac4d4704",
+            "references/personalization.md": "81ea9f3782d230000c766b575f39ea4185b324382214de81e3714048ad56f486",
+            "references/process.md": "0f61a733b7e635cc0d2733ff52ec1a961aa4f046b232d54e815be3c5cdb8c35f",
+            "references/profile-schema.md": "4d3689b66437193290b3a7f6873419e2a347e198659733669172d6373d89da79",
+            "references/reviewer.md": "9b3c2b44a5555ef3401464daac4e543f433adec8579dbcf68045c1b480a7ce30",
+            "references/updates.md": "80070792d9183fa2c4a86a5afdf39834f00ad856be6d5720ada9a126c7bbaf2f",
+            "references/voices.md": "97c08b60bf5b70bf3fe1aeed9eb48d1cba7d83d4b665821bd50d9430072a9f57",
+            "scripts/check_post.py": "b48e480d0da613647b7e249058d9ed126e7640d741c8ef97b1bfc4c2777a06f0",
+            "scripts/flow.json": "3145b5e6a3e7697e87a98bb0b746b1113e85fa5a156cd0cb415fce69d375a74a",
+            "scripts/flow.py": "1a7b4b16305a857f7949435cee5f03c24a0a720896b4d21288b9808dc2d24a67",
+            "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
+          },
+          "notes": "Choix conservés dans la conversation. Ajout direct sur demande explicite si compatible, sinon confirmation après dépôt."
         }
       },
-      "latest": "0.1.0-preview.39"
+      "latest": "0.1.0-preview.42"
     },
     "linkedin-preferences": {
       "releases": {
@@ -840,9 +1021,25 @@
             "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
           },
           "notes": "Parcours partagé des commentaires : orientation vers Mona, Rita ou Oscar."
+        },
+        "0.1.0-preview.42": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.42/linkedin-preferences.zip",
+          "sha256": "b2a5f84e0c745db6d13c17a656ae38241ba07ef671bd8ce3e5b07b94e8a1e0e4",
+          "files": {
+            "SKILL.md": "decaf3339914b4ce29007946616c18ae61a0ba88a2cde84c94590991e804025f",
+            "references/flow-map.md": "511b770d1f80fdba5b8f6408f3d92942e9338ced26fd2c3430035784e8eee852",
+            "references/personalization.md": "81ea9f3782d230000c766b575f39ea4185b324382214de81e3714048ad56f486",
+            "references/process.md": "0f61a733b7e635cc0d2733ff52ec1a961aa4f046b232d54e815be3c5cdb8c35f",
+            "references/profile-schema.md": "4d3689b66437193290b3a7f6873419e2a347e198659733669172d6373d89da79",
+            "references/updates.md": "80070792d9183fa2c4a86a5afdf39834f00ad856be6d5720ada9a126c7bbaf2f",
+            "scripts/flow.json": "50b50d5a52aac5e85fffa1ca5cd34d7312349b1665d980f02625a4be557fc45e",
+            "scripts/flow.py": "1a7b4b16305a857f7949435cee5f03c24a0a720896b4d21288b9808dc2d24a67",
+            "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
+          },
+          "notes": "Choix conservés dans la conversation. Ajout direct sur demande explicite si compatible, sinon confirmation après dépôt."
         }
       },
-      "latest": "0.1.0-preview.39"
+      "latest": "0.1.0-preview.42"
     },
     "linkedin-takeaway-line": {
       "releases": {
@@ -917,9 +1114,27 @@
             "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
           },
           "notes": "Parcours partagé des commentaires : orientation vers Mona, Rita ou Oscar."
+        },
+        "0.1.0-preview.42": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.42/linkedin-takeaway-line.zip",
+          "sha256": "999d73155fca813cf4e4905557d7fec531383fe1d5b615a268e18905c642527b",
+          "files": {
+            "SKILL.md": "1dca789459ad2ca55cf1ed225e0cd7c6e49aae32cc9292d4d550d4161766a8a2",
+            "references/flow-map.md": "b7531d685229e4f5a6a5dd963e3b76152ebebaffbca83578b180bab2d0efe0bc",
+            "references/personalization.md": "81ea9f3782d230000c766b575f39ea4185b324382214de81e3714048ad56f486",
+            "references/process.md": "0f61a733b7e635cc0d2733ff52ec1a961aa4f046b232d54e815be3c5cdb8c35f",
+            "references/profile-schema.md": "4d3689b66437193290b3a7f6873419e2a347e198659733669172d6373d89da79",
+            "references/reviewer.md": "1f9cc6789e6016fa856098f9e9d512d80fdb34fa3178691e4b684dce0b278105",
+            "references/updates.md": "80070792d9183fa2c4a86a5afdf39834f00ad856be6d5720ada9a126c7bbaf2f",
+            "scripts/check_post.py": "b48e480d0da613647b7e249058d9ed126e7640d741c8ef97b1bfc4c2777a06f0",
+            "scripts/flow.json": "88b952455719540cd7e55101926a09aacdd4364a71e8c98fdffa64218cff7453",
+            "scripts/flow.py": "1a7b4b16305a857f7949435cee5f03c24a0a720896b4d21288b9808dc2d24a67",
+            "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
+          },
+          "notes": "Choix conservés dans la conversation. Ajout direct sur demande explicite si compatible, sinon confirmation après dépôt."
         }
       },
-      "latest": "0.1.0-preview.39"
+      "latest": "0.1.0-preview.42"
     },
     "linkedin-image-meme-caption": {
       "releases": {
@@ -967,9 +1182,24 @@
             "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
           },
           "notes": "Parcours partagé des commentaires : orientation vers Mona, Rita ou Oscar."
+        },
+        "0.1.0-preview.42": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.42/linkedin-image-meme-caption.zip",
+          "sha256": "8733c617ca6bcdab503e822e104348182085a4b04c14ed7993a5f34be13f7423",
+          "files": {
+            "SKILL.md": "957d35bdd172a9dcfe186b7b161e36dd25c99de509f8c1c38fbcbef990426d4e",
+            "references/flow-map.md": "4a18194842d61318a09c22fca28f0192a2cb20083ac57bfb578aa4129e92c0cf",
+            "references/process.md": "0f61a733b7e635cc0d2733ff52ec1a961aa4f046b232d54e815be3c5cdb8c35f",
+            "references/updates.md": "80070792d9183fa2c4a86a5afdf39834f00ad856be6d5720ada9a126c7bbaf2f",
+            "scripts/caption.py": "41c9bae3ffc75b81d4b593552e937aa4b8935c4a5ef490faa0fd02f922f396de",
+            "scripts/flow.json": "62899f67721df6480e99ea7b35356efd59a6d03a0932ef996ae5f2f848cc87af",
+            "scripts/flow.py": "1a7b4b16305a857f7949435cee5f03c24a0a720896b4d21288b9808dc2d24a67",
+            "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
+          },
+          "notes": "Choix conservés dans la conversation. Ajout direct sur demande explicite si compatible, sinon confirmation après dépôt."
         }
       },
-      "latest": "0.1.0-preview.39"
+      "latest": "0.1.0-preview.42"
     },
     "linkedin-image-meme-human": {
       "releases": {
@@ -1023,9 +1253,26 @@
             "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
           },
           "notes": "Parcours partagé des commentaires : orientation vers Mona, Rita ou Oscar."
+        },
+        "0.1.0-preview.42": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.42/linkedin-image-meme-human.zip",
+          "sha256": "bce679b325e2db1f642c4331b5b8b4d842d86cbeff458e9f78b42ec512f1ce15",
+          "files": {
+            "SKILL.md": "3fb29d967c860d49ff175a8b29d4340597eb59745524c3782dcda71b9ce2c0a5",
+            "references/flow-map.md": "f5dfcc9584dd8caf92dbcbd85bd542ee7484fa63305fe7afb04031ded1c6b1fd",
+            "references/panels.md": "27747a73340844dfcb71e7cc751ef27e0b4e1004d0c1ec915415749612eefcab",
+            "references/process.md": "0f61a733b7e635cc0d2733ff52ec1a961aa4f046b232d54e815be3c5cdb8c35f",
+            "references/reaction-pairs.md": "0438aa485b7ede5a4c34242f2d637b4587176d54a828154dd7b525c4af2e0702",
+            "references/updates.md": "80070792d9183fa2c4a86a5afdf39834f00ad856be6d5720ada9a126c7bbaf2f",
+            "scripts/flow.json": "7b72d086d1af09aa345d1c476cf9c5b13731bdfde04dea40e0e13d2434599ece",
+            "scripts/flow.py": "1a7b4b16305a857f7949435cee5f03c24a0a720896b4d21288b9808dc2d24a67",
+            "scripts/human.py": "2fbd8d81e6b9ac857e4a83386b824b4f2025980a6c4f6f027fbad187b06d151b",
+            "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
+          },
+          "notes": "Choix conservés dans la conversation. Ajout direct sur demande explicite si compatible, sinon confirmation après dépôt."
         }
       },
-      "latest": "0.1.0-preview.39"
+      "latest": "0.1.0-preview.42"
     },
     "linkedin-image-photo": {
       "releases": {
@@ -1070,9 +1317,23 @@
             "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
           },
           "notes": "Parcours partagé des commentaires : orientation vers Mona, Rita ou Oscar."
+        },
+        "0.1.0-preview.42": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.42/linkedin-image-photo.zip",
+          "sha256": "b1f019d8afaf1c831edcc4d4dcb8f3812bcfd2254ab6494f7c30d215614edaa4",
+          "files": {
+            "SKILL.md": "887bdb2e297272b678f16be240588403ea5abdca77211fd2686ea93b4cdfae39",
+            "references/flow-map.md": "ee010b81599073a6aecf2fee6d1d4cd17d1088a0c9359826e1bb3a2b4da569dc",
+            "references/process.md": "0f61a733b7e635cc0d2733ff52ec1a961aa4f046b232d54e815be3c5cdb8c35f",
+            "references/updates.md": "80070792d9183fa2c4a86a5afdf39834f00ad856be6d5720ada9a126c7bbaf2f",
+            "scripts/flow.json": "9b0cb6b64334cdab414d73677fc2fdc2542bf866435a568049e90ff916638a29",
+            "scripts/flow.py": "1a7b4b16305a857f7949435cee5f03c24a0a720896b4d21288b9808dc2d24a67",
+            "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
+          },
+          "notes": "Choix conservés dans la conversation. Ajout direct sur demande explicite si compatible, sinon confirmation après dépôt."
         }
       },
-      "latest": "0.1.0-preview.39"
+      "latest": "0.1.0-preview.42"
     },
     "linkedin-comment-writer-external": {
       "releases": {
@@ -1094,9 +1355,28 @@
             "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
           },
           "notes": "Oscar rédige un commentaire à copier sur le texte fourni du post d'un tiers."
+        },
+        "0.1.0-preview.42": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.42/linkedin-comment-writer-external.zip",
+          "sha256": "57839827fce061442c99491ce2574cc413425f0af0712fe39493a4abed58d9a9",
+          "files": {
+            "SKILL.md": "0a402a3c2c6c5f1d1efefee0c219b29f5e65dd2dd3cd9a44b4d4c8a009da78d3",
+            "references/flow-map.md": "097b6dc631fc64586f4aac167bc6b3caa171cb1f48ac0c01cb2e86aeb04e61cc",
+            "references/personalization.md": "81ea9f3782d230000c766b575f39ea4185b324382214de81e3714048ad56f486",
+            "references/process.md": "0f61a733b7e635cc0d2733ff52ec1a961aa4f046b232d54e815be3c5cdb8c35f",
+            "references/profile-schema.md": "4d3689b66437193290b3a7f6873419e2a347e198659733669172d6373d89da79",
+            "references/reviewer.md": "fb8640d9a9ea6f5edb3286e57c1ce044639ddc98a1b655370ca025c74c21622c",
+            "references/updates.md": "80070792d9183fa2c4a86a5afdf39834f00ad856be6d5720ada9a126c7bbaf2f",
+            "scripts/check_post.py": "b48e480d0da613647b7e249058d9ed126e7640d741c8ef97b1bfc4c2777a06f0",
+            "scripts/comments.py": "358140a94dd20b4547aa8c78b572f831903574ab2023af5f3ab7333586a66d9e",
+            "scripts/flow.json": "dd489087d613096184ea814a37e1fa4732b20a02117d8f9f6763ef2bc3dea304",
+            "scripts/flow.py": "1a7b4b16305a857f7949435cee5f03c24a0a720896b4d21288b9808dc2d24a67",
+            "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
+          },
+          "notes": "Choix conservés dans la conversation. Ajout direct sur demande explicite si compatible, sinon confirmation après dépôt."
         }
       },
-      "latest": "0.1.0-preview.39"
+      "latest": "0.1.0-preview.42"
     },
     "linkedin-comment-writer-own": {
       "releases": {
@@ -1118,9 +1398,28 @@
             "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
           },
           "notes": "Mona rédige et gère les commentaires personnels avec vérification et accords distincts."
+        },
+        "0.1.0-preview.42": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.42/linkedin-comment-writer-own.zip",
+          "sha256": "66f9410d47d0a3c4a3f7dbacf6004cbc539f4b247df2edb7bc577c24f6fb9552",
+          "files": {
+            "SKILL.md": "6fde6544160391c63d0d51967b9dad0e1f0a0a84d08c6878cdac632850a52a28",
+            "references/flow-map.md": "a23a33ec55005d85a26971d7fbd03a5a20fb807be998729c50294fc7e2edf02b",
+            "references/personalization.md": "81ea9f3782d230000c766b575f39ea4185b324382214de81e3714048ad56f486",
+            "references/process.md": "0f61a733b7e635cc0d2733ff52ec1a961aa4f046b232d54e815be3c5cdb8c35f",
+            "references/profile-schema.md": "4d3689b66437193290b3a7f6873419e2a347e198659733669172d6373d89da79",
+            "references/reviewer.md": "4958385d8ad32792b377aa0c272dd6156a3f4d39e842d9044dc2ab8f7063eed2",
+            "references/updates.md": "80070792d9183fa2c4a86a5afdf39834f00ad856be6d5720ada9a126c7bbaf2f",
+            "scripts/check_post.py": "b48e480d0da613647b7e249058d9ed126e7640d741c8ef97b1bfc4c2777a06f0",
+            "scripts/comments.py": "358140a94dd20b4547aa8c78b572f831903574ab2023af5f3ab7333586a66d9e",
+            "scripts/flow.json": "1f5d316366e7f13015e30a0173c4ecc907ccb6ed66f03f7aae332cfd2380eb6c",
+            "scripts/flow.py": "1a7b4b16305a857f7949435cee5f03c24a0a720896b4d21288b9808dc2d24a67",
+            "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
+          },
+          "notes": "Choix conservés dans la conversation. Ajout direct sur demande explicite si compatible, sinon confirmation après dépôt."
         }
       },
-      "latest": "0.1.0-preview.39"
+      "latest": "0.1.0-preview.42"
     },
     "linkedin-comment-writer-reply": {
       "releases": {
@@ -1142,9 +1441,28 @@
             "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
           },
           "notes": "Rita répond à une personne sous votre post ou celui d'un tiers. Copie seule."
+        },
+        "0.1.0-preview.42": {
+          "url": "https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.42/linkedin-comment-writer-reply.zip",
+          "sha256": "333cd2ea6f8c941a6fc8c7baca77081c0ecab51924581dd849b90a19e9d26aed",
+          "files": {
+            "SKILL.md": "e31f31f4b5f7f2ec30c8e611c76d72069e22b650e3af92018e3fb2eeadca4e43",
+            "references/flow-map.md": "0d64196bd223b9e820d3d3179a295f7fbdc233e7efe22929dfdfb2fd0ca6e305",
+            "references/personalization.md": "81ea9f3782d230000c766b575f39ea4185b324382214de81e3714048ad56f486",
+            "references/process.md": "0f61a733b7e635cc0d2733ff52ec1a961aa4f046b232d54e815be3c5cdb8c35f",
+            "references/profile-schema.md": "4d3689b66437193290b3a7f6873419e2a347e198659733669172d6373d89da79",
+            "references/reviewer.md": "e3dc10f23e54e977eb26c2f037fd4a1d874b8f5d7638c272e5adcfdfe35bb7f8",
+            "references/updates.md": "80070792d9183fa2c4a86a5afdf39834f00ad856be6d5720ada9a126c7bbaf2f",
+            "scripts/check_post.py": "b48e480d0da613647b7e249058d9ed126e7640d741c8ef97b1bfc4c2777a06f0",
+            "scripts/comments.py": "358140a94dd20b4547aa8c78b572f831903574ab2023af5f3ab7333586a66d9e",
+            "scripts/flow.json": "29325c3c5c3ee705de8419c3d0f153a7935b14d13751a5a6e4373ac8d6be985d",
+            "scripts/flow.py": "1a7b4b16305a857f7949435cee5f03c24a0a720896b4d21288b9808dc2d24a67",
+            "scripts/skill_updates.py": "317e767f159471a0f297358875013c94f05aea895a90489fd611b4bea919373d"
+          },
+          "notes": "Choix conservés dans la conversation. Ajout direct sur demande explicite si compatible, sinon confirmation après dépôt."
         }
       },
-      "latest": "0.1.0-preview.39"
+      "latest": "0.1.0-preview.42"
     }
   }
 }

@@ -17,7 +17,7 @@ Installe aussi le spécialiste voulu : [Mona](../linkedin-comment-writer-own/REA
 
 Copie le dossier complet `skills/linkedin-comment-writer` du dépôt dans tes skills personnels avec `SKILL.md`, `scripts/` et `references/`. Vérifie toute installation existante avant remplacement.
 
-Après publication : [ZIP preview.39](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.39/linkedin-comment-writer.zip).
+Après publication : [ZIP preview.42](https://github.com/kconde2/barakasocial-linkedin-claude-skills/releases/download/v0.1.0-preview.42/linkedin-comment-writer.zip).
 
 <a id="use"></a>
 ## Utiliser
