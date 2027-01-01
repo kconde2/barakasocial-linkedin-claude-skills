@@ -2,7 +2,7 @@
 name: linkedin-image-meme-caption
 description: Create a captioned montage (Montage légendé) for a LinkedIn post from real photos. Choose a large payoff below one photo, a titled two-row contrast or a scene with one speech bubble. Standalone or search specialist of linkedin-image-meme.
 metadata:
-  version: "0.1.0-preview.41"
+  version: "0.1.0-preview.42"
   author: BarakaSocial
 ---
 
@@ -17,6 +17,8 @@ Work in the author's language. Follow [shared updates](references/updates.md) at
 Follow [the shared update workflow](references/updates.md) at invocation when client capabilities permit. Checks are shared for 48 hours across the skills that use this catalog. Never block the requested work or replace files without the user's approval.
 
 ## Workflow lock
+
+Before starting, apply [Decisions in this conversation and Empty draft and exact file](references/process.md). Preserve the author’s selection across handoffs. A direct upload instruction answering the displayed question counts once for that unchanged file only. Never reuse it for attachment. Exception to the historical transfer instructions below: follow the shared `attach_approved_images` section only for a policy-approved explicit add to an empty draft. Verify readback instead of asking for a second yes on direct success.
 
 Use `scripts/flow.json` and the shared engine, not a new conversation plan. See `references/flow-map.md` for the map. From this skill's directory:
 

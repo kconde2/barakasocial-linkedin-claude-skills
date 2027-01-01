@@ -3,7 +3,7 @@ name: linkedin-image-finder
 description: >-
   Decide whether a LinkedIn post is ready and needs an image, propose visual directions in different styles informed by the author's own results, then let the user pick the image type and route it: real uncaptioned photos to linkedin-image-photo, memes to linkedin-image-meme, infographics to linkedin-image-infographic, generated images (fake photo, panels, scene, fake screen) handled here with a final prompt generated when the agent can or handed over.
 metadata:
-  version: "0.1.0-preview.41"
+  version: "0.1.0-preview.42"
   author: BarakaSocial
 ---
 
@@ -18,6 +18,8 @@ Use the active post and request without imposing a questionnaire. If the text is
 Respond in the user's language unless they request another language. Preserve the author's text and creative freedom. Distinguish inferred audience information from supplied facts.
 
 ## Workflow lock (do this first, every time)
+
+Before starting, apply [Decisions in this conversation and Empty draft and exact file](references/process.md). Preserve the author’s selection across handoffs. A direct upload instruction answering the displayed question counts once for that unchanged file only. Never reuse it for attachment. Exception to the historical transfer instructions below: follow the shared `attach_approved_images` section only for a policy-approved explicit add to an empty draft. Verify readback instead of asking for a second yes on direct success.
 
 **Next steps.** They are declared as `choices` of the `next` step in `scripts/flow.json`: write them at the end of the final message with `flow.py offer <ids>` (recommended first, only those that make sense), record the pick with `flow.py done next --choice <id or number> --answer "<their words>"`. "go" is not a pick: it opens the native question card. The script refuses any other next step.
 

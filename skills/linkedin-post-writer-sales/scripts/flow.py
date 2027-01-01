@@ -21,6 +21,8 @@ State: ~/.cache/barakasocial/flow/<id>.json (override: BARAKASOCIAL_FLOW_DIR).
 Usage:
   flow.py start <mode> [--id ID]           modes: see this skill's flow.json
   flow.py author "<author message>" [--id ID]
+  flow.py preview save|attach --scope JSON   bind the next reply to this exact preview
+  flow.py done save|attach --scope JSON --answer MESSAGE   after rechecking the same scope
   flow.py source "<excerpt of a documented source, with its reference>" [--id ID]
   flow.py done <step> [--note T] [--answer QUOTE] [--who Q --what Q --when Q] [--id ID]
   flow.py skip <step> --reason TEXT [--answer QUOTE] [--id ID]
@@ -133,9 +135,115 @@ def quoted(state, q, what, since=0, sources=False):
         )
 
 
+def media_scope(raw, step):
+    try:
+        data = json.loads(raw)
+    except ValueError:
+        sys.exit("GATE: expected a JSON preview scope.")
+    fields = {"target", "revision", "file", "text", "rights", "status", "media"}
+    if step == "attach":
+        fields.add("pending")
+    if isinstance(data, dict) and "postNumber" in data:
+        fields.add("postNumber")
+        if not re.fullmatch(r"[1-9][0-9]{0,14}", str(data["postNumber"])):
+            sys.exit("GATE: invalid post number.")
+        if "destinationId" in data:
+            fields.add("destinationId")
+    if (not isinstance(data, dict) or set(data) != fields
+            or not all(isinstance(v, str) and v.strip() for v in data.values())
+            or data["status"] != "draft" or data["media"] != "empty"
+            or data["rights"] not in ("supplied", "compatible", "unknown-warned")
+            or not all(re.fullmatch(r"[0-9a-f]{64}", data[k]) for k in ("file", "text"))):
+        sys.exit("GATE: incomplete or ineligible preview; no transfer.")
+    return data
+
+
+def preview(state, steps, step, raw):
+    current = next((s for s in steps if s not in state["steps"]), None)
+    # A final, checked gallery can already include the upload question.
+    early = step == "save" and current == "choice" and "save" not in state["steps"]
+    if "attach" not in steps or (step != current and not early) or step not in ("save", "attach"):
+        sys.exit("GATE: preview requires the current media save or attach step.")
+    scope = media_scope(raw, step)
+    if step == "attach":
+        staged = state["steps"]["save"].get("scope")
+        if staged != {k: v for k, v in scope.items() if k != "pending"}:
+            sys.exit("GATE: changed upload or draft; stop and recheck.")
+    state["preview"] = {"step": step, "scope": scope, "at": time.time(),
+                        "cursor": len(state["author"]), "early": early}
+    state["cursor"] = len(state["author"])
+    save(state)
+    print(line(state))
+
+
+def check_action(state, step, answer, raw, rec):
+    # The host must still interpret the full message and check the live target.
+    words = norm(answer)
+    if (not state["author"] or answer != state["author"][-1]
+            or words in {"go", "ok go", "ok", "stop", "cancel", "annuler", "annule", "no", "non"}
+            or re.fullmatch(r"[a-z]?\d+", words)
+            or re.search(r"\b(non|annule|stop|cancel|no|pas|not|never)\b", words)):
+        sys.exit("GATE: need the latest complete explicit action, not a selection or refusal.")
+    shown = state.get("preview")
+    if step == "attach" and state["steps"].get("save", {}).get("status") != "done":
+        sys.exit("GATE: no approved upload.")
+    if not shown and not raw and not (step == "attach" and state["steps"].get("save", {}).get("scope")):
+        return  # ordinary fresh consent, never a shortcut
+    if (not shown or shown["step"] != step or not 0 <= time.time() - shown["at"] < 600
+            or media_scope(raw, step) != shown["scope"]):
+        sys.exit("GATE: missing, changed or expired preview; stop and recheck.")
+    if shown["early"] and not re.search(r"\b(enregistre|dépose|joins|ajoute|upload|save|attach|add)\b", words):
+        sys.exit("GATE: a gallery choice alone is not a request to transfer.")
+    rec.update(scope=shown["scope"], preview_at=shown["at"])
+    state.pop("preview")
+
+
+def approved_add(scope, request, tools):
+    """Prepare one item only. The client verifies intent, policy and the live schema."""
+    words = norm(request)
+    if (not scope or "postNumber" not in scope or scope["rights"] == "unknown-warned"
+            or "attach_approved_images" not in tools or not 3 <= len(request) <= 500
+            or "?" in request or re.search(r"\b(ne|sans|jamais|retire|supprime|remplace|publie|programme|envoie|"
+                                           r"refuse|annule|stop|non|pas|si|sauf|attends|cancel|except|unless|if|"
+                                           r"remove|delete|replace|publish|schedule|send|don't|do not|without)\b", words)
+            or not re.match(r"^(?:[a-z]?\d+[, :]+)?(?:(?:oui|yes|please|merci de)[, ]+)?"
+                            r"(?:(?:enregistre|save)\b.*?\b(?:et|and) )?"
+                            r"(?:joins|joindre|ajoute|ajouter|associe|attache|attach|add)\b|"
+                            r"^(?:enregistre|save)\b.*\b(?:avec|with)\b.*\b(?:image|photo|visuel)\b", words)):
+        sys.exit("GATE: direct add requires the exposed tool and explicit attachment of this exact image.")
+    item = {"postNumber": int(scope["postNumber"]), "expectedRevision": scope["revision"],
+            "sha256": scope["file"], "mode": "add"}
+    if "destinationId" in scope:
+        item["destinationId"] = scope["destinationId"]
+    return {"items": [item], "userRequest": request}
+
+
+def verified_add(state, raw):
+    # This records a readback, not another author decision. Never store upload URLs.
+    approved = state["steps"].get("save", {})
+    scope = approved.get("scope", {})
+    try:
+        receipt = json.loads(raw)
+    except ValueError:
+        sys.exit("GATE: expected a readback receipt.")
+    if (not approved.get("direct") or state.get("preview") or not isinstance(receipt, dict)
+            or set(receipt) != {"status", "target", "sha256", "mediaId", "revision", "postStatus"}
+            or receipt["status"] not in ("attached", "already_attached") or receipt["postStatus"] != "draft"
+            or receipt["target"] != scope["target"] or receipt["sha256"] != scope["file"]
+            or not all(isinstance(receipt[k], str) and receipt[k].strip() for k in ("revision", "mediaId"))):
+        sys.exit("GATE: no matching verified attachment; check the upload and read back the draft.")
+    return receipt
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["start", "author", "source", "done", "skip", "back", "stop", "status", "offer"])
+    ap.add_argument("cmd", choices=["start", "author", "source", "done", "skip", "back", "stop", "status", "offer", "preview"])
+    ap.add_argument("--scope", default="")
+    ap.add_argument("--relay", action="store_true")
+    ap.add_argument("--keep", action="store_true")
+    ap.add_argument("--approved-add", action="store_true")
+    ap.add_argument("--tools", nargs="*", default=[])
+    ap.add_argument("--receipt", default="")
     ap.add_argument("arg", nargs="?")
     ap.add_argument("more", nargs="*")
     ap.add_argument("--choice", default="")
@@ -153,14 +261,8 @@ def main():
     if a.cmd == "start":
         if a.arg not in FLOW["modes"]:
             sys.exit(f"GATE: unknown mode '{a.arg}'. Modes: {', '.join(FLOW['modes'])}")
-        prev = state_path(a.id)
-        author = []
-        if prev.exists():
-            old = json.loads(prev.read_text())
-            if not FLOW["modes"][a.arg].get("strict") and time.time() - old.get("started", 0) < 6 * 3600:
-                author = old.get("author", [])
         state = {"id": a.id, "mode": a.arg, "started": time.time(), "steps": {}, "stopped": None,
-                 "author": author, "sources": [], "cursor": len(author)}
+                 "author": [], "sources": [], "cursor": 0}
         save(state)
         m = FLOW["modes"][a.arg]
         print(f"Mode : {m['label']} ({len(m['steps'])} étapes : {', '.join(label(s) for s in m['steps'])})")
@@ -191,6 +293,15 @@ def main():
 
     mode = FLOW["modes"][state["mode"]]
     strict = mode.get("strict")
+    if a.approved_add and (a.cmd != "done" or a.arg != "save" or not a.scope or "attach" not in steps):
+        sys.exit("GATE: direct add only applies to scoped image save.")
+    if a.receipt and (a.cmd != "done" or a.arg != "attach" or a.answer or a.scope or "attach" not in steps):
+        sys.exit("GATE: receipt is only for verified direct attachment, not an author reply.")
+    if a.cmd == "preview":
+        preview(state, steps, a.arg, a.scope)
+        return
+    if a.scope and (a.cmd != "done" or a.arg not in ("save", "attach") or "attach" not in steps):
+        sys.exit("GATE: scope only applies to media approval.")
     if a.cmd == "status":
         for s in steps:
             st = state["steps"].get(s)
@@ -254,6 +365,7 @@ def main():
             state["steps"].pop(s, None)
         state.pop("offered", None)
         state.setdefault("loops", []).append({"from": here, "to": a.arg, "answer": a.answer, "at": time.time()})
+        state.pop("preview", None)
         state["cursor"] = len(state.get("author", []))
         save(state)
         print(f"Boucle : retour à « {label(a.arg)} » (les étapes suivantes sont à refaire, contrôle et relecture compris)")
@@ -278,10 +390,12 @@ def main():
             + ", ".join(label(s) for s in missing)
             + ". Do them in order, or skip with flow.py skip <step> --reason and tell the author."
         )
-    if strict and step in state["steps"]:
+    if (strict or FLOW["steps"][step].get("consent")) and step in state["steps"]:
         sys.exit("GATE: already recorded; use a declared loop or a new run.")
     rule = FLOW["steps"][step]
     rec = {"at": time.time(), "note": a.note}
+    if step == "proposals":
+        rec["start_cursor"] = state["cursor"]
 
     if a.cmd == "skip":
         if not rule.get("skippable", True):
@@ -291,6 +405,8 @@ def main():
         if rule.get("author") and not (rule.get("autoskip") and not a.answer):
             quoted(state, a.answer, f"skipping '{label(step)}' (the author's choice)",
                    since=state.get("cursor", 0) if rule.get("consent") else 0)
+        if step in ("save", "attach", "choice"):
+            state.pop("preview", None)
         rec.update(status="skipped", reason=a.reason, answer=a.answer)
         state["steps"][step] = rec
         state["cursor"] = len(state.get("author", []))
@@ -299,7 +415,10 @@ def main():
         print(line(state))
         return
 
-    if rule.get("author") and rule.get("choices") and a.cmd == "done":
+    payload = None
+    if a.receipt:
+        rec["readback"] = verified_add(state, a.receipt)
+    elif rule.get("author") and rule.get("choices") and a.cmd == "done":
         offered = (state.get("offered") or {})
         if offered.get("step") != step:
             sys.exit(f"GATE: offer the next steps first (flow.py offer <choice> ...), show the printed line "
@@ -360,7 +479,32 @@ def main():
         rec["choice"] = pick
     elif rule.get("author"):
         fresh = rule.get("consent") or (strict and step == "like")
-        quoted(state, a.answer, f"'{label(step)}'", since=state.get("cursor", 0) if fresh else 0)
+        proposals = state["steps"].get("proposals", {})
+        if a.keep:
+            previous = state["steps"].get("save", {})
+            if (strict or step != "image" or previous.get("status") != "done"
+                    or not a.answer or a.answer != previous.get("answer")
+                    or state["cursor"] != len(state["author"]) or a.answer != state["author"][-1]
+                    or not re.search(r"\b(garde|conserve|keep|retain)\b", norm(a.answer))):
+                sys.exit("GATE: keep requires an explicit unchanged visual in the save reply.")
+            rec["no_media_action"] = True
+        elif (DEFAULT_ID == "linkedin-image-finder" and step == "choice" and not fresh
+                and proposals.get("status") == "done" and a.relay
+                and re.fullmatch(r"[A-Za-z]?\d+", a.answer)
+                and a.answer in state["author"][proposals.get("start_cursor", state["cursor"]):]
+                and a.answer == state["author"][-1]):
+            rec["routed_choice"] = True  # selection only; never used by save or attach
+        else:
+            since = state["cursor"] if fresh else 0
+            shown = state.get("preview", {})
+            if step == "save" and shown.get("early") and a.scope:
+                since = shown["cursor"]
+            quoted(state, a.answer, f"'{label(step)}'", since=since)
+        if not strict and fresh and step in ("save", "attach", "draft", "submit", "write", "update"):
+            check_action(state, step, a.answer, a.scope, rec)
+            if a.approved_add:
+                payload = approved_add(rec.get("scope"), a.answer, a.tools)
+                rec["direct"] = True
         rec["answer"] = a.answer
     if strict and rule.get("consent") and not state.get("stopped"):
         if a.answer != state["author"][-1] or norm(a.answer) not in mode["approvals"]:
@@ -386,6 +530,8 @@ def main():
     state["steps"][step] = rec
     state["cursor"] = len(state.get("author", []))
     save(state)
+    if payload:
+        print(json.dumps(payload, ensure_ascii=False))
     print(line(state, step, "✓"))
     if mode.get("relay"):
         print(f"Relais : {mode['relay']} ({state['mode']})")

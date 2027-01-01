@@ -2,7 +2,7 @@
 name: linkedin-post-writer
 description: Write or rework a LinkedIn post from any material. Discover the author intent only when unclear, then write one draft by default. Also supports guided writing, targeted edits and verdicts. Route sales and image inputs to their specialists.
 metadata:
-  version: "0.1.0-preview.41"
+  version: "0.1.0-preview.42"
   author: BarakaSocial
 ---
 

@@ -121,7 +121,40 @@ class FlowEngineTest(unittest.TestCase):
         self.ok("done", "draft")
         self.gate("done", "save", "--answer", "go", contains="needs a quote")
         self.ok("author", "go")
-        self.ok("done", "save", "--answer", "go")
+        self.gate("done", "save", "--answer", "go")
+
+    def test_latest_full_message_and_no_replay(self):
+        self.reach_draft()
+        self.ok("done", "draft")
+        for words in ("B3", "non", "annule", "oui mais non"):
+            self.ok("author", words)
+            self.gate("done", "save", "--answer", words)
+        self.ok("author", "oui")
+        self.ok("author", "annule")
+        self.gate("done", "save", "--answer", "oui")
+        self.ok("author", "oui")
+        self.ok("done", "save", "--answer", "oui")
+        self.ok("author", "oui")
+        self.gate("done", "save", "--answer", "oui")
+
+    def test_keep_existing_image_is_no_media_action(self):
+        import copy
+        flow = copy.deepcopy(FLOW_A)
+        flow["modes"]["full"]["steps"] = ["save", "image"]
+        flow["steps"]["image"] = dict(flow["steps"]["save"], label="image")
+        writer = self.make_skill("linkedin-test-writer", flow)
+        reply = "Enregistre le texte et garde l'image actuelle"
+        self.ok("start", "full", skill=writer)
+        self.ok("author", reply, skill=writer)
+        self.ok("done", "save", "--answer", reply, skill=writer)
+        self.gate("done", "image", "--answer", reply, skill=writer)
+        self.ok("done", "image", "--keep", "--answer", reply, skill=writer)
+        self.assertTrue(self.saved("linkedin-test-writer")["steps"]["image"]["no_media_action"])
+
+    def test_restart_has_no_previous_conversation(self):
+        self.reach_draft()
+        self.ok("start", "full")
+        self.assertEqual(self.saved()["author"], [])
 
     def test_material_needs_who_what_when_from_messages_or_a_source(self):
         self.ok("start", "full")

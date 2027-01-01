@@ -2,7 +2,7 @@
 name: linkedin-image-infographic
 description: Build an infographic for a LinkedIn post (comparison, before and after, panels, iceberg) from facts already in the post, always ending on a large punchline. Recommends a variant, proposes three content drafts for the user to pick, writes the final prompt, generates the image when the agent can or hands over the prompt, then checks it. Use directly or through linkedin-image-finder.
 metadata:
-  version: "0.1.0-preview.41"
+  version: "0.1.0-preview.42"
   author: BarakaSocial
 ---
 
@@ -19,6 +19,8 @@ An infographic here is not a lesson. It shows two sides or a hidden part of the 
 Follow [the shared update workflow](references/updates.md) at invocation when client capabilities permit. Checks are shared for 48 hours across the skills that use this catalog. Never block the requested work or replace files without the user's approval.
 
 ## Workflow lock (do this first, every time)
+
+Before starting, apply [Decisions in this conversation and Empty draft and exact file](references/process.md). Preserve the author’s selection across handoffs. A direct upload instruction answering the displayed question counts once for that unchanged file only. Never reuse it for attachment. Exception to the historical transfer instructions below: follow the shared `attach_approved_images` section only for a policy-approved explicit add to an empty draft. Verify readback instead of asking for a second yes on direct success.
 
 **Next steps.** They are declared as `choices` of the `next` step in `scripts/flow.json`: write them at the end of the final message with `flow.py offer <ids>` (recommended first, only those that make sense), record the pick with `flow.py done next --choice <id or number> --answer "<their words>"`. "go" is not a pick: it opens the native question card. The script refuses any other next step.
 

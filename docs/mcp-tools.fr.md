@@ -16,6 +16,8 @@ Le tableau décrit les outils pertinents disponibles. Les accroches et la rédac
 | Contrôler le texte | `lint_post` | Vérifier les règles mécaniques sans enregistrement, appel LLM ou crédit. |
 | Analyser | `get_analysis_criteria`, `preview_post_analysis`, `submit_post_analysis`, `get_post_analysis` | Lire les critères, calculer un score à partir de l'évaluation du client, conserver ou consulter un diagnostic. |
 
+Choisir une image ne déclenche aucun appel. Utiliser `attach_approved_images` seulement si disponible et autorisé pour un fichier local déjà montré dont l'ajout à un brouillon vide identifié est demandé explicitement. `ready_to_upload` ne signifie pas que l'image est associée : transférer puis vérifier le média exact. Sinon conserver la confirmation après dépôt. Voir [le processus partagé](../skills/linkedin-image-finder/references/process.md).
+
 ### Périmètre des skills
 
 | Skill | Usage prévu |

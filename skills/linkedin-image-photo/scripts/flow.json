@@ -42,7 +42,7 @@
     },
     "attach": {
       "label": "association",
-      "do": "Nouvel accord explicite après l'aperçu pour associer cette photo au brouillon. Remplacement sur choix explicite uniquement. Vérifier par relecture. Sauter sur refus ou sans envoi. ; vérifier avec get_post_images sur le brouillon exact avant tout historique",
+      "do": "Ajout direct autorisé via attach_approved_images : vérifier le résultat puis done attach --receipt sans réutiliser un oui ; si une décision est requise, arrêter et montrer le nouvel aperçu. Parcours historique : Nouvel accord explicite après l'aperçu pour associer cette photo au brouillon. Remplacement sur choix explicite uniquement. Vérifier par relecture. Sauter sur refus ou sans envoi. ; vérifier avec get_post_images sur le brouillon exact avant tout historique",
       "author": true,
       "consent": true,
       "skippable": true,

@@ -2,7 +2,7 @@
 name: linkedin-image-meme-human
 description: Find and compare two reactions of the same person for a LinkedIn meme. Use directly for human faces or through Image Meme. Inspect originals and permissions before preparing square local captioned comparisons. No publishing.
 metadata:
-  version: "0.1.0-preview.41"
+  version: "0.1.0-preview.42"
   author: BarakaSocial
 ---
 
@@ -17,6 +17,8 @@ This is a search specialist of linkedin-image-meme. Respond in the user's langua
 Follow [the shared update workflow](references/updates.md) at invocation when client capabilities permit. Checks are shared for 48 hours across the skills that use this catalog. Never block the requested work or replace files without the user's approval.
 
 ## Workflow lock (do this first, every time)
+
+Before starting, apply [Decisions in this conversation and Empty draft and exact file](references/process.md). Preserve the author’s selection across handoffs. A direct upload instruction answering the displayed question counts once for that unchanged file only. Never reuse it for attachment. Exception to the historical transfer instructions below: follow the shared `attach_approved_images` section only for a policy-approved explicit add to an empty draft. Verify readback instead of asking for a second yes on direct success.
 
 Read `scripts/flow.json` and the generated map `references/flow-map.md`. From this skill run `python3 scripts/flow.py start direct` or `start routed` when Image Meme calls. Continue the same flow on follow-ups. Record every actual message with `flow.py author "<message>"`, including the request and previous choices in each active flow. Run `flow.py done <step>` in order, show the printed trail at the top of each reply and quote actual decisions with `--answer "<their words>"`. Only skip optional steps with `flow.py skip <step> --reason "..."` and explain why. Use `flow.py back <step> --answer "<their words>"` for declared loops. Without a shell say so, mirror the lock manually and never claim renders or checks you cannot perform.
 

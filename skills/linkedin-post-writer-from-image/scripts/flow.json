@@ -88,7 +88,7 @@
     },
     "attach": {
       "label": "association de l'image",
-      "do": "téléverser l'image avec l'outil du connecteur, montrer l'aperçu retourné et finir le tour (« Regardez, puis dites go ou donnez votre choix ») ; au tour suivant, demander la confirmation ; confirmer l'association (mode add si le post n'a pas de média ; remplacer seulement sur choix explicite) uniquement après un oui donné après l'aperçu (cité avec --answer) ; rapporter ce qui est associé ; brouillon non enregistré ou pas de connecteur : sauter avec la raison (sans citation), donner le fichier de l'image ; vérifier avec get_post_images sur le brouillon exact avant tout historique",
+      "do": "Ajout direct autorisé via attach_approved_images : vérifier le résultat puis done attach --receipt sans réutiliser un oui ; si une décision est requise, arrêter et montrer le nouvel aperçu. Parcours historique : téléverser l'image avec l'outil du connecteur, montrer l'aperçu retourné et finir le tour (« Regardez, puis dites go ou donnez votre choix ») ; au tour suivant, demander la confirmation ; confirmer l'association (mode add si le post n'a pas de média ; remplacer seulement sur choix explicite) uniquement après un oui donné après l'aperçu (cité avec --answer) ; rapporter ce qui est associé ; brouillon non enregistré ou pas de connecteur : sauter avec la raison (sans citation), donner le fichier de l'image ; vérifier avec get_post_images sur le brouillon exact avant tout historique",
       "skippable": true,
       "author": true,
       "consent": true,

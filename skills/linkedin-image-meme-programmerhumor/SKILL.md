@@ -2,7 +2,7 @@
 name: linkedin-image-meme-programmerhumor
 description: Find ready-made, already captioned developer memes on ProgrammerHumor for a LinkedIn post, inspect each image, rank them by panel layout and return them as a proposal table. Search specialist of linkedin-image-meme, which asks the source, shows the tables and edits the chosen meme. Use through linkedin-image-meme or directly when the user asks for ProgrammerHumor memes.
 metadata:
-  version: "0.1.0-preview.41"
+  version: "0.1.0-preview.42"
   author: BarakaSocial
 ---
 
@@ -17,6 +17,8 @@ This skill is a search specialist of linkedin-image-meme (router of the meme sou
 Follow [the shared update workflow](references/updates.md) at invocation when client capabilities permit. Checks are shared for 48 hours across the skills that use this catalog. Never block the requested work or replace files without the user's approval.
 
 ## Workflow lock (do this first, every time)
+
+Before starting, apply [Decisions in this conversation and Empty draft and exact file](references/process.md). Preserve the author’s selection across handoffs. A direct upload instruction answering the displayed question counts once for that unchanged file only. Never reuse it for attachment. Exception to the historical transfer instructions below: follow the shared `attach_approved_images` section only for a policy-approved explicit add to an empty draft. Verify readback instead of asking for a second yes on direct success.
 
 **Next steps.** They are declared as `choices` of the `next` step in `scripts/flow.json`: write them at the end of the final message with `flow.py offer <ids>` (recommended first, only those that make sense), record the pick with `flow.py done next --choice <id or number> --answer "<their words>"`. "go" is not a pick: it opens the native question card. The script refuses any other next step.
 

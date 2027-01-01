@@ -3,7 +3,7 @@ name: linkedin-image-photo
 description: >-
   Find a real contextual photo for a LinkedIn post without captions. Compare photos of a place, object, person, document or atmosphere from native search or user-authorized files. Check provenance, usage rights and confidentiality before showing an inline gallery. Use directly or from linkedin-image-finder.
 metadata:
-  version: "0.1.0-preview.41"
+  version: "0.1.0-preview.42"
   author: BarakaSocial
 ---
 
@@ -18,6 +18,8 @@ Respond in the user's language. Keep the post intact. No generated images, stage
 Follow [the shared update workflow](references/updates.md) at invocation when client capabilities permit. Checks are shared for 48 hours across the skills that use this catalog. Never block the requested work or replace files without the user's approval.
 
 ## Workflow lock (do this first, every time)
+
+Before starting, apply [Decisions in this conversation and Empty draft and exact file](references/process.md). Preserve the author’s selection across handoffs. A direct upload instruction answering the displayed question counts once for that unchanged file only. Never reuse it for attachment. Exception to the historical transfer instructions below: follow the shared `attach_approved_images` section only for a policy-approved explicit add to an empty draft. Verify readback instead of asking for a second yes on direct success.
 
 See `references/flow-map.md` for the next step and allowed loops.
 

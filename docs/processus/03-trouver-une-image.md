@@ -49,10 +49,16 @@ flowchart TD
     S6 -- défaut --> FIX["Retouche ciblée"] --> S6
     S6 -- OK --> S7{"7/7 · Étape suivante ?"}
     Z --> S7
-    S7 -- "recommandé" --> SAVE["Enregistrer dans BarakaSocial<br/>brouillon sans date + image<br/>droits inconnus : avertir avant transfert<br/>accord d'envoi puis aperçu et accord d'association"]
+    S7 -- "recommandé" --> SAVE["Enregistrer dans BarakaSocial<br/>brouillon sans date + image<br/>droits inconnus : avertir avant transfert<br/>choix seul : aucun transfert"]
     S7 -- "autre image" --> TYP
     S7 -- "arrêter ici" --> STOP
-    SAVE --> PUB(["Publication par l'auteur"])
+    SAVE --> DIRECT{"Ajout explicite, fichier vu, brouillon vide et connecteur compatible autorisé ?"}
+    DIRECT -- oui --> ADD["attach_approved_images puis transfert si prêt"]
+    DIRECT -- non --> OLD["Accord de transfert puis aperçu et accord distinct"]
+    ADD -- "associée ou déjà présente" --> CHECK
+    ADD -- "décision requise" --> PAUSE["Isoler et demander une nouvelle décision"]
+    OLD --> CHECK["Relecture du brouillon et du média exact"]
+    CHECK --> PUB(["Publication par l'auteur"])
     PUB -.-> B(["Bilan"])
     click W href "#02-ecrire-un-post"
     click M href "#04-meme"
@@ -70,6 +76,6 @@ flowchart TD
 - Les aperçus : chaque image séparée, en petit, dans un tableau affiché dans le chat. Une image pas encore créée a une miniature maquette (cases dessinées avec leur texte, chute en rouge).
 - Découpage : pour les formats à cases libres, Image Finder compte les temps du post (situation, montée, chute) et choisit les cases sans poser de question. La section `Winning layouts (apply by default)` du playbook privé passe en premier. Une proposition qui s'en écarte est signalée en une ligne. Catalogue partagé : `skills/linkedin-image-finder/references/panels.md`.
 - Le découpage recommandé est transmis à Image Meme et Image Infographic. Les prompts sortent déjà découpés avec le texte exact de chaque case.
-- Image fournie ou licence compatible : aucun justificatif demandé. Les crédits et filigranes restent en place. Même si les droits sont inconnus, tu peux chercher, préparer, afficher et choisir un rendu normal sans justificatif. Avant le transfert, un avertissement en gras accompagne le visuel exact. Dans la même question, choisis de continuer malgré l'incertitude, de changer d'image ou d'annuler. L'association au brouillon BarakaSocial exige un accord distinct après l'aperçu reçu. Aucun envoi à LinkedIn. Un aperçu privé reste local. Si l'usage est interdit ou incompatible, le skill propose une alternative.
+- Image fournie ou licence compatible : aucun justificatif demandé. Les crédits et filigranes restent en place. Même si les droits sont inconnus, tu peux chercher, préparer, afficher et choisir un rendu normal sans justificatif. Avant le transfert, un avertissement en gras accompagne le visuel exact. Dans la même question, choisis de continuer malgré l'incertitude, de changer d'image ou d'annuler. Le parcours historique exige un accord distinct après l'aperçu reçu. Aucun envoi à LinkedIn. Un aperçu privé reste local. Si l'usage est interdit ou incompatible, le skill propose une alternative.
 
 **Les droits de réutilisation de cette image n'ont pas pu être vérifiés. Il vous appartient de vérifier que vous pouvez l'utiliser.**

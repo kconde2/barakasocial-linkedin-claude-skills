@@ -8,6 +8,8 @@ Une histoire raconte directement ce qui se passe. Aucun dialogue, conflit ou ret
 
 Ton équipe éditoriale LinkedIn, dans Claude, Codex ou Hermes.
 
+Dans une même conversation, ton choix B3 suit le relais entre spécialistes. Choisir ne donne pas l'accord de transfert. Si tu demandes explicitement d'ajouter l'image déjà vue à un brouillon vide, le connecteur compatible peut le faire sans seconde question quand les règles le permettent. Sinon tu confirmes après le dépôt.
+
 25 skills qui travaillent comme une rédaction : chacun a son rôle, suit ses étapes et passe le relais au suivant.
 
 Chaque skill est un agent spécialisé de l'équipe : ton assistant prend son rôle quand la tâche l'exige.

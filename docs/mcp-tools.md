@@ -16,6 +16,8 @@ The table lists relevant available tools. Hooks and writing use optional reads r
 | Check the text | `lint_post` | Check mechanical rules without saving, calling an LLM, or consuming credits. |
 | Analyze | `get_analysis_criteria`, `preview_post_analysis`, `submit_post_analysis`, `get_post_analysis` | Read criteria, calculate a score from the client's evaluation, save or retrieve a diagnostic. |
 
+An image choice alone triggers no call. Use `attach_approved_images` only if exposed and allowed, for an explicitly requested exact local image already shown on an identified empty draft. `ready_to_upload` is not success: transfer then verify the exact media. Without this capability keep the separate confirmation after upload. See [the shared process](../skills/linkedin-image-finder/references/process.md).
+
 ### Skill boundaries
 
 | Skill | Intended use |

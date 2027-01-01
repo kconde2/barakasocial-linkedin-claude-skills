@@ -8,6 +8,8 @@ A story tells what happens directly. Dialogue, conflict and twists are optional.
 
 Your LinkedIn editorial team, in Claude, Codex or Hermes.
 
+In one conversation, a choice such as B3 follows you between specialists. Selecting does not authorize uploading. When you explicitly request an already previewed image on an empty draft, a compatible connector can add it without a second question if policy allows. Otherwise you confirm after upload.
+
 25 skills that work like a newsroom: each one has its role, follows its steps and hands over to the next.
 
 Each skill is a specialist of the team: your assistant takes on its role when the task calls for it.
